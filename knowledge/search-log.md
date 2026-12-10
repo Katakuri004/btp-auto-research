@@ -1,0 +1,41 @@
+# Search log
+
+## PRISMA counts
+identified 0 | duplicates removed 0 | screened 0 | excluded 0 | full-text assessed 0 | included 0
+
+## Rounds
+| date | source | query | filters | hits | notes |
+|---|---|---|---|---|---|
+
+## 2026-12-10 exploratory scope and prior-art search
+
+This round tested project choices before the formal brief was approved. The web engine returned ranked results without database-wide totals or uniform year filters. We focused on metal turning with measured flank wear, public data and comparable evaluation. We retained selected reviews and one milling comparator and one patent as context. An older turning paper surfaced as a historical lead.
+
+The round tracks **18 distinct records** in `SOURCES.md`, of which 11 are included, 4 pending and 3 excluded. The 11 included records have cards. Nine were assessed using full text or complete release documentation and two using abstracts. Search totals below count distinct displayed result links for each query or multi-query batch. They can overlap between batches. The formal PRISMA counts above will apply to the team-approved systematic round.
+
+| Exact web query or batch | Displayed result links | Purpose or restriction |
+|---|---|---|
+| `CNC turning flank wear prediction optical vibration low cost unseen cutting speed held-out tool leave one out turning data incremental cumulative cutting time reference fresh insert baseline dry turning`<br>`turning tool wear public dataset turning flank wear multiple inserts vibration acoustic spindle condition tool trajectory dataset NASA PHM Smart Lathe Mendeley Zenodo turning regression`<br>`CNC turning tool wear condition monitoring constant reference cut fresh tool baseline vibration turning normalize cutting conditions spindle power life validation wear measurement`<br>`CNC turning tool wear flank wear prediction group split leave one tool out cutting time baseline different cutting conditions vibrational field turning 2025 2026` | 27 | Initial scoping |
+| `turning flank wear condition monitoring critical review indirect systems machining turning Siddhpura Paurobally 2021 2024 sensors cutting parameters model prediction` | 16 | Seed reviews |
+| `turning tool wear vibration "fresh tool" normalization accelerometer flank wear new tool vibration indicator different cutting speeds flank wear estimation research` | 18 | Fresh-tool baselines |
+| `turning flank wear prediction "leave-one-tool-out" OR "unseen tool" OR "tool-wise" turning accelerometer time baseline condition` | 18 | Tool-wise evaluation |
+| `turning flank wear dataset CNC lathe tool wear vibration sequential tool ID benchmark Arriola Sanz Vicomtech Zenodo Mendeley turning regression` | 19 | Public benchmark datasets |
+| `tool flank wear digital USB microscope image CNC turning measurement repeatability agreement Bland Altman edge segmentation low cost calibration flank wear` | 18 | Metrology fallback |
+| `turning flank wear vibration accelerometer speed transfer domain adaptation tool wear turning condition generalization vibration new speed experimental` | 20 | Condition transfer |
+| `"Physics-Informed Few-Shot Flank-Wear Prediction" Swiss-type turning Machines Kessler time baseline 2026`<br>`turning "fresh tool reference" tool wear accelerometer signal normalization quantitative machine tool flank wear cutting speed`<br>`turning "fresh-tool" vibration "flank wear" feature normalization reference curve comparative cutting speeds`<br>`"tool wear" turning "time-only" baseline sensor VB RUL spindle torque time independent tools cumulative` | 18 | Closest first-part and time baseline studies |
+| `turning tool wear monitoring vibration "diagnostic cut" OR "reference cut" OR "test cut" fixed cutting conditions flank wear changing cutting speed probe cut accelerometer` | 18 | Diagnostic and reference cuts |
+| `turning flank wear "reference pass" OR "reference cutting" OR "standardized cut" "wear" vibration current force tool condition per tool across speeds journal lathe` | 18 | Standardized reference passes |
+| `CNC turning flank wear in-process condition monitoring "standard cut" OR "witness cut" OR "measurement cut" OR "constant reference" same cutting speed different conditions tool wear detection force vibration` | 16 | Comparable measurement cuts |
+| `"Tool remaining useful life prediction using bidirectional recurrent neural networks" turning Sanz Vicomtech full text split`<br>`"ExtraDrey" "Evaluation of Sensor Informativeness" longitudinal turning paper vibration methods cutting edge`<br>`turning "sensor informativeness" tool wear longitudinal turning extra drey spindle time model fresh tool normalization` | 18 | Primary archive and dataset follow-up |
+| `"ExtraDrey" turning sensor informativeness flank wear C45 baseline abstract dataset publication` | 6 | TUHH, DataCite, DOI and publisher domains |
+| `"The adaptability of a tool wear monitoring system under changing cutting conditions" turning authors full text Ren Choudhury DOE` | 21 | Historical comparator |
+| `nonastreda multi modal dataset tool wear flank wear turning CNC lathe nature Scientific Data dataset DOI tool life experiments`<br>`Vicomtech Dataset_Machine_tool_wear LICENSE machine tool wear data 2054`<br>`site:mdpi.com "A Method for Predicting Tool Wear Under Different Milling Conditions" 6829 2026` | 19 | Dataset process and license follow-up |
+| `"10.15480/882.17237" file bitstream "63312" ExtraDrey turning download`<br>`site:tore.tuhh.de "63312" "ExtraDrey" dataset files repository`<br>`fixed test cut probe material noise flank wear turning sacrifice trial patent comparative repeatability operator microscope machining cutting conditions` | 17 | Dataset access and prior-art follow-up |
+| `"10.1515/zwf-2026-1068" Schibsdat ExtraDrey evaluation sensor wear flank turning publication`<br>`"10.15480/882.15882" Schibsdat ExtraDrey file download dataset` | 13 | DataCite related-publication and previous-version follow-up |
+
+### Registry and release checks
+
+- Crossref and DataCite supplied DOI records for the bibliography. DataCite query `titles.title:ExtraDrey` identified DOI `10.15480/882.17237`, linked to the companion article and previous dataset version.
+- Inspected the TUHH original archive inventory, the README and the experiment workbook via the public repository API. Reconcile workbook IDs to archives and verify signal and wear label alignment on a stratified subset before modelling.
+- Opened publisher HTML, the Vicomtech companion's university PDF, and the patent publication for claim verification. Inspected the public Vicomtech CSV and licence at commit `fa7941101847541cdd31339d6481ee61d152d80f`.
+- Follow-up: search approved indexes and backward/forward citations for diagnostic passes during varying cutting regimes. Start with Pusma Jurado, Colantonio, Werthwein and Silva. Record exact search and citation traversal limitations.

@@ -1,0 +1,11 @@
+# Optional settings to merge into .codex/config.toml for this trusted project.
+# See https://developers.openai.com/codex/config-reference.
+# The default desktop literature workflow uses Codex web search and needs no MCP entries.
+
+# Optional local Zotero library for legitimately obtained PDFs.
+# https://github.com/54yyyu/zotero-mcp/blob/main/docs/getting-started.md
+# Install with: uv tool install 'zotero-mcp-server[pdf]'
+# Run Zotero desktop and enable access from other applications on this computer.
+# [mcp_servers.zotero]
+# command = "zotero-mcp"
+# env = { ZOTERO_LOCAL = "true" }

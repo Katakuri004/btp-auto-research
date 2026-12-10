@@ -1,0 +1,8 @@
+/data/*
+!/data/.gitkeep
+!/data/README.md
+*.pdf
+.env
+.env.*
+!.env.example
+__pycache__/

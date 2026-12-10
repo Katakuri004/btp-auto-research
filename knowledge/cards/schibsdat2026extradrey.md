@@ -1,0 +1,17 @@
+# schibsdat2026extradrey
+
+- **Full reference:** Sebastian Schibsdat (2026), *Tool Wear Experiment Dataset for the Evaluation of Sensor Informativeness in Longitudinal Turning (ExtraDrey)*, TUHH Universitätsbibliothek. [DataCite record](https://commons.datacite.org/doi.org/10.15480/882.17237) · [Repository](https://doi.org/10.15480/882.17237)
+- **Access:** FULLTEXT for the release documentation. Read the DataCite and TU Hamburg dataset description, original bundle inventory, README, label definition and Experiment Documentation workbook. Raw sensor files remain uninspected.
+- **Process and type:** CNC longitudinal turning, dataset.
+
+## Setup and data
+
+- The description states that the experiments use C45+N and X5CrNi18-10, keep cutting parameters fixed over each edge's life, and vary conditions between tests using a fractional factorial design.
+- The record lists force, tool acceleration, acoustic emission and temperature sampled during cuts, periodic optical measurements and per-experiment VBmax labels (C12). It states a 30 s cutting interval and links documented settings. The registration lists a Public Domain Mark 1.0.
+- The workbook exposes Tool ID, Cutting edge, material, cutting speed, feed, depth, cumulative cutting time start and end, sensor availability and VB_Max. It has 66 distinct pairs of Tool ID and Cutting edge, while the README and original bundle list 67 separate edge archives (C15). The archives total about 181 GiB based on repository file sizes.
+- Of the workbook records with a tool and edge ID, 627 contain VB_Max. The raw usability of those labels and per-edge sensor alignment are UNKNOWN. Reconcile the workbook keys with archive names, check the meaning of Tool ID and verify label validity before analysis. Group by the parent tool if it identifies a shared physical insert.
+- The README describes a 30 s synchronized sensor export in MATLAB v7.3 format, with VB_Max also present in the metadata. Keep the label and any post-inspection fields out of sensor features.
+
+## Assessment
+
+Promising primary source for the computational fallback. The [companion paper](schibsdat2026sensorvergleich.md) already compares five sensor types. A follow-up can test transfer using verified independent groups and a time baseline. Start with a stratified subset of archives and substantiate any independent replication. The [DataCite relation record](https://api.datacite.org/dois/10.15480/882.17237) identifies an older version, so the two versions do not constitute independent datasets.
