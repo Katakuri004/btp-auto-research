@@ -1,5 +1,7 @@
 # Novelty assessment for the bachelor’s project
 
+**Revision after expanded prior-art search:** The [paired-cut research record](proposal-research.md) supersedes the initial control design below. Kisel et al.'s turning test cut and Koren et al.'s changing-condition force experiments narrow the contribution to the cost and accuracy of two matched, order-balanced observations at the same optical wear checkpoint (C17–C18).
+
 10 December 2026. See the [proposed protocol](../../docs/project-scope.md), [evidence matrix](evidence-matrix.md) and [search log](../search-log.md).
 
 ## Closest prior work

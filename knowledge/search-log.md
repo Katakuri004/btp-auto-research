@@ -39,3 +39,16 @@ The round tracks **18 distinct records** in `SOURCES.md`, of which 11 are includ
 - Inspected the TUHH original archive inventory, the README and the experiment workbook via the public repository API. Reconcile workbook IDs to archives and verify signal and wear label alignment on a stratified subset before modelling.
 - Opened publisher HTML, the Vicomtech companion's university PDF, and the patent publication for claim verification. Inspected the public Vicomtech CSV and licence at commit `fa7941101847541cdd31339d6481ee61d152d80f`.
 - Follow-up: search approved indexes and backward/forward citations for diagnostic passes during varying cutting regimes. Start with Pusma Jurado, Colantonio, Werthwein and Silva. Record exact search and citation traversal limitations.
+
+## 2026-12-10 · Proposal revision and prior-art challenge
+
+This exploratory round examined metal-turning observation passes, changing cutting conditions, wear references and optional mechanics validation. Records were deduplicated by DOI or identifier. The [diagnostic prior-art memo](reviews/diagnostic-prior-art.md) and [mechanics memo](reviews/mechanics-options.md) preserve their full query sets, displayed counts, reading locations and unresolved evidence. Screening decisions in the master ledger govern the current proposal. The formal PRISMA round awaits the team's brief.
+
+| Search query | Displayed web links |
+|---|---:|
+| `CNC turning tool wear monitoring "reference cut" OR "diagnostic pass" OR "diagnostic cut" "wear" speed vibration force constant cutting parameters` | 18 |
+| `longitudinal turning flank wear "test cut" measurement fixed cutting speed tool wear wear state paired speeds vibration reference sacrificial workpiece standard cut` | 18 |
+| `Koren tool wear estimation turning variable cutting conditions force ratios flank wear 1991 mathematical model changing speed online tool wear` | 20 |
+| `CNC turning tool wear vibration dynamic response accelerometer placement impact hammer frequency response tool holder finite element validation flank wear machining dynamics` | 17 |
+
+Targeted follow-up included Crossref DOI lookups for Koren, Kisel, Kaye, Salame, Li, Abeni and Namboodri. Followed the Koren and Salame university copies, Kisel's publisher abstract and Li's and Namboodri's publisher full texts for the passages cited in the proposal. C22 is a rerun of the public Vicomtech analysis rather than a result taken from the original article.

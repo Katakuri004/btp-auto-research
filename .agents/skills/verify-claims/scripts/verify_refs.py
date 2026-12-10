@@ -72,7 +72,8 @@ def crossref_record(message):
     subtitle = (message.get("subtitle") or [""])[0]
     if subtitle:
         titles = [*titles, f"{titles[0]}: {subtitle}"]
-    surname = (message.get("author") or [{}])[0].get("family", "")
+    # Some deposits list institutional affiliations as author records.
+    surname = next((author["family"] for author in (message.get("author") or []) if author.get("family")), "")
     return titles, years, surname, message.get("DOI", ""), "Crossref"
 
 

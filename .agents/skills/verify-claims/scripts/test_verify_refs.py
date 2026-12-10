@@ -15,7 +15,7 @@ class VerifyReferencesTest(unittest.TestCase):
         fields = {"title": "Sensorvergleich beim Drehen: Bewertung der Informationsqualität",
                   "year": "2026", "author": "Schibsdat, Sebastian", "doi": doi}
         message = {"title": ["Sensorvergleich beim Drehen"], "subtitle": ["Bewertung der Informationsqualität"],
-                   "issued": {"date-parts": [[2025]]}, "author": [{"family": "Schibsdat"}],
+                   "issued": {"date-parts": [[2025]]}, "author": [{"name": "An institution"}, {"family": "Schibsdat"}],
                    "journal-issue": {"published-online": {"date-parts": [[2026]]}}, "DOI": doi}
         with patch.object(verify_refs, "get", return_value={"message": message}):
             result = verify_refs.check("article", fields, None)

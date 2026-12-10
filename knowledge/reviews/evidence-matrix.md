@@ -1,6 +1,6 @@
 # Scope-setting evidence matrix
 
-10 December 2026. The first 11 cards come from a targeted exploratory search. See [screened records](../SOURCES.md) and the [claim ledger](../CLAIMS.md). The selected records support comparison of project options. Field-wide frequencies require the approved systematic search.
+10 December 2026. The 17 cards come from two targeted exploratory rounds. See [screened records](../SOURCES.md) and the [claim ledger](../CLAIMS.md). The selected records support comparison of project options. Field-wide frequencies require the approved systematic search.
 
 | Card | Process and material | Observation and label | Evaluation and reading limits | Relevance to the project |
 |---|---|---|---|---|
@@ -15,3 +15,9 @@
 | [Schibsdat dataset](../cards/schibsdat2026extradrey.md) | Turning, C45+N and X5CrNi18-10 | Acceleration and other sensing with VBmax labels (C12) | Edge archives and time/condition workbook checked (C15). Raw signal audit pending | Public benchmark lead for independent conditions |
 | [Schibsdat et al. sensor study](../cards/schibsdat2026sensorvergleich.md) | Turning | Five sensor types compared for estimating VBmax (C16) | English abstract. Split scheme UNKNOWN | Prior sensor comparison on ExtraDrey |
 | [Werthwein](../cards/werthwein2023testmachining.md) | General method, with **milling** embodiment | Repeated test machining on sacrificial stock (C08) | Patent description | Prior art for the act of making a separate diagnostic cut |
+| [Koren et al.](../cards/koren1991flank.md) | Turning | Cutting forces and intermittent flank wear | Deliberate depth-of-cut changes in experiment (C17) | Precedent for separating wear response and setting changes |
+| [Kisel et al.](../cards/kisel2025testcut.md) | Turning, TN-1 | Chip thickness from a test cut to estimate wear intensity (C18) | Publisher abstract for this claim | Direct turning precedent for test cuts |
+| [Salame et al.](../cards/salame2024identification.md) | Turning | Sharp versus worn tool signals at different feeds (C19) | Full text | Prior work comparing vibration across settings |
+| [Namboodri et al.](../cards/namboodri2026processaware.md) | Turning, 1.4301 steel | Parameters and time versus force and roughness | Leave-one-insert-out on four inserts (C20) | Supports retaining a strong time-and-settings baseline |
+| [Li et al.](../cards/li2023vibration.md) | Turning dynamics | Impact test of lathe components | Full text, Fig. 12 (C21) | Supports optional measured mount response |
+| [Moriwaki et al.](../cards/moriwaki2004cycles.md) | CNC turning | Additional feed-varied cuts and a force-based wear index (C23) | Publisher abstract | Strong prior art for the intervention itself |

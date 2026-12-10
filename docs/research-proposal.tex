@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,array,booktabs,tabularx,xcolor,fancyhdr}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue!60!black]{hyperref}
+\definecolor{ink}{HTML}{162C3C}
+\definecolor{accent}{HTML}{146B67}
+\definecolor{panel}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent}MECHANICAL ENGINEERING \enspace / \enspace BACHELOR'S PROJECT}
+\fancyhead[R]{\small Supervisor review}
+\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 10 December 2026}
+\fancyfoot[R]{\small\thepage}
+\hypersetup{pdftitle={Does a reference-speed cut improve flank-wear estimation?}}
+\newcommand{\VB}{\ensuremath{V_{\!B}}}
+\newcommand{\Vc}{\ensuremath{V_{\!c}}}
+\newcommand{\gaphead}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\color{ink}
+
+{\color{accent}\small RESEARCH PROPOSAL \enspace|\enspace FOR SUPERVISOR APPROVAL\par}
+\vspace{4mm}
+{\LARGE\bfseries Does a reference-speed cut improve\\ flank-wear estimation?\par}
+\vspace{2mm}
+{\large A paired vibration experiment in longitudinal CNC turning\par}
+\medskip
+
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Research question.} At the same wear checkpoint, does a short cut at a common observation speed reduce the error in estimating mean flank-wear width $\VB$ (mm), relative to an otherwise matched cut at production speed? Is the reduction worth the extra cycle time and material?}}
+
+\gaphead{Why make two short cuts?}
+The speed at which an insert acquires wear can also change the vibration recorded when wear is observed \citep{kuntoglu2021indirect}. Pairing two observations on the same edge, with the same sensor, stock geometry and nominal chip load, isolates the immediate effect of changing observation speed more closely than comparing a dedicated diagnostic pass with an ordinary production cut. Counterbalancing the order addresses first-pass and second-pass effects. The experiment still contains any carryover that survives the controls and pilot.
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}Y c Y c Y@{}}
+\toprule
+\textbf{Wear at production speed} & $\longrightarrow$ &
+\textbf{Matched observations A and B} & $\longrightarrow$ &
+\textbf{One optical label} \\
+One independent insert, one assigned production speed & &
+Short cuts at production and common reference speeds. Alternate AB and BA in balanced order & &
+Calibrated mean $\VB$ and wear images. Pilot images bracket the pair \\
+\bottomrule
+\end{tabularx}
+
+\gaphead{What the study can contribute}
+Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs and an explicit check that the probe pair leaves the wear label comparable.
+
+\gaphead{Hypotheses and decision}
+\textbf{H1.} A common reference speed reduces mean absolute error (MAE) across held-out edge trajectories by at least a pre-registered margin $\delta_{\mathrm{MAE}}$ relative to the matched production-speed probe, and yields lower error than the time-and-settings model by that margin. \textbf{H2.} The probe protocol satisfies pre-registered limits for incremental cycle time, stock use and change in measured wear. Choose the limits after the pilot and before collecting the main data. If the error gain misses the margin or the burden is unacceptable, prefer the simpler workflow for the tested setup.
+
+\clearpage
+\section*{\color{accent}1 \quad Experiment and pilot}
+\begin{tabularx}{\linewidth}{@{}p{35mm}Y@{}}
+\toprule
+\textbf{Item} & \textbf{Proposed design}\\
+\midrule
+Apparatus & One CNC lathe, one material lot, one insert geometry and grade, one coolant regime. Use a rigidly mounted accelerometer with logged axis, calibration, sample rate, anti-aliasing and actual spindle speed. Use a calibrated optical fixture for $\VB$.\\
+Wear histories & Target nine independently mounted inserts, three per production \Vc{} level, with one fresh edge per insert. Reserve one or two separate pilot edges. Interleave speed assignments across lab sessions. Keep feed $f$ (mm/rev) and depth $a_p$ (mm) fixed.\\
+Matched cuts & Use adjacent, equivalent pre-turned measurement lands with matched engagement, amount cut and sensing location. Assign which setting goes first within pre-generated balanced blocks. Collect the same pre-specified number of steady revolutions after actual speed settles, and log any duration difference. Acceleration and settle time count toward cost.\\
+Same-speed control & Use the middle production speed as the reference, subject to pilot approval. At that production speed the two measurements are nominal repeats. Assign probe labels and order as in the other cohorts. Use this cohort to assess repeat and position effects.\\
+Checkpoint visits & Target 6--10 usable measured checkpoints per edge, subject to wear progression and machine time. Schedule visits from the pilot by recorded exposure. Keep cumulative production and probe time and cutting length in separate fields. Retain speed, condition, diameter, cut order and edge photos.\\
+\bottomrule
+\end{tabularx}
+
+\gaphead{Pilot checks before freezing the protocol}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Confirm stable cuts and comparable engagement at all approved speeds. On each representative pilot visit, image before, between and after the two probes where feasible. Set a maximum tolerable label change and require optical repeatability substantially finer than that tolerance. Quantify observed changes alongside repeatability. Shorten or redesign the pair if wear shifts are too large or remain unresolved.
+\item Fix how $\VB$ is read across the wear land. Calibrate scale at the working magnification, reimage or reread a blinded subset, and document notch wear, deposits and chipping as separate observations. Predefine how invalid measurements, interrupted runs and stop events will be recorded.
+\item Record probe time including speed changes, settling and return to production. Estimate stock and machine hours per completed trajectory. The supervisor approves cutting settings, metrology, stopping criteria, budget and a minimum common wear range before the main experiment.
+\end{itemize}
+
+\textbf{CAD and ANSYS.} CAD can document the accelerometer bracket and calibrated microscope fixture. If the pilot shows unstable resonances or mounting-sensitive features, an instrumented stationary tap test can check the response at the chosen mount \citep{li2023vibration}. Optional ANSYS modal analysis can explore mounting sensitivity after measured modes have been compared with the model. Optical measurements provide the wear labels.
+
+\clearpage
+\section*{\color{accent}2 \quad Analysis and decision rules}
+\textbf{Features and baselines.} Use steady-state acceleration RMS and a small fixed set of frequency features with measured rotation speed. Predefine either a common band or a rotation-normalized representation using the pilot and use it in both branches. Compare a training median, a ridge model with cumulative cutting time and production settings, and the same ridge model augmented with either the production-speed or reference-speed vibration. Use equal inputs and tuning budgets for the two vibration models. An optional exploratory comparison can use the actual production-cut signal before the pair. A recent turning study reported a stronger held-insert result for its time-and-settings model than for its force/roughness estimator \citep{namboodri2026processaware}.
+
+\gaphead{Validation split}
+Primary analysis holds out the low production speed and then the high production speed. For each fold fit all processing from the other two speed cohorts. The held-out insert IDs, windows and images remain together. Both models score exactly the same valid checkpoint pairs; the labels are calibrated optical readings. Use the reference-speed cohort as a repeatability control and report whole-insert holdout at seen production speeds as a secondary result. Show attrition by speed and order, the full measured range and a pre-specified common-range sensitivity analysis.
+
+\gaphead{Outcomes and limits}
+For each of the six held-out edge trajectories, compute the difference
+\[
+ \Delta_i = \mathrm{MAE}_{i,\mathrm{prod}} -
+            \mathrm{MAE}_{i,\mathrm{ref}}\qquad(\mathrm{mm}).
+\]
+Give each edge equal weight. Report the pooled descriptive mean, the two speed-specific means and every edge's result. Also show signed errors at high wear where supported, same-speed repeat differences, and the comparison with the time-and-settings baseline. Show added seconds, removed stock and observed probe-induced $\VB$ change. Use the benefit margins and cost limits in the decision. If the folds disagree, describe where the reference helps and where it does not. Six test trajectories across two shared training designs support a bounded feasibility result. Checkpoints and windows increase measurement density within a trajectory.
+
+\gaphead{What has been tested so far}
+An exploratory split audit on public Vicomtech turning features compared the same test rows and training counts. Five-nearest-neighbour MAE rose from 59.72 to 104.73 in native CSV units when whole tools were held out. A simple training median ranked best on unseen tools. This is an evaluation-design result. The release has no matched probe pairs, and direct and interpolated label origins cannot be separated from the released table.\footnote{Reproducible audit and input provenance in the project repository, \texttt{knowledge/reviews/public-benchmark.md}. See \citet{debarrena2023brnn} for the companion study.}
+
+\gaphead{Deliverables and fallback}
+Deliver the probe and imaging protocol, wear curves per edge, paired held-out predictions and a cost--error comparison. Keep lab data local and release only materials the team approves. If the machine or metrology gate fails, study grouped validation and the incremental value of a sensor over cutting time using a verified subset of a public turning release. With calibrated optics and access to worn inserts, a measurement-agreement study is an alternative.
+
+\clearpage
+\section*{\color{accent}3 \quad Before approving the main runs}
+\begin{tabularx}{\linewidth}{@{}p{39mm}Y@{}}
+\toprule
+\textbf{Decision} & \textbf{What the team records}\\
+\midrule
+Lab access & Lathe, material, insert and optics availability, machine hours and supervision.\\
+Pilot acceptance & Measurement repeatability, a useful common wear range, peak and average probe overhead, visible surface or edge anomalies, and acceptable estimated perturbation.\\
+Protocol freeze & Speed levels, number of edges, probe order, feature bands, acceptance limits, missing-data rules and analysis code version.\\
+\bottomrule
+\end{tabularx}
+\medskip
+\bibliographystyle{unsrtnat}
+\bibliography{../refs/library}
+\end{document}
