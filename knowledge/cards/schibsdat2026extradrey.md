@@ -10,7 +10,7 @@
 - The record lists force, tool acceleration, acoustic emission and temperature sampled during cuts, periodic optical measurements and per-experiment VBmax labels (C12). It states a 30 s cutting interval and links documented settings. The registration lists a Public Domain Mark 1.0.
 - The workbook exposes Tool ID, Cutting edge, material, cutting speed, feed, depth, cumulative cutting time start and end, sensor availability and VB_Max. It has 66 distinct pairs of Tool ID and Cutting edge, while the README and original bundle list 67 separate edge archives (C15). The archives total about 181 GiB based on repository file sizes.
 - Of the workbook records with a tool and edge ID, 627 contain VB_Max. The raw usability of those labels and per-edge sensor alignment are UNKNOWN. Reconcile the workbook keys with archive names, check the meaning of Tool ID and verify label validity before analysis. Group by the parent tool if it identifies a shared physical insert.
-- The README describes a 30 s synchronized sensor export in MATLAB v7.3 format, with VB_Max also present in the metadata. Keep the label and any post-inspection fields out of sensor features.
+- The release README specifies one uncompressed TAR per edge and sensor files under `Experiment_Data/` named `ES0XX_YYY_Data.mat` (C36). It describes a 30 s synchronized export in MATLAB v7.3 with VB_Max in the metadata. Keep the label and any post-inspection fields out of sensor features. The acceleration field names, physical units and raw checkpoint alignment are UNKNOWN until checked. [Official README](https://tore.tuhh.de/dspace-cris-server/api/core/bitstreams/adf1b408-a9ed-4136-994c-d9b97bdcbcab/content)
 
 ## Assessment
 

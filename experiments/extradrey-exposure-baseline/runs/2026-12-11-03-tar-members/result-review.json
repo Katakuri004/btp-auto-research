@@ -1,0 +1,24 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "inconclusive",
+  "result_sha256": "6c208582c78a900127a898f52a3cfff21106b31fc585af28d2970e64354863e6",
+  "result_commit": "99e9a21e5476950df6d74a790f59a8383f670548",
+  "method": "Verified ancestry and the committed plan, approved design, result, report and observations. Matched workbook counts to the pinned catalogue record, reconciled per-parent counters and independently reproduced one exact-range first-header read. The independent probe requested only bytes 0 through 511 of CT017_1.tar.",
+  "next_action": "Freeze a separate local inspection of the smallest official archive, CT017_1.tar, using its pinned bitstream and repository checksum. Verify the 923,494,400-byte copy before inventorying exact checkpoint member names and inspecting a preregistered sample. Keep the conclusion within CT017.",
+  "evidence": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/plan.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/design-review.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/result.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/REPORT.md",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/tar-observations.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/archive-observations.json"
+  ],
+  "checks": {
+    "provenance": "Execution pin cc90faa9a4d07a6da9f9d08ccfb643dbcabc88aa precedes approved design commit 5f5ee9e0295021ac9c68a680625e6862dbe66af6, which precedes the provisional result commit. The four pinned paths are identical in the pin and design snapshots. The provisional commit adds the result, report and TAR observation artifact and excludes the result review.",
+    "reproduction": "Sent GET with Range bytes=0-511 and Accept-Encoding identity to official TUHH bitstream d2e51c6f-97d9-43ff-bd5c-29cfc33ab4a4/content. It returned HTTP 206 and exact Content-Range bytes 0-511/923494400, with neither Content-Length nor Content-Encoding headers. Python 3.12 tarfile.TarInfo.frombuf parsed the 512 bytes as CT017_1/Experiment_Data, a directory of size zero. This independently reproduces exact range support and the first header for CT017. The committed three-parent counters record 11, 9 and 18 expected visits, 10245 + 11781 + 11269 = 33295 ranged bytes, and three 67108864-byte prefixes totaling 201326592 bytes. The independent review did not repeat the three-parent scans.",
+    "criteria": "The counters record three time-limited range scans, three capped prefixes and no observed regular MATLAB members. The independently checked directory header supplies no candidate. No parent meets the positive candidate criterion on the observed headers, and an incomplete inventory cannot establish duplicate or missing members under the negative rule. Approve the inconclusive outcome and the separate retest.",
+    "limitations": "The independent probe directly supports one bitstream and one header. Whole-archive coverage, archive-wide uniqueness, checkpoint presence, physical grouping, signal units, timing and embedded VBmax remain unverified. The review supports planning a single-parent access check. It provides no paired-turning transfer or prediction result."
+  }
+}

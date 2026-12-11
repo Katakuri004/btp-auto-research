@@ -28,6 +28,8 @@ The three high-speed observations in that band come from two parent IDs. Pooled 
 
 Within the 230 m/min cell, take **SE005, batch C2839, geometry CNMG160608-MM5** as the most populated subgroup with at least three labeled parent IDs under one recorded setup and batch. It has **49 labels** across CT017, CT018 and CT019. Their per-tool wear envelopes overlap from **0.09442 to 0.19043 mm**. That band contains 11, 9 and 18 reported labels, respectively. A single-condition time and sensor baseline could hold out one complete parent tool per fold after checking which archives and physical tools those IDs represent, and verifying timestamp alignment and label provenance. All rows and edges from a parent tool belong to one fold. Three test tool groups give a limited feasibility result.
 
+Use this retrospective common band to choose diagnostic samples for raw alignment. Use all eligible aligned visits for the primary single-setting benchmark and treat performance within a shared wear band as a scoped sensitivity analysis. Fix a test band from pilot or engineering limits before inspecting main results in the proposed physical study. [Reviewed archive catalogue](../../experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md)
+
 The workbook covers longitudinal turning under recorded cutting settings. The sensor audit still needs raw files and the paired diagnostic-pass hypothesis still needs a controlled lathe experiment.
 
 ## Reproduce

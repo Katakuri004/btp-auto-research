@@ -1,0 +1,30 @@
+{
+  "hypothesis_id": "extradrey-exposure-baseline",
+  "run_id": "2026-12-12-01-ct017-raw",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Official TUHH ExtraDrey v1.0 CT017_1.tar, bitstream d2e51c6f-97d9-43ff-bd5c-29cfc33ab4a4, size 923494400 bytes and catalogue MD5 9fb25ee35caec47be98fe4c6732fc2d1. Use the 11 common-band CT017 visits ES003_67 through ES003_77. Inspect only the first, middle and last named member.",
+  "command": "Cache the official content URL from the bitstream UUID under ignored data/public/extradrey-v1/CT017_1.tar.part with curl --fail --location --connect-timeout 20 --max-time 360 --max-filesize 923494400 --continue-at -. Invoke the isolated Python 3.12 environment with h5py 3.16.0: python knowledge/reviews/extradrey_ct017_inspect.py data/public/extradrey-v1/CT017_1.tar.part. Reuse a locally verified equal-size cache and resume a partial transfer if needed.",
+  "baseline": "The reviewed catalogue and bounded TAR audits identify the smallest candidate archive and confirm byte-range support. The cheaper transport hit its byte or time limits before any MATLAB member.",
+  "comparator": "Check official byte length and MD5, then compare the 11 pinned workbook keys with regular TAR paths specified in the release README. Check the end padding. Open three fixed MATLAB v7.3 members as read-only HDF5 and record top-level and bounded nested schema, array shapes and allowlisted numeric metadata scalars.",
+  "independent_unit": "One parent Tool ID, CT017, and its recorded edge. The three sampled visits are repeated observations. This is technical feasibility, not a sample for model performance.",
+  "metric": "Unique documented TAR members among 11 expected checkpoint keys and successfully opened HDF5 schemas among three fixed members.",
+  "positive_if": "The complete official archive matches length and MD5, the TAR terminator is independently checked, all 11 expected paths each contain one regular member, and all three selected members open as HDF5 with nonempty schemas. Advance to a separate timestamp, channel, unit and embedded-label audit.",
+  "negative_if": "A verified checksum and terminator establish missing or duplicate exact paths under the official naming convention, or all preregistered members open as a documented incompatible format after the read method itself is verified. State any narrower discrepancy precisely.",
+  "validity_checks": "Only the intended official archive may be cached. Compare bytes and MD5 before member reads. Check the expected terminator plus bounded all-zero padding, retain ambiguous paths as such, limit schema visits to 128 objects per file, and never read full signal arrays. Read at most allowlisted named numeric scalars. Underlying units, calibration, label alignment, source grouping and prediction remain unresolved even if files open. Partial download, unverified tail, route mismatch or unsupported HDF5 layout remains inconclusive.",
+  "method_basis": "A verified local uncompressed TAR exposes member access that the bounded remote route did not reach. This is the cheapest next step to determine whether the actual release matches the documented raw schema before expanding the public-data analysis.",
+  "literature": ["C12", "C15", "C29", "C30", "C35", "C36"],
+  "resources": {
+    "software": "Python 3.12, standard-library tarfile and isolated PyPI h5py 3.16.0. Record resolved numeric runtime versions. Use curl for bounded resumable transport.",
+    "access": "Official public TUHH ExtraDrey archive and license record. Local cache under ignored data/public only.",
+    "compute": "One approximately 924 MB TAR and an isolated environment. CPU only. Use no more than 2 GiB total local space and cap a transfer invocation at six minutes.",
+    "implementation": "One checksum and read-only schema inspector. Preserve its summary, no TAR or raw MATLAB payloads in Git. No model fitting."
+  },
+  "criterion": {"type": "rubric"},
+  "execution_snapshot": {
+    "commit": "12f81599272dbc0ca7f5e24b7d80306c58f620b7",
+    "paths": ["knowledge/reviews/extradrey_ct017_inspect.py"]
+  }
+}

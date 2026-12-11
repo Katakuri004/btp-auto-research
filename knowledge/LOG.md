@@ -52,3 +52,9 @@ Project scaffold created.
 - Applied the revised review workflow to a bounded public-data audit. Independent design review caught an ambiguous filename join before execution, and the revised code was pinned before preflight.
 - Independently reproduced three TAR catalogue candidates and 38 common-band workbook checkpoints. Recorded the ZIP-only member check as inconclusive and registered a bounded TAR retest.
 - Rechecked two primary optical studies and drafted a blinded no-cut agreement check for the pilot.
+
+## 2026-12-12 · Bounded archive access
+
+- Exact byte ranges worked for three official TARs. The range and prefix probes hit their budgets before observing a MATLAB member. Independent review reproduced the CT017 first header and retained the inconclusive sampling decision.
+- Verified the official README's TAR organization and MATLAB filename convention. Registered a checksum-verified local check of CT017 only, with eleven expected paths and three predetermined schema samples.
+- Fixed a repository test that assumed a historical attempt would always be the latest queue item.
