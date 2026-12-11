@@ -1,0 +1,30 @@
+{
+  "hypothesis_id": "morphology-and-wear-label",
+  "run_id": "2026-12-12-01-optical-coverage",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Reuse the verified public ExtraDrey CT017_1 archive, SHA-256 ac4fcde0b90bf006b30c045c56fcf451baec4aae602884f0728edff44320cac7. The input workbook is the checksum-pinned public Experiment Documentation. Use the preselected 11 common-band CT017 visits ES003_67 through ES003_77.",
+  "command": "python knowledge/reviews/extradrey_ct017_optical.py data/public/extradrey-v1/CT017_1.tar.part",
+  "baseline": "Reviewed CT017 archive inventory and documented microscope naming convention. Test feasibility of a public optical repeatability comparator while the local paired turning pilot awaits approved calibration.",
+  "comparator": "For each recorded visit check exact same-edge 150x FF and 100x FFL file names at the workbook cutting-time end R. Tabulate the start-Q convention separately as a timing sensitivity. Count named matching heightmaps and masks, with no image processing.",
+  "independent_unit": "One CT017 edge with multiple repeated visits. Coverage counts identify available observations for feasibility only.",
+  "metric": "Number of the 11 visits with exactly one regular FF and FFL image at the end-time key, report start-time results and optional named heightmap or mask coverage separately.",
+  "positive_if": "The archive hash and terminator pass and every planned end-time key has exactly one documented image at each magnification. This supports constructing a one-edge optical panel and checking calibration separately.",
+  "negative_if": "A checked complete archive has a missing or duplicate expected image path at a documented end-time key. Limit the finding to that planned name match and record retained alternatives.",
+  "validity_checks": "Use exact integer-second keys without rounding and require 11 distinct positive-VBmax image-flagged rows with the same parent and edge. Treat a hash, TAR tail, or source-key mismatch as invalid access. A successful path join does not identify the reading time of an optical label, show shared field of view, validate calibration, or estimate measurement error. Do not open image or heightmap payloads.",
+  "method_basis": "The public archive lacks the documented MATLAB records for this edge but retains optical files. A filename coverage audit can screen feasibility for a within-edge comparison across magnifications, independent from any later measurement agreement or wear prediction.",
+  "literature": ["C27", "C33", "C34", "C35", "C37", "C38"],
+  "resources": {
+    "software": "Python 3.12 standard library, existing pinned workbook parser and tarfile.",
+    "access": "Existing checksum-verified local cache of the public archive and a request for the small official workbook. No private experimental data.",
+    "compute": "Read the cached 924 MB TAR to verify SHA-256, then inspect headers. CPU only, no new archive download or image extraction.",
+    "implementation": "One read-only audit recording exact matched path counts at the two timed keys. Keep all archive payloads in the local public-data cache."
+  },
+  "criterion": {"type": "rubric"},
+  "execution_snapshot": {
+    "commit": "7899e4e28edbf7b13e01108fd9c4d12889662581",
+    "paths": ["knowledge/reviews/extradrey_ct017_optical.py", "knowledge/reviews/extradrey_coverage.py"]
+  }
+}

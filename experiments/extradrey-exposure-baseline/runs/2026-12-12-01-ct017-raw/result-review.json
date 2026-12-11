@@ -1,0 +1,23 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "28bc77062d5a6b892b688662f9df5ea551febdfabfd59b06613a2608d7ce6444",
+  "result_commit": "3ca0727457c01c55ec409c296b7ee85251a5e016",
+  "method": "Recomputed the archive byte length and published MD5 using PowerShell Get-Item and Get-FileHash. Used Windows bsdtar 3.8.9 with a verbose list operation to enumerate and count exact regular-file paths. Independently read the 5632-byte terminal region and checked it was all zero. Used the local public cache only.",
+  "next_action": "Compare the verified CT017 inventory and official release documentation for a recoverable sensor-data location or a separate version before registering a revised lookup. Start with the explicit Experiment_Data directory and verify any proposed filename or container convention. Keep the same three fixed visit IDs for a prospective schema retest if an authoritative mapping is established.",
+  "evidence": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/plan.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/design-review.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/result.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/REPORT.md",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/ct017-observations.json"
+  ],
+  "checks": {
+    "provenance": "Pinned script revision 12f81599272dbc0ca7f5e24b7d80306c58f620b7 precedes approved design commit fa28f5cc1c0b8025bea411d414a334aa96d3e3dd, which precedes the provisional result commit 3ca0727457c01c55ec409c296b7ee85251a5e016. The script is identical in the pin and design snapshots. The provisional result contains the report and observation artifact and excludes the result review.",
+    "reproduction": "The local archive is exactly 923494400 bytes and recomputed MD5 equals 9fb25ee35caec47be98fe4c6732fc2d1. bsdtar list mode exited successfully with 185 entries, including 180 regular files. Filtering the regular path strings with exact case and no aliases yielded zero for each of the 11 expected CT017_1/Experiment_Data/ES003_67_Data.mat through ES003_77_Data.mat paths. Independent seek/read found 5632 all-zero bytes at the tail, including at least two 512-byte end blocks. No archive members were extracted.",
+    "criteria": "The verified complete archive and end region meet the validity conditions for checking the frozen exact path rule. Zero of eleven paths reproduced the prespecified negative condition. The three predetermined HDF5 checks could not run via this mapping, so they provide no evidence about HDF5 compatibility. Approve the narrow negative outcome and preserve a separately reviewed retest.",
+    "limitations": "This finding concerns the eleven documented exact paths in one checksum-verified public archive. The disposition of sensor data outside the frozen mapping, physical parent grouping, array schema, units, timing, label alignment and predictive performance remain unverified."
+  }
+}

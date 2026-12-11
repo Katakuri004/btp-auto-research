@@ -1,0 +1,20 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "c43fd6e6ec089e9a5b03ca3e45b040051b262e3ee884cbcb21060efeb16d1c49",
+  "method": "Compared the preregistered scope and criterion with the pinned TAR and workbook parser source. Checked the documented naming convention and the prior CT017 inventory record, then verified the plan fingerprint.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/plan.json",
+    "knowledge/reviews/extradrey_ct017_optical.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/CLAIMS.md",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/REPORT.md"
+  ],
+  "checks": {
+    "problem": "The optical path test can identify whether the documented 150x and 100x files are available for nominated visits on CT017_1. Each visit concerns the same edge. A panel could support a separate cross-magnification agreement study after verifying timing and calibration.",
+    "method": "The code checks the local archive SHA-256 and bounded zero tail, counts exact regular-member paths, and uses the workbook parser's size limit and checksum. It checks that all eleven visit IDs are present once for the pinned edge with a positive wear label and optical flag. End R and start Q are tabulated independently with exact integer-second keys.",
+    "criteria": "Require one FF and one FFL path at each valid R key for the planned coverage result. Report the distinct R keys and any reuse of matching paths between Q and R on different rows. Treat an unjoinable time as unresolved. A Q match documents a naming alternative and can reuse an adjacent R match. Filename matches establish availability within one edge. Optical label time, shared view, calibration and measurement agreement require separate evidence.",
+    "resources": "Reuse the checksum-pinned local public TAR and the workbook request capped by the parser. The inventory reads TAR metadata without decoding image, mask or heightmap payloads. The expected resource use is one local archive checksum pass, one header traversal and a small public workbook download."
+  }
+}
