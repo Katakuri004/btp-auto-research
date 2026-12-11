@@ -1,0 +1,40 @@
+{
+  "hypothesis_id": "extradrey-exposure-baseline",
+  "run_id": "2026-12-11-02-archive-alignment",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "ExtraDrey v1.0, DOI 10.15480/882.17237, published TUHH catalogue and the SHA-256-pinned Experiment Documentation workbook. Restrict to CT017, CT018 and CT019 in C45, 230 m/min, f 0.25 mm/rev, ap 1.6 mm, setup SE005, batch C2839, geometry CNMG160608-MM5. Use positive VBmax rows flagged with acceleration and images in their exact overlapping reported wear interval.",
+  "command": "python knowledge/reviews/extradrey_archive_audit.py",
+  "baseline": "C29/C30 and knowledge/reviews/extradrey-coverage.md. Confirm the data accession needed for a single-setting sensor-versus-exposure check.",
+  "comparator": "Match exact workbook experiment IDs to unique MATLAB file names in each parent's archive directory. The workbook-only claim establishes candidate groups and the source catalogue adds archive sizes, but neither establishes raw sensor and label usability.",
+  "independent_unit": "One candidate parent Tool ID for coverage. Sample IDs within a parent are repeated visits. A later holdout needs confirmed physical grouping.",
+  "metric": "Count of unique parent archives, fraction of common-band experiment IDs with one named MATLAB member, and byte burden for a stratified header check.",
+  "positive_if": "All three parents have unique band-eligible archive mappings, every eligible experiment ID has exactly one named MATLAB member, and the compressed sizes of the first, middle and last eligible members per parent are available. Advance only to a bounded sample inspection of raw fields.",
+  "negative_if": "A readable authoritative archive or catalogue explicitly contradicts availability or establishes missing or duplicate specific checkpoint keys, after accounting for documented names or nested containers. State the local scope and keep alternative recoverable data provenance as a separate question.",
+  "validity_checks": "Reject unpinned workbook bytes, truncated catalogue pages, duplicate experiment keys and ambiguous matches. Compute the common VBmax interval from the unrounded source values. Limit catalogue documents to 2 MB each and archive byte ranges to 2 MB per parent. Ignored range requests must be closed before payload reads. Unsupported format or HTTP range, unrecognized file naming, missing provenance or an interrupted run leaves that part inconclusive. No full archives or MATLAB payloads, fitting, or physical transfer claim in this attempt.",
+  "method_basis": "A parent- and visit-resolved archive inventory is the cheapest way to check whether raw acceleration and VBmax validation is tractable. The audit observes the release and directories; it cannot establish signal timing, units, calibration, physically independent histories, agreement of embedded labels, or comparability with the main paired lathe experiment.",
+  "literature": [
+    "C12",
+    "C15",
+    "C29",
+    "C30"
+  ],
+  "resources": {
+    "software": "Python 3.12 standard library, urllib, zipfile and existing pinned workbook parser.",
+    "access": "Official public TUHH catalogue, bitstream endpoint and workbook. No raw laboratory data or licensing changes.",
+    "compute": "CPU only, about one minute of network work, at most 2 MB per catalogue document and 2 MB of archive reads per parent. Workbook under 1 MB. No persistent raw storage.",
+    "implementation": "Reuse the verified workbook parser. Use one bounded catalogue and ZIP directory script and log counts, byte sizes, mismatches and source IDs."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "2310f071f7aadc5a94a9edf0bff36cf94bc710d0",
+    "paths": [
+      "knowledge/reviews/extradrey_archive_audit.py",
+      "knowledge/reviews/extradrey_coverage.py"
+    ]
+  }
+}
