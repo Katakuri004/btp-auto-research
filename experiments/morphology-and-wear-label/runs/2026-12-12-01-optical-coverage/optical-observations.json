@@ -1,0 +1,204 @@
+{
+  "edge": "CT017_1",
+  "archive_sha256": "ac4fcde0b90bf006b30c045c56fcf451baec4aae602884f0728edff44320cac7",
+  "visits": {
+    "ES003_67": {
+      "start_seconds": 30.0,
+      "end_seconds": 60.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_68": {
+      "start_seconds": 60.0,
+      "end_seconds": 90.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_69": {
+      "start_seconds": 90.0,
+      "end_seconds": 120.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_70": {
+      "start_seconds": 120.0,
+      "end_seconds": 150.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_71": {
+      "start_seconds": 150.0,
+      "end_seconds": 180.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_72": {
+      "start_seconds": 180.0,
+      "end_seconds": 210.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_73": {
+      "start_seconds": 210.0,
+      "end_seconds": 240.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_74": {
+      "start_seconds": 240.0,
+      "end_seconds": 270.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_75": {
+      "start_seconds": 270.0,
+      "end_seconds": 300.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_76": {
+      "start_seconds": 300.0,
+      "end_seconds": 330.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    },
+    "ES003_77": {
+      "start_seconds": 330.0,
+      "end_seconds": 360.0,
+      "start": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      },
+      "end": {
+        "150x": 1,
+        "100x": 1,
+        "mask": 0,
+        "heightmap_150x": 1,
+        "heightmap_100x": 1
+      }
+    }
+  }
+}

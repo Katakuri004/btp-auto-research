@@ -1,0 +1,27 @@
+{
+  "plan_sha256": "c43fd6e6ec089e9a5b03ca3e45b040051b262e3ee884cbcb21060efeb16d1c49",
+  "design_commit": "a607f8349852bef8790c5c08714136324fa1f089",
+  "executor": "integration-agent",
+  "outcome": "positive",
+  "decision": "advance",
+  "summary": "All 11 distinct end-time keys have exactly one 150x flank image and one 100x flank image, with paired heightmap paths and no corresponding masks. The 11 start-time pairs also exist and ten of their times coincide with end-time keys.",
+  "limitations": "Counts refer to one recorded cutting edge and the paths in one release. Filename matches do not establish label timing, shared field of view, pixel scale, reader agreement, or wear estimation accuracy.",
+  "ready": true,
+  "next_action": "Freeze a no-cut optical metrology check of the documented 100x and 150x pairs. Validate calibration and shared flank region first, and keep workbook VBmax separate from mean VB. Resolve the Q/R timestamp association before pairing images with workbook labels.",
+  "resources_used": {
+    "software": "Python 3.12.10 standard library with tarfile and the pinned workbook parser.",
+    "access": "Existing local public ExtraDrey TAR and the official pinned documentation workbook. No lab inputs or new archive downloads.",
+    "compute": "CPU elapsed time 3.52 s including hash and workbook request. No images, masks or heightmap payloads opened. Peak memory unmeasured.",
+    "implementation": "One read-only archive and workbook filename audit. Preserved checkpoint times and counts as JSON."
+  },
+  "artifacts": ["experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/optical-observations.json"],
+  "claims": ["C27", "C33", "C34", "C35", "C37", "C38"],
+  "metrics": [
+    {"name": "paired_distinct_end_times", "value": 11, "unit": "checkpoint times"},
+    {"name": "paired_distinct_start_times", "value": 11, "unit": "checkpoint times"},
+    {"name": "start_end_time_overlap", "value": 10, "unit": "checkpoint times"},
+    {"name": "matched_end_heightmap_pairs", "value": 11, "unit": "checkpoint times"},
+    {"name": "matched_end_mask_files", "value": 0, "unit": "files"}
+  ],
+  "usage": [{"stage": "whole-turn", "source": "unavailable"}]
+}
