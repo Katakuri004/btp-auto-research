@@ -43,7 +43,7 @@ class PrefixReader:
 
 
 def inspect(reader, mode, expected):
-    output = {"backend": mode, "complete": False, "file_members_seen": 0, "mat_members_seen": 0,
+    output = {"backend": mode, "parser_stopped_without_error": False, "file_members_seen": 0, "mat_members_seen": 0,
               "first_member": None, "candidate_members": {}}
     try:
         with tarfile.open(fileobj=reader, mode=mode, bufsize=65536) as archive:
@@ -62,7 +62,7 @@ def inspect(reader, mode, expected):
                     output["candidate_members"].setdefault(tokens[0], []).append(
                         {"name": member.name, "size_bytes": member.size, "offset_data": member.offset_data}
                     )
-        output["complete"] = True
+        output["parser_stopped_without_error"] = True
     except (OSError, ValueError, tarfile.TarError) as error:
         output["inspection_stop"] = str(error)
     output["bytes_read"] = reader.received
@@ -79,7 +79,7 @@ def main():
         url = f"{API}/bitstreams/{scan['bitstream']}/content"
         ranges = inspect(TimedRangeReader(url, scan["size_bytes"]), "r:", expected)
         output[parent] = {"archive": scan["archive"], "expected_count": len(expected), "ranges": ranges}
-        if ranges["complete"] or ranges["candidate_members"]:
+        if any(len(members) == 1 for members in ranges["candidate_members"].values()):
             continue
         try:
             with urlopen(url, timeout=25) as response:
