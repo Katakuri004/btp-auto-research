@@ -1,0 +1,100 @@
+{
+  "common_vbmax_mm": [
+    0.09441866775942026,
+    0.1904317013625193
+  ],
+  "parents": {
+    "CT017": {
+      "cutting_edges": [
+        "CT017_1"
+      ],
+      "labels": 14,
+      "expected_ids": [
+        "ES003_67",
+        "ES003_68",
+        "ES003_69",
+        "ES003_70",
+        "ES003_71",
+        "ES003_72",
+        "ES003_73",
+        "ES003_74",
+        "ES003_75",
+        "ES003_76",
+        "ES003_77"
+      ],
+      "archive_matches": [
+        "CT017_1.tar"
+      ],
+      "scan": {
+        "archive": "CT017_1.tar",
+        "bitstream": "d2e51c6f-97d9-43ff-bd5c-29cfc33ab4a4",
+        "size_bytes": 923494400,
+        "inspection_error": "Archive format is outside the registered ZIP directory check",
+        "range_bytes_received": 0
+      }
+    },
+    "CT018": {
+      "cutting_edges": [
+        "CT018_1"
+      ],
+      "labels": 15,
+      "expected_ids": [
+        "ES003_80",
+        "ES003_81",
+        "ES003_82",
+        "ES003_83",
+        "ES003_84",
+        "ES003_85",
+        "ES003_86",
+        "ES003_87",
+        "ES003_88"
+      ],
+      "archive_matches": [
+        "CT018_1.tar"
+      ],
+      "scan": {
+        "archive": "CT018_1.tar",
+        "bitstream": "93a82171-7821-4110-931c-1e6a458ae6a4",
+        "size_bytes": 965416960,
+        "inspection_error": "Archive format is outside the registered ZIP directory check",
+        "range_bytes_received": 0
+      }
+    },
+    "CT019": {
+      "cutting_edges": [
+        "CT019_1"
+      ],
+      "labels": 20,
+      "expected_ids": [
+        "ES003_97",
+        "ES003_98",
+        "ES003_99",
+        "ES003_100",
+        "ES003_101",
+        "ES003_102",
+        "ES003_103",
+        "ES003_104",
+        "ES003_105",
+        "ES003_106",
+        "ES003_107",
+        "ES003_108",
+        "ES003_109",
+        "ES003_110",
+        "ES003_111",
+        "ES003_112",
+        "ES003_113",
+        "ES003_114"
+      ],
+      "archive_matches": [
+        "CT019_1.tar"
+      ],
+      "scan": {
+        "archive": "CT019_1.tar",
+        "bitstream": "3b98e8e5-26eb-423f-916e-5ec4cdb989c1",
+        "size_bytes": 1243432960,
+        "inspection_error": "Archive format is outside the registered ZIP directory check",
+        "range_bytes_received": 0
+      }
+    }
+  }
+}

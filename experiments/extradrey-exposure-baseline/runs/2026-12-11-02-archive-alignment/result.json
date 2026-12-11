@@ -1,0 +1,26 @@
+{
+  "plan_sha256": "58ed8d4a4d60a2941f702f0f2c7cfaa17c1f4159613a2b57187cf3adfa48c28b",
+  "design_commit": "5de7c8896f5fcd5f542452de992efed924fe6930",
+  "executor": "integration-agent",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "summary": "The official catalogue returned one TAR candidate per parent, with 3,132,344,320 bytes total. The three workbook groups supply 38 common-band checkpoints. The approved ZIP-only reader did not inspect TAR members.",
+  "limitations": "Archive names and workbook keys neither establish MATLAB member or sensor coverage nor verify embedded VBmax, physical grouping or time alignment. HTTP byte-range support remains untested.",
+  "ready": true,
+  "next_action": "Freeze a bounded TAR follow-up from the three exact bitstream IDs. Verify member names before inspecting any MATLAB payloads.",
+  "resources_used": {
+    "software": "Python 3.12.10 standard library and PowerShell elapsed-time measurement.",
+    "access": "Official TUHH catalogue and SHA-256-pinned public workbook. No archive payload requests or local lab data.",
+    "compute": "CPU-only elapsed time 5.68 s including network and process startup. Zero archive payload bytes. Peak RAM unmeasured.",
+    "implementation": "Pinned two standard-library scripts and one JSON observation record. No added runtime packages or persistent raw files."
+  },
+  "artifacts": ["experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/archive-observations.json"],
+  "claims": ["C12", "C15", "C29", "C30"],
+  "metrics": [
+    {"name": "unique_catalogue_parent_candidates", "value": 3, "unit": "parent IDs"},
+    {"name": "common_band_checkpoints", "value": 38, "unit": "checkpoints"},
+    {"name": "catalogue_archive_bytes", "value": 3132344320, "unit": "bytes"},
+    {"name": "archive_payload_bytes_read", "value": 0, "unit": "bytes"}
+  ],
+  "usage": [{"stage": "whole-turn", "source": "unavailable"}]
+}
