@@ -28,6 +28,14 @@ Keep mean flank-wear width, VB (mm), as the primary label. Save the **wear-width
 
 A minimal readout distinguishes three cases. A/B vibration separates while optical width is comparable and defect flags agree: evidence consistent with observation-condition sensitivity. A/B signal changes together with an evolving optical profile or suspect deposit: the pair may have altered the state. Residuals differ across production-speed histories at matched mean VB even with a stabilized diagnostic measurement: investigate retained morphology, material or thermal memory. All outcomes require actual data and remain UNKNOWN.
 
+## Bench check before machining
+
+Daicu and Oancea reported greater disagreement at a single point than between mean readings on the same edge (C34). Keep the width trace as well as its mean. Lazar et al. used an unworn edge reference in their turning VBmax comparison under adhered material. Their mean-wear result under progressive chipping used milling (C33). Turning mean-VB agreement under obscuration is a local measurement question. [Turning width study](https://www.mdpi.com/2073-8994/14/3/469) · [Image registration study](https://www.mdpi.com/1424-8220/24/23/7458)
+
+Use calibrated no-cut images of available turning inserts. Include clearly readable edges and ambiguous cases if the team has both. Save an unworn reference view per edge where available. Use a predeclared main flank zone with the same measurement positions and a separate notch zone. Give two blinded readers the same images, and reimage the inserts independently without cutting to estimate acquisition variation. Record the width trace, mean VB, main-zone maximum, notch width when readable, suspected deposit or chipping, and an obscuration flag. Keep an ungradable image and its reason. Exclude its checkpoint from both paired scores under the frozen rule. Report signed differences, repeat spread and ungradable counts by insert. Repeated views of one edge estimate measurement variation within that edge.
+
+Use supervisor-approved repeatability and usable-image thresholds tied to the smallest relevant wear change. A small available panel can report descriptive agreement. It cannot determine deposit composition or establish morphology as a cause of prediction error. If representative ambiguous edges or suitable calibration are unavailable, carry those cases forward as untested. [Pilot worksheet](../../docs/pilot-protocol.md)
+
 ## Search and screening
 
 Exploratory web-search results on 10 December 2026. Counts refer to distinct displayed links within each response. A four-query reconnaissance returned 22 displayed links across the batch. Followed with single-query searches below and a title search in Lund University’s repository. Registry metadata for Kümmel, Hernández González, Svenningsson, Daicu and Lazar was cross-checked in Crossref. DOI records and primary publisher or university text support the entries above.

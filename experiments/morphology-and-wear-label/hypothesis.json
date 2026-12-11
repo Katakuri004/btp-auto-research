@@ -6,6 +6,6 @@
   "mechanism": "The same averaged width can hide different contact geometry and can obscure the optically measured boundary.",
   "baseline": "docs/project-scope.md",
   "priority": 30,
-  "ready": true,
-  "next_action": "Test what the protocol actually separates. Check the planned flank profile, max VB, notch and deposit fields against primary optical methods. A measured effect awaits images."
+  "ready": false,
+  "next_action": "Use the bench check in knowledge/reviews/metallurgy-metrology.md. Inventory calibrated turning images or worn inserts and an unworn reference. Freeze blinded same-image and no-cut reimage checks before comparing reader spread and obscuration."
 }

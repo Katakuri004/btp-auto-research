@@ -46,3 +46,9 @@ Project scaffold created.
 - Audited the completed prospective record and fitted-model evaluation. Added a shortlist, pilot gate and main decision register with a scoped metrology or single-speed fallback.
 - Separated matched production/reference sensing from the practical cost of adding a probe. Scoped the six extreme-speed insert results to the fitted models and preserved the supervisor's threshold decisions.
 - Bound listed execution files to a reviewed revision and result artifacts to the provisional snapshot. The queue now uses the committed reviewer decision and handoff. Added Git-order and pinned-file regression coverage.
+
+## 2026-12-12 · ExtraDrey catalogue and optical measurement
+
+- Applied the revised review workflow to a bounded public-data audit. Independent design review caught an ambiguous filename join before execution, and the revised code was pinned before preflight.
+- Independently reproduced three TAR catalogue candidates and 38 common-band workbook checkpoints. Recorded the ZIP-only member check as inconclusive and registered a bounded TAR retest.
+- Rechecked two primary optical studies and drafted a blinded no-cut agreement check for the pilot.

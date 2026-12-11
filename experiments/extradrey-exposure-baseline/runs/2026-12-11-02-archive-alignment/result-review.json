@@ -1,0 +1,23 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "inconclusive",
+  "result_sha256": "5dd8c09dd7d5906a9c587ea482bca1df5dea6357e947c4074a4e0254c2f8e2f1",
+  "result_commit": "6905231b65420df173b51f42e0d3de3568aeaccb",
+  "method": "Independently parsed the public workbook with read-only OpenPyXL 3.1.5 and queried the complete official ORIGINAL bitstream metadata using capped GETs. Compared exact experiment keys, filenames, bitstream IDs, byte counts and committed snapshots. Requested no archive payload.",
+  "next_action": "Freeze a separate, capped TAR header audit using the three exact bitstream IDs and 38 expected experiment keys. Confirm exact byte-range support and unique MATLAB member names and sizes before any sensor or label inspection. Leave retrieval unresolved if bounded access or documented naming cannot be verified.",
+  "evidence": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/plan.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/design-review.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/result.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/archive-observations.json"
+  ],
+  "checks": {
+    "provenance": "The pinned execution revision ad4dde0c4b0ddaf409bb931c772db3615ae2f694 is an ancestor of the approved design commit 5de7c8896f5fcd5f542452de992efed924fe6930, which is an ancestor of the provisional result commit. Both execution files match between the pin and design. The provisional commit adds the result, report and observation artifact and does not include a result review.",
+    "reproduction": "Read 109,333 workbook bytes from official bitstream e57d3e95-a8f7-4794-a306-94ca4af93fcf and verified SHA-256 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb. From Experiment Documentation, matched material, speed, feed, depth, setup, batch and geometry, retained positive AG with AC and AF equal to 1, and intersected the three parent envelopes before rounding. The interval was 0.09441866775942026 to 0.1904317013625193 mm. Reproduced all unique keys: CT017 has ES003_67 through 77 (11), CT018 ES003_80 through 88 (9), CT019 ES003_97 through 114 (18). GET the item bundles for 83322c14-70fe-4d09-b491-2506bd6689a3, then the ORIGINAL bundle efee8415-a8eb-4f83-8a13-6fe510ca9097 bitstreams using size=100. Independently read all 70 catalogue entries. Each parent has one name candidate with the same edge stem and matching bitstream ID and size. The three candidate sizes are 923494400, 965416960 and 1243432960 bytes, totaling 3132344320.",
+    "criteria": "Catalogue uniqueness satisfies one part of the frozen rubric. All three catalogue candidates use TAR names, while the registered parser only inspects ZIP directories. Individual MATLAB matches and stratified member sizes are unobserved, so the positive criterion is unresolved. The catalogue supplies no missing or duplicate checkpoint evidence under a documented member-naming convention. This supports the registered inconclusive outcome and a separately frozen retest.",
+    "limitations": "Matching edge strings do not establish physical grouping, TAR content or range support. The workbook labels represent maximum flank wear. Signal fields, timestamps, units, embedded labels and their alignment remain unverified. This result supports access planning for the single-setting fallback and leaves reference-speed transfer untested."
+  }
+}

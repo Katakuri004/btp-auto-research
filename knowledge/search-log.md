@@ -1,5 +1,10 @@
 # Search log
 
+## 2026-12-12 optical label and public data follow-up
+
+- Targeted discovery query `workpiece deposits overestimate flank wear cutting insert turning adhered material ISO remove flank wear designed experiment turning coated carbide microscopy 3D scanning primary "wear"`. Rechecked the existing full texts by Lazar et al. (§§3.3.1–3.3.2 and 4.2) and Daicu and Oancea (§4.3 and Fig. 17). Added two checked source claims and a proposed no-cut agreement check. These sources establish measurement risks and a comparator, with local calibration and morphology coverage still open. [Optical evidence](reviews/metallurgy-metrology.md#bench-check-before-machining)
+- Reconciled the pinned ExtraDrey workbook cohort against the TUHH ORIGINAL bundle. A separate reviewer independently reproduced the three catalogue candidates and 38 eligible experiment keys. TAR member inspection is a separate registered attempt. [Catalogue audit](../experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md)
+
 ## 2026-12-11 textbook-led lubrication and model screen
 
 Exploratory targeted web results, with no systematic-review totals. Logged two primary turning papers as included with full-text cards (C31–C32). Other returned results are comparison leads.
