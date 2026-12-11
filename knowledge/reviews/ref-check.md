@@ -1,15 +1,16 @@
-# Bibliography metadata check (2026-12-11)
+# Bibliography metadata check (2026-12-12)
 
-Checked 23 entries. MISMATCH 1, OK 22
+Checked 24 entries. MISMATCH 1, OK 23
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
-Manual reconciliation for `insperger2007delay`. Crossref supplies the online publication year (2006). The publisher lists online publication on 21 November 2006 and volume 47, pages 275–283 in 2007. The article PDF also uses 2007 in its printed header. The bibliography preserves the publisher's volume year. [Springer record](https://link.springer.com/article/10.1007/s11071-006-9068-2)
+Rechecked `insperger2007delay` on 12 December. The [publisher record](https://link.springer.com/article/10.1007/s11071-006-9068-2) dates the online article to 21 November 2006 and places it in volume 47, pp. 275–283 (2007). The bibliography uses the volume year. The registry warning remains visible below.
 
 | Key | Status | Details | Registry DOI | Registry |
 |---|---|---|---|---|
 | insperger2007delay | MISMATCH | year 2007, registry: 2006 | 10.1007/s11071-006-9068-2 | Crossref |
 | siddhpura2013flank | OK | - | 10.1007/s00170-012-4177-1 | Crossref |
+| schibsdat2025greybox | OK | - | 10.1016/j.wear.2025.206348 | Crossref |
 | kuntoglu2021indirect | OK | - | 10.3390/s21010108 | Crossref |
 | debarrena2023brnn | OK | - | 10.1007/s00170-023-10811-9 | Crossref |
 | colantonio2024bootstrap | OK | - | 10.3390/s24113432 | Crossref |
