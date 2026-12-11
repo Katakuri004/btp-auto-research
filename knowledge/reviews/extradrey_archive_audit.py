@@ -1,6 +1,7 @@
 """Audit ExtraDrey archive coverage without downloading full sensor archives."""
 
 import json
+from pathlib import PurePosixPath
 import re
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -84,12 +85,14 @@ def scan_archive(entry, cohort):
             members = [member for member in archive.infolist() if member.filename.lower().endswith(".mat")]
         by_id = {}
         for member in members:
-            for experiment_id in set(re.findall(r"(?<![A-Z0-9])ES\d+_\d+(?!\d)", member.filename.upper())):
-                by_id.setdefault(experiment_id, []).append(member)
+            basename = PurePosixPath(member.filename.replace("\\", "/")).name
+            identifiers = re.findall(r"(?<![A-Z0-9])ES\d+_\d+(?!\d)", basename.upper())
+            if len(identifiers) == 1:
+                by_id.setdefault(identifiers[0], []).append(member)
         unique = {key: entries[0] for key, entries in by_id.items() if len(entries) == 1}
         result.update(
             mat_members=len(members),
-            matched_ids=[row["A"] for row in cohort if row["A"] in unique],
+            matched_members={row["A"]: unique[row["A"]].filename for row in cohort if row["A"] in unique},
             ambiguous_ids=[row["A"] for row in cohort if len(by_id.get(row["A"], [])) > 1],
             sample_members=[
                 {"experiment": row["A"], "member": unique[row["A"]].filename,
