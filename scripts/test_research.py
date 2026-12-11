@@ -56,11 +56,16 @@ class ResearchLedgerTest(unittest.TestCase):
             research.usage_from_events(events * 2, "test")
 
     def test_real_records_have_migrated_decisions(self):
-        entries, attempts = research.inspect()
-        self.assertGreaterEqual(attempts, 3)
-        state = {entry[1]: (entry[3], entry[4]) for entry in entries}
-        self.assertEqual(state["extradrey-cross-speed-coverage"], ("negative / drop (historical)", False))
-        self.assertEqual(state["extradrey-exposure-baseline"], ("positive / advance (historical)", True))
+        cases = (
+            ("extradrey-cross-speed-coverage", "2026-12-11-01-coverage", "negative / drop (historical)", False),
+            ("extradrey-exposure-baseline", "2026-12-11-01-time-only", "positive / advance (historical)", True),
+        )
+        claims = research.verified_claim_ids(research.ROOT)
+        for hypothesis, run, decision, ready in cases:
+            with self.subTest(run=run):
+                folder = research.ROOT / "experiments" / hypothesis / "runs" / run
+                self.assertEqual(research.check_attempt(research.ROOT, hypothesis, folder, claims)[:2],
+                                 (decision, ready))
 
 
 class IndependentValidationTest(unittest.TestCase):

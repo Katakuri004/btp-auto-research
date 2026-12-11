@@ -1,0 +1,18 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "revise",
+  "plan_sha256": "7d3e4c3dabf988ea1b10654d4ac9b2918596c918113ffb702dac61dcb9e233fe",
+  "method": "Compared the plan with the pinned source by static inspection and checked the installed Python 3.12 TAR parser's stopping rules. Computed the plan fingerprint.",
+  "evidence": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/plan.json",
+    "knowledge/reviews/extradrey_tar_audit.py",
+    "knowledge/reviews/extradrey_archive_audit.py"
+  ],
+  "checks": {
+    "problem": "An offset, size and same-parent filename match can identify a candidate for a later raw-field inspection. The intended evidence concerns observed members and transfer burden in the fixed-speed cohort. Physical grouping, signal timing, units, label agreement and sensor value require separate tests.",
+    "method": "The source sets complete after normal TAR iterator termination. Python 3.12 TarFile.next can also terminate normally on an empty, invalid or truncated later header. Require a valid TAR end marker for a complete report or scope every listing to observed members. The fallback currently skips on any candidate token, including a token with duplicate observed members. Use an actually unambiguous candidate for that decision or document the narrower fallback rule.",
+    "criteria": "Advance when every parent has an observed unambiguous candidate with recorded offset and size. Scope uniqueness to the visited members. Require verified termination and a documented naming convention before drawing global absence or uniqueness conclusions. Treat incomplete coverage and unresolved format as inconclusive. A later retrieval plan must stay within its own budget.",
+    "resources": "The exact-range reader enforces the 2 MB read cap per parent and the streaming reader caps the prefix at 64 MiB per parent. The time checks run between HTTP reads, so describe them as soft deadlines alongside the individual network timeout. The code inventories headers without extracting or decoding MATLAB files."
+  }
+}
