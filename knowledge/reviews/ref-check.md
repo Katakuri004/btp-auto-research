@@ -1,6 +1,6 @@
 # Bibliography metadata check (2026-12-11)
 
-Checked 21 entries. MISMATCH 1, OK 20
+Checked 23 entries. MISMATCH 1, OK 22
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -29,3 +29,5 @@ Manual reconciliation for `insperger2007delay`. Crossref supplies the online pub
 | kummel2013turning | OK | - | 10.1155/2013/519686 | Crossref |
 | daicu2022methodology | OK | - | 10.3390/sym14030469 | Crossref |
 | kesriklioglu2018interface | OK | - | 10.1115/1.4038140 | Crossref |
+| jouini2026mql | OK | - | 10.3390/pr14091378 | Crossref |
+| tabaszewski2022grey | OK | - | 10.3390/ma15124359 | Crossref |

@@ -1,0 +1,11 @@
+{
+  "id": "reference-probe-burden",
+  "title": "An on-demand reference pass can preserve useful accuracy while reducing extra machining",
+  "topic": "M15",
+  "prediction": "A trigger based only on pre-probe production-pass information can preserve a prespecified share of the reference-pass error improvement while using fewer extra cuts.",
+  "mechanism": "A standardized observation may help most when production-only prediction is uncertain, while extra passes consume time and stock at every requested visit.",
+  "baseline": "docs/project-scope.md",
+  "priority": 92,
+  "ready": false,
+  "next_action": "Wait for reviewed A/B performance and measured pass costs. Search selective diagnostics, then compare never, fixed schedule, always and a locked trigger on common held-out insert visits. Estimate accuracy and machining time jointly."
+}

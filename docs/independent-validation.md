@@ -16,6 +16,8 @@ python scripts/research.py preflight experiments/<id>/runs/<run-id>/plan.json
 
 The design reviewer checks the decision addressed, relevance of prior evidence, comparator, independent unit, valid measurement range, exclusions and data leakage risks. For the paired turning test, specify matching and order, optical VB (mm), an exposure or production-pass baseline, which inserts or speed cohorts are held out, and what pre/post wear or repeatability change would invalidate the comparison.
 
+Use a clean checkout of the approved analysis and protocol for execution. Include shared scripts in the design commit or pin their revision in the plan. Record any deviations in the result, and use a new attempt if an analysis change could alter the test decision.
+
 ### Criteria and resources in the plan
 
 | Field | What to freeze |

@@ -27,3 +27,10 @@ Project scaffold created.
 - Set the first ready hypothesis and left approval-gated physical work on hold.
 - Verified a fresh single-branch clone of `b116579`: ledger, queue and five tests passed, both ExtraDrey public checks reproduced, and reachable Git history under `data/` contained only the placeholder and local-layout guide.
 - Verified live metering in a separate read-only Codex CLI `0.174.0-alpha.17` smoke turn. The completion event reported 25,203 input and 60 output tokens, with 0 cached input and 53 reasoning output. This measures the framework smoke turn only. Historical research stages remain unmetered.
+
+## 2026-12-11 · Independent validation and chapter discovery
+
+- Published the existing baseline to the requested GitHub repository. Added design and result gates, independent reviewer fields, preflight, Git snapshot checks, resource accounting and CI on pushes and pull requests.
+- Checked the ten supplied textbook volumes at the reported depth and mapped relevant chapter clusters. Held one unconfirmed thermodynamics copy unopened. Added lubrication, warm-up, land compliance, probe burden and ML methodology leads without sharing books or experimental data.
+- Verified and carded two new primary turning papers. Independently reproduced the prospective spectrum control through the reviewed design and result sequence.
+- The next ready desk work is the single-speed ExtraDrey instrumentation audit. Local trials await team access and approval.

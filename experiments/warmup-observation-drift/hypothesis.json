@@ -1,0 +1,11 @@
+{
+  "id": "warmup-observation-drift",
+  "title": "Machine warm-up shifts the sensor baseline across sessions",
+  "topic": "M17",
+  "prediction": "The same measured idle RPM and mount show a meaningful feature shift over the normal warm-up interval across independent sessions.",
+  "mechanism": "Slow changes in the drive, support or coolant circuit can affect idle vibration. Logging warm-up permits blocking and separation from the preceding-cut dwell contrast.",
+  "baseline": "docs/project-scope.md",
+  "priority": 73,
+  "ready": false,
+  "next_action": "Use the thermal chapter map and approved machine practice to plan same-RPM repeats with fixed coolant state and mount. If ambient or bulk readings are available, record them without claiming a bearing or cutting-zone temperature."
+}

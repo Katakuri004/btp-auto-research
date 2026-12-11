@@ -1,22 +1,24 @@
 # Research state
 
-**Updated 11 December 2026. Phase:** Portable hypothesis workflow installed. The physics-led proposal is the current comparison. Physical trials await team approval.
+**Updated 11 December 2026. Phase:** Independent validation and textbook-led discovery are operating. The physics-led paired turning proposal is the current comparison. Physical trials await team approval.
 
 ## Resume
 
 1. Read `AGENTS.md` and the last three `LOG.md` entries. Run `python scripts/research.py status` (on Windows, `py -3.12` can replace `python`).
-2. The first ready research item is `spectral-window-length` (M12). Commit a prospective synthetic-control plan, set a practical feature tolerance and compare equal-revolution and common-duration extraction for otherwise equal known signals. This is an acquisition check.
-3. Alternatives ready for desk work are the single-speed ExtraDrey instrumentation audit and the optical morphology evidence check. The paired lathe pilot remains on hold pending the apparatus and approval.
-4. After each bounded batch, validate the ledger, record evidence/decisions in the shared files and commit the handoff. Only the integrator updates shared ledgers.
+2. The first ready item is the single-speed ExtraDrey instrumentation audit. Check archive headers, channel/label alignment and storage requirements for the matched subset before downloading raw data or fitting a model. An alternative desk item is the optical morphology evidence check.
+3. Consult the [chapter maps](../docs/topic-discovery.md#local-inventory-and-continuation) and [method screen](reviews/computational-methods.md) when selecting a new subject. Keep the paired pilot, coolant interference, thermal dwell and warm-up checks on hold until the team confirms apparatus and approved operating states.
+4. Freeze an independent design approval before preflight. Commit the provisional result before requesting independent validation. Close each batch with ledger checks and a committed handoff. Only the integrator updates shared ledgers.
 
 ## Latest deliverables and evidence
 
-- [Research workflow](../docs/research-workflow.md), [mechanical topic map](MECHANICAL-TOPICS.md), [hypothesis records](../experiments/README.md) and repo-local hypothesis-loop skill. The ledger has nine candidates and three migrated completed attempts.
+- The ledger has 13 candidates and four attempts, including three historical comparisons and one prospective example. Eleven of 19 curriculum lanes have registered hypotheses. M03, M05–M06, M10–M11, M14, M16 and M18 have candidate checks in the [topic map](MECHANICAL-TOPICS.md) that can be registered when selected.
+- The [independent validation protocol](../docs/independent-validation.md) uses frozen Git snapshots, preflight, and separate design and result reviews. The [synthetic acquisition result](../experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/REPORT.md) found up to 10.725 percentage points of spurious fixed-Hz peak-amplitude contrast in the finite pure-tone grid. Use matched elapsed time to control frequency resolution for this estimator.
+- [Chapter discovery](../docs/topic-discovery.md) logs cover, contents or selected body-page checks across ten team-supplied volumes. Arora has discovery-only coverage while copy provenance is pending. One additional thermodynamics PDF was held unopened. The [lubrication screen](reviews/lubrication-screen.md) identifies a guarded coolant interference check as the feasible extension. The [computational screen](reviews/computational-methods.md) keeps CNN/GNN conditional on grouped raw and label coverage.
 - [Proposal PDF](../docs/research-proposal.pdf), [LaTeX source](../docs/research-proposal.tex) and [pilot worksheet](../docs/pilot-protocol.md) are preserved at baseline checkpoint `7b62bc1`.
 - [Vicomtech](reviews/public-benchmark.md) shows a model-ranking change under tool holdout. [ExtraDrey](reviews/extradrey-coverage.md) has no matched replicated multi-speed cohort under the registered rule. A single-speed exposure baseline is preserved in the [research record](reviews/proposal-research.md).
-- Historical token counts and counts for the current desktop stages are UNKNOWN. New run records can store measured accounting when available.
+- Historical and current desktop token counts are unobserved. Run records carry null counts where usage is unavailable. Use named stage accounting when the CLI supplies metrics.
 
 ## Open inputs and evidence counts
 
 - Confirm lathe, stock, insert lot, recorded RPM and bandwidth, optical fixture, approved speed envelope and machine time before physical pilot. The actual reference-pass effect remains UNKNOWN.
-- 57 exploratory source records, 22 included and carded, 27 pending, 8 excluded. 30 verified claims. DOI verification had 20 registry matches and one online/issue-date difference reconciled against the publisher. The formal systematic round awaits the approved research brief.
+- 59 exploratory source records, 24 included and carded, 27 pending, 8 excluded. 32 verified claims. [DOI verification](reviews/ref-check.md) had 22 registry matches and one online/issue-date difference reconciled against the publisher. The formal systematic round awaits the approved research brief.

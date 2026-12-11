@@ -1,0 +1,28 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "e2886b979e48036c70155e446fcc89c33615a250fe4027c207e25784ba60c744",
+  "result_commit": "8d8c15b4f3b56d4a83d2f4b8ff008929c6b479f7",
+  "method": "Before inspecting the primary source or result, recomputed every frozen cell using a separate complex exponential DFT coefficient with math.fsum for each component and the coherent gain. Ran the independent script on Python 3.12.10, then compared its output, the primary implementation, the two committed snapshots and the matching fingerprints.",
+  "next_action": "Carry common elapsed duration as a comparison control for this fixed-Hz estimator. Check stable engagement and feasible window length with the lab supervisor before a physical trial.",
+  "evidence": [
+    "experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/reproduce_review.py",
+    "experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/plan.json",
+    "experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/design-review.json",
+    "experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/result.json",
+    "experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/REPORT.md"
+  ],
+  "checks": {
+    "provenance": "Commit 1a226bd601b7f1420ecbaaabb256cc83f748daf8 contains the frozen plan and approved design review before the provisional result commit 8d8c15b4f3b56d4a83d2f4b8ff008929c6b479f7 added the result and report. The provisional commit contains no result review. The plan fingerprint binds the design review and result to the same plan.",
+    "reproduction": "Run python experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/reproduce_review.py from the repository root. Reproduced all 144 cells, sample counts 3072, 1920 and 1280, and zero common-duration contrast. The largest increase was 10.725155481807391 percentage points at 151 Hz, phase 3 pi/2 and 1200 versus 1800 rpm. The recorded metric differs by about 7.8e-14 percentage points. The separate on-bin check across all three counts and four phases had a maximum amplitude error of 1.78e-15 before percent scaling.",
+    "criteria": "The independent calculation and committed metric agree within 0.001 percentage points. The numerical reproducibility interval contains the recorded metric and lies above the frozen positive threshold of 5 percentage points. The 2 percentage-point negative threshold is outside the interval.",
+    "limitations": "The grid uses isolated stationary unit-amplitude tones. The matched-duration contrast is zero by construction and does not imply unbiased absolute amplitude. The maximum describes the finite grid for one fixed-Hz nearest-bin estimator. It does not quantify a physical effect, wear sensitivity, feasible cutting duration, or the performance of an order-domain feature."
+  },
+  "interval": {
+    "lower": 10.724155481807392,
+    "upper": 10.72615548180739,
+    "basis": "Frozen numerical reproducibility interval. Independent grid maximum of 10.725155481807391 percentage points plus and minus 0.001 percentage points. The deterministic grid supplies no confidence interval for physical replicates."
+  }
+}

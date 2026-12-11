@@ -1,0 +1,11 @@
+{
+  "id": "matched-land-compliance",
+  "title": "Axial land compliance can mimic a reference-pass signal difference",
+  "topic": "M02",
+  "prediction": "If the two candidate lands have measurably different dynamic response or runout, a same-speed position swap can shift the feature beyond the repeat tolerance.",
+  "mechanism": "Effective support length changes radial compliance; runout also changes instantaneous engagement. Both can vary with cut position at nominally common depth.",
+  "baseline": "docs/project-scope.md",
+  "priority": 54,
+  "ready": false,
+  "next_action": "Read the beam and shaft locators in knowledge/reviews/book-chapter-mechanics.md. Obtain support geometry and local diameter/runout, bound expected deflection, and plan paired same-speed position checks only if geometry or repeatability warrants it."
+}
