@@ -1,0 +1,34 @@
+{
+  "plan_sha256": "056ddf667bebfa94b4e3a2a617be9f43a3f0e4d8098e343cade369051f295714",
+  "design_commit": "1a226bd601b7f1420ecbaaabb256cc83f748daf8",
+  "executor": "integration-agent",
+  "outcome": "positive",
+  "decision": "advance",
+  "summary": "The largest spurious paired contrast in the finite synthetic grid was 10.725 percentage points of true amplitude, compared with zero for identical windows.",
+  "limitations": "Deterministic isolated tones at fixed phase, no noise or speed drift. This acquisition check covers one nearest-bin estimator and supplies no wear, pilot operating speed or measured signal evidence.",
+  "ready": false,
+  "next_action": "Carry matched duration forward as a control for this fixed-Hz estimator. Confirm that the approved acquisition accommodates the required duration before trying the feature on paired visits.",
+  "resources_used": {
+    "software": "Python 3.12.10 standard library and PowerShell for elapsed time.",
+    "access": "Local synthetic input generated in memory. No licensed software, lab access or private data.",
+    "compute": "CPU elapsed 0.36 seconds including program startup. GPU unused. Peak RAM unmeasured.",
+    "implementation": "One 62-line standard-library script. No dependencies or external inputs."
+  },
+  "artifacts": ["scripts/spectral_window_control.py"],
+  "claims": [],
+  "metrics": [
+    {"name": "max_contrast_increase", "value": 10.725155481807313, "unit": "percentage points"},
+    {"name": "common_duration_contrast", "value": 0.0, "unit": "percentage points"},
+    {"name": "grid_cells", "value": 144, "unit": "cells"}
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
