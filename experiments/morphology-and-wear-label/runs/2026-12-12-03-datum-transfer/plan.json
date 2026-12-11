@@ -1,0 +1,43 @@
+{
+  "hypothesis_id": "morphology-and-wear-label",
+  "run_id": "2026-12-12-03-datum-transfer",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "ExtraDrey v1.0 DOI 10.15480/882.17237, CT017_1.tar SHA-256 ac4fcde0b90bf006b30c045c56fcf451baec4aae602884f0728edff44320cac7. H is 150× FF and L is 100× FFL. Compare 11 L endpoints t=60 to 360 s step 30. Add H at the preceding t−30 s as a deliberate timing challenge. 0 s supplies anchors. Prior alignment tested same-time pixels and failed a silhouette rule. This follow-up on overlapping data tests new paths through time. No use of workbook labels.",
+  "command": "python knowledge/reviews/ct017_datum_transfer.py data/public/extradrey-v1/CT017_1.tar.part",
+  "baseline": "At 78b8c625964e53802c5691f1aea5894d5a164da0 the interior fit remained supported on 11 pairs while measured outlines failed. Define 13 fixed reference points in H0 at x=384 to 1536 step 96 px using the mean of the two original silhouette crossings at 0 s. Compare placements in Lt against H0 → L0 → Lt. The reference points are coordinate probes near the initial edge, with no claim of true physical location.",
+  "comparator": "Primary path H0 → Ht → Lt against H0 → L0 → Lt. Fit each link independently from the frozen cropped, interior texture estimator. Repeat with H0 → H(t−30) → Lt against exactly the same L route and anchors. This earlier intermediate image tests a 30 s mismatch. Predict that geometric agreement may persist across different filename times. Separately shift the terminal high-route coordinates down 16 px to verify scoring sensitivity.",
+  "independent_unit": "One recorded cutting edge. Eleven repeated endpoints share 0 s anchors and a magnification bridge. Both paths share images, and time controls reuse earlier frames. No independence between anchors, routes, conditions or visits.",
+  "metric": "Usable endpoint counts and per-endpoint maximum and p90 Euclidean distance between two projected point sets in 100× pixels. Retain link diagnostics and differences. Report paired pass counts by timing condition. Control errors are diagnostic only.",
+  "positive_if": "The same-time paths agree at ≥9 of 11 endpoints, including 60, 210 and 360 s. This supports advancing to a separate datum localization test only. One earlier-route pass is enough to refute perfect time specificity of this image-space criterion. Report how often it passes on exactly those targets that pass the same-time check.",
+  "negative_if": "At most 5 of 11 same-time endpoints pass on valid inputs. Otherwise below the positive rule is inconclusive. A missing link or out-of-frame reference counts against the corresponding endpoint. Never promote or demote the primary outcome based on earlier-route results. Zero earlier passes would only describe these tested offsets.",
+  "validity_checks": "Reject invalid archive hash, tail, duplicate/missing images, decode, geometry, incomplete initial anchors or a code fault. Require usable label and bar checks on all four route frames per comparison. Each link must have ≥12 unique rounded source inliers, spans ≥600 and ≥200 px in x and y, |rotation| ≤5 degrees and scale within 5% of 1 at fixed magnification or 2/3 from H to L. All 13 anchors must project inside both intermediate and terminal cropped images. Endpoint p90 separation must be ≤8 px. A passing comparison must fail (>8 px) after the 16 px scoring displacement, otherwise investigate as invalid. Check for shared systematic displacement that can escape both routes in interpretation.",
+  "method_basis": "Use the earlier 8 px desk tolerance and distributed 9/11 yield for continuity in the 100× frame. Euclidean separation penalizes horizontal as well as vertical drift. Cycle agreement is a necessary internal consistency check for transferring initial geometry. Shared distortion or registration to the wrong feature can bias both routes together. The earlier-image control catches why stable surface texture might support geometric placement but fail to identify acquisition time. No use of the rejected worn-image silhouette rule or any claim of physical wear, calibration or accuracy.",
+  "literature": [
+    "C33",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10, NumPy 2.5.5, opencv-python-headless 5.1.0.95 from existing public-cache venv.",
+    "access": "Existing local CT017 public archive only. No team data, licensed tools or network requests.",
+    "compute": "Single OpenCV CPU thread, OpenCL off. Budget a few minutes and approximately 1 GiB RAM. Scalar link and point summaries only.",
+    "implementation": "Read-only 104-line script reusing the pinned 190-line registration functions. Synthetic identity, translation and rejected-link arithmetic checked before the run. No new package, download or model fitting beyond image registration."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "9194ab4ce1dfd2f2f75db7bb4ee3f948d4fb90c1",
+    "paths": [
+      "knowledge/reviews/ct017_flank_alignment.py",
+      "knowledge/reviews/ct017_datum_transfer.py"
+    ]
+  }
+}

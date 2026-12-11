@@ -1,0 +1,20 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "a104730a5799e7ff34d8aa9575af6d95d26410a93c9b276167e9c4a464630109",
+  "method": "Reviewed the pinned registration and datum-transfer source against the approved prior alignment result. Traced the route matrices, frame inclusion checks, paired timing contrast and frozen thresholds by static inspection. Verified the plan fingerprint.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/plan.json",
+    "knowledge/reviews/ct017_datum_transfer.py",
+    "knowledge/reviews/ct017_flank_alignment.py",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/result-review.json"
+  ],
+  "checks": {
+    "problem": "Stable texture can yield agreement even when the high-magnification intermediate image has the wrong filename time. The deliberate earlier frame keeps the target, anchors and low-magnification route fixed, so one passing shifted-time comparison defeats perfect time specificity within the tested sequence. Shared errors can still move both routes together.",
+    "method": "Thirteen probes come from the two frozen initial-frame silhouette crossings. The defined route compositions transform those same points through separate similarity fits, with usable link and bar checks and both intermediate and final points inside the crop. The 16 px terminal displacement checks the scoring calculation. It does not simulate a displaced acquisition or validate the texture estimator.",
+    "criteria": "A passing endpoint requires all thirteen points and p90 at most 8 low-magnification pixels. Evaluate the recorded displacement control for each passing comparison because the script emits both scores and leaves the invalidity decision to the report. Apply the frozen 9/11 rule with early, middle and late coverage and the 5/11 rejection rule to the same-time route. Report both raw timing pass counts and the earlier passes among same-time passes. Interpret yield as a finite one-edge screen. Physical datum accuracy, time of a wear label and traceable measurement remain open.",
+    "resources": "The reused pinned decoder and registration routines were previously exercised in the existing local environment. This implementation reuses fixed setup descriptors, carries one prior high-magnification descriptor set and emits numerical summaries. It requires the local public cache only. The review read code and existing records without running the imagery analysis or opening new pixels."
+  }
+}
