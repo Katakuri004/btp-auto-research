@@ -1,0 +1,26 @@
+{
+  "plan_sha256": "7bc584ec869f60539292cdc19bc6353dbb6f4953039fc8784331237dfcfd7c7f",
+  "design_commit": "5f5ee9e0295021ac9c68a680625e6862dbe66af6",
+  "executor": "integration-agent",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "summary": "Exact byte ranges worked for all three official TAR endpoints. The range readers and 64 MiB prefixes reached their budgets before observing a regular MATLAB member.",
+  "limitations": "Only initial headers are observed. No evidence establishes archive-wide coverage, missing checkpoints, calibration, timestamp alignment or embedded VBmax agreement.",
+  "ready": true,
+  "next_action": "Use one checksum-verified local copy of the smallest official TAR to identify the documented MATLAB files and confirm the first raw sample before expanding to three parents.",
+  "resources_used": {
+    "software": "Python 3.12.10 standard library and PowerShell elapsed-time measurement.",
+    "access": "Official TUHH public bitstreams and the pinned catalogue summary. No local laboratory inputs.",
+    "compute": "131.55 s elapsed including network. Received 33,295 ranged bytes and 192 MiB of streamed prefixes. Discarded streamed bytes and kept no archive. Peak RAM unmeasured.",
+    "implementation": "Reused the capped range reader and recorded TAR member counters in one public JSON artifact. No installation or model fit."
+  },
+  "artifacts": ["experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/tar-observations.json"],
+  "claims": ["C12", "C15", "C29", "C30"],
+  "metrics": [
+    {"name": "parents_with_exact_range_reads", "value": 3, "unit": "parent IDs"},
+    {"name": "parents_with_observed_matlab_candidate", "value": 0, "unit": "parent IDs"},
+    {"name": "range_bytes", "value": 33295, "unit": "bytes"},
+    {"name": "prefix_bytes", "value": 201326592, "unit": "bytes"}
+  ],
+  "usage": [{"stage": "whole-turn", "source": "unavailable"}]
+}

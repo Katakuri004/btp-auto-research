@@ -1,0 +1,74 @@
+{
+  "CT017": {
+    "archive": "CT017_1.tar",
+    "expected_count": 11,
+    "ranges": {
+      "backend": "r:",
+      "parser_stopped_without_error": false,
+      "file_members_seen": 5,
+      "mat_members_seen": 0,
+      "first_member": "CT017_1/Experiment_Data",
+      "candidate_members": {},
+      "inspection_stop": "TAR range time budget reached",
+      "bytes_read": 10245
+    },
+    "prefix": {
+      "backend": "r|",
+      "parser_stopped_without_error": false,
+      "file_members_seen": 7,
+      "mat_members_seen": 0,
+      "first_member": "CT017_1/Experiment_Data",
+      "candidate_members": {},
+      "inspection_stop": "TAR prefix budget reached",
+      "bytes_read": 67108864
+    }
+  },
+  "CT018": {
+    "archive": "CT018_1.tar",
+    "expected_count": 9,
+    "ranges": {
+      "backend": "r:",
+      "parser_stopped_without_error": false,
+      "file_members_seen": 6,
+      "mat_members_seen": 0,
+      "first_member": "CT018_1/Experiment_Data",
+      "candidate_members": {},
+      "inspection_stop": "TAR range time budget reached",
+      "bytes_read": 11781
+    },
+    "prefix": {
+      "backend": "r|",
+      "parser_stopped_without_error": false,
+      "file_members_seen": 7,
+      "mat_members_seen": 0,
+      "first_member": "CT018_1/Experiment_Data",
+      "candidate_members": {},
+      "inspection_stop": "TAR prefix budget reached",
+      "bytes_read": 67108864
+    }
+  },
+  "CT019": {
+    "archive": "CT019_1.tar",
+    "expected_count": 18,
+    "ranges": {
+      "backend": "r:",
+      "parser_stopped_without_error": false,
+      "file_members_seen": 5,
+      "mat_members_seen": 0,
+      "first_member": "CT019_1/Experiment_Data",
+      "candidate_members": {},
+      "inspection_stop": "TAR range time budget reached",
+      "bytes_read": 11269
+    },
+    "prefix": {
+      "backend": "r|",
+      "parser_stopped_without_error": false,
+      "file_members_seen": 7,
+      "mat_members_seen": 0,
+      "first_member": "CT019_1/Experiment_Data",
+      "candidate_members": {},
+      "inspection_stop": "TAR prefix budget reached",
+      "bytes_read": 67108864
+    }
+  }
+}
