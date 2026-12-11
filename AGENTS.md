@@ -16,6 +16,7 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 - `docs/research-brief.md`: research question, scope, inclusion/exclusion criteria (human-owned)
 - `docs/domain-primer.md`: orientation on wear theory, sensing, ML (NOT citable; verify before use)
 - `docs/research-workflow.md`: standard experiment files, evidence levels, decisions and portable resume
+- `docs/study-gates.md`: shortlist, pilot and main evaluation decisions for the turning study
 - `docs/independent-validation.md`: independent design and result reviews, Git snapshots and preflight
 - `docs/topic-discovery.md`: textbook coverage, novelty screening and computational method selection
 - `experiments/<hypothesis-id>/`: hypothesis and dated attempts. Preserve negative, invalid and blocked results.

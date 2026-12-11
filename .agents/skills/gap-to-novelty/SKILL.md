@@ -5,15 +5,14 @@ description: Turn the evidence matrix and taxonomy into concrete, defensible res
 
 # From gaps to a novel contribution
 
-A gap is only real if a targeted search fails to fill it. A contribution is only publishable if it is testable with resources we actually have.
+Assess a candidate contribution against the strongest available prior art and the test the team can run. Treat novelty as scoped to the screened evidence.
 
 ## Procedure
 1. **Candidate gaps** from `knowledge/reviews/taxonomy.md` and `evidence-matrix.md`: sparse cells, recurring author-stated limitations, recurring weaknesses we flagged (leakage, single condition, no uncertainty, no open data).
-2. **Kill test** each gap: run 2-3 targeted searches (`$lit-search`, logged) designed to find papers that already fill it. Record the result. Survivors only move on.
-3. **Feasibility** score each survivor (1-5) on: our machine/sensors/materials, data volume obtainable in the time left before the target deadline in `docs/venues.md`, compute, team skills, novelty strength, fit to target venue.
-4. **Contribution statement** for the top 1-2: "We are the first / among few to ___ for turning of ___, showing ___, evaluated by ___ against ___ baselines." Then list the 3 closest prior papers and state precisely how we differ.
-5. **Hypotheses** in falsifiable form with the metric and the comparison (e.g. "A physics-informed loss reduces leave-one-condition-out RMSE of VB by ≥15% vs the same network without it").
-6. Write `knowledge/reviews/novelty.md` and a dated entry in `DECISIONS.md`. Stop and ask the humans to choose before `$experiment-design`.
+2. **Challenge the gap.** Log targeted searches for the same intervention, comparator and outcome. Use the closest studies to narrow the claim. Move a covered idea to the control list if it still improves the experiment.
+3. **Screen feasibility.** Identify the limiting resource, achievable independent sample, useful outcome and least expensive differentiating test. Mark a lab-dependent idea conditional if access remains uncertain. Use the [study gates](../../../docs/study-gates.md).
+4. **Write the contribution.** State the mechanism, comparison, outcome and validation scope. Explain what either a credible positive or a precise negative result would add. Compare with the closest verified work. Reserve priority claims for evidence that supports that breadth.
+5. **Register a falsifier.** Choose a practical margin in the outcome's units and a plausible control. Record study candidates, supporting controls and fallbacks in `knowledge/reviews/novelty.md` or a linked dated screen. Log consequential choices in `DECISIONS.md`. Desk design can proceed provisionally. The team owns the final research question and physical approval.
 
 ## Candidate directions worth testing against the literature (not claims; verify)
 - Cross-condition / cross-material generalisation in turning (held-out cutting conditions, transfer learning, domain adaptation)

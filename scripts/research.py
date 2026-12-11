@@ -55,16 +55,20 @@ def fingerprint(value):
     return sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def repo_file(root, name):
+def shared_path(name):
     require(isinstance(name, str) and name and "\\" not in name, "use repository-relative paths with /")
     relative = PurePosixPath(name)
     require(relative.parts and not relative.is_absolute() and not PureWindowsPath(name).drive
             and ".." not in relative.parts, f"path escapes the repository: {name}")
-    path = (root / name).resolve()
+    require(relative.parts[0].casefold() not in {"data", "books", ".git"}
+            or relative.as_posix() == "books/README.md", f"private path in shared record: {name}")
+    return relative
+
+
+def repo_file(root, name):
+    path = (root / shared_path(name)).resolve()
     require(path.is_relative_to(root) and path.is_file(), f"missing or external file: {name}")
-    relative_path = path.relative_to(root).as_posix()
-    require(path.relative_to(root).parts[0] not in {"data", "books", ".git"}
-            or relative_path == "books/README.md", f"private path in shared record: {name}")
+    shared_path(path.relative_to(root).as_posix())
     return path
 
 
@@ -108,6 +112,14 @@ def snapshot(root, commit, path):
     return git(root, "show", f"{commit}:{name}")
 
 
+def committed_file(root, commit, name):
+    entry = git(root, "--literal-pathspecs", "ls-tree", "--full-tree", commit, "--", name)
+    metadata = entry.stdout.partition("\t")[0].split()
+    require(entry.returncode == 0 and metadata, f"{name} missing from {commit}")
+    require(metadata[1] == "blob" and metadata[0] != "120000", f"{name} is not a regular file at {commit}")
+    return metadata[0], metadata[2]
+
+
 def match_snapshot(root, commit, path, expected):
     saved = snapshot(root, commit, path)
     require(saved.returncode == 0, f"{path.name} missing from {commit}")
@@ -124,6 +136,12 @@ def check_proposal(plan, claim_ids):
     refs = plan.get("literature")
     require(isinstance(refs, list) and all(isinstance(ref, str) and ref in claim_ids for ref in refs),
             "literature must list verified claim IDs; explain an empty list in method_basis")
+    if "execution_snapshot" in plan:
+        execution = mapping(plan, "execution_snapshot")
+        fields(execution, "commit")
+        paths = execution.get("paths")
+        require(isinstance(paths, list) and paths and all(isinstance(path, str) for path in paths),
+                "execution_snapshot.paths must list shared execution files")
     rule = mapping(plan, "criterion")
     require(rule.get("type") in {"numeric", "rubric"}, "criterion.type must be numeric or rubric")
     if rule["type"] == "numeric":
@@ -166,6 +184,18 @@ def check_design_commit(root, folder, plan, review, commit):
         require(snapshot(root, commit, folder / name).returncode != 0, "the design commit already contains results")
 
 
+def check_execution_snapshot(root, plan, design_commit):
+    execution = plan.get("execution_snapshot")
+    if execution is None:
+        return
+    revision = execution["commit"]
+    ancestor(root, revision, design_commit)
+    for name in execution["paths"]:
+        require(shared_path(name).as_posix() == name, f"execution file needs its canonical Git path: {name}")
+        require(committed_file(root, revision, name) == committed_file(root, design_commit, name),
+                f"execution file differs from the pinned revision: {name}")
+
+
 def check_interval(plan, result, review):
     rule = plan["criterion"]
     if rule["type"] != "numeric" or result["outcome"] not in {"positive", "negative"}:
@@ -183,7 +213,8 @@ def check_interval(plan, result, review):
 
 
 def check_result_review(root, folder, plan, result, report):
-    review = record(folder / "result-review.json")
+    review_path = folder / "result-review.json"
+    review = record(review_path)
     check_review(root, review, [plan["proposed_by"], result["executor"]],
                  "provenance reproduction criteria limitations", {"approved", "revise", "inconclusive"})
     fields(review, "conclusion next_action")
@@ -194,18 +225,23 @@ def check_result_review(root, folder, plan, result, report):
     ancestor(root, result["design_commit"], commit)
     match_snapshot(root, commit, folder / "result.json", result)
     match_snapshot(root, commit, folder / "REPORT.md", report)
-    require(snapshot(root, commit, folder / "result-review.json").returncode != 0,
-            "the result commit already contains a result review")
+    require(snapshot(root, commit, review_path).returncode != 0, "the result commit already contains a result review")
+    for name in result["artifacts"]:
+        committed_file(root, commit, repo_file(root, name).relative_to(root).as_posix())
     if review["status"] == "approved":
         require(review["conclusion"] == result["outcome"], "approval must agree with the registered outcome")
         check_interval(plan, result, review)
-        return f"{result['outcome']} / {result['decision']} (reviewed)", result["ready"], result["next_action"]
     if review["status"] == "inconclusive":
         require(review["conclusion"] == "inconclusive", "inconclusive review must report an inconclusive conclusion")
+    committed = snapshot(root, "HEAD", review_path)
+    if committed.returncode != 0 or fingerprint(json.loads(committed.stdout.lstrip("\ufeff"))) != fingerprint(review):
+        return "result review awaiting commit", False, "Commit the result review and its evidence."
+    if review["status"] == "approved":
+        return f"{result['outcome']} / {result['decision']} (reviewed)", result["ready"], review["next_action"]
     return f"result review: {review['status']}", False, review["next_action"]
 
 
-def check_attempt(root, hypothesis_id, folder, claim_ids):
+def check_attempt(root, hypothesis_id, folder, claim_ids, *, head=None):
     match = re.fullmatch(ATTEMPT, folder.name)
     require(match is not None, f"invalid run name: {folder.name}")
     date.fromisoformat(match[1])
@@ -240,11 +276,15 @@ def check_attempt(root, hypothesis_id, folder, claim_ids):
         require(not result_review_path.exists(), "result review recorded without its result")
         require(not (folder / "REPORT.md").exists(), "report recorded without its result")
         if not historical and not pending_approval:
-            head = git(root, "rev-parse", "HEAD").stdout.strip()
+            head = head or git(root, "rev-parse", "HEAD").stdout.strip()
             try:
                 check_design_commit(root, folder, plan, review, head)
             except ValueError:
                 return "approved design awaiting commit", False, "Commit the plan and approval, then run preflight."
+            try:
+                check_execution_snapshot(root, plan, head)
+            except ValueError as error:
+                return "execution snapshot on hold", False, str(error)
         action = f"Read {folder.relative_to(root).as_posix()}/plan.json and check prerequisites."
         return "planned" if not pending_approval else "awaiting approval", not pending_approval, action
 
@@ -253,6 +293,7 @@ def check_attempt(root, hypothesis_id, folder, claim_ids):
         fields(result, "executor design_commit")
         fields(mapping(result, "resources_used"), RESOURCE_FIELDS)
         check_design_commit(root, folder, plan, review, result["design_commit"])
+        check_execution_snapshot(root, plan, result["design_commit"])
     fields(result, "outcome decision summary limitations next_action")
     require(result.get("plan_sha256") == plan_hash, "result refers to a different plan")
     require(result["decision"] in DECISIONS.get(result["outcome"], set()), "incompatible outcome and decision")
@@ -375,9 +416,15 @@ def main():
             plan = record(path)
             require(plan.get("origin") == "prospective" and not (path.parent / "result.json").exists(),
                     "preflight is for a prospective attempt before results")
-            state, ready, _ = check_attempt(ROOT, relative[1], path.parent, verified_claim_ids(ROOT))
-            require(ready, state)
-            print(git(ROOT, "rev-parse", "HEAD").stdout.strip())
+            head = git(ROOT, "rev-parse", "HEAD").stdout.strip()
+            state, ready, action = check_attempt(ROOT, relative[1], path.parent, verified_claim_ids(ROOT), head=head)
+            require(ready, f"{state}: {action}")
+            execution = plan.get("execution_snapshot")
+            if execution is not None:
+                paths = execution["paths"]
+                diff = git(ROOT, "--literal-pathspecs", "diff", "--no-ext-diff", "--quiet", head, "--", *paths)
+                require(diff.returncode == 0, "execution files differ from the approved design checkout")
+            print(head)
         elif args.command == "usage":
             print(json.dumps(usage_from_events(sys.stdin, args.stage), indent=2))
         else:

@@ -224,8 +224,57 @@ class IndependentValidationTest(unittest.TestCase):
 
         result_commit = self.commit("provisional result", *files)
         review_path = self.write_review(result_commit)
+        self.assertEqual(self.check()[:2], ("result review awaiting commit", False))
         self.commit("review result", review_path)
-        self.assertEqual(self.check(), ("positive / advance (reviewed)", True, self.result["next_action"]))
+        self.assertEqual(self.check(), ("positive / advance (reviewed)", True, "Review in a separate scope"))
+        (self.root / "evidence.txt").write_text("An updated shared file for future runs\n", encoding="utf-8")
+        self.commit("update shared file after review", "evidence.txt")
+        self.assertEqual(self.check()[:2], ("positive / advance (reviewed)", True))
+        self.write_review(result_commit, next_action="Change the approved handoff")
+        self.assertEqual(self.check()[:2], ("result review awaiting commit", False))
+
+    def test_preflight_checks_pinned_working_and_committed_execution_files(self):
+        self.plan["execution_snapshot"] = {"commit": self.git("rev-parse", "HEAD"), "paths": ["evidence.txt"]}
+        self.design["plan_sha256"] = research.fingerprint(self.plan)
+        design_commit = self.commit_design()
+        output = io.StringIO()
+        self.preflight(output)
+        self.assertEqual(output.getvalue().strip(), design_commit)
+
+        (self.root / "evidence.txt").write_text("Changed after design review\n", encoding="utf-8")
+        for message in ("execution files differ from the approved design checkout",
+                        "execution file differs from the pinned revision: evidence.txt"):
+            with self.subTest(message=message), self.assertRaises(SystemExit) as blocked:
+                output = io.StringIO()
+                self.preflight(output)
+            self.assertEqual(blocked.exception.code, 1)
+            self.assertIn(message, output.getvalue())
+            if message.startswith("execution files"):
+                self.commit("change execution file", "evidence.txt")
+        self.assertEqual(self.check()[:2], ("execution snapshot on hold", False))
+
+    def test_result_review_binds_artifacts_to_provisional_snapshot(self):
+        design_commit = self.commit_design()
+        result_path, report_path = self.write_result(design_commit)
+        self.result["artifacts"] = ["uncommitted.txt"]
+        self.write("result.json", self.result)
+        (self.root / "uncommitted.txt").write_text("Artifact absent from the snapshot\n", encoding="utf-8")
+        result_commit = self.commit("provisional result", result_path, report_path)
+        self.write_review(result_commit)
+        with self.assertRaisesRegex(ValueError, "uncommitted.txt missing from"):
+            self.check()
+
+    def test_completed_design_validates_execution_pins_after_refactor(self):
+        (self.root / "compute.py").write_text("print(0.14)\n", encoding="utf-8")
+        revision = self.commit("prepare execution input", "compute.py")
+        self.plan["execution_snapshot"] = {"commit": revision, "paths": ["compute.py"]}
+        self.design["plan_sha256"] = research.fingerprint(self.plan)
+        design_commit = self.commit_design()
+        result_commit = self.commit("provisional result", *self.write_result(design_commit))
+        self.commit("review result", self.write_review(result_commit))
+        self.git("mv", "compute.py", "compute_next.py")
+        self.git("commit", "-q", "--no-gpg-sign", "-m", "rename an execution input for future runs")
+        self.assertEqual(self.check()[:2], ("positive / advance (reviewed)", True))
 
     def test_disallow_result_when_design_needs_revision(self):
         self.design["status"] = "revise"
@@ -264,7 +313,8 @@ class IndependentValidationTest(unittest.TestCase):
         self.write_review(result_commit, interval={"lower": 0.09, "upper": 0.17, "basis": "Crosses 0.10 mm"})
         with self.assertRaisesRegex(ValueError, "interval does not clear the frozen threshold"):
             self.check()
-        self.write_review(result_commit, status="inconclusive", conclusion="inconclusive", interval=None)
+        review = self.write_review(result_commit, status="inconclusive", conclusion="inconclusive", interval=None)
+        self.commit("inconclusive review", review)
         self.assertEqual(self.check()[:2], ("result review: inconclusive", False))
 
     def test_disallow_rebinding_to_an_altered_design(self):

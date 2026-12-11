@@ -6,7 +6,7 @@ This project tests whether a short cut at a common reference speed improves flan
 
 ```mermaid
 flowchart TD
-    A["Screen a textbook or literature lead<br/>Log sources and register hypothesis.json"] --> B["Plan a dated attempt<br/>plan.json records the comparison, criteria and resources"]
+    A["Check prior art and feasibility<br/>Log sources and register hypothesis.json"] --> B["Plan a dated attempt<br/>Freeze the comparison, criteria and execution files"]
     B --> C{"Independent design review<br/>design-review.json"}
     C -->|Revise| B
     C -->|Approve| D["Commit the approved design and pass preflight<br/>Wait here if required lab or data access is pending"]
@@ -21,7 +21,7 @@ flowchart TD
     J --> K
 ```
 
-The report records what ran, the evidence, deviations and actual resources used. Private inputs stay local. The two independent reviews assess the research, and GitHub Actions checks the repository records. [Full protocol](docs/independent-validation.md) · [Example with both reviews](experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/)
+Use the [study gates](docs/study-gates.md) to choose a useful comparison, assess pilot feasibility and scope the main evaluation. The report records what ran, the evidence, deviations and actual resources used. Private inputs stay local. The two independent reviews assess the research, and GitHub Actions checks the repository records. [Full protocol](docs/independent-validation.md) · [Example with both reviews](experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/)
 
 ## Resume after cloning
 

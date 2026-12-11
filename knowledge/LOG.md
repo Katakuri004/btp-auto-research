@@ -40,3 +40,9 @@ Project scaffold created.
 - Added a Mermaid diagram connecting hypothesis registration, frozen design, provisional results, independent review, GitHub checks and handoff.
 - Linked the validation protocol and the completed synthetic attempt for readers who want to inspect the records.
 - The ExtraDrey instrumentation audit remains first in the ready queue.
+
+## 2026-12-11 · Review gates and study selection
+
+- Audited the completed prospective record and fitted-model evaluation. Added a shortlist, pilot gate and main decision register with a scoped metrology or single-speed fallback.
+- Separated matched production/reference sensing from the practical cost of adding a probe. Scoped the six extreme-speed insert results to the fitted models and preserved the supervisor's threshold decisions.
+- Bound listed execution files to a reviewed revision and result artifacts to the provisional snapshot. The queue now uses the committed reviewer decision and handoff. Added Git-order and pinned-file regression coverage.
