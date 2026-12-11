@@ -1,0 +1,20 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "1898ac360b36af8a8764c3c72d9c40d043498340682aef2c0af6e0506b75e789",
+  "method": "Compared the frozen plan with the pinned Python source, the reviewed CT017 catalogue and TAR observations, and the release README extraction in the paper card. Checked the installed curl version, the local cache ignore rule and the plan fingerprint by static and local checks.",
+  "evidence": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/plan.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/result-review.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/REPORT.md",
+    "knowledge/cards/schibsdat2026extradrey.md",
+    "knowledge/reviews/extradrey_ct017_inspect.py"
+  ],
+  "checks": {
+    "problem": "The prior bounded remote inspection could reach CT017 TAR headers and left raw MATLAB access unresolved. The reviewed catalogue fixes the 923494400-byte object and 11 workbook keys. Three fixed CT017 visits can test local schema accessibility for one edge.",
+    "method": "The inspector checks file size and catalogue MD5 before opening TAR, then records a SHA-256 fingerprint. It counts exact documented regular-file paths and checks at least 1024 consecutive zero bytes spanning the bounded remaining suffix. The three fixed members open read-only with a 128-object traversal limit and reads restricted to allowlisted finite numeric scalars.",
+    "criteria": "Progress requires the verified archive and TAR suffix, one exact regular member for every workbook key and three nonempty HDF5 descriptions. Report inconsistent paths and verified incompatibilities within CT017. Transfer, padding or reader failures and fields beyond the sampled schema remain inconclusive. Sampling rate, timing, units, optical label agreement, physical grouping and prediction require separate checks.",
+    "resources": "The approved transfer is one public archive under the verified Git-ignored cache directory, using the byte cap and six-minute limit per curl invocation. Before resuming, verify that the partial file is smaller than the expected final length. Keep cache and isolated runtime within the 2 GiB storage budget. Local checks stream the checksum and access only the selected descriptions."
+  }
+}
