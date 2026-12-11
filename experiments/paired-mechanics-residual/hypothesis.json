@@ -1,0 +1,11 @@
+{
+  "id": "paired-mechanics-residual",
+  "title": "Mechanism-based features add value under production-speed holdout",
+  "topic": "M19",
+  "prediction": "A compact exposure model with physically motivated speed and state features improves held-out insert VB error on matched visits by a practical margin.",
+  "mechanism": "Rotational orders and preceding thermal state may change the observed waveform while exposure captures part of wear progression.",
+  "baseline": "docs/project-scope.md",
+  "priority": 85,
+  "ready": false,
+  "next_action": "Confirm synchronized raw signals, optical VB and independently replicated A/B insert cohorts. Freeze a matched grouped baseline, then test one predeclared feature and ablation before any CNN or GNN."
+}

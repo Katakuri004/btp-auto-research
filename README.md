@@ -22,6 +22,9 @@ Use Python 3.10+ for the core workflow. On Windows, `py -3.12` can replace `pyth
 | [knowledge/](knowledge/) | Topic map, source cards, verified claims, reviews, decisions and handoff |
 | [refs/](refs/) | Bibliographic library and local legal full texts |
 | [data/](data/) | Ignored local inputs and outputs, with a tracked layout guide |
+| [books/](books/README.md) | Local textbook access guide and links to the chapter screens |
 | [scripts/](scripts/) | Standard-library ledger and usage checks |
 
-Use the [mechanical topic map](knowledge/MECHANICAL-TOPICS.md) and [hypothesis workflow](docs/research-workflow.md). A finished attempt should let someone else understand the decision and rerun the public or synthetic portion from a clean clone.
+Use the [mechanical topic map](knowledge/MECHANICAL-TOPICS.md) and [textbook discovery guide](docs/topic-discovery.md) to develop ideas. The [computational methods screen](knowledge/reviews/computational-methods.md) connects AI and ML options to questions about the turning experiment.
+
+For each new attempt, follow the [hypothesis workflow](docs/research-workflow.md) and [independent validation protocol](docs/independent-validation.md). Commit the approved design, run preflight, commit the provisional result, then record an independent review before advancing or dropping a hypothesis. [GitHub Actions](.github/workflows/research-validation.yml) checks records and runs the tooling tests on pushes and pull requests. Public and synthetic checks should be reproducible from a clone.

@@ -7,7 +7,7 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 2. **No unverified citation ever reaches `manuscript/`.** Every factual claim used in writing must have a row in `knowledge/CLAIMS.md` with status `VERIFIED-FULLTEXT` or `VERIFIED-ABSTRACT`. Run `$verify-claims` before any manuscript commit.
 3. **Never invent** a DOI, author, year, number, dataset, or result. If a value is not in a source you actually read, write `UNKNOWN` and log a TODO.
 4. **Record provenance**: every paper card notes what you read (full text / abstract / metadata only). Never describe a paper's method or results from metadata alone.
-5. **Legal access only.** Use open-access copies, publisher APIs, Unpaywall, or PDFs the team placed in Zotero/`refs/`. Never use Sci-Hub or similar shadow libraries, even if a tool offers it.
+5. **Legal access only.** Use open-access copies, publisher APIs, Unpaywall, or legally supplied PDFs in Zotero, `refs/` or `books/`. Never use Sci-Hub or similar shadow libraries, even if a tool offers it.
 6. **Turning ≠ milling.** Most public tool-wear datasets (e.g. PHM 2010, NASA milling) are milling. Always tag the process; never present milling evidence as turning evidence.
 7. **Our own data stays local.** Never upload files from `data/` to any external service.
 8. Ask before: deleting files, changing the research question in `docs/research-brief.md`, or overwriting a human-edited section of `manuscript/`.
@@ -16,6 +16,8 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 - `docs/research-brief.md`: research question, scope, inclusion/exclusion criteria (human-owned)
 - `docs/domain-primer.md`: orientation on wear theory, sensing, ML (NOT citable; verify before use)
 - `docs/research-workflow.md`: standard experiment files, evidence levels, decisions and portable resume
+- `docs/independent-validation.md`: independent design and result reviews, Git snapshots and preflight
+- `docs/topic-discovery.md`: textbook coverage, novelty screening and computational method selection
 - `experiments/<hypothesis-id>/`: hypothesis and dated attempts. Preserve negative, invalid and blocked results.
 - `knowledge/MECHANICAL-TOPICS.md`: mechanical-engineering discovery lanes and suggested falsifiers
 - `docs/venues.md`: target journals/conferences and deadlines

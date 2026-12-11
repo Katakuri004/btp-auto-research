@@ -1,5 +1,17 @@
 # Search log
 
+## 2026-12-11 textbook-led lubrication and model screen
+
+Exploratory targeted web results, with no systematic-review totals. Logged two primary turning papers as included with full-text cards (C31–C32). Other returned results are comparison leads.
+
+| Exact queries | Checked evidence and disposition |
+|---|---|
+| `Dhar Islam Kamruzzaman minimum quantity lubrication AISI 4340 turning tool wear dry wet doi flank 2007`, `turning cooling lubrication MQL flank wear vibration matched dry coolant 2024 actual turning primary Dhar Liu Meurer Bergs` | Opened Jouini et al. publisher full text, §§2–3 and Figs. 3, 5–7. A direct dry/MQL comparison already exists. Dhar's older DOI was returned, but the DOI redirect supplied no readable paper and no claim was extracted. |
+| `turning coolant pump interference accelerometer idle vibration coolant on off monitoring cutting force vibration coolant pump machine tool`, `turning tool condition monitoring accelerometer coolant on machine vibration idle baseline dry wet flank wear coolant delivery background machine tool sensing` | Returned multi-sensor turning and machine-monitoring leads. No inspected comparator established coverage of the exact paired-probe control. The candidate is a measurement check pending lab feasibility and closer comparators. [Screen](reviews/lubrication-screen.md) |
+| `"Machine Learning Approaches for Monitoring of Tool Wear during Grey Cast-Iron Turning" authors Sensors Mdpi doi`, `turning tool wear graph neural network turning force flank wear condition monitoring graph CNN turning tool wear raw vibration grouped tool evaluation` | Opened the Tabaszewski et al. publisher full text, §3 and Tables 2–4. A Frontiers turning-CNN classification study and a Springer milling-GNN forecasting study are method leads. Coverage and folds for direct comparison remain unverified. [Screen](reviews/computational-methods.md) |
+
+See the [mechanics](reviews/book-chapter-mechanics.md) and [thermal/operations](reviews/book-chapter-thermal.md) chapter maps for actual local book coverage and deferred sections.
+
 ## PRISMA counts
 identified 0 | duplicates removed 0 | screened 0 | excluded 0 | full-text assessed 0 | included 0
 

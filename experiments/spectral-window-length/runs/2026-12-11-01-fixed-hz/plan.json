@@ -1,0 +1,33 @@
+{
+  "hypothesis_id": "spectral-window-length",
+  "run_id": "2026-12-11-01-fixed-hz",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Deterministic 1 m/s^2 peak sinusoid at 2400 samples/s. Use 12 frequencies from 137.25 Hz in 2.75 Hz steps and four initial phases spaced by pi/2. Compare all three pairings of 750, 1200 and 1800 rpm, which set the sample counts for separate 16-revolution windows.",
+  "command": "python scripts/spectral_window_control.py",
+  "baseline": "Matched A/B comparison in docs/project-scope.md at 29ce331. Evaluate an example fixed-Hz feature before any measured wear prediction.",
+  "comparator": "Nearest DFT-bin peak amplitude with a periodic Hann window and coherent-gain normalization. Compare unequal windows for equal revolutions with a common elapsed window of 1280 samples at 2400 samples/s. Use the same signal and phase for both members of a pair. Include an on-bin unit-amplitude recovery control.",
+  "independent_unit": "Enumerated frequency, phase and RPM pairing. The 144 cells are a deterministic grid, with no inference to physical replicates.",
+  "metric": "Maximum over the grid of absolute paired peak-amplitude contrast for equal revolutions minus the corresponding contrast for common duration, in percentage points of the true unit peak amplitude.",
+  "positive_if": "The maximum contrast increase is at least 5 percentage points and the validity checks pass. This is an illustrative engineering threshold for an acquisition check.",
+  "negative_if": "The maximum contrast increase is at most 2 percentage points and the validity checks pass. Between thresholds is inconclusive.",
+  "validity_checks": "Three sample counts equal 3072, 1920 and 1280. Evaluate exactly 144 valid cells. The on-bin amplitude error and common-duration pair contrast are no more than 1e-8 before percentage scaling. Independently recompute the maximum from the same finite grid, with both implementations agreeing within 0.001 percentage points. Use the independent value plus/minus 0.001 percentage points as a numerical reproducibility bound, with no physical confidence interval.",
+  "method_basis": "The nearest DFT-bin offset varies as bin width changes with window duration. A pure stationary tone with constant known amplitude and a common-duration control isolates that numerical artifact. Literature is unnecessary for this constructed test of the stated sum.",
+  "literature": [],
+  "resources": {
+    "software": "Python 3.10+ standard library. Reviewer may use a separate equivalent implementation.",
+    "access": "Local synthetic computation. No licenses, machine access or experimental data.",
+    "compute": "CPU, under one minute and under 100 MB RAM. No GPU or durable raw files.",
+    "implementation": "One short script for the coherent-gain-normalized DFT sum, a deterministic grid and a JSON summary."
+  },
+  "criterion": {
+    "type": "numeric",
+    "metric": "max_contrast_increase",
+    "unit": "percentage points",
+    "direction": "higher",
+    "positive": 5,
+    "negative": 2
+  }
+}

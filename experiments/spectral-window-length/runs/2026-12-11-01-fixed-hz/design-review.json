@@ -1,0 +1,18 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "056ddf667bebfa94b4e3a2a617be9f43a3f0e4d8098e343cade369051f295714",
+  "method": "Read the frozen plan, turning scope and analysis source. Checked the contrast definitions, sample construction, planned controls and interpretation by static inspection. Computed only the plan fingerprint.",
+  "evidence": [
+    "experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/plan.json",
+    "docs/project-scope.md",
+    "scripts/spectral_window_control.py"
+  ],
+  "checks": {
+    "problem": "Changing the observation speed changes the elapsed window at equal revolutions. Checking whether the selected fixed-Hz amplitude comparison depends on that choice can improve the measurement protocol. The constructed signal fixes amplitude, frequency and phase within each pair and provides a self-contained test of numerical behavior. Claims about wear or turning performance require measurements.",
+    "method": "The source applies the same periodic Hann and coherent-gain-normalized nearest-bin calculation to each sample count, matching the planned grid and on-bin unit-amplitude check. The common-length pair intentionally uses identical synthetic signal and phase on both sides, so it is a zero-contrast control by construction. The pair contrast screens length sensitivity of this estimator even when all feature values are biased in the same direction. Independently reproduce the contrast from the declared grid and normalization, using the same nearest-bin convention.",
+    "criteria": "The preregistered 5 and 2 percentage-point thresholds define a clear undecided region for the maximum over the specified grid. These are acquisition screening margins for this synthetic comparison. The interval around an independent calculation represents numerical agreement on the finite grid. Statistical bounds for physical effects need data and a corresponding sampling design. If the numerical bound crosses the applicable threshold or the reproduction check fails, the record should reflect the corresponding unresolved or invalid outcome.",
+    "resources": "The analysis source uses the Python standard library and produces a summary in memory. The planned finite grid is suitable for a local CPU check within the estimated resources, using public code and generated input. The actual run time and independent agreement still need to be recorded."
+  }
+}

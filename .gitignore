@@ -1,6 +1,8 @@
 /data/*
 !/data/.gitkeep
 !/data/README.md
+/books/*
+!/books/README.md
 *.pdf
 .env
 .env.*

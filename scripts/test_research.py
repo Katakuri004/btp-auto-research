@@ -1,7 +1,10 @@
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import research
 
@@ -56,8 +59,240 @@ class ResearchLedgerTest(unittest.TestCase):
         entries, attempts = research.inspect()
         self.assertGreaterEqual(attempts, 3)
         state = {entry[1]: (entry[3], entry[4]) for entry in entries}
-        self.assertEqual(state["extradrey-cross-speed-coverage"], ("negative / drop", False))
-        self.assertEqual(state["extradrey-exposure-baseline"], ("positive / advance", True))
+        self.assertEqual(state["extradrey-cross-speed-coverage"], ("negative / drop (historical)", False))
+        self.assertEqual(state["extradrey-exposure-baseline"], ("positive / advance (historical)", True))
+
+
+class IndependentValidationTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        self.run_id = "2026-12-11-01-control"
+        self.hypothesis_id = "synthetic-control"
+        self.folder = self.root / "experiments" / self.hypothesis_id / "runs" / self.run_id
+        self.folder.mkdir(parents=True)
+        (self.root / "knowledge").mkdir()
+        (self.root / "knowledge/CLAIMS.md").write_text("# Claims\n", encoding="utf-8")
+        (self.root / "evidence.txt").write_text("Frozen synthetic control\n", encoding="utf-8")
+        self.git("init", "-q", "--object-format=sha1")
+        self.git("config", "--local", "user.name", "Research fixture")
+        self.git("config", "--local", "user.email", "fixture@example.invalid")
+        self.git("config", "--local", "core.hooksPath", ".git/disabled-test-hooks")
+        self.commit("baseline", "knowledge/CLAIMS.md", "evidence.txt")
+        self.resources = {
+            "software": "Python standard library",
+            "access": "Synthetic input",
+            "compute": "One CPU",
+            "implementation": "Reuse arithmetic",
+        }
+        self.plan = {
+            "hypothesis_id": self.hypothesis_id,
+            "run_id": self.run_id,
+            "origin": "prospective",
+            "mode": "synthetic",
+            "data_access": "synthetic",
+            "input_provenance": "Simulated paired samples",
+            "command": "Evaluate the synthetic fixture",
+            "baseline": "evidence.txt",
+            "comparator": "Hold fixture conditions constant",
+            "independent_unit": "Synthetic insert",
+            "metric": "Paired MAE gain (mm)",
+            "positive_if": "Gain clears the positive threshold",
+            "negative_if": "Gain clears the negative threshold",
+            "validity_checks": "Use shared observations",
+            "proposed_by": "Proposer",
+            "method_basis": "Arithmetic check of a synthetic control",
+            "literature": [],
+            "resources": self.resources,
+            "criterion": {
+                "type": "numeric", "metric": "MAE gain", "unit": "mm",
+                "direction": "higher", "positive": 0.10, "negative": 0.02,
+            },
+        }
+        self.design = {
+            "reviewer": "Design reviewer",
+            "mode": "independent-loop",
+            "status": "approved",
+            "plan_sha256": research.fingerprint(self.plan),
+            "method": "Inspect the frozen plan",
+            "evidence": ["evidence.txt"],
+            "checks": {
+                "problem": "Scope is arithmetic",
+                "method": "Paired observations",
+                "criteria": "A threshold gap is specified",
+                "resources": "CPU and fixtures available",
+            },
+        }
+        self.write("plan.json", self.plan)
+
+    def git(self, *args):
+        result = research.git(self.root, *args)
+        self.assertEqual(result.returncode, 0, f"git {' '.join(args)}: {result.stderr}")
+        return result.stdout.strip()
+
+    def commit(self, message, *paths):
+        self.git("add", "--", *paths)
+        self.git("commit", "-q", "--no-gpg-sign", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def write(self, name, content):
+        if isinstance(content, dict):
+            content = json.dumps(content)
+        path = self.folder / name
+        path.write_text(content, encoding="utf-8", newline="\n")
+        return path.relative_to(self.root).as_posix()
+
+    def check(self):
+        return research.check_attempt(self.root, self.hypothesis_id, self.folder, set())
+
+    def preflight(self, output):
+        path = (self.folder / "plan.json").relative_to(self.root).as_posix()
+        with patch.object(research, "ROOT", self.root), patch("sys.argv", ["research.py", "preflight", path]):
+            with redirect_stdout(output), redirect_stderr(output):
+                research.main()
+
+    def commit_design(self):
+        return self.commit("freeze test", self.write("plan.json", self.plan),
+                           self.write("design-review.json", self.design))
+
+    def write_result(self, design_commit):
+        self.result = {
+            "executor": "Executor",
+            "design_commit": design_commit,
+            "plan_sha256": research.fingerprint(self.plan),
+            "resources_used": self.resources,
+            "outcome": "positive",
+            "decision": "advance",
+            "summary": "Observed gain of 0.14 mm",
+            "limitations": "Simulated measurements only",
+            "next_action": "Repeat with independent inputs",
+            "ready": True,
+            "artifacts": ["evidence.txt"],
+            "claims": [],
+            "metrics": [{"name": "MAE gain", "unit": "mm", "value": 0.14}],
+            "usage": [{"stage": "test", "source": "unavailable"}],
+        }
+        self.report = (
+            "## Scope and provenance\nSynthetic paired control.\n"
+            "## Method and quality checks\nCheck the shared scored rows.\n"
+            "## Results\nMAE gain was 0.14 mm.\n"
+            "## Decision and next action\nRepeat with independent inputs.\n"
+        )
+        return self.write("result.json", self.result), self.write("REPORT.md", self.report)
+
+    def write_review(self, result_commit, **overrides):
+        review = {
+            "reviewer": "Result reviewer",
+            "mode": "manual",
+            "status": "approved",
+            "conclusion": "positive",
+            "result_sha256": research.fingerprint(self.result),
+            "result_commit": result_commit,
+            "method": "Reproduce arithmetic",
+            "next_action": "Review in a separate scope",
+            "evidence": ["evidence.txt"],
+            "checks": {
+                "provenance": "Checked Git snapshots",
+                "reproduction": "Checked the paired metric",
+                "criteria": "Applied the frozen thresholds",
+                "limitations": "Synthetic result only",
+            },
+            "interval": {"lower": 0.11, "upper": 0.17, "basis": "Fixture sensitivity bounds"},
+        }
+        return self.write("result-review.json", {**review, **overrides})
+
+    def test_reviewed_attempt_follows_git_order(self):
+        self.assertEqual(self.check()[:2], ("awaiting design review", False))
+        self.write("design-review.json", self.design)
+        self.assertEqual(self.check()[:2], ("approved design awaiting commit", False))
+        output = io.StringIO()
+        with self.assertRaises(SystemExit) as blocked:
+            self.preflight(output)
+        self.assertEqual(blocked.exception.code, 1)
+        self.assertIn("approved design awaiting commit", output.getvalue())
+
+        design_commit = self.commit_design()
+        output = io.StringIO()
+        self.preflight(output)
+        self.assertEqual(output.getvalue().strip(), design_commit)
+        files = self.write_result(design_commit)
+        self.assertEqual(self.check()[:2], ("awaiting result review", False))
+        self.write_review(design_commit)
+        with self.assertRaisesRegex(ValueError, "result.json missing from"):
+            self.check()
+
+        result_commit = self.commit("provisional result", *files)
+        review_path = self.write_review(result_commit)
+        self.commit("review result", review_path)
+        self.assertEqual(self.check(), ("positive / advance (reviewed)", True, self.result["next_action"]))
+
+    def test_disallow_result_when_design_needs_revision(self):
+        self.design["status"] = "revise"
+        head = self.commit_design()
+        self.assertEqual(self.check()[:2], ("design needs revision", False))
+        self.write_result(head)
+        with self.assertRaisesRegex(ValueError, "results require an approved design"):
+            self.check()
+
+    def test_disallow_result_when_physical_approval_is_pending(self):
+        self.plan.update(approval="pending", mode="physical", data_access="local-private")
+        self.design["plan_sha256"] = research.fingerprint(self.plan)
+        head = self.commit_design()
+        self.assertEqual(self.check()[:2], ("awaiting approval", False))
+        self.write_result(head)
+        with self.assertRaisesRegex(ValueError, "local access approval is pending"):
+            self.check()
+
+    def test_disallow_self_review(self):
+        own_design = {**self.design, "reviewer": "  PROPOSER "}
+        self.write("design-review.json", own_design)
+        with self.assertRaisesRegex(ValueError, "cannot self-review"):
+            self.check()
+
+        design_commit = self.commit_design()
+        result_commit = self.commit("provisional result", *self.write_result(design_commit))
+        for reviewer in (" PROPOSER", "executor "):
+            with self.subTest(reviewer=reviewer):
+                self.write_review(result_commit, reviewer=reviewer)
+                with self.assertRaisesRegex(ValueError, "cannot self-review"):
+                    self.check()
+
+    def test_interval_crossing_threshold_stays_unapproved(self):
+        design_commit = self.commit_design()
+        result_commit = self.commit("provisional result", *self.write_result(design_commit))
+        self.write_review(result_commit, interval={"lower": 0.09, "upper": 0.17, "basis": "Crosses 0.10 mm"})
+        with self.assertRaisesRegex(ValueError, "interval does not clear the frozen threshold"):
+            self.check()
+        self.write_review(result_commit, status="inconclusive", conclusion="inconclusive", interval=None)
+        self.assertEqual(self.check()[:2], ("result review: inconclusive", False))
+
+    def test_disallow_rebinding_to_an_altered_design(self):
+        design_commit = self.commit_design()
+        self.plan["command"] = "Run a different synthetic test"
+        self.design["plan_sha256"] = research.fingerprint(self.plan)
+        self.write("plan.json", self.plan)
+        self.write("design-review.json", self.design)
+        self.write_result(design_commit)
+        with self.assertRaisesRegex(ValueError, "plan.json differs from the reviewed snapshot"):
+            self.check()
+
+    def test_disallow_altered_report(self):
+        design_commit = self.commit_design()
+        result_commit = self.commit("provisional result", *self.write_result(design_commit))
+        self.write_review(result_commit)
+        self.write("REPORT.md", self.report.replace("0.14 mm", "0.40 mm"))
+        with self.assertRaisesRegex(ValueError, "REPORT.md differs from the reviewed snapshot"):
+            self.check()
+
+    def test_disallow_result_and_review_in_same_snapshot(self):
+        design_commit = self.commit_design()
+        files = self.write_result(design_commit)
+        review_path = self.write_review(design_commit)
+        invalid_result_commit = self.commit("result and review together", *files, review_path)
+        self.write_review(invalid_result_commit)
+        with self.assertRaisesRegex(ValueError, "result commit already contains a result review"):
+            self.check()
 
 
 if __name__ == "__main__":
