@@ -25,3 +25,5 @@ Project scaffold created.
 - Added standardized plans, reports and outcomes, and migrated the successful and negative public-data attempts with historical provenance.
 - Added a Python ledger, metering filter, privacy guide and repo-local skill. Verified portable paths, immutable-plan checking and historical unknown usage handling.
 - Set the first ready hypothesis and left approval-gated physical work on hold.
+- Verified a fresh single-branch clone of `b116579`: ledger, queue and five tests passed, both ExtraDrey public checks reproduced, and reachable Git history under `data/` contained only the placeholder and local-layout guide.
+- Verified live metering in a separate read-only Codex CLI `0.174.0-alpha.17` smoke turn. The completion event reported 25,203 input and 60 output tokens, with 0 cached input and 53 reasoning output. This measures the framework smoke turn only. Historical research stages remain unmetered.
