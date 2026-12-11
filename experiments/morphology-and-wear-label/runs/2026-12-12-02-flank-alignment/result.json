@@ -1,0 +1,87 @@
+{
+  "plan_sha256": "eb8749d9d0edc2ab9b2ef88e369c66f8eb6d082c2bc228fc25923d8cb881f927",
+  "design_commit": "29744a3ddff8976853cba811d99c018d046b0b99",
+  "executor": "integration-agent",
+  "outcome": "negative",
+  "decision": "retest",
+  "summary": "All 11 pairs met the relative bar scale, orientation and texture support requirements. Zero met the complete two-threshold silhouette rule. Only 150 s had enough stations at both thresholds, and its p90 errors exceeded eight pixels.",
+  "limitations": "One edge. First intensity crossings are susceptible to lighting, focus and surface features. The visible outer silhouette may differ from a physical wear boundary. Rendered bars provide a scale check only. No approved calibration, station-to-zone mapping, original-edge datum, Q/R assignment or independent wear label.",
+  "ready": true,
+  "next_action": "Keep the two-threshold silhouette route out of measurement. Test whether fixed texture can transfer the original 0 s datum consistently along two routes through the 100× and 150× frames, with a displacement control. Require blinded physical boundary and calibration checks before measuring VB.",
+  "resources_used": {
+    "software": "Python 3.12.10, NumPy 2.5.5 and opencv-python-headless 5.1.0.95 (cv2 5.1.0).",
+    "access": "TUHH public CT017_1.tar, checksum verified from the ignored local cache. No new raw download or lab access.",
+    "compute": "24.69 s wall time including TAR hashing and 11 pair fits on CPU with one OpenCV thread. OpenCL off. Peak memory unmeasured. Output 29,546 bytes with Windows line endings.",
+    "implementation": "Frozen 190-line script, no changes after preflight. Installed a 47.8 MB OpenCV wheel in the local public-cache environment for development and scoring. No training, modeling of wear or loading of workbook labels."
+  },
+  "artifacts": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/alignment.json"
+  ],
+  "claims": [
+    "C33",
+    "C34",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41"
+  ],
+  "metrics": [
+    {
+      "name": "edge_count",
+      "value": 1,
+      "unit": "edge"
+    },
+    {
+      "name": "scored_pairs",
+      "value": 11,
+      "unit": "pairs"
+    },
+    {
+      "name": "supported_scale_orientation",
+      "value": 11,
+      "unit": "pairs"
+    },
+    {
+      "name": "coverage_both_levels",
+      "value": 1,
+      "unit": "pair"
+    },
+    {
+      "name": "p90_within_limit_both_levels",
+      "value": 2,
+      "unit": "pairs"
+    },
+    {
+      "name": "passing_pairs",
+      "value": 0,
+      "unit": "pairs"
+    },
+    {
+      "name": "median_fitted_p90_level55",
+      "value": 13.663735,
+      "unit": "100x px"
+    },
+    {
+      "name": "median_centered_p90_level55",
+      "value": 30.633333,
+      "unit": "100x px"
+    },
+    {
+      "name": "median_fitted_p90_level90",
+      "value": 5.713131,
+      "unit": "100x px"
+    },
+    {
+      "name": "median_centered_p90_level90",
+      "value": 33.5,
+      "unit": "100x px"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
