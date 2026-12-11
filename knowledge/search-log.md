@@ -84,3 +84,21 @@ Exploratory synthesis from journal and university full text and manufacturer for
 | `turning workpiece diameter measurement axial geometry chatter dynamic response flexible workpiece Li 12611 tool overhang matching turning impact structural transfer` | 19 |
 
 DOI and exact-title follow-up verified the sources cited for thermal transitions (Kesriklioglu; Liu), regeneration (Insperger), distinct optical regions (Daicu), and observed morphology in turning (Kümmel).
+
+## 2026-12-12 · Optical scale and shared geometry (M04, M05, M06)
+
+Exploratory web queries on paired turning views, the original-edge datum and scale. No year or document filters. Counts are displayed result cards before deduplication, including repeated pages. Only the explicitly screened sources below entered the ledger. No systematic yield is inferred.
+
+| Query | Displayed |
+|---|---:|
+| `"ExtraDrey" "heightmaps" pixel size cutting images flank Schibsdat` | 1 |
+| `"A novel data concept" Schibsdat microscope tool wear height measurement resolution turning` | 18 |
+| `"ExtraDrey" "flank" microscope 100 150 pixel Schibsdat size github` | 2 |
+| `turning tool flank wear image registration magnification mismatch calibration wear region of interest microscope` | 18 |
+| `Keyence VHX microscope JPEG read pixel size calibration metadata VH10 KmsFile microns per pixel github` | 20 |
+| `"KmsFile" "Keyence" pixel size metadata microscope JPG Exif` | 0 |
+| `site:keyence.com VH-Z20T magnification 150x 100x field of view VHX microscope` | 16 |
+
+The [TUHH release](cards/schibsdat2026extradrey.md) and [Lazar et al.](cards/lazar2024registration.md) were already included. Rechecked Lazar §§3.2–3.3 for challenging registrations and changing illumination. Promoted [Schibsdat et al.](cards/schibsdat2025greybox.md) from pending after checking the earlier turning methods (C40–C41). Zhang et al. 2025, [Fig. 1 and surrounding method](https://www.mdpi.com/2072-666X/16/10/1143), goes to the pending queue. Metadata searches yielded no verified CT017 file-to-calibration mapping. A nominal field from a lens catalogue cannot establish the scale of these exported files.
+
+The [release README](https://tore.tuhh.de/dspace-cris-server/api/core/bitstreams/adf1b408-a9ed-4136-994c-d9b97bdcbcab/content) documents magnifications. For development only, examined the 0 s FF and FFL JPEGs, their metadata and the first 420 decompressed bytes of each matching heightmap. Both 0 s images show a 100 µm bar. The heightmap prefixes start with decimal-comma values separated by semicolons. No lateral units were verified there. Use the visible bars as a scale consistency check, keep the 0 s setup pair out of scoring and leave the workbook association open.
