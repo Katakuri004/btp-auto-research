@@ -1,0 +1,23 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "c701757c865c1f5a2124e88063aecc57a1628101487ea58f76f3fa67ac6e4a3b",
+  "result_commit": "78b8c625964e53802c5691f1aea5894d5a164da0",
+  "method": "Re-ran the frozen command with the existing isolated Python environment and matched stdout line for line to the committed alignment observation. In a separate standard-library calculation, checked each station list, recalculated absolute-residual percentiles by linear interpolation, reconstructed scales and rotations from the saved matrices, and evaluated the frozen conjunction independently.",
+  "next_action": "Keep the two-threshold silhouette route out of measurement for this panel. Freeze a separate test of forward/back and cross-magnification transfer of a blinded 0 s edge datum, using fixed interior support, a known displacement control and a predeclared datum discrepancy limit. Calibrate scale and inspect the physical wear boundary before reporting VB. Cycle agreement alone can share a systematic error.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/plan.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/design-review.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/result.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/alignment.json"
+  ],
+  "checks": {
+    "provenance": "Execution pin 08f3bfed47afce7e0f62cdf40bc1c890063b12b3 precedes approved design commit 29744a3ddff8976853cba811d99c018d046b0b99 and provisional result 78b8c625964e53802c5691f1aea5894d5a164da0. The pinned script matches its design snapshot. The provisional commit contains the observations, report and result and excludes the result review. The successful scored rerun included the frozen TAR hash, tail, exact-path and image-shape validations.",
+    "reproduction": "The rerun matched every saved station and residual summary. Independently verified the threshold-55/threshold-90 station counts in order at 60 through 360 s: 10/12, 10/7, 10/10, 11/11, 10/4, 7/12, 6/9, 11/9, 10/11, 12/10 and 10/11. Recalculating all fitted and centered 90th percentiles from rounded signed residuals agreed within 0.000044 FFL px. Minimum stored text correlation was 0.99975. The reported bar lengths were 101 and 68 px, supported transforms spanned scale 0.658469 to 0.667284, and absolute rotation stayed below 0.344 degrees.",
+    "criteria": "The fixed gate requires adequate texture, relative scale and rotation and at least eleven common stations with fitted p90 at most 8 FFL px at both thresholds. Only 150 s meets both counts, with fitted errors 28.163601 and 8.605988 px. The 90 and 180 s pairs meet both error cutoffs on insufficient stations. Zero passes the complete conjunction and zero is inside the frozen negative region of at most five passes. Centered comparisons are descriptive and retain the same per-threshold station subset. Better descriptive medians cannot override a failed gate.",
+    "limitations": "The rated output concerns sampled vertical intensity crossings of eleven repeated views on one edge. A consistent bar-relative scale and interior texture fit do not identify a physical wear boundary, absolute scale, an across-time datum or measurement repeatability. The 0 s template label reading is a development record. The run compares later templates to it. No workbook label association, physical VB or generalization to other edges was tested."
+  }
+}
