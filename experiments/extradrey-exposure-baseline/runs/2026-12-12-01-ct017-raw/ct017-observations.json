@@ -1,0 +1,34 @@
+{
+  "archive_bytes": 923494400,
+  "catalogue_md5": "9fb25ee35caec47be98fe4c6732fc2d1",
+  "archive_sha256": "ac4fcde0b90bf006b30c045c56fcf451baec4aae602884f0728edff44320cac7",
+  "verified_tar_terminator": true,
+  "tar_padding_bytes": 5632,
+  "member_counts": {
+    "ES003_67": 0,
+    "ES003_68": 0,
+    "ES003_69": 0,
+    "ES003_70": 0,
+    "ES003_71": 0,
+    "ES003_72": 0,
+    "ES003_73": 0,
+    "ES003_74": 0,
+    "ES003_75": 0,
+    "ES003_76": 0,
+    "ES003_77": 0
+  },
+  "samples": {
+    "ES003_67": {
+      "inspection_error": "Expected one regular member at the documented path"
+    },
+    "ES003_72": {
+      "inspection_error": "Expected one regular member at the documented path"
+    },
+    "ES003_77": {
+      "inspection_error": "Expected one regular member at the documented path"
+    }
+  },
+  "h5py": "3.16.0",
+  "hdf5": "2.0.0",
+  "local_validation_seconds": 1.828
+}

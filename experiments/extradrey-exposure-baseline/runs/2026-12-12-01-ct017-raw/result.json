@@ -1,0 +1,26 @@
+{
+  "plan_sha256": "1898ac360b36af8a8764c3c72d9c40d043498340682aef2c0af6e0506b75e789",
+  "design_commit": "fa28f5cc1c0b8025bea411d414a334aa96d3e3dd",
+  "executor": "integration-agent",
+  "outcome": "negative",
+  "decision": "retest",
+  "summary": "The complete archive matched the official MD5 and had a verified TAR terminator. None of the 11 exact README-style paths appeared, so no preregistered MATLAB member was opened by that lookup.",
+  "limitations": "The finding concerns the exact path convention in the frozen plan. It does not rule out alternate paths, extensions or nested containers. Timing, units, embedded label agreement and prediction remain unobserved.",
+  "ready": true,
+  "next_action": "Inspect the verified local TAR inventory for the actual path and encoding convention, then freeze a corrected mapping and use the same three fixed experiment IDs.",
+  "resources_used": {
+    "software": "curl 8.22.0, Python 3.12.10, h5py 3.16.0, HDF5 2.0.0 and NumPy 2.5.5 in an ignored local environment.",
+    "access": "Official public TUHH archive. Retained one local public cache with verified official MD5 and recorded SHA-256. No local experimental inputs.",
+    "compute": "162.15 s of network transfer for 923,494,400 bytes and 1.83 s of local checksum and inventory validation. CPU only. No extracted MATLAB files.",
+    "implementation": "Pinned archive verifier and schema inspector. Produced one JSON observation without exposing archive bytes or measurements."
+  },
+  "artifacts": ["experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/ct017-observations.json"],
+  "claims": ["C35", "C36"],
+  "metrics": [
+    {"name": "expected_exact_paths", "value": 11, "unit": "visits"},
+    {"name": "matched_exact_paths", "value": 0, "unit": "visits"},
+    {"name": "opened_fixed_matlab_members", "value": 0, "unit": "visits"},
+    {"name": "local_verified_archive_bytes", "value": 923494400, "unit": "bytes"}
+  ],
+  "usage": [{"stage": "whole-turn", "source": "unavailable"}]
+}
