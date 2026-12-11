@@ -1,11 +1,14 @@
-# Bibliography metadata check (2026-12-10)
+# Bibliography metadata check (2026-12-11)
 
-Checked 16 entries. OK 16
+Checked 21 entries. MISMATCH 1, OK 20
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
+Manual reconciliation for `insperger2007delay`. Crossref supplies the online publication year (2006). The publisher lists online publication on 21 November 2006 and volume 47, pages 275–283 in 2007. The article PDF also uses 2007 in its printed header. The bibliography preserves the publisher's volume year. [Springer record](https://link.springer.com/article/10.1007/s11071-006-9068-2)
+
 | Key | Status | Details | Registry DOI | Registry |
 |---|---|---|---|---|
+| insperger2007delay | MISMATCH | year 2007, registry: 2006 | 10.1007/s11071-006-9068-2 | Crossref |
 | siddhpura2013flank | OK | - | 10.1007/s00170-012-4177-1 | Crossref |
 | kuntoglu2021indirect | OK | - | 10.3390/s21010108 | Crossref |
 | debarrena2023brnn | OK | - | 10.1007/s00170-023-10811-9 | Crossref |
@@ -22,3 +25,7 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | namboodri2026processaware | OK | - | 10.1007/s00170-026-18920-x | Crossref |
 | li2023vibration | OK | - | 10.3390/app132312611 | Crossref |
 | moriwaki2004cycles | OK | - | 10.1299/jsmec.47.933 | Crossref |
+| liu2024temperature | OK | - | 10.3390/met14111292 | Crossref |
+| kummel2013turning | OK | - | 10.1155/2013/519686 | Crossref |
+| daicu2022methodology | OK | - | 10.3390/sym14030469 | Crossref |
+| kesriklioglu2018interface | OK | - | 10.1115/1.4038140 | Crossref |

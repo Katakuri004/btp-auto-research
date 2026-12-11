@@ -1,0 +1,78 @@
+# Mechanics-led pilot for paired turning probes
+
+**Proposed for supervisor approval.** This worksheet extends the [LaTeX proposal](research-proposal.tex). Use the supervisor's approved lathe, tooling, speeds and stop criteria. Keep measured records under local `data/`.
+
+## Separate the history that creates wear from the setting that observes it
+
+Production speed and accumulated exposure can change both the wear geometry and the initial thermal state. Within a checkpoint, observation speed can change chip formation, mean cutting force, rubbing at the flank, spindle-order vibration and the one-revolution delay through which surface waviness feeds back into the cut. The acceleration seen by the sensor is the forcing as filtered by the insert–holder–machine–workpiece dynamics. A common observation speed controls one input to this chain. It leaves a possible contribution from heat history, deposits, wear shape and setup dynamics. [Turning force comparator](https://doi.org/10.1115/1.2896379) · [Lathe dynamics measurements](https://doi.org/10.3390/app132312611) · [Measured turning temperature](https://doi.org/10.3390/met14111292)
+
+Within the pilot, keep grade, bar heat/lot and material condition, insert SKU/grade/lot and mounted orientation, tool overhang, coolant state, probe geometry, last surface preparation and the sensing path fixed. Record actual material and declared hardness or material condition. Match pre-turned land diameter and axial location relative to the chuck/support as closely as feasible. Balance A/B labels across lands and order within each speed; if the lands must be visited in one order, keep same-speed repeats to bound the combined position/order effect. Keep the insert seated from A to B.
+
+## Match removal and compare measurement time separately
+
+Let n be actual spindle speed (rev/min), D the measured cutting diameter (mm), N the chosen cutting revolutions, f the feed (mm/rev), and ap the radial depth (mm). For a steady longitudinal cut:
+
+| Quantity | Calculation |
+|---|---|
+| Cutting speed Vc (m/min) | π D n / 1000 |
+| Engaged axial length (mm) | f N |
+| Engaged time (s) | 60 N / n |
+| Nominal stock removed (mm³) | (π/4) [D² − (D − 2 ap)²] f N |
+| Tangential mechanical power (W) if cutting force Fc is known | Fc Vc / 60 |
+| Nominal tangential work (J) at constant Fc | Fc π D N / 1000 |
+
+These relations assume constant diameter along the land and that the counted revolutions are in the matched engagement. Use the same measured-diameter geometry and feed per revolution in both cuts. Inspect the diameter across the lands, log commanded mode and measured or controller-reported RPM, and segment acceleration and engagement transients away from analysis. Record the full elapsed time and stock for cost, including motion, speed changes, settling and any lead-in. Rotor order k lies at k n / 60 Hz when speed is steady; fixed structural bands and speed-linked orders should be distinguished. [Metric turning formulas](https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-deinitions-for-turning-metric-enu.pdf) · [Haas lathe operator manual, speed-mode section](https://www.haascnc.com/content/dam/haascnc/en/service/manual/operator/english---lathe-ngc---operator%27s-manual---2025.pdf#page=423)
+
+**Arithmetic example, independent of the lab machine.** Let D = 50 mm, ap = 0.5 mm, f = 0.10 mm/rev, N = 40 and hypothetical Fc = 300 N. Each analysed segment covers 4.0 mm axially and removes about 311 mm³. At the assumed constant Fc each does about 1.88 kJ of tangential work. They differ in net power and time:
+
+| Vc (m/min) | n (rev/min) | Engaged time (s) | Nominal 1/T frequency spacing (Hz) | Mechanical power (W) |
+|---:|---:|---:|---:|---:|
+| 120 | 763.9 | 3.142 | 0.318 | 600 |
+| 180 | 1145.9 | 2.094 | 0.477 | 900 |
+
+Work equality in this example comes from the assumed common force and travel. Heat into the tool and local edge temperature depend on how cutting work is dissipated, the rate it is supplied, contact conditions and cooling. No force or temperature readings are assumed for our apparatus. The pilot records timing and uses it to assess sensitivity.
+
+For intuition, assume one lumped thermal capacity C, one heat-loss conductance G and a fixed heat fraction η into the tool. During constant power P, the excess temperature θ evolves as C dθ/dt = ηP − Gθ, with τ = C/G. At equal work E = P T, the heating contribution to the end-of-cut temperature is (ηE/C)(1 − exp(−T/τ))/(T/τ), plus the initial-state term θ₀ exp(−T/τ). The dimensionless heating factor is 0.787 at T/τ = 0.5 and 0.704 at T/τ = 0.75. Thus matching work would still leave a duration effect in this simplified model. The tool's actual heat fraction, time constant and edge temperature are UNKNOWN. In real cutting the spatial heat field and boundary conditions may vary during the pair. [Measured transition in oblique cutting](https://doi.org/10.1115/1.4038140)
+
+## Pilot sequence and decision gates
+
+| Check | Minimal pilot action | Decision |
+|---|---|---|
+| Kinematics and mounting | Assign equivalent lands; physically check D and the reference to the chuck/support; log RPM and axis locations while checking both modes. Record one non-cutting spectrum at each speed, with normal mounting and coolant state if feasible | Identify spindle-synchronous peaks, runout and invalid speed transitions before choosing features. Compare idle spectra for diagnosis; keep signal subtraction outside the main protocol unless validated |
+| Thermal and order sensitivity | At representative wear levels counterbalance AB/BA. Record production disengagement, each probe engagement/disengagement, exact inter-probe interval and coolant state. Compare preselected early and late steady windows. If budget permits, repeat a common-speed cut at two preplanned safe delays in a separate pilot block at comparable optical wear and inspect the difference against the same-speed repeat variation | If order, elapsed interval or within-cut drift explains the apparent gain, standardize the timing or report the dependence. This diagnoses state sensitivity without assigning a measured edge temperature |
+| Wear changed by probing | Image before and after a representative in-seat probe pair. If imaging requires reseating, bracket a separate pilot block, log interruption and account for no-cut reseat/reimage variation. Only add an inter-probe image if it preserves seating and timing, or treat its sequence separately | Freeze a wear-change tolerance. Bound change at the audited states against the measurement uncertainty. Redesign or flag unresolved when that uncertainty can hide a practically meaningful change |
+| Label repeatability and morphology | Take a scale reading at the same magnification and viewing geometry. Blind rereads of the same image estimate annotation repeatability. No-cut reimage/reseat pairs estimate the wider measurement contribution. Use a fixed main flank-wear zone with an unworn reference. Preserve the lateral profile, local maximum and images before any cleaning | Main response stays mean VB. Report notch, suspected deposit, crater and chips separately, and specify which obscured edges are invalid. Never apply cleaning or scrape away deposits between A/B |
+| Common valid envelope | Run representative stable cuts at all speeds; record clipping, obvious contact anomalies, unstable segments, insufficient steady revolutions and unreadable images | Freeze quality rules before main measurements. Report invalid pairs and cause by speed, order and wear stage. Restrict comparison to a common reliable wear range as a separately specified sensitivity check |
+| Cost and budget | Time production-stop to first eligible probe, each engagement, changeovers, return to production, imaging and consumables separately | Record incremental reference-versus-production visit cost as well as both full visit costs. Project total machine time and physical stock from the pilot |
+
+For the optical gate, use a signed measured change ΔVB. If a defensible uncertainty bound UΔ is available from paired repeat measurements, a conservative local acceptance screen is |ΔVB| + UΔ ≤ εwear for the audited pairs. εwear must be set before the main study. Report the measurement repeat sample count and what the bound covers. Agreement across audited pairs does not establish unchanged wear under all future visits. [Optical wear zones and procedure](https://doi.org/10.3390/sym14030469) · [Morphology observed in dry SAE 1045 turning](https://doi.org/10.1155/2013/519686)
+
+**Allocate the paired sequence in the pilot.** Let A be the matched cut at production speed and B the matched cut at reference speed. When both lands can be visited in either order, randomize each four-visit block over the allocations below. Save the assignment list before cutting. If access forces near-first visits, balance the first two allocations and interpret the same-speed control as a joint order-and-position check. Keep planned and actual order when a stop interrupts a block.
+
+| Allocation | First cut | Second cut |
+|---|---|---|
+| 1 | A near | B far |
+| 2 | B near | A far |
+| 3 | A far | B near |
+| 4 | B far | A near |
+
+For a requested maximum spacing Δf in Hz, the faster eligible speed needs at least n/(60 Δf) steady revolutions. Compare the implied feed travel with available land. This is a planning bound for a nominal frequency grid. Windowing and transients affect how well adjacent components can be resolved. Report cumulative probe distance as a fraction of total in-cut distance to show how the intervention contributes to wear history.
+
+## Signal and prediction plan
+
+- Use a small frozen core feature list. RMS from steady windows is a simple comparator. For rotational content, report an order-based feature when angle or sufficiently stable RPM can be established. Use fixed-Hz bands only where they are resolvable at both speeds and justified by the pilot. With an actual angle record, resample by angle for order analysis; with steady actual RPM alone, report the limited speed-normalized approximation. Keep stationary impact/ANSYS results as setup checks.
+- Equal revolutions match nominal engagement exposure and support order comparisons. As a pre-specified robustness analysis, recompute core features using the same duration inside both steady segments and common attainable spectral resolution. Freeze window choice before main results. Treat large chatter-like bursts as a recorded validity or sensitivity question under the frozen rules. Show whether data-quality exclusions are speed dependent.
+- Keep the production exposure and all diagnostic exposure in separate histories. Compare a median and time-and-settings baseline using information available at the checkpoint. A secondary cumulative cutting-distance baseline uses the measured D/n history and counts past probes explicitly. With fixed f and ap, volume and cutting distance may be nearly redundant; avoid splitting credit over collinear features. Fit and standardize using the training inserts only.
+- Evaluate the reference and matched production branches on identical valid pairs at each held-out production speed. Report near-threshold/high-wear signed error if the pilot establishes that range. Use the paired edge-level estimate and check for order, timing, diameter and morphology imbalance. Avoid attributing an entire speed effect to a single wear mechanism without material evidence.
+
+## Local record structure
+
+| Grain | Minimum columns or file contents |
+|---|---|
+| Insert or trajectory | Insert ID, edge ID, workpiece grade/heat, condition or hardness, coating/grade/lot, holder/overhang, sensor axis/location and mount check, coolant, assigned production speed |
+| Checkpoint | Checkpoint ID, prior production time and engagement count, prior probe time and exposure, preceding operation end, reference settings ID, optical image IDs and pass IDs, validity reason |
+| Pass | Pass ID, checkpoint ID, order and land ID, D/f/ap, commanded mode and actual RPM series or summary, shared clock origin, start/engage/settle/window/disengage timestamps, sample rate, calibration, raw signal path and invalid flags |
+| Wear image | Image ID, checkpoint and phase, reference position, scale and magnification, primary mean VB in mm, local maximum/profile, labels for visible edge loss and deposits, operator/reading ID and review |
+| Cycle cost | The timestamps covering production stop, preparation, speed changes, probe cuts, recovery and return, removed volume or measured stock used |
+
+Advance beyond pilot only after the supervisor accepts timing, microscope repeatability, stable cut settings, a useful common wear range, and an overhead limit. If capture is constrained, prioritize raw vibration, synchronized RPM and time, matched geometry, and the calibrated optical label.

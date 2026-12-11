@@ -52,3 +52,17 @@ This exploratory round examined metal-turning observation passes, changing cutti
 | `CNC turning tool wear vibration dynamic response accelerometer placement impact hammer frequency response tool holder finite element validation flank wear machining dynamics` | 17 |
 
 Targeted follow-up included Crossref DOI lookups for Koren, Kisel, Kaye, Salame, Li, Abeni and Namboodri. Followed the Koren and Salame university copies, Kisel's publisher abstract and Li's and Namboodri's publisher full texts for the passages cited in the proposal. C22 is a rerun of the public Vicomtech analysis rather than a result taken from the original article.
+
+## 2026-12-10 to 2026-12-11 · Physics and pilot controls
+
+Exploratory synthesis from journal and university full text and manufacturer formula and controller documentation. Scope includes longitudinal metal turning, delay models, temperature measurements, morphology and optical procedures. Some retrieved results address milling or flexible shaft dynamics and do not establish wear behavior for the proposed apparatus. Detailed searches, screening and exact locators are in the [dynamics memo](reviews/turning-dynamics-theory.md), [thermal memo](reviews/thermal-wear-theory.md) and [metallurgy memo](reviews/metallurgy-metrology.md). This round leaves formal systematic counts pending an approved brief.
+
+| Initial query | Displayed result links |
+|---|---:|
+| `Sandvik Coromant turning formulas cutting speed diameter spindle rpm net power metal removal rate turning formula` | 21 |
+| `Haas lathe G96 G97 constant surface speed actual diameter spindle turning programming documentation` | 18 |
+| `Altintas mechanistic cutting force edge coefficients turning orthogonal cutting ploughing tool flank wear Koren depth of cut flank contact force primary experimental` | 17 |
+| `turning heat tool temperature transient time constant during machining engagement and cooling thermal history thermocouple tool wear primary in-process cutting tool temperature` | 17 |
+| `turning workpiece diameter measurement axial geometry chatter dynamic response flexible workpiece Li 12611 tool overhang matching turning impact structural transfer` | 19 |
+
+DOI and exact-title follow-up verified the sources cited for thermal transitions (Kesriklioglu; Liu), regeneration (Insperger), distinct optical regions (Daicu), and observed morphology in turning (Kümmel).

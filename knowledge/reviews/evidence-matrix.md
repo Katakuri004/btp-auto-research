@@ -1,6 +1,6 @@
 # Scope-setting evidence matrix
 
-10 December 2026. The 17 cards come from two targeted exploratory rounds. See [screened records](../SOURCES.md) and the [claim ledger](../CLAIMS.md). The selected records support comparison of project options. Field-wide frequencies require the approved systematic search.
+11 December 2026. The 22 cards come from targeted exploratory rounds. See [screened records](../SOURCES.md) and the [claim ledger](../CLAIMS.md). The selected records support comparison of project options. Field-wide frequencies require the approved systematic search.
 
 | Card | Process and material | Observation and label | Evaluation and reading limits | Relevance to the project |
 |---|---|---|---|---|
@@ -21,3 +21,8 @@
 | [Namboodri et al.](../cards/namboodri2026processaware.md) | Turning, 1.4301 steel | Parameters and time versus force and roughness | Leave-one-insert-out on four inserts (C20) | Supports retaining a strong time-and-settings baseline |
 | [Li et al.](../cards/li2023vibration.md) | Turning dynamics | Impact test of lathe components | Full text, Fig. 12 (C21) | Supports optional measured mount response |
 | [Moriwaki et al.](../cards/moriwaki2004cycles.md) | CNC turning | Additional feed-varied cuts and a force-based wear index (C23) | Publisher abstract | Strong prior art for the intervention itself |
+| [Liu et al.](../cards/liu2024temperature.md) | Turning, AISI 1045 | Embedded temperature measurements in continuous and interrupted cutting | Full text, including cutting and non-cutting phases (C24) | Record phase timing and coolant. Process-specific heat transfer |
+| [Insperger et al.](../cards/insperger2007delay.md) | Regenerative turning model | Surface feedback and a one-revolution approximation (C25) | Analytical model and simulation | Speed can change dynamics at comparable wear |
+| [Kümmel et al.](../cards/kummel2013turning.md) | Turning, normalized SAE 1045 | Flank, crater, notch and adhered material | Full text, microscopy across cutting lengths (C26) | Keep the morphology alongside mean VB |
+| [Daicu and Oancea](../cards/daicu2022methodology.md) | Turning metrology | Optical reference, flank zone, mean and maximum widths (C27) | Full text optical method | Fix the zone, alignment and repeat procedure |
+| [Kesriklioglu et al.](../cards/kesriklioglu2018interface.md) | Oblique turning, AISI 12L14 | Embedded temperature measurement during a change of engagement | Full text, Fig. 10 (C28) | Engagement and heat history motivate the wait sensitivity check |

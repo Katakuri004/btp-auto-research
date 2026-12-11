@@ -2,6 +2,8 @@
 
 **Proposed for supervisor approval on 10 December 2026.** The [LaTeX proposal](research-proposal.tex) and [compiled PDF](research-proposal.pdf) are the current design. The team records an approved research question in [the research brief](research-brief.md).
 
+The [11 December pilot worksheet](pilot-protocol.md) specifies kinematic matching, thermal and vibration controls, optical repeatability checks and the data fields for testing them.
+
 ## Recommended study
 
 **Does a common observation speed improve optical flank-wear estimation enough to justify an extra CNC turning operation?** The wear target is mean VB (mm) measured with calibrated optics. At each visit, make two otherwise matched short cuts on the same worn insert, one at production speed and one at the common reference speed. Balance their order within each speed. Run the same-speed pair on inserts accumulating wear at the middle speed to assess ordinary repeat and order differences.

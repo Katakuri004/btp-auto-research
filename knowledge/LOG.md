@@ -14,3 +14,8 @@ Project scaffold created.
 - Built and visually checked a four-page LaTeX proposal for supervisor review, with optional CAD/ANSYS support tied to a measured setup issue.
 - Reproduced a turning split audit, verified 16 DOI entries and recorded 23 checked claims. Tracked the allocation of unknowns to the next pilot, source review or fallback.
 - Saved the LaTeX build instructions, pilot and test hypotheses, research rationale and resumption order.
+
+## 2026-12-11 · Physics-led pilot refinement
+- Added thermal, vibration, cutting geometry and optical wear controls to the proposal and pilot worksheet.
+- Reproduced the ExtraDrey coverage audit and single-speed exposure-only benchmark. Logged the remaining raw alignment and cross-speed coverage limits.
+- Rebuilt and rendered the five-page LaTeX proposal. Paused new theory work at this checkpoint to prioritize the portable research framework.

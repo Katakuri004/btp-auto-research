@@ -1,5 +1,33 @@
 # Research record and hypotheses
 
+## 11 December 2026 · Physics-led pilot refinement
+
+The [pilot worksheet](../../docs/pilot-protocol.md) links four parts of the causal chain. Production settings accumulate wear and residual heat. Observation settings alter chip load dynamics and thermal input. The accelerometer reads those forces through the holder, stock and support. Optical mean VB summarizes only the defined flank wear geometry. Directly matching observations controls the geometry, while phase timing and optical/structural checks bound the interpretation.
+
+- **H3a, time and heat.** At comparable optical wear, a common-speed repeat should be stable across the planned wait and across early and late steady segments to within the local repeat band. Repeat at two safe delays if practical. An order or delay effect calls for changing the schedule or reporting a sequence-specific result. Thermal papers C24 and C28 motivate this check.
+- **H3b, dynamics.** Report both equal-revolution and common-duration sensitivity results. The common-duration run changes feature-extraction time only; it uses the same raw paired trials and labels. Loss of an apparent effect, large no-cut components or speed-dependent invalidity weaken the wear interpretation. C21 and C25 motivate keeping setup and stability comparable.
+- **H3c, wear geometry.** Retain mean VB as the model target. Preserve the width profile and local maximum, and score a blinded subset at both the image reading and full reimage levels. Flag concealed regions and local damage. See C09 and C26–C27. Keep post-visit image measurements outside predictors.
+
+The worksheet verifies an illustrative pair at equal diameter, feed, depth and steady revolutions. Both remove roughly 311 mm³, while the respective windows last 3.142 s and 2.094 s. A closed-form heat-balance example shows a duration effect at equal mechanical work under its stated assumptions. Neither calculation uses measured wear or predicts tool temperature for our lathe. Decisions, failure criteria and proposed data fields are ready for supervisor review.
+
+### What the public fallback can test
+
+The [ExtraDrey coverage audit](extradrey-coverage.md) found zero exact two-speed or three-speed combinations with at least three labelled parent tool IDs per speed after removing reused parent IDs. The best replicated nominal cell was C45 at 230 m/min, f = 0.25 mm/rev and ap = 1.6 mm. A single-setup/batch subset of that cell has 49 numeric labels from three parent tool IDs. Physical insert/edge mapping and raw alignment remain UNKNOWN. See C29.
+
+I ran an exposure-only check on the pinned public workbook, grouping by the workbook's parent tool ID. The fixed affine fit uses end-of-cut elapsed time, equal total fitting weight per parent tool, a nonnegative slope and nonnegative predictions. The comparator is a training weighted median. Each fold holds out the whole parent ID. Scores are averaged equally over test tool IDs. The label is the workbook's maximum flank wear, VBmax, converted from µm to mm. See C30.
+
+| Exploratory cohort at 230 m/min | Parent tool IDs | Label rows | Median MAE (mm) | Time-only MAE (mm) |
+|---|---:|---:|---:|---:|
+| Nominal cell, pooled setups and batches | 9 | 147 | 0.04214 | 0.02492 |
+| SE005 setup and C2839 batch | 3 | 49 | 0.03482 | 0.02615 |
+
+The time-only fit had lower error than the median on seven of nine nominal-cell tool IDs and two of the three tighter controls. This establishes a useful descriptive baseline for those labels. The small, selected subsets and the dataset's different wear measure limit the scope. The audit did not train vibration models or verify raw measurement timing. The probe-pair effect and overhead still require the lathe pilot.
+
+```powershell
+py -3.12 knowledge/reviews/extradrey_coverage.py
+py -3.12 knowledge/reviews/extradrey_time_baseline.py
+```
+
 ## 10 December 2026 · Proposal revision
 
 **Current recommendation:** Use two matched short cuts at each checkpoint. Use a common reference speed for one cut and the insert's production speed for the other, with balanced order. Run the middle production speed at the reference setting to obtain a same-speed control. See the [current scope](../../docs/project-scope.md) and the [LaTeX proposal](../../docs/research-proposal.tex).
