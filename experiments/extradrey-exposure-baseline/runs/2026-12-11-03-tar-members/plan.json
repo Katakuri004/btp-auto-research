@@ -8,12 +8,12 @@
   "input_provenance": "The three official ExtraDrey v1.0 Tool ID archives and 38 unambiguous common-band workbook keys in the committed 02-archive-alignment observation. Preserve the workbook VBmax target and fixed 230 m/min process.",
   "command": "python knowledge/reviews/extradrey_tar_audit.py",
   "baseline": "The bounded catalogue run selected one named TAR candidate per parent. This test asks whether affordable TAR access reveals a viable raw-member sample before any fitting.",
-  "comparator": "Try bounded TAR header seeks by exact HTTP range. If ranges produce neither a complete listing nor an eligible candidate, inspect a bounded streaming prefix. For a join, compare the single experiment token of a regular MATLAB member basename with the same-parent pinned workbook ID.",
+  "comparator": "Try bounded TAR header seeks by exact HTTP range. If ranges yield no single-match eligible candidate, inspect a bounded streaming prefix. For a join, compare the single experiment token of a regular MATLAB member basename with the same-parent pinned workbook ID.",
   "independent_unit": "Parent Tool ID. Multiple visits are within a parent. No claim of physical independence or model sample size is made from filename joins.",
-  "metric": "Number of parents with at least one exact in-band MATLAB member, per-parent unique and ambiguous observed checkpoint counts, full versus partial header coverage, and transferred bytes.",
-  "positive_if": "At least one unambiguous in-band MATLAB file for every parent is directly observed with a size and data offset, permitting a preregistered raw-field sample. For a prefix, uniqueness applies only to the observed members. Full mapping is eligible only where the complete TAR traversal finishes and all expected IDs are unique.",
-  "negative_if": "A complete readable traversal with a verified naming convention establishes absent or duplicated keys that would make the planned matched raw sample impossible for at least one parent. A partial traversal cannot establish this absence.",
-  "validity_checks": "Check exact 206 Content-Range for each ranged read and cap reads to 2 MB and about 30 s per range attempt. For a fallback request, require HTTP 200, check Content-Length when present, and cap streams to 64 MiB and about 30 s per archive after response opens. Account for input timeout separately. Report a byte or time limit, unsupported or misidentified format, missing keys in a prefix, or an unverified naming convention as unresolved. Read TAR member headers and discard streamed data. Do not extract or decode MATLAB payloads, train models, or infer label alignment from filenames.",
+  "metric": "Number of parents with at least one exact in-band MATLAB member, per-parent unique and ambiguous observed checkpoint counts, and transferred bytes.",
+  "positive_if": "At least one single-match in-band MATLAB candidate for every parent is directly observed with a size and data offset, permitting a preregistered raw-field sample. Single-match status is limited to the recorded headers and leaves archive-wide uniqueness unresolved.",
+  "negative_if": "Directly observed duplicate members for the same in-band ID reject uniqueness for those observed visits. If a parent's observed in-band candidates all have verified duplicates and no single-match visit, the sample decision is negative within those observed members. Unobserved IDs remain inconclusive.",
+  "validity_checks": "Check exact 206 Content-Range for each ranged read and cap reads to 2 MB. For a fallback request, require HTTP 200, check Content-Length when present, and cap streams to 64 MiB. Each backend checks a 30 s soft deadline between reads, with separate HTTP timeouts. A normal TAR iterator stop does not establish complete coverage. Report byte or time limits, unsupported or misidentified format, unobserved names and unverified naming as unresolved. Read TAR member headers and discard streamed data. Do not extract or decode MATLAB payloads, train models, or infer label alignment from filenames.",
   "method_basis": "TAR headers can expose member names, offsets and sizes. A bounded seek or prefix inspection tests availability and transfer feasibility. A distinct future check is needed for accelerometer units/time, embedded label equality against the workbook and valid evaluation groups.",
   "literature": ["C12", "C15", "C29", "C30"],
   "resources": {
@@ -24,7 +24,7 @@
   },
   "criterion": {"type": "rubric"},
   "execution_snapshot": {
-    "commit": "3500b6530e66daab2b4b0b545361a8aa7140b9d5",
+    "commit": "cc90faa9a4d07a6da9f9d08ccfb643dbcabc88aa",
     "paths": [
       "knowledge/reviews/extradrey_tar_audit.py",
       "knowledge/reviews/extradrey_archive_audit.py",

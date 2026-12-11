@@ -1,9 +1,9 @@
 {
   "reviewer": "mechanics-design-reviewer",
   "mode": "independent-loop",
-  "status": "revise",
-  "plan_sha256": "7d3e4c3dabf988ea1b10654d4ac9b2918596c918113ffb702dac61dcb9e233fe",
-  "method": "Compared the plan with the pinned source by static inspection and checked the installed Python 3.12 TAR parser's stopping rules. Computed the plan fingerprint.",
+  "status": "approved",
+  "plan_sha256": "7bc584ec869f60539292cdc19bc6353dbb6f4953039fc8784331237dfcfd7c7f",
+  "method": "Rechecked the plan and pinned code by static inspection against the first review at 098750b, including the Python 3.12 TAR parser's stopping rules. Computed the revised plan fingerprint.",
   "evidence": [
     "experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/plan.json",
     "knowledge/reviews/extradrey_tar_audit.py",
@@ -11,8 +11,8 @@
   ],
   "checks": {
     "problem": "An offset, size and same-parent filename match can identify a candidate for a later raw-field inspection. The intended evidence concerns observed members and transfer burden in the fixed-speed cohort. Physical grouping, signal timing, units, label agreement and sensor value require separate tests.",
-    "method": "The source sets complete after normal TAR iterator termination. Python 3.12 TarFile.next can also terminate normally on an empty, invalid or truncated later header. Require a valid TAR end marker for a complete report or scope every listing to observed members. The fallback currently skips on any candidate token, including a token with duplicate observed members. Use an actually unambiguous candidate for that decision or document the narrower fallback rule.",
-    "criteria": "Advance when every parent has an observed unambiguous candidate with recorded offset and size. Scope uniqueness to the visited members. Require verified termination and a documented naming convention before drawing global absence or uniqueness conclusions. Treat incomplete coverage and unresolved format as inconclusive. A later retrieval plan must stay within its own budget.",
-    "resources": "The exact-range reader enforces the 2 MB read cap per parent and the streaming reader caps the prefix at 64 MiB per parent. The time checks run between HTTP reads, so describe them as soft deadlines alongside the individual network timeout. The code inventories headers without extracting or decoding MATLAB files."
+    "method": "The revised script reports a normal parser stop as a parser event. The rubric limits claims to observed regular MATLAB member headers with one exact same-parent experiment token. If ranged reads yield no single-match candidate, the prefix can add observations within the stream budget.",
+    "criteria": "Advance when every parent has an observed single-match candidate with a recorded offset and size. Where both backends ran, identify the same header by parent, offset, size and name before counting distinct matching members. Retain any duplicate established by either backend when scoring a candidate. Unvisited IDs, unresolved format and archive-wide uniqueness remain open. A later retrieval plan must use its own budget.",
+    "resources": "The range reader checks the exact 206 Content-Range and caps archive body reads at 2 MB per parent. The stream fallback checks status and available Content-Length and reads up to 64 MiB per parent. The plan reports the between-read time checks as soft deadlines and identifies a separate network timeout. The script inventories headers and discards streamed data."
   }
 }
