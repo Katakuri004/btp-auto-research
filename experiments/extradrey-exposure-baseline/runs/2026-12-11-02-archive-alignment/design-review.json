@@ -1,9 +1,9 @@
 {
   "reviewer": "mechanics-design-reviewer",
   "mode": "independent-loop",
-  "status": "revise",
-  "plan_sha256": "1e3065b4feab39730cade3801a9d828a16a738c3ac0f9c0d59e97b24c77d62aa",
-  "method": "Read the frozen plan, pinned analysis source, release card and workbook coverage record. Traced the mapping from candidate parent and edge through the authoritative catalogue to experiment filenames by static inspection. Computed only the plan fingerprint.",
+  "status": "approved",
+  "plan_sha256": "58ed8d4a4d60a2941f702f0f2c7cfaa17c1f4159613a2b57187cf3adfa48c28b",
+  "method": "Read the updated plan, pinned analysis source, release card and workbook coverage record. Rechecked the mapping concerns recorded in be3202b by static inspection. Computed only the updated plan fingerprint.",
   "evidence": [
     "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/plan.json",
     "knowledge/reviews/extradrey_archive_audit.py",
@@ -12,8 +12,8 @@
   ],
   "checks": {
     "problem": "A small archive-mapping audit is an appropriate first feasibility gate for the matched, single-speed cohort. Catalogue entries and named experiment members can justify planning a follow-up inspection. Raw units, timing, embedded label agreement and physical tool independence require their own checks. The workbook target is VBmax and the local paired protocol studies mean VB.",
-    "method": "The plan requires band-eligible archive mappings, while the source matches a parent token across all original catalogue names and does not use the eligible rows' cutting-edge keys. The release card records edge-level archives. Bind each eligible parent and edge to its documented archive identity, or narrow this run to parent-name catalogue candidates. Match one unambiguous experiment identifier in each member basename or documented member metadata, since scanning the whole member path for all ID tokens can assign one member to more than one experiment.",
-    "criteria": "The planned scope, common wear interval and first, middle and last visit samples are suitable for descriptive coverage. A positive edge-resolved result needs the uniquely mapped eligible archive and uniquely named member for every expected experiment. Treat format, range support and unverified directory naming as unresolved. Evaluate any proposed negative claim against documented naming and eligible edge membership.",
-    "resources": "The source is a small standard-library check with strict catalogue and byte-range budgets and rejects invalid range responses before reading payload bytes. ZIP directory access is the only supported member-inspection path. If the public catalogue identifies another format or does not permit exact range access, record the metadata and leave member coverage unresolved. Raw inspection later requires a separate access plan with byte limits for the chosen samples."
+    "method": "The revised plan treats a parent-name match as a catalogue candidate and leaves physical edge identity open. The pinned source accepts one experiment token per MATLAB basename, checks uniqueness per eligible experiment ID and emits every accepted ID-to-member path for review. The directory join remains distinct from sensor and label inspection.",
+    "criteria": "The common wear interval and first, middle and last visit choices support a bounded coverage and storage check. Require one parent-name candidate per group, a unique named match for every expected ID and available size metadata before advancing to raw-field inspection. Apply the frozen inconclusive rule to ambiguous parent matches, unsupported formats or access and unverified file naming. A negative result needs missing or duplicate keys established under the documented convention.",
+    "resources": "The source is a standard-library check with bounded catalogue and byte-range reads. It validates exact range responses before reading payload bytes. ZIP directory access is the supported member-inspection path. The live archive format and range support remain unknown. Any later raw inspection will require a separate budget and protocol for selected payloads."
   }
 }
