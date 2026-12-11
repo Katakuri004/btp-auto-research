@@ -1,0 +1,11 @@
+{
+  "id": "matched-reference-speed",
+  "title": "Reference-speed probe improves flank-wear estimation",
+  "topic": "M01",
+  "prediction": "Using a common observation speed lowers per-insert VB MAE on withheld production speeds beyond the matched production-speed probe and exposure baseline.",
+  "mechanism": "Holding observation speed fixed removes one source of operating-point variation while preserving independent wear histories.",
+  "baseline": "docs/project-scope.md",
+  "priority": 50,
+  "ready": false,
+  "next_action": "Await lab inventory and sign-off, then use the pilot worksheet to freeze wear-change tolerance, valid coverage, and added time and stock limits."
+}

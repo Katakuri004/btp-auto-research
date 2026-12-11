@@ -19,3 +19,9 @@ Project scaffold created.
 - Added thermal, vibration, cutting geometry and optical wear controls to the proposal and pilot worksheet.
 - Reproduced the ExtraDrey coverage audit and single-speed exposure-only benchmark. Logged the remaining raw alignment and cross-speed coverage limits.
 - Rebuilt and rendered the five-page LaTeX proposal. Paused new theory work at this checkpoint to prioritize the portable research framework.
+
+## 2026-12-11 · Portable hypothesis workflow
+- Preserved the physics proposal in checkpoint `7b62bc1` and enrolled nine candidates across the topic map.
+- Added standardized plans, reports and outcomes, and migrated the successful and negative public-data attempts with historical provenance.
+- Added a Python ledger, metering filter, privacy guide and repo-local skill. Verified portable paths, immutable-plan checking and historical unknown usage handling.
+- Set the first ready hypothesis and left approval-gated physical work on hold.

@@ -1,0 +1,11 @@
+{
+  "id": "spectral-window-length",
+  "title": "Unequal steady windows can bias fixed-Hz feature comparisons",
+  "topic": "M12",
+  "prediction": "At the same true signal level, changing window duration can shift a narrow-band estimate enough to change a paired comparison.",
+  "mechanism": "Equal revolutions imply different elapsed times at different RPMs. Spectral grid and windowing may alter a measurement even with identical forcing.",
+  "baseline": "docs/project-scope.md",
+  "priority": 10,
+  "ready": true,
+  "next_action": "Run a synthetic same-amplitude control with equal revolutions and common-duration resampling. Define an acceptable feature difference before generation."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "morphology-and-wear-label",
+  "title": "Wear geometry and the mean flank-width label",
+  "topic": "M04",
+  "prediction": "Localised geometry and deposits can help explain large errors among observations with similar mean VB.",
+  "mechanism": "The same averaged width can hide different contact geometry and can obscure the optically measured boundary.",
+  "baseline": "docs/project-scope.md",
+  "priority": 30,
+  "ready": true,
+  "next_action": "Test what the protocol actually separates. Check the planned flank profile, max VB, notch and deposit fields against primary optical methods. A measured effect awaits images."
+}

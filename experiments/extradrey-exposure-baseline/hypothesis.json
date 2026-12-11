@@ -1,0 +1,11 @@
+{
+  "id": "extradrey-exposure-baseline",
+  "title": "Cutting-time baseline under parent-tool holdout",
+  "topic": "M13",
+  "prediction": "Elapsed cutting time improves VBmax estimation over the training median in the candidate single-speed public cohort.",
+  "mechanism": "Accumulated exposure can encode wear progression without using an accelerometer.",
+  "baseline": "docs/project-scope.md",
+  "priority": 20,
+  "ready": true,
+  "next_action": "Reconcile the public sensor files and workbook timestamps for the matched three-parent cohort before testing new features."
+}

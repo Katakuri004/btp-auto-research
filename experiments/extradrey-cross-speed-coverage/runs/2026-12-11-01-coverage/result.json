@@ -1,0 +1,38 @@
+{
+  "plan_sha256": "d5fecbab8795ec4444cc2d1f85ad555691341748f32e8b35cc402e7c46d3a274",
+  "outcome": "negative",
+  "decision": "drop",
+  "ready": false,
+  "summary": "Zero eligible matched speed pairs and zero eligible matched triples.",
+  "limitations": "Counts refer to publicly labelled parent IDs, not a raw signal audit or proof of physical tool mapping.",
+  "next_action": "Use this workbook only for the separately tracked single-speed fallback unless a better release arrives.",
+  "artifacts": [
+    "knowledge/reviews/extradrey-coverage.md",
+    "knowledge/reviews/extradrey_coverage.py"
+  ],
+  "claims": [
+    "C29"
+  ],
+  "metrics": [
+    {
+      "name": "Eligible pairs",
+      "value": 0,
+      "unit": "count"
+    },
+    {
+      "name": "Eligible triples",
+      "value": 0,
+      "unit": "count"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}

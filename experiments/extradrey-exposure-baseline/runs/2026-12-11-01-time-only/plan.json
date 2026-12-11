@@ -1,0 +1,16 @@
+{
+  "hypothesis_id": "extradrey-exposure-baseline",
+  "run_id": "2026-12-11-01-time-only",
+  "origin": "historical",
+  "mode": "public-data",
+  "data_access": "public",
+  "input_provenance": "ExtraDrey public Experiment_Documentation workbook, SHA-256 checked by the shared coverage parser.",
+  "command": "py -3.12 knowledge/reviews/extradrey_time_baseline.py",
+  "baseline": "7b62bc1da8bc1559def0fa0d9cd8954abc1d4309 · Test an affine nonnegative-slope time model in the selected single-speed cell and matched setup/batch sensitivity.",
+  "comparator": "Training weighted median on the identical parent holdout folds.",
+  "independent_unit": "Parent tool ID in the source release",
+  "metric": "Macro per-parent VBmax MAE (mm)",
+  "positive_if": "Lower time-model MAE than the median in this descriptive cohort.",
+  "negative_if": "Equal or larger MAE would weaken the case for this simple exposure baseline.",
+  "validity_checks": "Same labelled rows per model, hold out whole parent IDs, preserve µm-to-mm conversion."
+}

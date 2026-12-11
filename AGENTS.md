@@ -15,6 +15,9 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 ## Project map
 - `docs/research-brief.md`: research question, scope, inclusion/exclusion criteria (human-owned)
 - `docs/domain-primer.md`: orientation on wear theory, sensing, ML (NOT citable; verify before use)
+- `docs/research-workflow.md`: standard experiment files, evidence levels, decisions and portable resume
+- `experiments/<hypothesis-id>/`: hypothesis and dated attempts. Preserve negative, invalid and blocked results.
+- `knowledge/MECHANICAL-TOPICS.md`: mechanical-engineering discovery lanes and suggested falsifiers
 - `docs/venues.md`: target journals/conferences and deadlines
 - `knowledge/STATE.md`: current phase, next actions, open questions (always current)
 - `knowledge/LOG.md`: append-only session log
@@ -34,12 +37,15 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 | Checking references and claims | `$verify-claims` |
 | Building taxonomy / evidence matrix / review text | `$synthesize-review` |
 | Turning gaps into a novel contribution | `$gap-to-novelty` |
+| Running or resuming a bounded hypothesis test | `$hypothesis-loop` |
 | Planning our turning experiments + ML protocol | `$experiment-design` |
 | Writing paper sections for a target venue | `$manuscript-draft` |
 | End of every session | `$session-handoff` |
 
 ## Working style
 - Prefer small, complete steps that update files over long chat answers. Chat is not memory; files are.
+- For a resume request, run `python scripts/research.py status` after the session reads. Follow `docs/research-workflow.md`. Close a bounded attempt with `python scripts/research.py check` and a committed handoff.
+- In parallel work, assign distinct experiment paths. The integrator updates shared ledgers and checks the merged work.
 - While the team is choosing a research question, use `docs/project-scope.md` for provisional study options and label the search rounds exploratory. The team records the chosen scope in `docs/research-brief.md`.
 - Write in plain technical English. Units in SI. Cutting parameters as Vc (m/min), f (mm/rev), ap (mm). Flank wear as VB (mm).
 - When uncertain, say so in the file (`> UNCERTAIN: ...`) rather than smoothing it over.

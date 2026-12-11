@@ -1,0 +1,11 @@
+{
+  "id": "same-speed-thermal-carryover",
+  "title": "Thermal carryover within a paired visit",
+  "topic": "M07",
+  "prediction": "At comparable optical wear, changing the pre-probe delay may alter same-speed vibration more than the ordinary repeat variation.",
+  "mechanism": "The prior cutting and coolant intervals can change the initial thermal state of otherwise matched observations.",
+  "baseline": "docs/project-scope.md",
+  "priority": 40,
+  "ready": false,
+  "next_action": "Await supervised lathe access, fast optical repeatability checks and feasible safe delays before collecting the physical repeat."
+}

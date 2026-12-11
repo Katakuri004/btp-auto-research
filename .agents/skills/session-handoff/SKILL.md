@@ -13,4 +13,5 @@ description: Save state at the end of every working session so the next session 
    - Key numbers: papers screened / included / carded; claims verified / unverified; days to next deadline (from `docs/venues.md`)
 2. Append to `knowledge/LOG.md`: `## YYYY-MM-DD` + 3-5 lines on what changed and why.
 3. Add any decision made to `knowledge/DECISIONS.md` (date, decision, reason, alternatives rejected).
-4. If in a git repo: stage and commit `knowledge/`, `refs/`, `docs/`, `manuscript/` with message `research: <one-line summary>`. Never commit `data/raw/`.
+4. For hypothesis work, run `python scripts/research.py check`. Record what `status` should resume, dependencies that block progress, and any outstanding branch/base/head. Preserve completed and failed attempts. Only the integrator updates shared handoff files.
+5. Review staged files and commit the intended experiment, code, documentation and ledger changes with message `research: <one-line summary>`. Keep private data and raw agent events outside Git. Respect approval for human-owned scope and manuscript edits.

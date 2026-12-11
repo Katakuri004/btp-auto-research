@@ -1,0 +1,11 @@
+{
+  "id": "tool-group-split-audit",
+  "title": "Mixed-tool validation can reverse model ranking",
+  "topic": "M13",
+  "prediction": "Including other rows from the same tool in training can make a sensor model look better than it performs on unseen tools.",
+  "mechanism": "Rows from the same wear trajectory share setup and progression structure, so mixing them changes the test question.",
+  "baseline": "docs/project-scope.md",
+  "priority": 80,
+  "ready": false,
+  "next_action": "Keep whole-insert evaluation in the project. The public audit is a completed method check."
+}

@@ -1,22 +1,22 @@
 # Research state
 
-**Updated 11 December 2026. Phase:** Physics-led proposal and public-data fallback checks complete. Lab design awaits team approval.
+**Updated 11 December 2026. Phase:** Portable hypothesis workflow installed. The physics-led proposal is the current comparison. Physical trials await team approval.
 
-## Completed
+## Resume
 
-- Revised the [LaTeX proposal](../docs/research-proposal.tex) and [PDF](../docs/research-proposal.pdf). All five final pages were rendered and checked.
-- Wrote a [pilot worksheet](../docs/pilot-protocol.md) covering matched geometry and observation times, thermal carryover, vibration coverage, optical repeatability, morphology, and added cycle cost.
-- Added source-grounded theory memos in `knowledge/reviews/` and kept the original research brief for human decisions.
-- Reproduced an [ExtraDrey coverage audit](reviews/extradrey-coverage.md) and an exposure-only benchmark on the pinned public workbook. Cross-speed matched cohorts failed the minimum parent-tool coverage rule. At 230 m/min the nominal subset's tool-held-out MAE was 0.02492 mm for elapsed time and 0.04214 mm for the training median. See [the research record](reviews/proposal-research.md).
-- Checked 21 DOI entries. Twenty matched automatically. Insperger's inline 2006 date and 2007 issue citation were reconciled against the publisher and PDF. The ledger records 30 verified claims.
+1. Read `AGENTS.md` and the last three `LOG.md` entries. Run `python scripts/research.py status` (on Windows, `py -3.12` can replace `python`).
+2. The first ready research item is `spectral-window-length` (M12). Commit a prospective synthetic-control plan, set a practical feature tolerance and compare equal-revolution and common-duration extraction for otherwise equal known signals. This is an acquisition check.
+3. Alternatives ready for desk work are the single-speed ExtraDrey instrumentation audit and the optical morphology evidence check. The paired lathe pilot remains on hold pending the apparatus and approval.
+4. After each bounded batch, validate the ledger, record evidence/decisions in the shared files and commit the handoff. Only the integrator updates shared ledgers.
 
-## Next actions
+## Latest deliverables and evidence
 
-1. Preserve the current evidence while implementing the shared, resumable hypothesis workflow requested by the user.
-2. After the framework checkpoint, select the next bounded mechanical hypothesis or supervisor-led pilot from its queue.
-3. Lab sign-off requires the actual lathe, material, insert, accelerometer/logger, microscope, cutting limits and booked machine time. The reference-pass effect remains UNKNOWN until instrumented paired runs.
-4. If the team chooses the public fallback, reconcile raw sensor channels, clocks and tool mapping for the three-parent ExtraDrey subset before testing sensor value.
+- [Research workflow](../docs/research-workflow.md), [mechanical topic map](MECHANICAL-TOPICS.md), [hypothesis records](../experiments/README.md) and repo-local hypothesis-loop skill. The ledger has nine candidates and three migrated completed attempts.
+- [Proposal PDF](../docs/research-proposal.pdf), [LaTeX source](../docs/research-proposal.tex) and [pilot worksheet](../docs/pilot-protocol.md) are preserved at baseline checkpoint `7b62bc1`.
+- [Vicomtech](reviews/public-benchmark.md) shows a model-ranking change under tool holdout. [ExtraDrey](reviews/extradrey-coverage.md) has no matched replicated multi-speed cohort under the registered rule. A single-speed exposure baseline is preserved in the [research record](reviews/proposal-research.md).
+- Historical token counts and counts for the current desktop stages are UNKNOWN. New run records can store measured accounting when available.
 
-## Counts
+## Open inputs and evidence counts
 
-57 exploratory records · 22 included and carded · 27 pending · 8 excluded. 30 claims verified. Formal systematic review awaits the approved brief.
+- Confirm lathe, stock, insert lot, recorded RPM and bandwidth, optical fixture, approved speed envelope and machine time before physical pilot. The actual reference-pass effect remains UNKNOWN.
+- 57 exploratory source records, 22 included and carded, 27 pending, 8 excluded. 30 verified claims. DOI verification had 20 registry matches and one online/issue-date difference reconciled against the publisher. The formal systematic round awaits the approved research brief.

@@ -1,0 +1,38 @@
+{
+  "plan_sha256": "0bee6b5062768d1e077216980dc8bac1eb96e3552c00e937ef92484c26ceeacb",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "Training median is best on unseen tool IDs. 5-NN MAE rises from 59.72 to 104.73 in native units.",
+  "limitations": "One public export and three models; label origin and chronological alignment unresolved.",
+  "next_action": "Preserve whole-insert split in the main study; this audit addresses evaluation design.",
+  "artifacts": [
+    "knowledge/reviews/public-benchmark.md",
+    "knowledge/reviews/public_benchmark.py"
+  ],
+  "claims": [
+    "C22"
+  ],
+  "metrics": [
+    {
+      "name": "5-NN mixed-tool MAE",
+      "value": 59.72,
+      "unit": "native CSV Vb"
+    },
+    {
+      "name": "5-NN whole-tool MAE",
+      "value": 104.73,
+      "unit": "native CSV Vb"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}

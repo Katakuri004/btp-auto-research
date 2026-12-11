@@ -1,0 +1,16 @@
+{
+  "hypothesis_id": "tool-group-split-audit",
+  "run_id": "2026-12-10-01-vicomtech",
+  "origin": "historical",
+  "mode": "public-data",
+  "data_access": "public",
+  "input_provenance": "Vicomtech feature CSV pinned at fa794110; script checks the release hash.",
+  "command": "py -3.12 knowledge/reviews/public_benchmark.py",
+  "baseline": "7b62bc1da8bc1559def0fa0d9cd8954abc1d4309 · Compare held-out and mixed-tool rows with the same test rows and training counts.",
+  "comparator": "Training-only median, ridge and 5-NN on the same tool-fold draws.",
+  "independent_unit": "Parent tool ID in the source release",
+  "metric": "Mean per-tool MAE in native CSV Vb units",
+  "positive_if": "A larger whole-tool MAE or weaker rank for mixed-tool winner motivates grouped validation.",
+  "negative_if": "Similar ranks and errors in this audit would weaken the specific optimism prediction.",
+  "validity_checks": "Pinned Vicomtech CSV; use test split invariants in reproducible benchmark."
+}

@@ -2,7 +2,9 @@
 
 ## Use this setup first
 
-Open this directory in the Codex desktop app. The app's web search, publisher and university repositories, and the eight skills in `.agents/skills/` cover the public-literature workflow. `AGENTS.md` defines the evidence and data rules. Start with [the current state](knowledge/STATE.md) and [the proposed scope](docs/project-scope.md).
+Open this directory in any agent that can read local files. Follow [the resume instructions](README.md) and [the hypothesis workflow](docs/research-workflow.md). The queue and validator require only Python 3.10+ with its standard library. Codex desktop and repo skills support public literature work. Other agents can read the same Markdown instructions and records.
+
+The historical public-data test using Vicomtech requires NumPy as documented in [its report](knowledge/reviews/public-benchmark.md). The ExtraDrey scripts use Python's standard library. MiKTeX or TeX Live with PDFLaTeX, BibTeX and the packages listed in the source can build the proposal. CAD, ANSYS and lab software apply only to approved attempt plans. The core workflow has no required plugin or account.
 
 Zotero is useful when the team has legally obtained PDFs. Start with Zotero's local library or put those PDFs in `refs/`. The [Zotero MCP connector](https://github.com/54yyyu/zotero-mcp) is optional. Its local mode requires Zotero running with local API access enabled. See the commented example in `config/codex-config.example.toml`.
 

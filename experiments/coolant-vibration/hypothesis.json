@@ -1,0 +1,11 @@
+{
+  "id": "coolant-vibration",
+  "title": "Coolant delivery adds observation-state variation",
+  "topic": "M08",
+  "prediction": "A coolant state change can produce a measurable same-speed vibration change independent of wear.",
+  "mechanism": "Changes in fluid delivery and engagement cooling may produce label-independent baseline or thermal changes.",
+  "baseline": "docs/project-scope.md",
+  "priority": 70,
+  "ready": false,
+  "next_action": "Confirm whether the approved setup uses coolant. Run a matched no-contact pilot only if the question applies."
+}

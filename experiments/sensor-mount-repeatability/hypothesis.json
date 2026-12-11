@@ -1,0 +1,11 @@
+{
+  "id": "sensor-mount-repeatability",
+  "title": "Sensor mounting shifts usable vibration bands",
+  "topic": "M09",
+  "prediction": "Repeatable mounting differences can be large enough to alter the measured vibration features without a wear change.",
+  "mechanism": "Mount stiffness, orientation and toolholder overhang change the measured transfer path.",
+  "baseline": "docs/project-scope.md",
+  "priority": 60,
+  "ready": false,
+  "next_action": "Await candidate fixture and sensor dimensions, then size the repeatability check before deciding on CAD or ANSYS work."
+}

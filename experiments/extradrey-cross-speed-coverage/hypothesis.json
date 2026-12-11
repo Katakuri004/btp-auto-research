@@ -1,0 +1,11 @@
+{
+  "id": "extradrey-cross-speed-coverage",
+  "title": "ExtraDrey supports a matched replicated speed transfer",
+  "topic": "M13",
+  "prediction": "At least one fixed material, feed, and depth comparison has overlapping labelled wear ranges and at least three distinct parent tool IDs per speed.",
+  "mechanism": "Without replication at each speed, the proposed condition contrast is easily confounded with parent tool effects.",
+  "baseline": "docs/project-scope.md",
+  "priority": 90,
+  "ready": false,
+  "next_action": "Archive this dataset configuration for the cross-speed question. The single-speed fallback is tracked separately."
+}

@@ -1,0 +1,16 @@
+{
+  "hypothesis_id": "extradrey-cross-speed-coverage",
+  "run_id": "2026-12-11-01-coverage",
+  "origin": "historical",
+  "mode": "public-data",
+  "data_access": "public",
+  "input_provenance": "ExtraDrey public Experiment_Documentation workbook (DOI 10.15480/882.17237), pinned SHA-256 in the import script.",
+  "command": "py -3.12 knowledge/reviews/extradrey_coverage.py",
+  "baseline": "7b62bc1da8bc1559def0fa0d9cd8954abc1d4309 · Evaluate exact material/feed/depth cells, with repeated parent IDs removed from compared speeds.",
+  "comparator": "Available public workbook and the lab design's minimum three parent IDs per speed.",
+  "independent_unit": "Parent tool ID in the source release",
+  "metric": "Eligible replicated cross-speed cohorts (count)",
+  "positive_if": "At least one eligible pair or triple with shared labelled wear range.",
+  "negative_if": "Zero eligible groups in the pinned workbook.",
+  "validity_checks": "Confirm units, numeric labels, group IDs, overlap and workbook digest."
+}

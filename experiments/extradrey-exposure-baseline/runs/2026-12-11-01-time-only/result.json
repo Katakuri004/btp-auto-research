@@ -1,0 +1,49 @@
+{
+  "plan_sha256": "d2f6e9f9d24e6e41dfc7ce39c7758589b2b5e081d6ac2ef6e5943f286f1ebf61",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": true,
+  "summary": "Elapsed time improves on the median in both the nominal cohort and the matched-setup subset.",
+  "limitations": "Three parent IDs in the tighter sensitivity cohort. Target is VBmax, and shared assumptions have not validated alignment of archived signals.",
+  "next_action": "Inspect the matched three-parent public raw subset metadata and archive headers before fitting acceleration.",
+  "artifacts": [
+    "knowledge/reviews/extradrey-coverage.md",
+    "knowledge/reviews/proposal-research.md",
+    "knowledge/reviews/extradrey_time_baseline.py"
+  ],
+  "claims": [
+    "C30"
+  ],
+  "metrics": [
+    {
+      "name": "Nominal median MAE",
+      "value": 0.04214,
+      "unit": "mm"
+    },
+    {
+      "name": "Nominal time MAE",
+      "value": 0.02492,
+      "unit": "mm"
+    },
+    {
+      "name": "Matched subset median MAE",
+      "value": 0.03482,
+      "unit": "mm"
+    },
+    {
+      "name": "Matched subset time MAE",
+      "value": 0.02615,
+      "unit": "mm"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
