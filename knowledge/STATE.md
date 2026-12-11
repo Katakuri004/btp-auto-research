@@ -11,6 +11,7 @@
 
 ## Latest deliverables and evidence
 
+- The [README flowchart](../README.md#research-flow) shows the registration, commit and review sequence, including revision paths and where a new agent resumes.
 - The ledger has 13 candidates and four attempts, including three historical comparisons and one prospective example. Eleven of 19 curriculum lanes have registered hypotheses. M03, M05–M06, M10–M11, M14, M16 and M18 have candidate checks in the [topic map](MECHANICAL-TOPICS.md) that can be registered when selected.
 - The [independent validation protocol](../docs/independent-validation.md) uses frozen Git snapshots, preflight, and separate design and result reviews. The [synthetic acquisition result](../experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/REPORT.md) found up to 10.725 percentage points of spurious fixed-Hz peak-amplitude contrast in the finite pure-tone grid. Use matched elapsed time to control frequency resolution for this estimator.
 - [Chapter discovery](../docs/topic-discovery.md) logs cover, contents or selected body-page checks across ten team-supplied volumes. Arora has discovery-only coverage while copy provenance is pending. One additional thermodynamics PDF was held unopened. The [lubrication screen](reviews/lubrication-screen.md) identifies a guarded coolant interference check as the feasible extension. The [computational screen](reviews/computational-methods.md) keeps CNN/GNN conditional on grouped raw and label coverage.

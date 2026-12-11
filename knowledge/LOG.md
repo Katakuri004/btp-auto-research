@@ -34,3 +34,9 @@ Project scaffold created.
 - Checked the ten supplied textbook volumes at the reported depth and mapped relevant chapter clusters. Held one unconfirmed thermodynamics copy unopened. Added lubrication, warm-up, land compliance, probe burden and ML methodology leads without sharing books or experimental data.
 - Verified and carded two new primary turning papers. Independently reproduced the prospective spectrum control through the reviewed design and result sequence.
 - The next ready desk work is the single-speed ExtraDrey instrumentation audit. Local trials await team access and approval.
+
+## 2026-12-11 · README research flow
+
+- Added a Mermaid diagram connecting hypothesis registration, frozen design, provisional results, independent review, GitHub checks and handoff.
+- Linked the validation protocol and the completed synthetic attempt for readers who want to inspect the records.
+- The ExtraDrey instrumentation audit remains first in the ready queue.
