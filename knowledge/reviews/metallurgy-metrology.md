@@ -36,6 +36,8 @@ Use calibrated no-cut images of available turning inserts. Include clearly reada
 
 Use supervisor-approved repeatability and usable-image thresholds tied to the smallest relevant wear change. A small available panel can report descriptive agreement. It cannot determine deposit composition or establish morphology as a cause of prediction error. If representative ambiguous edges or suitable calibration are unavailable, carry those cases forward as untested. [Pilot worksheet](../../docs/pilot-protocol.md)
 
+The CT017 public coverage check identified eleven paired flank views at 100× and 150× with corresponding heightmap names and no matching masks (C39). Use the panel to check a shared calibrated flank region and prototype blind reads. Treat it as one edge and establish label timing independently before comparing a traced mean-width value with the archive's maximum-width label. [Coverage result](../../experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/REPORT.md)
+
 ## Search and screening
 
 Exploratory web-search results on 10 December 2026. Counts refer to distinct displayed links within each response. A four-query reconnaissance returned 22 displayed links across the batch. Followed with single-query searches below and a title search in Lund University’s repository. Registry metadata for Kümmel, Hernández González, Svenningsson, Daicu and Lazar was cross-checked in Crossref. DOI records and primary publisher or university text support the entries above.

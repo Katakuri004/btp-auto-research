@@ -5,7 +5,7 @@
   "prediction": "Localised geometry and deposits can help explain large errors among observations with similar mean VB.",
   "mechanism": "The same averaged width can hide different contact geometry and can obscure the optically measured boundary.",
   "baseline": "docs/project-scope.md",
-  "priority": 30,
+  "priority": 15,
   "ready": false,
   "next_action": "Use the bench check in knowledge/reviews/metallurgy-metrology.md. Inventory calibrated turning images or worn inserts and an unworn reference. Freeze blinded same-image and no-cut reimage checks before comparing reader spread and obscuration."
 }

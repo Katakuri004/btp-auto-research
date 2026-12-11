@@ -1,0 +1,23 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "1377b0c8339fc45a4713f4f7f589501db63108ff68c813de8c37ee3811d434b5",
+  "result_commit": "b403748e270bf5998b9d5e421b9ed18b4dc2bb03",
+  "method": "Recomputed the local archive SHA-256 and checked the zero tail. Independently joined read-only OpenPyXL workbook times to case-specific regular path strings from Windows bsdtar 3.8.9 list mode. Counted exact FF and FFL names for the pairs and checked the mask directory. No image, mask or heightmap member was opened.",
+  "next_action": "Freeze a separate no-cut agreement plan for this single-edge panel. Confirm optical scale, orientation and a shared flank region before independent reads at both magnifications. Resolve Q versus R timestamp association before comparing with a workbook label, keep mean VB distinct from workbook VBmax, and record the uncertainty and any occlusion.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/plan.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/design-review.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/result.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/REPORT.md",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/optical-observations.json"
+  ],
+  "checks": {
+    "provenance": "The pinned execution revision 7899e4e28edbf7b13e01108fd9c4d12889662581 is an ancestor of approved design a607f8349852bef8790c5c08714136324fa1f089 and provisional result b403748e270bf5998b9d5e421b9ed18b4dc2bb03. Both execution files match between pin and design. The provisional snapshot includes the observation artifact and report and excludes the result review. The cached TAR matched the frozen SHA-256 and its last 5632 bytes were zero.",
+    "reproduction": "The 109333-byte public Experiment Documentation workbook matched SHA-256 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb. Read A, M, N, Q, R, AF and AG for unique ES003_67 through ES003_77 visits. All eleven are positive VBmax image-flagged rows from CT017_1, with integer-second time keys. At each R from 60 to 360 s by 30 s, the bsdtar regular-name list had exactly one FF.jpg and one FFL.jpg and both corresponding 3D.csv.gz heightmaps under the documented paths. No regular mask file was listed. Q from 30 to 330 s also gave eleven image pairs. The time sets overlap at ten values, from 60 to 330 s, with twelve distinct values in the union.",
+    "criteria": "All eleven distinct end-time keys satisfy the frozen exact-name image pair requirement on the verified archive. Heightmap and mask counts are secondary inventory findings. The positive outcome supports planning an optical comparison limited to this edge.",
+    "limitations": "Repeated visits share one CT017 edge. Counts establish filenames and availability. Image quality, calibration, orientation, field of view, measurement agreement, Q versus R label attribution and wear estimation accuracy remain open."
+  }
+}

@@ -58,3 +58,9 @@ Project scaffold created.
 - Exact byte ranges worked for three official TARs. The range and prefix probes hit their budgets before observing a MATLAB member. Independent review reproduced the CT017 first header and retained the inconclusive sampling decision.
 - Verified the official README's TAR organization and MATLAB filename convention. Registered a checksum-verified local check of CT017 only, with eleven expected paths and three predetermined schema samples.
 - Fixed a repository test that assumed a historical attempt would always be the latest queue item.
+
+## 2026-12-12 · Local archive and optical coverage
+
+- Acquired and verified the smallest official CT017 TAR. A complete independently checked listing contradicted the documented MATLAB paths for the matched visits. The official predecessor's workbook contains no selected ES003 keys.
+- Registered and checked the optical alternative. Eleven end-time keys have both flank magnifications and heightmap names, with no matching masks. A ten-time overlap with start keys leaves label timing unresolved.
+- Elevated optical calibration and shared-region screening as the next ready study step. Kept the physical paired probe awaiting lab approval and the public sensor model conditional on matched waveform access.

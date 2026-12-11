@@ -30,7 +30,11 @@ Within the 230 m/min cell, take **SE005, batch C2839, geometry CNMG160608-MM5** 
 
 Use this retrospective common band to choose diagnostic samples for raw alignment. Use all eligible aligned visits for the primary single-setting benchmark and treat performance within a shared wear band as a scoped sensitivity analysis. Fix a test band from pilot or engineering limits before inspecting main results in the proposed physical study. [Reviewed archive catalogue](../../experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md)
 
-The workbook covers longitudinal turning under recorded cutting settings. The sensor audit still needs raw files and the paired diagnostic-pass hypothesis still needs a controlled lathe experiment.
+## Raw and optical follow-up on 12 December 2026
+
+The CT017 archive matched the current release's size and MD5 and a complete TAR listing showed no regular MATLAB members (C37). The official predecessor (`10.15480/882.15882`) lists a 4,330,885,632-byte Experiment_Data.tar, but its checksum-verified 13,528-byte workbook documents fourteen ES001 experiment keys from CT002 and CT003. None of the 38 selected ES003 keys appears in that workbook. The sensor TAR contents of the predecessor and the raw completeness of the other current-release archives remain UNKNOWN. Evaluate any reissued sensor files against the exact parent, experiment and acquisition IDs. [CT017 result](../../experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/REPORT.md) · [Predecessor data item](https://tore.tuhh.de/entities/product/2cbd3ac5-64f5-44c6-803a-b924db3308c5) · [Predecessor workbook](https://tore.tuhh.de/dspace-cris-server/api/core/bitstreams/fc171811-f48f-4582-b1ea-47dc8273e074/content)
+
+CT017 provided paired 100× and 150× flank images and heightmaps for all eleven checked end-time names, with no matching masks (C39). Start times also matched image pairs and overlapped ten end-time keys. This supports assembling an optical calibration panel for one edge. Verify temporal association and measurement agreement separately. The proposed fixed-speed probe still needs a controlled lathe experiment. [Optical result](../../experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/REPORT.md)
 
 ## Reproduce
 
