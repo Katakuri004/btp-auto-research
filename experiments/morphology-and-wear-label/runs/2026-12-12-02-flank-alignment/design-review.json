@@ -1,0 +1,20 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "eb8749d9d0edc2ab9b2ef88e369c66f8eb6d082c2bc228fc25923d8cb881f927",
+  "method": "Compared the plan against the pinned source, reviewed optical coverage, and primary-source claims about magnification and original-edge location. Reproduced only the excluded 0 s pair with the setup-only command. The independently observed fitted p90 values were 2.34 and 2.19 FFL pixels against 16.63 and 16.60 for the centered resize. Verified the plan fingerprint.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/plan.json",
+    "knowledge/reviews/ct017_flank_alignment.py",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/REPORT.md",
+    "knowledge/cards/schibsdat2025greybox.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "A well-supported interior fit can coexist with a mismatched silhouette if lighting, relief or deposits shift the visible transition. Same-time comparison on one edge, with two intensity thresholds and separate rendered scale bars, screens the size of that discrepancy at selected stations. It leaves the true worn boundary, across-time reference and workbook-label timing unresolved.",
+    "method": "The script uses SHA-pinned exact image paths, excludes the development pair from counted yield, and removes annotation rows. Interior matching and boundary checks use different image regions. Fitted and centered errors share the valid stations at each threshold. Centered resize is a sensitivity baseline that also reflects arbitrary centering. The two thresholds probe first-transition sensitivity and can agree on the same wrong physical boundary.",
+    "criteria": "The 9/11 rule and early, middle and late requirements retain enough of this finite panel for a separate original-edge datum check. The <=5/11 rule rejects the automated route for this panel, with intermediate or poorly distributed coverage inconclusive. The eight-pixel threshold is a coarse image-space gate relative to the mapped strip depth. The printed bar template and endpoint sensitivity check relative rendering scale. These tests leave traceable scale, unobscured physical wear geometry and metrology uncertainty unresolved.",
+    "resources": "The local ignored public-cache environment ran setup-only in about four seconds with OpenCV 5.1.0 and NumPy 2.5.5. The scored command reads the same TAR, decodes one pair at a time and retains only image-space summaries. The setup result verifies the local decode and execution path. It provides no scored-panel evidence."
+  }
+}

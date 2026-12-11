@@ -1,0 +1,42 @@
+{
+  "hypothesis_id": "morphology-and-wear-label",
+  "run_id": "2026-12-12-02-flank-alignment",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "TUHH ExtraDrey v1.0 DOI 10.15480/882.17237, public CT017_1.tar SHA-256 ac4fcde0b90bf006b30c045c56fcf451baec4aae602884f0728edff44320cac7. Fix eleven FF/FFL pairs by filename seconds 60 to 360 in steps of 30 (C39). Setup uses only the excluded 0 s pair for visible 100 µm text templates, scale-bar locator, contrast thresholds, stations and program development. No later pixels or outcomes examined in development. No Q/R label join.",
+  "command": "python knowledge/reviews/ct017_flank_alignment.py data/public/extradrey-v1/CT017_1.tar.part",
+  "baseline": "CT017 optical coverage at 4c0022bbdbf60e7bda043012fd5501797c749161. A simple centered 2/3 resize of the 150× image into the 100× frame is the paired descriptive baseline. The decision is readiness to check how to transfer an original-edge datum.",
+  "comparator": "Fit a similarity from mutually distinctive interior SIFT matches on each same-time FF to FFL pair using RANSAC at 3 FFL pixels. Crop off annotations and keep keypoint centers beyond both 64 px and seven keypoint sizes inside the 55-level foreground. Check the predicted outer silhouette at 13 fixed FF columns 384 through 1536 step 96. Use paired valid stations for fitted and centered vertical errors at each of two gray thresholds (55 and 90 after Gaussian smoothing). The baseline measures centering sensitivity only. Do not tune by its score.",
+  "independent_unit": "One recorded CT017 edge. Eleven repeated views of this edge form a fixed finite panel. Stations and images do not count as independent inserts.",
+  "metric": "Usable pair count. Per pair record scale ratio in FFL pixels per FF pixel, bar spans in pixels, rotation in degrees, unique rounded inlier locations and support. Report signed vertical residuals and 90th percentile absolute discrepancy in 100× pixels on common stations per threshold. No normal wear widths.",
+  "positive_if": "At least 9/11 pairs pass, including 60, 210 and 360 s. Each passing pair must meet all requirements in validity_checks. This reserves early, middle and late observations while tolerating at most two lost pairs for a later blinded feasibility panel.",
+  "negative_if": "At most 5/11 pairs pass on valid inputs, losing at least half of the panel to this automated method. Otherwise if below the positive rule, classify as inconclusive. Missing or inconsistent bars and failed fits count against usable yield. Never infer a physical wear effect from these cutoffs.",
+  "validity_checks": "Wrong archive hash, tail, path multiplicity, decode, image shape, wrong setup label reading or execution defect invalidates the run. Require both printed label templates to correlate at least 0.98 and continuous blue bars 45 to 125 px over three center rows. Require at least 12 unique rounded source inliers spanning 600 by 200 px, rotation magnitude at most 5 degrees, fitted scale within 5% of 2/3 and inside the ratio range for ±2 px on each measured bar span. Require 11 of 13 or more common valid silhouette samples at each threshold, with room for a 96 px vertical FF strip. Fitted p90 ≤8 FFL pixels at each threshold. Retain every failed pair. Exclude off-frame or unsupported first transitions by the frozen code. A sampled silhouette cannot establish an unobstructed wear band, an across-time datum or a traceable scale.",
+  "method_basis": "C40 suggests using the wider view as a reference. A rigidly similar field should give consistent relative scale on interior texture and rendered bars and small errors at the boundary. Translation, lighting and relief can defeat that expectation. The development pair gave 2.34 and 2.19 px p90 versus about 16.6 px centered. Eight pixels is a coarse alignment screen, one eighth of the 64 px nominal mapped strip depth. The ±2 px span check varies both endpoints by a pixel. These are panel design tolerances, not measurement uncertainty, a publication threshold or a VB calibration. Only an approved metrology experiment can set those.",
+  "literature": [
+    "C33",
+    "C34",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10 in ignored public cache venv, NumPy 2.5.5 and opencv-python-headless 5.1.0.95. Pillow 12.3.0 used only for exploratory 0 s header inspection.",
+    "access": "Existing local public archive and repository code. No team experimental files, outside service or licensed software required.",
+    "compute": "Single OpenCV CPU thread with OpenCL disabled. Allow a few minutes and about 1 GiB working memory. Existing 924 MB TAR, no expansion. Only scalar summaries and station errors enter Git.",
+    "implementation": "190-line read-only Python script. Reuse the SHA-pinned archive. One new headless OpenCV wheel in the local venv. No training or threshold search on the scored images."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "08f3bfed47afce7e0f62cdf40bc1c890063b12b3",
+    "paths": [
+      "knowledge/reviews/ct017_flank_alignment.py"
+    ]
+  }
+}
