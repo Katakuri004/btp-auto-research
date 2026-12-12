@@ -1,0 +1,82 @@
+{
+  "plan_sha256": "a104730a5799e7ff34d8aa9575af6d95d26410a93c9b276167e9c4a464630109",
+  "design_commit": "ca4803a079fc44c3a96071acddc8a01a7ee14eb4",
+  "executor": "integration-agent",
+  "outcome": "negative",
+  "decision": "retest",
+  "summary": "None of the 11 same-time transfers met the required link checks. Zero complete earlier-route comparisons. Initial 150× to later 150× fits failed at all scored times. The only usable initial 100× link to a target was at 120 s. Endpoint discrepancy and displacement sensitivity on actual routes were unobservable.",
+  "limitations": "One repeated edge and the previous panel. Unsupported routes are yield failures with missing distances, never zero error. The complete-route timing challenge is unresolved. Direct matches across magnification are exploratory diagnostics only. No calibration, verified label time, absolute datum, reader agreement or VB measurement.",
+  "ready": true,
+  "next_action": "Retire direct 0 s texture transfer on this panel. Prioritize a mechanically located reference and blinded reads. For file pairing quality control, test the direct same-time versus adjacent-time inlier advantage on untouched matched parent edges before adopting it.",
+  "resources_used": {
+    "software": "Python 3.12.10, NumPy 2.5.5, opencv-python-headless 5.1.0.95.",
+    "access": "Cached TUHH CT017_1 public TAR, no further download or private inputs.",
+    "compute": "CPU only, one OpenCV thread with OpenCL off. Original wall time unavailable after session transition. Peak memory unmeasured. 46 fits requested. A timed confirmation took 90.41 s and reproduced the file line for line.",
+    "implementation": "Frozen 104-line transfer script and 190-line alignment module, no new package. Public scalar summaries only."
+  },
+  "artifacts": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/transfer.json"
+  ],
+  "claims": [
+    "C33",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42"
+  ],
+  "metrics": [
+    {
+      "name": "recorded_edges",
+      "value": 1,
+      "unit": "edge"
+    },
+    {
+      "name": "scored_endpoints",
+      "value": 11,
+      "unit": "visits"
+    },
+    {
+      "name": "usable_same_time_paths",
+      "value": 0,
+      "unit": "visits"
+    },
+    {
+      "name": "usable_earlier_paths",
+      "value": 0,
+      "unit": "visits"
+    },
+    {
+      "name": "evaluated_endpoint_distances",
+      "value": 0,
+      "unit": "comparisons"
+    },
+    {
+      "name": "usable_H0_Ht",
+      "value": 0,
+      "unit": "links"
+    },
+    {
+      "name": "usable_L0_Lt",
+      "value": 1,
+      "unit": "link"
+    },
+    {
+      "name": "usable_Ht_Lt",
+      "value": 11,
+      "unit": "links"
+    },
+    {
+      "name": "usable_Hprevious_Lt",
+      "value": 11,
+      "unit": "links"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
