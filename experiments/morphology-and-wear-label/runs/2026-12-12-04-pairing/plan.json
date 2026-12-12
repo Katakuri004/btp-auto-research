@@ -1,0 +1,42 @@
+{
+  "hypothesis_id": "morphology-and-wear-label",
+  "run_id": "2026-12-12-04-pairing",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Public TUHH ExtraDrey v1.0 DOI 10.15480/882.17237. Official ORIGINAL bitstreams 93a82171-7821-4110-931c-1e6a458ae6a4 (CT018_1, 965416960 B, MD5 86efe738f65dd030b9fdf19e198152b0) and 3b98e8e5-26eb-423f-916e-5ec4cdb989c1 (CT019_1, 1243432960 B, MD5 21d82c73aff15b53ce13d4457bac8b1a). Workbook ES003_80–88 and ES003_97–114 have end keys 30–270 and 90–600 s step 30. The earlier bounded TAR probes inspected headers, never these image pixels. Acquire both only after approval.",
+  "command": "From https://tore.tuhh.de/dspace-cris-server/api/core/bitstreams/<bitstream>/content use curl -fL --retry 2 --max-time 1200 --max-filesize <expected_bytes> -C - -o data/public/extradrey-v1/<edge>.tar.part for each public file. Then python knowledge/reviews/extradrey_pairing.py data/public/extradrey-v1",
+  "baseline": "Exploratory CT017 direct links at 27edd1daed3842ce67926a0a00fa47fec71a9c96 had 535–830 inliers at equal time versus 75–168 one step earlier. The prior complete initial-reference transfer failed. Here test pairing by texture on reserved edges. Compare with a geometry-only rule choosing the sole supported link, abstaining if none or several.",
+  "comparator": "For each interior 100× flank image provide three 150× images at the same filename time and ±30 s on the same edge. Choose solely by interior features. Require a unique top inlier count ≥2 times the second count and a usable winning link. Abstain otherwise. Rank by unique rounded source inliers from the pinned SIFT and RANSAC procedure. No timestamp or file metadata in choose(), and a tie always abstains. Use only the filename key to score. This tests a candidate flag when a true mate is known to be present.",
+  "independent_unit": "Two reserved parent IDs in one nominal C45 setup. Seven repeated targets on CT018 (60–240 s) and 16 on CT019 (120–570 s). Interior selection permits symmetric adjacent alternatives. Shared candidate images and setup preclude 23 independent observations.",
+  "metric": "Per parent count correct, wrong, abstained and unavailable against fixed denominators for the feature rule and geometry baseline. Report counts by offset, supported links and raw inlier counts. Count only accepted correct results as hits.",
+  "positive_if": "At least 6 of 7 and 13 of 16 accepted correct (at least 80% within each parent), no accepted wrong match, all validity checks pass. This permits a human-reviewed file check on this finite panel only.",
+  "negative_if": "Any accepted wrong match, or at most half of planned targets correct on either parent. Other valid outcomes inconclusive. If a parent has no complete triplets, report blocked for absent coverage rather than testing retrieval. A transport failure is blocked, a checksum, duplicate, decode or procedure failure is invalid.",
+  "validity_checks": "Verify pinned byte lengths and official MD5, report SHA-256, verify TAR tail and exact unique regular paths, 2048 by 1536 decoding, no repeated cropped grayscale payload within each used edge. No annotations in cropped area by the CT017 development convention, rows 1344 and later removed. Missing files lose affected triplets for both methods. Require ≥12 inliers, ≥600 by 200 source pixel spans, |rotation| ≤5 degrees and scale within 5% of 2/3 for a supported link. Independently recheck selection after candidate permutations, compare all 23 decisions with geometry-only on the same files, retain every absence. Do not infer workbook Q/R alignment, wear accuracy, morphology or physical synchronization.",
+  "method_basis": "The preceding edge suggested geometric fit alone might persist across adjacent times while the number of distinct matches might separate them. A shared defect, gradual change or repeatable illumination can mimic this. A 2:1 ratio is a conservative separation rule below the exploratory CT017 contrast. Requiring no false acceptances protects the small pilot from silent swaps. Yield of four in five limits follow-up checks. Both are proposed desk tolerances. No novelty or transfer claim beyond tested images.",
+  "literature": [
+    "C35",
+    "C38",
+    "C39",
+    "C40",
+    "C42"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10, NumPy 2.5.5, opencv-python-headless 5.1.0.95 and curl.exe, existing local tools.",
+    "access": "Public TUHH downloads into ignored public cache. Public Domain Mark 1.0. Internet access and 2.21 GB needed. No project data transmitted.",
+    "compute": "2,208,849,920 B of new archives within the allocated 30 GB. CPU with OpenCL disabled, one OpenCV thread. Allow several minutes for network and several for 69 fits. Target <2 GiB working memory. No GPU.",
+    "implementation": "New 104-line script reusing the two reviewed CT017 modules. Synthetic permutation and abstention checks only in development. Preserve aggregate and per-link diagnostics only."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "a77e60857d3f51ca802d98a489eb287cbfdea7a5",
+    "paths": [
+      "knowledge/reviews/ct017_flank_alignment.py",
+      "knowledge/reviews/ct017_datum_transfer.py",
+      "knowledge/reviews/extradrey_pairing.py"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "b48c3f82f41dd67229c735f9f6589113a9e798e0a436fd3fe58e3c1fdb54ce78",
+  "result_commit": "27edd1daed3842ce67926a0a00fa47fec71a9c96",
+  "method": "Re-ran the frozen local command in the existing isolated Python environment and matched stdout line for line to the committed diagnostics. Separately reconstructed link geometry and support decisions from the saved records, rebuilt each route for both timings, and checked the scoring function with known transforms.",
+  "next_action": "Retire direct transfer from the initial frame for this panel. Freeze a prospective pilot with a mechanically indexed reference outside the wear zone, independently logged image-to-visit keys, and no-cut repeat images before attempting physical VB. If the exploratory inlier difference is pursued, predeclare a pairing threshold and test matched and offset views on fresh edges.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/plan.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/design-review.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/result.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/transfer.json"
+  ],
+  "checks": {
+    "provenance": "Execution pin 9194ab4ce1dfd2f2f75db7bb4ee3f948d4fb90c1 precedes approved design ca4803a079fc44c3a96071acddc8a01a7ee14eb4 and provisional result 27edd1daed3842ce67926a0a00fa47fec71a9c96. Both execution scripts match their design snapshots. The provisional commit adds the diagnostics, report and result and excludes this review. The rerun executed the frozen archive hash, tail, exact-path and image checks.",
+    "reproduction": "Independently checked all 13 initial points, 26 passing bar checks and 46 link requests. The requests produced 44 matrices and 25 usable links. Both matrix-free requests were in the temporal 150x family. The report's wording '46 fitted links' counts attempted fits. The 150x setup-to-endpoint family passed 0 of 11, with two or three inliers on every fitted link. Only the earlier 30 s 150x setup link passed. The 100x setup-to-endpoint family passed only at 120 s, and all ten failures missed horizontal span. All 22 direct cross-magnification links passed. The viable 100x endpoint lacked both required 150x temporal links. The viable earlier 150x link lacked the 100x endpoint link.",
+    "criteria": "Each of the 11 same-time and 11 earlier routes failed link coverage before complete common-station distances could be computed. The same-time 0 of 11 meets the predeclared rejection bound of at most five. A separate synthetic fixture exercised zero displacement, known 5 px displacement, the +16 px scoring challenge and unusable-link rejection. There were no qualifying image routes for the displacement check, and the earlier failure fraction among same-time passes is undefined.",
+    "limitations": "The routes share the initial anchors, lower-magnification path, destination imagery and one repeated cutting edge. The limited controls do not test an absolute datum, assign causes of lost image support or resolve physical timing. Direct match inliers were 535 to 830 for equal times and 75 to 168 for the earlier challenge, but both passed the link gate. These post-run ranges support only a prospective timing-QC hypothesis. No workbook timestamp linkage, physical wear measurement or cross-edge generalization was evaluated."
+  }
+}

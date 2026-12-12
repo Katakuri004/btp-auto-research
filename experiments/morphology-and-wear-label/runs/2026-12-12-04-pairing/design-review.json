@@ -1,0 +1,21 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "cc2c7daad9fba655f1f49ddef404a8c70a43c4e5fa4f98f752a28a36ae9beecb",
+  "method": "Compared all three local source files with the pinned Git snapshot and checked the prospective triplets, decision rule and prior exploratory CT017 evidence by static inspection. Computed the canonical plan fingerprint. No scored images were read.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/plan.json",
+    "knowledge/reviews/extradrey_pairing.py",
+    "knowledge/reviews/ct017_datum_transfer.py",
+    "knowledge/reviews/ct017_flank_alignment.py",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/archive-observations.json"
+  ],
+  "checks": {
+    "problem": "Texture support may favor the contemporaneous image because the optics or lighting repeat within a visit. A same-edge symmetric adjacent challenge on two unused parent IDs checks whether the clue transfers to these filename pairs. It does not identify a physical timing mechanism or distinguish cutting changes from common acquisition conditions.",
+    "method": "The fixed interior targets leave both adjacent high-magnification candidates in the admitted filename range. Both rules share the same complete triplets and support check. The texture rule requires a unique top inlier score at least twice the next score and a supported winning transform. The geometry rule picks the sole supported candidate. Retain offset and inlier information and verify invariance to permutations. Check that scoreable crops exclude metadata overlays, as required by the design.",
+    "criteria": "Keep 7 and 16 as the denominators, with incomplete triplets unavailable and abstentions unsolved. Require at least 6 and 13 respectively and zero accepted wrong matches to advance. Under those thresholds a valid wrong acceptance or yield at most half is negative. No complete triplets on a parent preclude that test. Treat two parent edges as the independent units. The result describes closed triplets with a known same-filename-time mate. Open candidate sets, workbook timing, metrology and broader transfer require separate checks.",
+    "resources": "Plan two official cache files totaling 2208849920 bytes with capped transfers and local checksum identification. The existing local stack and CPU-only registration avoid expansion of archive payloads or network calls from the scoring script. Record actual transfer and compute use."
+  }
+}
