@@ -1,0 +1,107 @@
+{
+  "CT017/CT017_1": {
+    "diameter_mm": [
+      142.3,
+      146.3
+    ],
+    "vc_m_min": 230,
+    "minimum_fraction": {
+      "fixed_rpm": 0.01386001386001389,
+      "1x_1s": 0.0,
+      "1x_4s": 0.0,
+      "5x_1s": 0.0020362381675556834,
+      "5x_4s": 0.010904069936899338
+    },
+    "feasible_at_two_percent": {
+      "fixed_rpm": true,
+      "1x_1s": true,
+      "1x_4s": true,
+      "5x_1s": true,
+      "5x_4s": true
+    }
+  },
+  "CT018/CT018_1": {
+    "diameter_mm": [
+      142.0,
+      145.20000000000002
+    ],
+    "vc_m_min": 230,
+    "minimum_fraction": {
+      "fixed_rpm": 0.011142061281337112,
+      "1x_1s": 0.0,
+      "1x_4s": 0.0,
+      "5x_1s": 0.0,
+      "5x_4s": 0.008200256722987721
+    },
+    "feasible_at_two_percent": {
+      "fixed_rpm": true,
+      "1x_1s": true,
+      "1x_4s": true,
+      "5x_1s": true,
+      "5x_4s": true
+    }
+  },
+  "CT019/CT019_1": {
+    "diameter_mm": [
+      99.0,
+      142.0
+    ],
+    "vc_m_min": 230,
+    "minimum_fraction": {
+      "fixed_rpm": 0.17842323651452288,
+      "1x_1s": 0.13061752532112728,
+      "1x_4s": 0.16647180871617398,
+      "5x_1s": 0.16886209427584375,
+      "5x_4s": 0.1760329509548531
+    },
+    "feasible_at_two_percent": {
+      "fixed_rpm": false,
+      "1x_1s": false,
+      "1x_4s": false,
+      "5x_1s": false,
+      "5x_4s": false
+    }
+  },
+  "pooled": {
+    "diameter_mm": [
+      99.0,
+      146.3
+    ],
+    "vc_m_min": 230,
+    "minimum_fraction": {
+      "fixed_rpm": 0.19282511210762338,
+      "1x_1s": 0.14443515250167663,
+      "1x_4s": 0.18072762220613667,
+      "5x_1s": 0.183147120186434,
+      "5x_4s": 0.19040561412732604
+    },
+    "feasible_at_two_percent": {
+      "fixed_rpm": false,
+      "1x_1s": false,
+      "1x_4s": false,
+      "5x_1s": false,
+      "5x_4s": false
+    }
+  },
+  "equal_diameter_control": {
+    "diameter_mm": [
+      140,
+      140
+    ],
+    "vc_m_min": 230,
+    "minimum_fraction": {
+      "fixed_rpm": 0.0,
+      "1x_1s": 0.0,
+      "1x_4s": 0.0,
+      "5x_1s": 0.0,
+      "5x_4s": 0.0
+    },
+    "feasible_at_two_percent": {
+      "fixed_rpm": true,
+      "1x_1s": true,
+      "1x_4s": true,
+      "5x_1s": true,
+      "5x_4s": true
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "plan_sha256": "143ce6312d7850e499a1ef26ca1795d455881d35ac761c3c44c383e7d51462a8",
+  "design_commit": "197a27be8dd27e168ab31e183bb30a5b605d1c37",
+  "executor": "integration-agent",
+  "outcome": "positive",
+  "decision": "advance",
+  "summary": "For the pooled 99.0 to 146.3 mm example range, a 3 rev/min full span needs a minimum symmetric surface-speed allowance of 19.041%, above the illustrative 2%. CT017 needs 1.090%, CT018 0.820% and CT019 17.603%. The equal-diameter control needs zero.",
+  "limitations": "Ideal kinematic constraint on stored geometry. The particular tolerance, fifth order and four-second window are illustrative. This is neither a controller simulation nor evidence of a spectral line, wear response or stable operating envelope. Cases overlap.",
+  "ready": false,
+  "next_action": "Match the reference cutting diameter across planned visits as well as within A/B pairs. Use observed RPM and available steady window duration to audit actual order span. If the joint constraint fails, narrow the geometry or separate the rotational analysis from fixed-Hz interpretation.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library. Separate interval bisection by the integrator on the saved endpoints.",
+    "access": "The pinned public rotation.json only. No private files, new downloads or equipment.",
+    "compute": "0.22 s elapsed including interpreter startup. CPU only, peak memory unmeasured.",
+    "implementation": "Unchanged 60-line analytic calculator. No dependency or controller code. Checked 25 results against interval intersections before provisional commit."
+  },
+  "artifacts": [
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/margins.json"
+  ],
+  "claims": [
+    "C25",
+    "C35",
+    "C50",
+    "C53",
+    "C55"
+  ],
+  "metrics": [
+    {
+      "name": "constraints",
+      "value": 25,
+      "unit": "cases"
+    },
+    {
+      "name": "minimum_pooled_fraction",
+      "value": 0.19040561412732604,
+      "unit": "fraction"
+    },
+    {
+      "name": "control_max_fraction",
+      "value": 0,
+      "unit": "fraction"
+    },
+    {
+      "name": "primary_allowed_span",
+      "value": 3,
+      "unit": "rev/min"
+    },
+    {
+      "name": "geometries_within_primary_limit",
+      "value": 3,
+      "unit": "ranges"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
