@@ -1,0 +1,21 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "8a8276a2ed03cb49e725775e1109dc8248d491b1c85f58cfe08945a5dcfdb0c9",
+  "method": "Compared the plan and both pinned files with the previously reviewed catalogue, the CT017 path result and the known-pair checksum record. Checked the inventory and decision logic by static inspection. Verified the canonical plan fingerprint.",
+  "evidence": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/plan.json",
+    "knowledge/reviews/extradrey_mat_inventory.py",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/archive-observations.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/result-review.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "The CT017 control already rejects the documented exact paths for that archive. The two additional complete inventories can distinguish missing regular candidates under this convention from directory or case differences in CT018 and CT019. Prior optical use supplies cache provenance and leaves sensor inventory unanswered.",
+    "method": "The pinned list contains 11, 9 and 18 distinct keys for the respective archives. The script checks archive identity twice, preserves regular member multiplicity and verifies the remainder from the TAR parser offset as bounded and all zero. Exact names and case-insensitive basenames count separately within the same archive. Verify CT017 control counts and both new inventories independently before promotion. Inspect candidate-named directories or other nonregular entries in that independent check if they could make an apparent match ambiguous. The script only summarizes those member types.",
+    "criteria": "All 27 new keys must match once by both rules after the control passes. An exact miss, exact duplicate or ambiguous basename rejects the complete documented lookup on the checked archives. A unique alternate basename is a lead for a newly registered rule. Where member type prevents interpretation, keep that case unresolved. Even complete new filename coverage would leave the three-parent benchmark, signal content, timing, labels and other releases outside the result.",
+    "resources": "All three official archives are already in the ignored public cache. The code streams the two digests in the same pass and traverses headers without extracting member payloads. The check needs only local CPU and standard-library tooling. The design review did not inspect a new archive inventory."
+  }
+}

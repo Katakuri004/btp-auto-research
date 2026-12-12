@@ -1,0 +1,42 @@
+{
+  "hypothesis_id": "extradrey-exposure-baseline",
+  "run_id": "2026-12-12-02-matched-inventory",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Three public TUHH ExtraDrey v1.0 TARs in the local ignored cache. Read the 11 CT017, 9 CT018 and 18 CT019 ES003 common-band keys from the pinned catalogue. Use the official MD5, catalogue lengths and local SHA-256 recorded in the CT017 and known-pair runs. CT017 has already failed the exact lookup. CT018 and CT019 were used for optics. Their full MATLAB counts are the question here.",
+  "command": "python knowledge/reviews/extradrey_mat_inventory.py data/public/extradrey-v1",
+  "baseline": "The reviewed CT017 control has 90 JPEGs, 90 gzipped heightmaps, an empty Experiment_Data directory and zero regular .mat members. The release README and pinned workbook point to MATLAB recordings for all 38 keys.",
+  "comparator": "Independently enumerate regular TAR members across all three parents. For CT018 and CT019 compare all 27 exact expected paths with case-insensitive basename matches anywhere in the same archive. Count all .mat members, extensions, nonregular entries and regular Experiment_Data files for context. Do not search by partial suffix of an experiment ID.",
+  "independent_unit": "Two additional parent archive inventories plus one known control. The individual visit filenames are repeated checks within each archive. No population inference.",
+  "metric": "Number of the 27 new expected keys with one exact regular <edge>/Experiment_Data/<key>_Data.mat and one unambiguous case-insensitive basename across its archive, reported separately by parent. Count corresponding matches among all 38 for context.",
+  "positive_if": "After verifying both hashes, length, bounded all-zero tail and CT017 control, all 27 new keys have one exact and one unique basename match each. This permits schema investigation for these two edges only. The three-parent benchmark still needs CT017.",
+  "negative_if": "With validation passed, any missing or duplicated exact name or ambiguous same-archive basename rejects the complete documented two-archive lookup. A uniquely recoverable alternate path requires new registration. Inventory ambiguity outside this convention remains unresolved. Do not infer release-wide absence or infer signal validity.",
+  "validity_checks": "Verify publisher MD5 and length, previously recorded SHA-256, both end blocks and all remaining zero padding. Reproduce CT017 counts and every pinned ID. Require independent enumeration from both CT018 and CT019 before promotion. A checksum, completeness, parsing or control discrepancy is invalid. Unavailable files block the test. Inconclusive if candidate types prevent interpreting an apparent match. Never extract or open a raw waveform.",
+  "method_basis": "The official experiment-key convention is a necessary linkage check for the preselected sensor comparator. Testing all archived names separates an exact-path discrepancy from a directory or case discrepancy. CT017 alone cannot distinguish an isolated recording gap from a broader problem in the selected subset.",
+  "literature": [
+    "C12",
+    "C15",
+    "C35",
+    "C36",
+    "C37",
+    "C47"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library, including tarfile and hashlib. No scientific package needed.",
+    "access": "Three already acquired, checksum-documented public files totalling 3,132,344,320 bytes under ignored data/public. No network, extraction, new archive or private data.",
+    "compute": "Sequential CPU read with 4 MiB buffers, less than one minute expected. No GPU. Only a small aggregate JSON is saved.",
+    "implementation": "One pinned 75-line script with the previously reviewed workbook key list. No waveform parsing, fitting, or new dependencies."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "85e9c434b1b0916c34c1b9665ed5df3d633c2aa8",
+    "paths": [
+      "knowledge/reviews/extradrey_mat_inventory.py",
+      "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/archive-observations.json"
+    ]
+  }
+}
