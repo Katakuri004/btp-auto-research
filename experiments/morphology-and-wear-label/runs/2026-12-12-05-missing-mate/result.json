@@ -1,0 +1,84 @@
+{
+  "plan_sha256": "d331948dedb730ed8aedbf2ff39a0e670e833778c72442305229942191221b1e",
+  "design_commit": "bc5f923324c5a314a8ed61b88988e65f3f34d324",
+  "executor": "integration-agent",
+  "outcome": "negative",
+  "decision": "drop",
+  "summary": "The texture rule accepted a wrong frame in 0/12 CT018 and 4/30 CT019 missing-mate triplets. Three CT019 targets were affected. The geometry rule also accepted a wrong frame once. All 23 known-present decisions and 69 original link checks reproduced.",
+  "limitations": "Two reused parent IDs, repeated and overlapping candidates. All four failures are on CT019. The finite panel falsifies reliable abstention on these substitutions. It does not estimate a field error rate or identify physical wear, position or timing.",
+  "ready": false,
+  "next_action": "Drop the selector as a standalone completeness check. Bind every frame to an acquisition manifest and reject incomplete or ambiguous sets. Only reconsider ranking on independently confirmed complete sets.",
+  "resources_used": {
+    "software": "CPython 3.12.10, NumPy 2.5.5 and opencv-python-headless 5.1.0.95.",
+    "access": "SHA-256 verified against the two previously cached public TUHH archives. No new download, lab access or private files.",
+    "compute": "152.34 s including hash verification. Single OpenCV CPU thread, OpenCL disabled, GPU unused. Peak memory unmeasured.",
+    "implementation": "Frozen missing-mate script with the three shared modules and the original numerical control. All triplet permutations and an independent recomputation from saved link scores were checked. No new packages or tuning."
+  },
+  "artifacts": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/missing.json"
+  ],
+  "claims": [
+    "C35",
+    "C38",
+    "C39",
+    "C43"
+  ],
+  "metrics": [
+    {
+      "name": "parent_ids",
+      "value": 2,
+      "unit": "parents"
+    },
+    {
+      "name": "present_correct",
+      "value": 23,
+      "unit": "targets"
+    },
+    {
+      "name": "reproduced_original_links",
+      "value": 69,
+      "unit": "links"
+    },
+    {
+      "name": "missing_mate",
+      "value": 42,
+      "unit": "triplets"
+    },
+    {
+      "name": "CT018_false_selections",
+      "value": 0,
+      "unit": "triplets"
+    },
+    {
+      "name": "CT019_false_selections",
+      "value": 4,
+      "unit": "triplets"
+    },
+    {
+      "name": "affected_targets",
+      "value": 3,
+      "unit": "targets"
+    },
+    {
+      "name": "texture_abstained",
+      "value": 38,
+      "unit": "triplets"
+    },
+    {
+      "name": "geometry_false_selections",
+      "value": 1,
+      "unit": "triplets"
+    },
+    {
+      "name": "permutations_checked",
+      "value": 390,
+      "unit": "orderings"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}

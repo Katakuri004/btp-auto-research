@@ -1,0 +1,997 @@
+{
+  "CT018_1": {
+    "60": {
+      "inliers": {
+        "-30": 156,
+        "0": 447,
+        "30": 117,
+        "60": 99
+      },
+      "supported": {
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "90": {
+      "inliers": {
+        "-60": 118,
+        "-30": 112,
+        "0": 679,
+        "30": 111,
+        "60": 91
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "120": {
+      "inliers": {
+        "-60": 97,
+        "-30": 114,
+        "0": 520,
+        "30": 131,
+        "60": 77
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "150": {
+      "inliers": {
+        "-60": 88,
+        "-30": 123,
+        "0": 512,
+        "30": 106,
+        "60": 76
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "180": {
+      "inliers": {
+        "-60": 99,
+        "-30": 113,
+        "0": 578,
+        "30": 128,
+        "60": 74
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "210": {
+      "inliers": {
+        "-60": 74,
+        "-30": 105,
+        "0": 548,
+        "30": 103,
+        "60": 61
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "240": {
+      "inliers": {
+        "-60": 65,
+        "-30": 142,
+        "0": 545,
+        "30": 116
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    }
+  },
+  "CT019_1": {
+    "120": {
+      "inliers": {
+        "-30": 304,
+        "0": 798,
+        "30": 332,
+        "60": 173
+      },
+      "supported": {
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "150": {
+      "inliers": {
+        "-60": 259,
+        "-30": 301,
+        "0": 854,
+        "30": 182,
+        "60": 214
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "180": {
+      "inliers": {
+        "-60": 163,
+        "-30": 189,
+        "0": 737,
+        "30": 297,
+        "60": 25
+      },
+      "supported": {
+        "-60": true,
+        "-30": false,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "210": {
+      "inliers": {
+        "-60": 223,
+        "-30": 232,
+        "0": 967,
+        "30": 58,
+        "60": 17
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": -30,
+          "geometry": null
+        }
+      ]
+    },
+    "240": {
+      "inliers": {
+        "-60": 25,
+        "-30": 61,
+        "0": 757,
+        "30": 43,
+        "60": 32
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "270": {
+      "inliers": {
+        "-60": 19,
+        "-30": 86,
+        "0": 740,
+        "30": 106,
+        "60": 39
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "300": {
+      "inliers": {
+        "-60": 44,
+        "-30": 81,
+        "0": 716,
+        "30": 137,
+        "60": 64
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "330": {
+      "inliers": {
+        "-60": 24,
+        "-30": 120,
+        "0": 742,
+        "30": 94,
+        "60": 43
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "360": {
+      "inliers": {
+        "-60": 51,
+        "-30": 112,
+        "0": 724,
+        "30": 130,
+        "60": 57
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "390": {
+      "inliers": {
+        "-60": 33,
+        "-30": 121,
+        "0": 612,
+        "30": 106,
+        "60": 47
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "420": {
+      "inliers": {
+        "-60": 43,
+        "-30": 80,
+        "0": 814,
+        "30": 155,
+        "60": 80
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "450": {
+      "inliers": {
+        "-60": 58,
+        "-30": 133,
+        "0": 818,
+        "30": 163,
+        "60": 67
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "480": {
+      "inliers": {
+        "-60": 44,
+        "-30": 116,
+        "0": 675,
+        "30": 102,
+        "60": 16
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "510": {
+      "inliers": {
+        "-60": 40,
+        "-30": 145,
+        "0": 570,
+        "30": 23,
+        "60": 17
+      },
+      "supported": {
+        "-60": true,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": true
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": -30,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": -30,
+          "geometry": null
+        }
+      ]
+    },
+    "540": {
+      "inliers": {
+        "-60": 8,
+        "-30": 15,
+        "0": 587,
+        "30": 21,
+        "60": 5
+      },
+      "supported": {
+        "-60": false,
+        "-30": true,
+        "0": true,
+        "30": true,
+        "60": false
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": null,
+          "geometry": null
+        },
+        {
+          "offsets": [
+            -30,
+            30,
+            60
+          ],
+          "selected": null,
+          "geometry": null
+        }
+      ]
+    },
+    "570": {
+      "inliers": {
+        "-60": 6,
+        "-30": 16,
+        "0": 484,
+        "30": 6
+      },
+      "supported": {
+        "-60": false,
+        "-30": true,
+        "0": true,
+        "30": false
+      },
+      "present": {
+        "offsets": [
+          -30,
+          0,
+          30
+        ],
+        "selected": 0,
+        "geometry": null
+      },
+      "absent": [
+        {
+          "offsets": [
+            -30,
+            30,
+            -60
+          ],
+          "selected": -30,
+          "geometry": -30
+        }
+      ]
+    }
+  }
+}
