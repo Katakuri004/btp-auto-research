@@ -1,0 +1,26 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "bba574f3c270fd734fb1f237dc2946c8d3ba8e5553e2ae1b0d629129d1446f7a",
+  "result_commit": "c7deeff6d49b759d2a23a7ddc22a138cf4b2d64b",
+  "method": "Reran the pinned scorer from the two verified local archives and matched stdout line for line to the committed diagnostic file. Independently recomputed support from saved spans, counts and matrices, then reapplied both decision rules in each ordering. Separately decoded all scored frames, checked cropping through full-image template correlation and blue-run detection, and inspected the one in-crop run beside the scale overlay.",
+  "next_action": "Freeze a mate-absent challenge before using this check with incomplete collections. Retain the acquisition log as the primary file-to-visit key and route unresolved pairs to human review. Record indexing, calibration and label timing with independent evidence before any physical wear evaluation.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/plan.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/design-review.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/result.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/pairing.json",
+    "knowledge/reviews/extradrey_pairing.py",
+    "knowledge/reviews/ct017_flank_alignment.py",
+    "knowledge/reviews/ct017_datum_transfer.py"
+  ],
+  "checks": {
+    "provenance": "Execution pin a77e60857d3f51ca802d98a489eb287cbfdea7a5 precedes approved design 8552f76708ce7f8d0dd582eb7f9a3557ea57e6ff and provisional result c7deeff6d49b759d2a23a7ddc22a138cf4b2d64b. All three execution files match across both snapshots and the working copies. The approved plan fingerprint matches. The provisional commit adds the report, output and result ahead of this review. The scorer rerun passed the registered byte lengths, official MD5, TAR tails, regular-member uniqueness, decode geometry and crop duplicate checks and reproduced both SHA-256 values. No new downloads were used.",
+    "reproduction": "Independently reconstructed all 69 scales and rotations from the affine matrices and classified every link under the frozen inlier, span, rotation and scale gates. The only rejected links were CT019 at 180 s with offset -30 s (335 px horizontal span) and CT019 at 570 s with offset +30 s (six inliers). The reconstructed counts, support and rounded ratios match all 23 report rows. Both independent selection and the pinned choose() preserved the candidate identity in all 138 orderings. The pinned selector also abstained in all 18 orderings of three synthetic tie cases. A separate archive decode found 16 distinct cropped frames on CT018 and 34 on CT019. Using a 35 by 99 px scale-text template cropped at x=1882 and y=1451 for each magnification, all frame peaks were at that location above 0.9997 correlation. Alternate reference templates gave within-crop maxima around 0.27. All printed blue bars were at rows 1414 through 1419, beyond the 1344-row exclusive scoring boundary. The one in-crop blue run, CT018 270 s FF row 1124 at x=1098 through 1143, appeared as a multicoloured surface patch beside the distinctly straight external bar.",
+    "criteria": "CT018 had seven of seven accepted same-key choices and CT019 had sixteen of sixteen, with no wrong selections, abstentions or unavailable targets. Both parents exceed their minimums of six and thirteen. Each triplet had two or three usable links, giving zero geometry choices on either parent. The lowest winner-to-runner-up ratio is 798/332 at CT019 120 s, above the frozen twofold requirement. These observations satisfy the positive rubric for a human-reviewed file check on this panel.",
+    "limitations": "The key is the equal filename time, with one matching mate supplied in each triplet. Two parent IDs and overlapping candidate images limit inference. The detected scale text and bar are outside the crop, while illumination and other repeatable image cues could still explain selection. No candidate-absent behavior, practical false-acceptance rate, workbook Q/R timing, physical synchronization, calibrated wear or transfer across setups was established."
+  }
+}

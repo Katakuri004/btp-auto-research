@@ -1,0 +1,24 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "result_sha256": "7617e8734fc01499e3583f3d1383d55afb3840c2a4b54d20bcb546ea80b0ee95",
+  "result_commit": "ca005711cc03ba040dc2886a86f0628bbd4de2b2",
+  "conclusion": "positive",
+  "method": "Independently reconstructed the allowed schedules from all 64 visit-order assignments. Recomputed each first and second loss in integer micrometres, compared case sums and exact fractions against the committed artifact, and verified result provenance.",
+  "next_action": "Keep the first-position comparison as a separate diagnostic with randomized order, recorded land, fit provenance and attrition by order. A standalone deployment claim needs independently assigned insert trajectories with the single-probe policies actually followed and enough valid replication for the intended gain.",
+  "evidence": [
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/plan.json",
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/design-review.json",
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/result.json",
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md",
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/order-grid.json",
+    "scripts/probe_order.py"
+  ],
+  "checks": {
+    "provenance": "The approved design cf0f0d55b592fad12ffe83028e549c1cb02e5354 precedes provisional commit ca005711cc03ba040dc2886a86f0628bbd4de2b2, which contains the result, report and grid observations. The execution-script blob matches the pin in both snapshots. The plan fingerprint, reviewer separation and result fingerprint agree with the records.",
+    "reproduction": "Every admissible schedule contains one A-first and one B-first visit in each block. Each visit begins with A in four of the eight schedules. Recomputed every one of the 864 cases and all 108 cell means using integer loss totals and fixed denominators. All 864 paired gains equal the standalone contrast plus half of v minus u. In artifact schedule order the exact first-only values are 6, 2, 3, -1, 6, 2, 3, -1 micrometres.",
+    "criteria": "The standalone contrast is 2.5 micrometres. Eighteen of 108 penalty settings reach the five-micrometre paired margin despite that smaller contrast. Every equal-penalty control, 18 settings and 144 schedule cases, preserves 2.5 micrometres. The first-only exact mean is 2.5 micrometres in each setting. Its realized range is -1 to 6 and two of eight assignments reach the margin. Both controls and the positive existence criterion are satisfied.",
+    "limitations": "The results describe one fixed synthetic trajectory with no missing visits, cross-visit effects or refitting. Scenario counts carry no empirical probability. First-position estimates compare different visits, can differ markedly by realized assignment and concern visits with the preceding histories actually observed. A physical first-only estimate requires adequate randomized coverage and transparent model fitting. Earlier paired probes can alter subsequent wear, so a first-only diagnostic cannot establish the performance or burden of running a standalone policy across an insert's life."
+  }
+}

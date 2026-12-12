@@ -1,0 +1,43 @@
+{
+  "hypothesis_id": "morphology-and-wear-label",
+  "run_id": "2026-12-12-05-missing-mate",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "The same public TUHH ExtraDrey v1.0 TARs used for c7deeff6d49b759d2a23a7ddc22a138cf4b2d64b. Recheck the saved CT018_1 and CT019_1 SHA-256 digests in the new script. The prior 23 triplets and all their inlier counts are known. Only the new ±60 s links and absent-mate classifications are untested. Same panels, no new independent edge.",
+  "command": "python knowledge/reviews/extradrey_missing_mate.py data/public/extradrey-v1",
+  "baseline": "Reproduce all 23 original triplets and 69 links, including support and unique source inlier counts at offsets −30, 0 and +30. The original test included one known filename-time match in each triplet. The same texture and geometry-only selectors must remain unchanged.",
+  "comparator": "Keep both ±30 s neighbours. Replace the true image with the same edge's −60 s or +60 s image, scoring both separately where available in the original high-magnification time range. Every accepted offset is wrong when the true image is absent. Count abstentions, offsets, affected targets and the geometry-only rule separately. Do not tune.",
+  "independent_unit": "Two reused parent IDs. Seven CT018 and sixteen CT019 low-magnification targets. There are 12 and 30 absent triplets, clustered by edge and target. Treat the finite panel as a falsification test, with no estimate of field error rate.",
+  "metric": "False acceptances in 42 absent-mate challenges, number of affected target times, reported separately by parent and −60 or +60 challenge. Same 23 known-present decisions as a control.",
+  "positive_if": "All absent sets trigger texture abstention, all original targets still pair correctly, and the validity checks pass. This would support further testing for these specific image offsets only.",
+  "negative_if": "Any accepted selection on a known-absent set defeats using the rule alone to guard against missing files. A data or control failure is invalid, and missing archive access is blocked. A negative result preserves the prior conditional known-present result.",
+  "validity_checks": "Verify archive SHA-256 for the same screened files, reuse the frozen crop, same descriptor procedure, and both selectors. Reproduce all 69 original link inlier counts, supports and decisions against pairing.json. Require 42 absent triplets and exactly six orderings per triplet including originals with invariant mapped choices. Record every miss. Treat a recheck discrepancy as invalid. Earlier inlier counts suggested possible adverse cases. This is a stress test on a reused set.",
+  "method_basis": "A large gap between two candidates may persist without the correct match. An explicit missing-image challenge distinguishes a ranking utility with a guaranteed mate from a method for certifying membership in an incomplete collection. Including all admissible ±60 substitutions avoids choosing only one direction.",
+  "literature": [
+    "C35",
+    "C38",
+    "C39",
+    "C43"
+  ],
+  "resources": {
+    "software": "Python 3.12.10, NumPy 2.5.5, opencv-python-headless 5.1.0.95 in the existing cache environment.",
+    "access": "Existing public archives only. No new downloads, no lab data.",
+    "compute": "CPU with one OpenCV thread, OpenCL disabled. A few minutes for 111 image links. Plan below 2 GiB working memory.",
+    "implementation": "One 69-line script reusing the earlier frozen descriptor, fit and selector functions. Compare outputs against the saved known-present evidence. No new dependencies."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "f9db069ee87d628fa91d1a9d92e09baa3fc3c2d1",
+    "paths": [
+      "knowledge/reviews/extradrey_missing_mate.py",
+      "knowledge/reviews/extradrey_pairing.py",
+      "knowledge/reviews/ct017_datum_transfer.py",
+      "knowledge/reviews/ct017_flank_alignment.py",
+      "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/pairing.json"
+    ]
+  }
+}

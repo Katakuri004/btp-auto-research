@@ -1,0 +1,20 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "d331948dedb730ed8aedbf2ff39a0e670e833778c72442305229942191221b1e",
+  "method": "Compared the frozen plan and all five execution paths with the pinned snapshot. Checked candidate counts, match-selector behavior and the saved known-present control by static inspection. Verified the canonical plan fingerprint.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/plan.json",
+    "knowledge/reviews/extradrey_missing_mate.py",
+    "knowledge/reviews/extradrey_pairing.py",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/pairing.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md"
+  ],
+  "checks": {
+    "problem": "A relative inlier gap can persist after the true mate is removed. Holding the target and immediate neighbours fixed while substituting a same-edge image at minus or plus 60 seconds can falsify the abstention safeguard. Both parent edges and all immediate-neighbour links are reused.",
+    "method": "For CT018 there are seven interior targets and 12 absent triplets. For CT019 there are sixteen and 30. Each direction loses exactly one boundary target per edge. Each of the 23 original controls uses three links and each distinct substitution adds one fit, for 111 fitted links overall. The script passes match diagnostics only to the unchanged selectors and checks all six orderings by mapping both selections back to offsets.",
+    "criteria": "Before interpreting absent cases, compare all 69 original inlier counts, support flags and both selectors against the frozen control and confirm the expected triplet inventory. In a valid absent triplet any texture selection is wrong. Count unique affected targets separately from triplets, preserve the two substitution directions and score geometry separately. A failure can disprove standalone missing-mate assurance within this challenge. All abstentions would support limited follow-up. The design cannot estimate field error probability or validate physical timing, labels or wear metrology.",
+    "resources": "The public caches are reused and verified by SHA-256 against the same images already inventoried. Decode and fitting use the existing CPU environment without downloads or new packages. The design review read code and saved diagnostics without running any new image comparisons."
+  }
+}
