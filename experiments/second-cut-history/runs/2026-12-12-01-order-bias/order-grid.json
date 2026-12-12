@@ -1,0 +1,787 @@
+{
+  "unit": "micrometre",
+  "single_gain": 2.5,
+  "margin": 5,
+  "schedules": [
+    "BABABA",
+    "BABAAB",
+    "BAABBA",
+    "BAABAB",
+    "ABBABA",
+    "ABBAAB",
+    "ABABBA",
+    "ABABAB"
+  ],
+  "first_gain_exact": [
+    "6",
+    "2",
+    "3",
+    "-1",
+    "6",
+    "2",
+    "3",
+    "-1"
+  ],
+  "mean_first_gain": 2.5,
+  "first_passes": 2,
+  "false_pass_cells": 18,
+  "equal_penalty_cells": 18,
+  "cells": [
+    {
+      "second": 0,
+      "after_a": 0,
+      "after_b": 0,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 0,
+      "after_b": 2,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 0,
+      "after_b": 4,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 0,
+      "after_b": 6,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 0,
+      "after_a": 0,
+      "after_b": 8,
+      "paired_gain": 6.5,
+      "false_pass": true
+    },
+    {
+      "second": 0,
+      "after_a": 0,
+      "after_b": 10,
+      "paired_gain": 7.5,
+      "false_pass": true
+    },
+    {
+      "second": 0,
+      "after_a": 2,
+      "after_b": 0,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 2,
+      "after_b": 2,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 2,
+      "after_b": 4,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 2,
+      "after_b": 6,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 2,
+      "after_b": 8,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 0,
+      "after_a": 2,
+      "after_b": 10,
+      "paired_gain": 6.5,
+      "false_pass": true
+    },
+    {
+      "second": 0,
+      "after_a": 4,
+      "after_b": 0,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 4,
+      "after_b": 2,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 4,
+      "after_b": 4,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 4,
+      "after_b": 6,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 4,
+      "after_b": 8,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 4,
+      "after_b": 10,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 0,
+      "after_a": 6,
+      "after_b": 0,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 6,
+      "after_b": 2,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 6,
+      "after_b": 4,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 6,
+      "after_b": 6,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 6,
+      "after_b": 8,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 6,
+      "after_b": 10,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 8,
+      "after_b": 0,
+      "paired_gain": -1.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 8,
+      "after_b": 2,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 8,
+      "after_b": 4,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 8,
+      "after_b": 6,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 8,
+      "after_b": 8,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 8,
+      "after_b": 10,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 10,
+      "after_b": 0,
+      "paired_gain": -2.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 10,
+      "after_b": 2,
+      "paired_gain": -1.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 10,
+      "after_b": 4,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 10,
+      "after_b": 6,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 10,
+      "after_b": 8,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 0,
+      "after_a": 10,
+      "after_b": 10,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 0,
+      "after_b": 0,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 0,
+      "after_b": 2,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 0,
+      "after_b": 4,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 0,
+      "after_b": 6,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 2,
+      "after_a": 0,
+      "after_b": 8,
+      "paired_gain": 6.5,
+      "false_pass": true
+    },
+    {
+      "second": 2,
+      "after_a": 0,
+      "after_b": 10,
+      "paired_gain": 7.5,
+      "false_pass": true
+    },
+    {
+      "second": 2,
+      "after_a": 2,
+      "after_b": 0,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 2,
+      "after_b": 2,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 2,
+      "after_b": 4,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 2,
+      "after_b": 6,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 2,
+      "after_b": 8,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 2,
+      "after_a": 2,
+      "after_b": 10,
+      "paired_gain": 6.5,
+      "false_pass": true
+    },
+    {
+      "second": 2,
+      "after_a": 4,
+      "after_b": 0,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 4,
+      "after_b": 2,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 4,
+      "after_b": 4,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 4,
+      "after_b": 6,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 4,
+      "after_b": 8,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 4,
+      "after_b": 10,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 2,
+      "after_a": 6,
+      "after_b": 0,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 6,
+      "after_b": 2,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 6,
+      "after_b": 4,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 6,
+      "after_b": 6,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 6,
+      "after_b": 8,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 6,
+      "after_b": 10,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 8,
+      "after_b": 0,
+      "paired_gain": -1.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 8,
+      "after_b": 2,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 8,
+      "after_b": 4,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 8,
+      "after_b": 6,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 8,
+      "after_b": 8,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 8,
+      "after_b": 10,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 10,
+      "after_b": 0,
+      "paired_gain": -2.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 10,
+      "after_b": 2,
+      "paired_gain": -1.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 10,
+      "after_b": 4,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 10,
+      "after_b": 6,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 10,
+      "after_b": 8,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 2,
+      "after_a": 10,
+      "after_b": 10,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 0,
+      "after_b": 0,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 0,
+      "after_b": 2,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 0,
+      "after_b": 4,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 0,
+      "after_b": 6,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 4,
+      "after_a": 0,
+      "after_b": 8,
+      "paired_gain": 6.5,
+      "false_pass": true
+    },
+    {
+      "second": 4,
+      "after_a": 0,
+      "after_b": 10,
+      "paired_gain": 7.5,
+      "false_pass": true
+    },
+    {
+      "second": 4,
+      "after_a": 2,
+      "after_b": 0,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 2,
+      "after_b": 2,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 2,
+      "after_b": 4,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 2,
+      "after_b": 6,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 2,
+      "after_b": 8,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 4,
+      "after_a": 2,
+      "after_b": 10,
+      "paired_gain": 6.5,
+      "false_pass": true
+    },
+    {
+      "second": 4,
+      "after_a": 4,
+      "after_b": 0,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 4,
+      "after_b": 2,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 4,
+      "after_b": 4,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 4,
+      "after_b": 6,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 4,
+      "after_b": 8,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 4,
+      "after_b": 10,
+      "paired_gain": 5.5,
+      "false_pass": true
+    },
+    {
+      "second": 4,
+      "after_a": 6,
+      "after_b": 0,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 6,
+      "after_b": 2,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 6,
+      "after_b": 4,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 6,
+      "after_b": 6,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 6,
+      "after_b": 8,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 6,
+      "after_b": 10,
+      "paired_gain": 4.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 8,
+      "after_b": 0,
+      "paired_gain": -1.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 8,
+      "after_b": 2,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 8,
+      "after_b": 4,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 8,
+      "after_b": 6,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 8,
+      "after_b": 8,
+      "paired_gain": 2.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 8,
+      "after_b": 10,
+      "paired_gain": 3.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 10,
+      "after_b": 0,
+      "paired_gain": -2.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 10,
+      "after_b": 2,
+      "paired_gain": -1.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 10,
+      "after_b": 4,
+      "paired_gain": -0.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 10,
+      "after_b": 6,
+      "paired_gain": 0.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 10,
+      "after_b": 8,
+      "paired_gain": 1.5,
+      "false_pass": false
+    },
+    {
+      "second": 4,
+      "after_a": 10,
+      "after_b": 10,
+      "paired_gain": 2.5,
+      "false_pass": false
+    }
+  ]
+}

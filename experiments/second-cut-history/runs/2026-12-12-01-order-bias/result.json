@@ -1,0 +1,74 @@
+{
+  "plan_sha256": "06ac2a9b1fab97348ecbc641d0a6b69c74e4f3b71b69a0fde571ea04cb8a8f06",
+  "design_commit": "cf0f0d55b592fad12ffe83028e549c1cb02e5354",
+  "executor": "integration-agent",
+  "outcome": "positive",
+  "decision": "advance",
+  "summary": "18 of 108 constructed penalty settings clear the 5 µm paired margin despite a 2.5 µm standalone gain. The 18 equal-penalty controls retain 2.5 µm. The randomized first-position mean is 2.5 µm across schedules and ranges from −1 to 6 in realized schedules.",
+  "limitations": "One constructed trajectory and additive losses with no attrition, previous-visit effects, timing mismatch or model refitting. No actual bias, speed benefit, metrology precision or probability of adoption is estimated.",
+  "ready": false,
+  "next_action": "Propose randomized order within adjacent visit blocks, independent land balance where feasible and a separately reported first-position comparison. Test the deployment claim only with sufficient independently assigned first observations. Obtain supervisor approval and assess habituation or wear effects of earlier visits.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library.",
+    "access": "Local arithmetic on fixed synthetic loss pairs.",
+    "compute": "0.36 s wall time including Python startup, CPU only. Peak memory unmeasured.",
+    "implementation": "Unmodified 58-line script with rational arithmetic. No new dependencies."
+  },
+  "artifacts": [
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/order-grid.json"
+  ],
+  "claims": [],
+  "metrics": [
+    {
+      "name": "single_gain",
+      "value": 2.5,
+      "unit": "µm"
+    },
+    {
+      "name": "paired_false_pass",
+      "value": 18,
+      "unit": "settings"
+    },
+    {
+      "name": "total_settings",
+      "value": 108,
+      "unit": "settings"
+    },
+    {
+      "name": "equal_penalty_controls",
+      "value": 18,
+      "unit": "settings"
+    },
+    {
+      "name": "schedule_cells",
+      "value": 864,
+      "unit": "cases"
+    },
+    {
+      "name": "first_mean",
+      "value": 2.5,
+      "unit": "µm"
+    },
+    {
+      "name": "first_minimum",
+      "value": -1,
+      "unit": "µm"
+    },
+    {
+      "name": "first_maximum",
+      "value": 6,
+      "unit": "µm"
+    },
+    {
+      "name": "first_margin_pass",
+      "value": 2,
+      "unit": "schedules"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
