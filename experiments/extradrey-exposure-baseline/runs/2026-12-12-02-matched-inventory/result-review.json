@@ -1,0 +1,27 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "9f83e2a0fb2c0ed412fe924d60c22311ef2b6f69a83035047ad1e852d1c909c3",
+  "result_commit": "ae8a54e87120813f3784517433032fe377ea0f46",
+  "method": "Reran the pinned command with the three cached public archives and matched its output line for line to the committed inventory. Independently recomputed both digests and scanned the 512-byte USTAR headers by seeking over member data. Checked header checksums, offsets, member padding and the final zero blocks. Parsed only the intervening PAX metadata records, then counted the effective members and checked all frozen keys without extracting anything.",
+  "next_action": "Close the documented TAR-name lookup for the selected cohort. Keep workbook-only exposure and public image experiments separate. Reopen the sensor comparison only with an independently identified source for the same experiment keys and verified channel, time and label alignment.",
+  "evidence": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/plan.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/design-review.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/result.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/inventory.json",
+    "knowledge/reviews/extradrey_mat_inventory.py",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/archive-observations.json",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/ct017-observations.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/pairing.json"
+  ],
+  "checks": {
+    "provenance": "Execution pin 85e9c434b1b0916c34c1b9665ed5df3d633c2aa8 precedes approved design and recorded preflight 44f5d64aa5a850856900215a76a3fd1cf519b263 and provisional result ae8a54e87120813f3784517433032fe377ea0f46. The script and catalogue match across all snapshots and the reviewed working files. The design commits the plan and its approval before the provisional observation, report and result. The plan and result fingerprints match. Independent byte lengths 923494400, 965416960 and 1243432960 match the pinned catalogue. All three independently recomputed MD5 and SHA-256 values match the prior release-checksum and cache records.",
+    "reproduction": "Found 180, 192 and 251 regular files, with JPEG and gzip counts of 90/90, 96/96 and 126/125 respectively. There are five directory members per archive including Experiment_Data, no other effective member types and no regular files under those directories. The raw walk also counted 180, 192 and 251 POSIX PAX extension records. They carry only mtime and alter no names or sizes. Every raw header checksum and the intervening block padding passed. The complete tails were 5632, 3584 and 5120 zeros, including both required end blocks. The CT017 regular inventory reproduces the control. No duplicate effective path, normalized case-fold collision or candidate basename of any effective member type was found.",
+    "criteria": "Independently constructed ES003_67 through ES003_77, ES003_80 through ES003_88 and ES003_97 through ES003_114 and matched the pinned 11/9/18 key sets exactly. All 38 keys miss by both the exact regular path and same-archive case-insensitive basename rule. The 27 additional misses with valid reads meet the frozen negative rule for the documented lookup. No alternative member or ambiguity prevents interpretation.",
+    "limitations": "The unit is one archive per selected parent ID, with CT017 as the known control. The result applies to the documented top-level file convention in three checksum-identified archives. Gzipped or other nested content and other release locations remain outside the test. No waveform or channel content, measurement quality, workbook label timing or predictive value was evaluated."
+  }
+}

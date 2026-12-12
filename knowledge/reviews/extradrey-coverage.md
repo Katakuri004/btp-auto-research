@@ -43,3 +43,7 @@ Run from the project root with Python 3.12. The [audit script](extradrey_coverag
 ```powershell
 py -3.12 knowledge/reviews/extradrey_coverage.py
 ```
+
+## Matched inventory update · 12 December 2026
+
+The [three-parent audit](../../experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md) closed the direct MATLAB lookup. CT018 and CT019 add 27 selected keys and zero matches to the 11 CT017 misses. A second raw header scan confirmed the result. The three cached TARs contain images and compressed files. No assertion is made about other containers or the remaining parents. The [image challenge](../../experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md) separately disqualifies automatic recovery of missing views by the tested texture rule. Do not fit an acceleration model from the availability flags.

@@ -1,10 +1,8 @@
 # Bibliography metadata check (2026-12-12)
 
-Checked 25 entries. MISMATCH 1, OK 24
+Checked 26 entries. MISMATCH 1, OK 25
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
-
-Rechecked `insperger2007delay` on 12 December. The [publisher record](https://link.springer.com/article/10.1007/s11071-006-9068-2) dates the online article to 21 November 2006 and places it in volume 47, pp. 275–283 (2007). The bibliography uses the volume year. The registry warning remains visible below.
 
 | Key | Status | Details | Registry DOI | Registry |
 |---|---|---|---|---|
@@ -33,3 +31,4 @@ Rechecked `insperger2007delay` on 12 December. The [publisher record](https://li
 | jouini2026mql | OK | - | 10.3390/pr14091378 | Crossref |
 | tabaszewski2022grey | OK | - | 10.3390/ma15124359 | Crossref |
 | xiang2026optical | OK | - | 10.1007/s11740-026-01468-w | Crossref |
+| twardowski2019hardened | OK | - | 10.3390/ma12193091 | Crossref |
