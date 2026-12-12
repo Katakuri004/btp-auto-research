@@ -1,0 +1,91 @@
+{
+  "plan_sha256": "04671c7004e7b4b425fd295471d6905ffba7bc6ff393664c8cae5725cc2ccbc3",
+  "design_commit": "3c39c26b0a48e20aeb7d9aaf230edbbc49553fab",
+  "executor": "integration-agent",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "summary": "At Vc 230 m/min the listed first-order 4 s spans were 0.938, 0.757 and 14.929 spacings. Only CT019 crossed the one-spacing gate. Its matched RPM range exceeded both training edges. In that fold MAE went from 0.03114 mm with time to 0.16104 mm with time and RPM.",
+  "limitations": "Only three matched parent IDs. The broader cell overlaps. Workbook V is not verified actual RPM. The 4 s example tests a frequency coordinate, with no measured spectra. Reused VBmax and cumulative end times are descriptive, with no physical mean-VB result.",
+  "ready": true,
+  "next_action": "Test a diameter convention implied by the discrepancy column on the pinned workbook. Keep surface speed, listed rotation, measured rotation and material diameter distinct. Preserve the CT019 extrapolation in the pilot design.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library. Public workbook cached via curl before registration.",
+    "access": "Reused verified 109333-byte TUHH workbook. No sensor records, image files or local lab readings.",
+    "compute": "0.63 s CPU host elapsed including interpreter startup. No GPU. Peak memory unmeasured.",
+    "implementation": "Ran the pinned 117-line module with the two existing modules. No new dependency. Previously used workbook cohort and baseline."
+  },
+  "artifacts": [
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json"
+  ],
+  "claims": [
+    "C15",
+    "C25",
+    "C29",
+    "C30",
+    "C35",
+    "C50"
+  ],
+  "metrics": [
+    {
+      "name": "matched_parents",
+      "value": 3,
+      "unit": "parents"
+    },
+    {
+      "name": "matched_rows",
+      "value": 49,
+      "unit": "visits"
+    },
+    {
+      "name": "matched_cross_four",
+      "value": 1,
+      "unit": "edges"
+    },
+    {
+      "name": "matched_cross_one",
+      "value": 1,
+      "unit": "edges"
+    },
+    {
+      "name": "overall_edges",
+      "value": 10,
+      "unit": "edges"
+    },
+    {
+      "name": "overall_cross_four",
+      "value": 7,
+      "unit": "edges"
+    },
+    {
+      "name": "overall_cross_one",
+      "value": 3,
+      "unit": "edges"
+    },
+    {
+      "name": "matched_time",
+      "value": 0.026151151215962207,
+      "unit": "mm"
+    },
+    {
+      "name": "matched_time_rpm",
+      "value": 0.07111062159125181,
+      "unit": "mm"
+    },
+    {
+      "name": "overall_time",
+      "value": 0.024924210031122003,
+      "unit": "mm"
+    },
+    {
+      "name": "overall_time_rpm",
+      "value": 0.026733463248455144,
+      "unit": "mm"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
