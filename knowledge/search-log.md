@@ -102,3 +102,16 @@ Exploratory web queries on paired turning views, the original-edge datum and sca
 The [TUHH release](cards/schibsdat2026extradrey.md) and [Lazar et al.](cards/lazar2024registration.md) were already included. Rechecked Lazar §§3.2–3.3 for challenging registrations and changing illumination. Promoted [Schibsdat et al.](cards/schibsdat2025greybox.md) from pending after checking the earlier turning methods (C40–C41). Zhang et al. 2025, [Fig. 1 and surrounding method](https://www.mdpi.com/2072-666X/16/10/1143), goes to the pending queue. Metadata searches yielded no verified CT017 file-to-calibration mapping. A nominal field from a lens catalogue cannot establish the scale of these exported files.
 
 The [release README](https://tore.tuhh.de/dspace-cris-server/api/core/bitstreams/adf1b408-a9ed-4136-994c-d9b97bdcbcab/content) documents magnifications. For development only, examined the 0 s FF and FFL JPEGs, their metadata and the first 420 decompressed bytes of each matching heightmap. Both 0 s images show a 100 µm bar. The heightmap prefixes start with decimal-comma values separated by semicolons. No lateral units were verified there. Use the visible bars as a scale consistency check, keep the 0 s setup pair out of scoring and leave the workbook association open.
+
+## 2026-12-12 · Does measurement uncertainty change the paired decision? (M01, M06, M13)
+
+Exploratory ranked web searches without date filters. Counts are displayed result cards before deduplication. Screen for turning probes, optical ground truth and predictive uncertainty. Use the provisional scope, with systematic screening and cited-by traversal pending.
+
+| Search | Displayed |
+|---|---:|
+| `"turning" tool wear "reference cut" monitoring cutting speed standardized diagnostic cut force flank wear measurements` | 18 |
+| `flank wear measurement uncertainty turning tool wear optical evaluation uncertainty ground truth wear width model error "turning"` | 20 |
+| `tool wear monitoring turning "label uncertainty" flank wear noisy measurement MAE wear interval estimation predictive model` | 18 |
+| `"tool wear" turning predictive performance measurement uncertainty reference labels repeated optical measurements wear width machine learning paired cuts` | 21 |
+
+Deduplicated by DOI and title. Daicu and Colantonio were already included. [Xiang et al.](cards/xiang2026optical.md) entered from publisher full text, with the differing abstract and body ranges preserved (C44–C45). Crossref confirmed this DOI and returned exact-title matches for Kim et al. and Peng et al. The latter two remain metadata leads because the publisher texts were unavailable in this pass. No additional matched observation-speed comparison was verified in this limited screen. The specific control and remaining gaps are in the [novelty assessment](reviews/novelty.md).

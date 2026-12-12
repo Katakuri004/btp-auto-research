@@ -1,0 +1,24 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "b5199174b3c1be973e8a2a6c1a06c7af57fa6b115c06b18bfa059e3c2bd9b7c3",
+  "result_commit": "cb00fbe46d5412ca7a8d7dff8f3f4772cd4b50b9",
+  "method": "Ran the frozen Python command and matched its output line for line to the committed summary. In a separate JavaScript calculation, looped a,b over integers 80 through 120 and d over 0, 3 and 10. For each triple, looped x,y over integers 95 through 105, retained pairs satisfying abs(x-y)<=d and took the minimum and maximum of abs(a-x)-abs(b-y). Compared the two exact endpoints with each Python gain_bounds return.",
+  "next_action": "Carry the conditional gain sensitivity into pilot planning. Use calibrated independent optical repeats and indexed before-and-after images to justify the width envelope and the inter-pass change bound. Set a useful gain before scoring, preserve the same held-out visits and positive weights, and keep the sensitivity envelope separate from the measured error and its across-insert uncertainty.",
+  "evidence": [
+    "experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/plan.json",
+    "experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/design-review.json",
+    "experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/result.json",
+    "experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md",
+    "experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/gain-grid.json",
+    "scripts/paired_gain.py"
+  ],
+  "checks": {
+    "provenance": "Execution pin 86779940fb1e2aac3fac03dd907604972778a6f7 precedes approved design 03be16a1875802bcbdcd34f728367392933e191a, the parent of provisional result cb00fbe46d5412ca7a8d7dff8f3f4772cd4b50b9. The executable is unchanged across the three revisions. The provisional commit first adds the report, result and summary. The working copies used for comparison match the provisional snapshot. The plan and result fingerprints matched the approved and reviewed records.",
+    "reproduction": "There were 11, 65 and 121 feasible truth pairs per ordered prediction pair at caps 0, 3 and 10, respectively. The independent loop evaluated 331157 gains. All 5043 bound pairs exactly matched the Python returns and contained the midpoint score. All bounds nested and matched the sign-reversed, endpoint-swapped bounds with a and b exchanged. For each of the 11 known widths and every prediction pair and cap, setting lower=upper to that width returned both endpoints equal to its ordinary paired gain in all 55473 checks. Every frozen example and every partition count matched the committed summary. The independent integer grid also attains the continuous extrema for these inputs: each affine cell vertex is at an integer axis intersection or the intersection of a diagonal change limit with an integer axis line. At zero change the diagonal segment endpoints and prediction-line crossings are integer.",
+    "criteria": "Of 1681 ordered synthetic pairs, 512 passed the midpoint margin. Robust, below-margin and reversible counts were respectively 242, 122 and 148 at cap 0, 180, 184 and 148 at cap 3, and 72, 170 and 270 at cap 10. The 62 transitions from robust at 0 to below threshold at 3 and the 72 robust survivors at 10 satisfy the two positive rubric conditions. For (112,106), the bounds were [6,6], [3,9] and [-4,16] µm. For (118,100), the bounds [8,18], [8,21] and [8,23] µm always met the illustrative 5 µm margin.",
+    "limitations": "These exact extrema are conditional on fixed predictions and a chosen symmetric width set. The grid supplies no physical samples, calibration coverage, field prevalence, inter-pass change estimate or speed advantage. Averaging per-visit extrema with fixed positive weights gives a conservative envelope that can widen if visits share errors. Sampling variation and model refitting require separate uncertainty treatment."
+  }
+}
