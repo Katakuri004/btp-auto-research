@@ -1,0 +1,42 @@
+{
+  "hypothesis_id": "reference-speed-rpm",
+  "run_id": "2026-12-12-02-diameter",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "TUHH ExtraDrey v1.0 workbook e57d3e95-a8f7-4794-a306-94ca4af93fcf. Verify the pinned hash. The 147 C45 positive VBmax rows at 230 m/min, f 0.25, ap 1.6 in the preceding RPM screen suggested a material-versus-finished diameter discrepancy. The remaining 540 rows were exposed in past release audits but have not been selected here by their RPM fit. No held-out tool or fresh release claim.",
+  "command": "python knowledge/reviews/extradrey_diameter.py data/public/extradrey-v1/workbook.xlsx",
+  "baseline": "Using the material diameter I in the textbook identity n=1000 Vc/(π D) showed nonzero discrepancies in the selected 147-row cell. Column S is radial depth, T is nominal cutting speed and V lists RPM.",
+  "comparator": "Compute the absolute difference in rev/min between listed V and 1000 T / [π (I − k S)] for k=0,1,2 on every row, even if no wear value exists. Separately summarize the earlier discovery panel, its complement, and each radial depth. Preserve mismatch counts, extrema and initial IDs without changing any data.",
+  "independent_unit": "Finite workbook census. Rows, including successive visits to the same parent, test an arithmetic convention. No sampling, independence or actual motion inference.",
+  "metric": "Number of rows within 0.000001 rev/min absolute difference for each candidate, plus minimum and maximum discrepancies. This tight arithmetic tolerance tests formula consistency, not a machine specification.",
+  "positive_if": "On both partitions, I − 2 S reconstructs all listed speeds within tolerance while neither competing formula matches any row. The conclusion is arithmetic redundancy of these columns in this release only.",
+  "negative_if": "Any verified I − 2 S mismatch rejects the claimed universal identity. Report individual strata and the registered comparisons. Ambiguity among exact rules is inconclusive. Preserve every exception. Do not select a new rule post hoc.",
+  "validity_checks": "Verify all 687 unique IDs and 147/540 split. Require positive finite unrounded diameter, depth, cutting speed and rpm, physically positive denominator under all rules, pinned source SHA-256 and independent recomputation of all three formula errors per row and stratum. Missing fields block this complete census. A changed hash, failed grouping or reproduction mismatch invalidates the run. Do not treat RPM as a measured tachometer signal, determine controller mode or infer which field was calculated first.",
+  "method_basis": "For an external cylindrical cut at radial depth ap, the input, mid-depth and resulting diameters differ by ap increments. Matching a workbook RPM formula tests arithmetic redundancy between setting fields. A verified convention would change which geometry the pilot records and which listed quantities can count as independent corroboration.",
+  "literature": [
+    "C15",
+    "C25",
+    "C35",
+    "C50"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library, no additional packages. Independently calculate the identity during review.",
+    "access": "Reused 109333-byte public TUHH workbook cached under ignored data/public/extradrey-v1. No network, sensor or lab access.",
+    "compute": "CPU only, a single small file, expected under 10 s. No GPU.",
+    "implementation": "One new 59-line calculation plus the pinned workbook, rotation and time modules. No fitted parameters."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "9db48d08ac6b508b6a7175f032d5d5de64059f14",
+    "paths": [
+      "knowledge/reviews/extradrey_diameter.py",
+      "knowledge/reviews/extradrey_rotation.py",
+      "knowledge/reviews/extradrey_coverage.py",
+      "knowledge/reviews/extradrey_time_baseline.py"
+    ]
+  }
+}

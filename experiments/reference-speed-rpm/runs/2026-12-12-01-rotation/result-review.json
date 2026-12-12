@@ -1,0 +1,28 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "inconclusive",
+  "result_sha256": "bd35afd8994f9affd63e26b8f1e604bdeedeb1d692336acded4ac251f28f8982",
+  "result_commit": "830fa488b9d6d931f04326c14ad6934befd1eba9",
+  "method": "Reran the frozen standard-library scorer offline and matched rotation.json line for line. Independently parsed the local XLSX ZIP worksheet XML, rebuilt parent and edge groups from the guarded columns, and calculated all spans and absolute diameter discrepancies. Refit every affine held-out model with NumPy least squares on an explicit intercept and standardized predictors, multiplying the design and label by the square root of each row weight. Recomputed the baseline median with exact rational weights.",
+  "next_action": "Freeze the diameter-convention check on the same workbook as a separate calculation. In the pilot record nominal surface speed, verified rotation and local diameter separately, and flag held-out visits outside the training range without discarding them.",
+  "evidence": [
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/plan.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/design-review.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/result.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json",
+    "knowledge/reviews/extradrey_rotation.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/reviews/extradrey_time_baseline.py",
+    "experiments/extradrey-exposure-baseline/runs/2026-12-11-01-time-only/REPORT.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "provenance": "Execution pin f83e511ad9d7926c375859ed4a80ce0c8191ef10 precedes approved design and recorded preflight 3c39c26b0a48e20aeb7d9aaf230edbbc49553fab and provisional result 830fa488b9d6d931f04326c14ad6934befd1eba9. All three script paths match across the snapshots and working tree. The approved plan precedes the result, artifact and report, and both fingerprints match. The local 109333-byte input hashes to 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb and was used without a network request.",
+    "reproduction": "Verified all 687 unique worksheet keys, positive required fields on the 147 eligible rows and maximum eligible feed-closure difference 5.6e-17 mm/rev. The matched cell has 49 rows in 3 edges and 3 parents, the nominal cell 147 in 10 edges and 9 parents, and both CT013 edges stay in one fold. All 147 diameter cells are present. Recomputed every endpoint, span and diameter diagnostic, all 60 fold scores and all 10 macro scores. Maximum MAE disagreement was 1.45e-15 mm. The matched median and time macro errors round to 0.03482 and 0.02615 mm, and nominal to 0.04214 and 0.02492 mm, reproducing C30. The 36 affine fits have full rank, all fitted time-only slopes are positive and no held-out affine prediction reaches the lower zero floor. Matched CT019 has 18 of 20 RPM values above the training maximum of 515.5724. At its maximum of 739.5078 rev/min, RPM-only predicts 1.08242 mm for a workbook value of 0.17855 mm. Its time, RPM and joint MAEs are 0.03114204, 0.73523968 and 0.16103861 mm.",
+    "criteria": "The matched 4 s spans are 0.93777245, 0.75749840 and 14.92903104 spacings. Only CT019 meets the one-spacing rule, at both specified durations. The broader cohort crosses for seven of ten edges at 4 s and three of ten at 1 s. The mixed primary result meets neither directional criterion. The wider overlapping cohort and the predictive checks do not determine that criterion.",
+    "limitations": "The calculation concerns the listed first-order frequency coordinate and a four-second illustrative Fourier grid. The workbook does not independently establish actual rotation, local cut diameter, spectral peaks or separation, or causal wear response. The repeated visits and overlapping grouped fits describe this selected single-speed panel. The extreme CT019 error is evidence about extrapolation of these fixed workbook models. No physical mean-VB measurement, cross-speed sensor evaluation or population uncertainty was estimated."
+  }
+}

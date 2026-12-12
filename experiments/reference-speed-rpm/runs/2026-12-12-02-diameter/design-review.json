@@ -1,0 +1,21 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "7a0dabd5fd0915618ef63e8dc7cc27251085a450c8f63fb3117d9dab4ca2f08e",
+  "method": "Checked the prospective rubric, the four pinned modules and the admitted rotational discrepancy report by static inspection. Derived the diameter and unit conversions independently and verified the canonical plan fingerprint.",
+  "evidence": [
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/plan.json",
+    "knowledge/reviews/extradrey_diameter.py",
+    "knowledge/reviews/extradrey_rotation.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "The previous RPM audit found a discrepancy using the material diameter in the selected panel. A full census can distinguish agreement with material, mid-depth and resulting diameter conventions for the saved settings. The earlier cell motivated the hypothesis. The complementary rows are scope expansion within the same release.",
+    "method": "For a radial external cut a depth of S reduces diameter by 2S. The input, mid-depth and resulting diameters are I, I minus S and I minus 2S. Converting T from metres per minute and diameter from millimetres yields the specified expected rev/min. Positive denominators and finite source cells make the arithmetic comparison interpretable. Independently confirm unique row IDs, the 147 and 540 partitions and unrounded depth groups, since the script formats stratum labels.",
+    "criteria": "The positive rule requires all 687 after-depth matches and zero matches for either rival, with the two partitions reported separately. A verified after-depth discrepancy rejects universality at the registered tolerance. Retain ambiguity where another rule also matches. Keep all exceptions to the universal rule during independent recomputation because the script emits only the first five mismatch IDs per group. The one-millionth-rev/min tolerance addresses stored arithmetic and does not establish actual machine precision, field derivation order or controller mode.",
+    "resources": "The proposed census uses one checksum-pinned public workbook with standard-library tooling. The review used only the existing report and static source. It neither opened the workbook nor ran the calculation."
+  }
+}
