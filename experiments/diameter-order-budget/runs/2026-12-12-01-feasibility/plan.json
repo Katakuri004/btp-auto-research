@@ -1,0 +1,41 @@
+{
+  "hypothesis_id": "diameter-order-budget",
+  "run_id": "2026-12-12-01-feasibility",
+  "origin": "prospective",
+  "mode": "analytic",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Use the public ExtraDrey single-cell ranges from experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json. The extreme RPM spread, 49 visits and three parent edges are already known. Earlier formula checks suggest the documented convention I − 2 ap (mm), required to be verified before execution. This is a retrospective design example with public geometric inputs, not a prospective test of the prevalence of speed variation.",
+  "command": "python scripts/rotational_margin.py --panel experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json",
+  "baseline": "At exact common surface speed Vc, rotational speed in rev/min is 1000 Vc/(πD) for D in mm. With a single 140 mm example diameter, all spans should be feasible with zero Vc tolerance. Each A and B pair can share D within a visit but D may vary across visits.",
+  "comparator": "Allow independent steady RPM for each diameter within symmetric fractional deviation e about a common Vc. For an allowed full range W in rev/min calculate e_min = max(0, (hi−lo−W)/(hi+lo)), where hi and lo are maximum and minimum exact-target RPM. Compare each edge range and the pooled range at 230 m/min. Evaluate fixed RPM W=0 and W=60/(kT) for k=1 and 5 and T=1 and 4 s. The fifth order is an illustrative higher-order stress test. No observed tone or prescribed operating limit is assumed.",
+  "independent_unit": "A deterministic interval constraint for each of three sets of diameters, the pooled set and the synthetic equal-diameter control. Extremes set the bound. No fit, random sampling or inference to additional stock.",
+  "metric": "Minimum fractional Vc tolerance in each of 25 geometries by span combinations. Primary question is whether the pooled 5× order can stay within one 4 s grid spacing (W=3 rev/min) if each speed must stay within 2% of nominal. Other cases explain which geometries drive the answer.",
+  "positive_if": "A conflict is demonstrated if the pooled range requires strictly more than the illustrative ±2% and the equal-diameter control needs zero. Require an independently verified necessity and sufficiency derivation with checks at both endpoints. Advance a geometry planning check, not any particular speed, band or pilot threshold.",
+  "negative_if": "The pooled case is feasible under the illustrative allowance if the minimum required fraction is 2% or less with verified constraints and control. Unresolved numerical boundary within 1e-10 of 0.02 is inconclusive. A failed input, proof or computation check invalidates the test.",
+  "validity_checks": "Only use the three named ranges with full coverage after independent review of the diameter identity. Match endpoints back to the recorded RPM boundaries to 1e-8 rev/min. Verify formula independently through intersection of feasible rotational intervals, including W=0 and equal diameter. Recompute all 25 minima with maximum absolute discrepancy below 1e-10, check monotonicity as W is tightened, verify classification using the unrounded values and document any boundary sensitivity. Include no actual machine settings or physical performance inference.",
+  "method_basis": "For order k and window length T seconds, an RPM span W gives kWT/60 grid spacings. A feasible common interval of width W must reach both the largest lower RPM bound and the smallest upper RPM bound. This yields the smallest fractional surface-speed tolerance in an idealized model without quantization, tracking error, stability limits or within-land transients. The examples 2%, fifth order and 4 s are stress-test conventions, not empirical limits. The original RPM and label rows were already analysed.",
+  "literature": [
+    "C25",
+    "C35",
+    "C50",
+    "C53",
+    "C55"
+  ],
+  "resources": {
+    "software": "Python 3.12 standard library only.",
+    "access": "Committed aggregate public diameter endpoints, no local raw files or network. No lab access.",
+    "compute": "One small JSON, CPU, seconds or less. No GPU.",
+    "implementation": "A 60-line analytic planner for five ranges and five example constraints. No optimizers, dependencies or CNC commands."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "724096ad35ab5972739283508d3b5fb8b65dcb8f",
+    "paths": [
+      "scripts/rotational_margin.py",
+      "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json"
+    ]
+  }
+}

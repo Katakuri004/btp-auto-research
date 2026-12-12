@@ -1,0 +1,20 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "143ce6312d7850e499a1ef26ca1795d455881d35ac761c3c44c383e7d51462a8",
+  "method": "Compared the prospective plan, both pinned paths and the independently reviewed workbook convention. Derived necessity and sufficiency for the allowed rotational range by static interval reasoning. Verified the canonical plan fingerprint.",
+  "evidence": [
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/plan.json",
+    "scripts/rotational_margin.py",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/result-review.json",
+    "docs/pilot-protocol.md"
+  ],
+  "checks": {
+    "problem": "Matching A and B diameters within each visit leaves between-visit variation in the exact-target RPM. The bound tests whether both planning constraints can coexist on the chosen diameter range when each visit may use its own steady RPM. The workbook geometry convention is verified as stored arithmetic.",
+    "method": "For an exact target speed r and fractional deviation e, the allowed RPM interval has endpoints r times one minus e and r times one plus e. A candidate common band with lower edge b and width W must have b at most the smallest upper endpoint and b plus W at least the largest lower endpoint. Those inequalities are sufficient because they yield a nonempty intersection with every allowed RPM interval. For zero through less than unit e the limiting endpoints are hi times one minus e and lo times one plus e. Solving and imposing nonnegativity gives the frozen formula, with its minimum always below one.",
+    "criteria": "The five ranges and five RPM spans give 25 checks. One order-grid spacing corresponds to W equal to 60 divided by order and window duration, giving 3 rev/min for the primary fifth order at four seconds. Verify the independently reconstructed endpoints, the equal-diameter zero control and the monotonic constraints. Apply the 1e-10 gray zone before interpreting the script's exact 2 percent Boolean. The planning result is conditional on the illustrative tolerance and span and provides no spectral resolution or machine feasibility criterion.",
+    "resources": "The calculation reads the committed endpoint summary and requires only standard-library tooling. The design review inspected the derivation and code without evaluating the frozen ranges."
+  }
+}
