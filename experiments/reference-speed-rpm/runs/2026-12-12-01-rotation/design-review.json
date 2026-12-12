@@ -1,0 +1,21 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "04671c7004e7b4b425fd295471d6905ffba7bc6ff393664c8cae5725cc2ccbc3",
+  "method": "Compared the plan and the three execution modules with their pinned snapshot and the verified turning, workbook, time-baseline and four-second interval claims. Checked units, grouped regression and threshold logic by derivation and static inspection. Verified the plan fingerprint.",
+  "evidence": [
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/plan.json",
+    "knowledge/reviews/extradrey_rotation.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/reviews/extradrey_time_baseline.py",
+    "knowledge/reviews/extradrey-coverage.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "A common nominal cutting speed can coexist with different spindle-order coordinates when the workbook lists different RPM. Diameter history, accumulated exposure and documentation conventions can also explain associations involving those RPM values. The census tests variation within the listed setting. No tachometer, spectrum or causal effect is identified.",
+    "method": "Dividing an RPM range by 60 gives the first-order range in Hz, and multiplying by duration expresses it in Fourier spacings. The check using pi times diameter in mm times RPM divided by 1000 compares a material field with nominal cutting speed. Feed closure checks workbook arithmetic and units. Holdout folds exclude all rows from the test parent, each training parent has equal total weight, and the centered fits recover an intercept with zero-clipped predictions. Verify model rank independently before interpreting a diagnostic in a nearly singular fold.",
+    "criteria": "Fifteen rev/min gives one spacing over four seconds. The cited interval illustrates a grid choice and supplies no validated resolution limit for ExtraDrey. Verify the three named primary parents, 49 visits and expected edge grouping separately from the broader nine-parent cell. Require all three edges on the same side of the registered threshold for a directional decision and keep mixed coverage inconclusive. Reproduce the baseline and each new held-out score before using the descriptions. Neither RPM association nor the broader cohort can promote the primary decision.",
+    "resources": "The plan requires one checksum-pinned public workbook and the three standard-library modules. No supplementary measurements, sensor files or image archive are needed. The review verified prior admitted evidence and inspected code without opening the workbook or generating new scores."
+  }
+}

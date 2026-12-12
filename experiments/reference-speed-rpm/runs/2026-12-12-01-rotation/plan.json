@@ -1,0 +1,43 @@
+{
+  "hypothesis_id": "reference-speed-rpm",
+  "run_id": "2026-12-12-01-rotation",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "TUHH ExtraDrey v1.0 official workbook e57d3e95-a8f7-4794-a306-94ca4af93fcf, 109333 bytes, checksum enforced by extradrey_coverage.py. The earlier coverage study and time baseline used these same labels and settings. The current cells were chosen before this RPM question. Headers T cutting speed, V rpm and I material diameter are known. New outputs are within-edge RPM ranges and RPM model diagnostics.",
+  "command": "python knowledge/reviews/extradrey_rotation.py data/public/extradrey-v1/workbook.xlsx",
+  "baseline": "One common Vc would leave zero 1× frequency span if it also fixed RPM. Reproduce C30 training-weighted median and nonnegative slope time-only macro MAEs. Nominal C45 at Vc 230 m/min, f 0.25 mm/rev, ap 1.6 mm has 147 positive VBmax rows, nine parents and ten edges. Primary SE005/C2839 subset has 49 rows on CT017 to CT019.",
+  "comparator": "Within each edge compute max(V) minus min(V) in rev/min. Divide by 60 for the 1× span in Hz. Multiply by 4 s (C50, a grid example only) and by 1 s (sensitivity). Describe material diameter coverage and max absolute relative discrepancy of π I V /1000 from T. Separately, fit weighted least squares with intercept using RPM, R time, and R plus RPM with predictions floored at zero, holding out entire parent IDs. No tuning. Use equal parent weights in training and evaluation. Report one MAE per held-out parent and macro, first in the primary then in the broader nominal cell. Keep any singular fits unavailable.",
+  "independent_unit": "Three parent IDs in the fixed setup and batch for the primary census. The nine-parent nominal cell contains the same three and is descriptive only. Never treat repeated visits or overlapping fits as independent sample estimates.",
+  "metric": "Number of the three primary edges with a 1× coordinate span of at least 1 Fourier spacing over a 4 s window, equivalently a within-edge listed speed range of at least 15 rev/min. Also report exact endpoints, 1 s sensitivity, material discrepancy and leave-parent-out VBmax MAEs (mm). Only the primary coordinate check determines direction.",
+  "positive_if": "All three primary edges span at least one 4 s Fourier spacing, supporting an explicit RPM and diameter control for a reference-speed claim. One spacing is an interpretable coordinate shift for this calculation only. No claim about resolved lines or response amplitude.",
+  "negative_if": "All three primary spans are strictly smaller than one 4 s spacing. A mixture is inconclusive for a consistent cross-parent shift. The broader cohort, optional diameter field and regression diagnostics cannot override this decision.",
+  "validity_checks": "Confirm SHA-256, 687 unique workbook keys, matched and nominal parent and edge counts, all positive eligible labels, positive speed and time and feed closure. Independently recalculate spans and per-parent held-out scores, compare weighted baseline macro to C30 rounded to five decimals (allow 0.00001 mm) and independent new scores to 1e-8 mm. Keep rank-deficient estimates absent. A data, score or control mismatch is invalid. Unavailable workbook blocks execution. Do not impute I or infer dynamic RPM, actual local diameter, mode, vibration, chatter, timing or causal wear response from a workbook setting.",
+  "method_basis": "The nominal first spindle order is n/60 Hz and frequencies in a T-second record have spacing 1/T Hz. Variation can move the coordinate of a synchronous component across fixed-frequency bins at a given Vc. R is the prior workbook end-time convention. An RPM-only or incremental association with VBmax is a possible exposure proxy, not evidence of sensor informativeness. Use the same parent cohorts and labels for all diagnostics.",
+  "literature": [
+    "C15",
+    "C25",
+    "C29",
+    "C30",
+    "C35",
+    "C50"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library. Use a second independent calculation during review.",
+    "access": "Ignored public workbook cached from https://tore.tuhh.de/dspace-cris-server/api/core/bitstreams/e57d3e95-a8f7-4794-a306-94ca4af93fcf/content. No TAR or lab access.",
+    "compute": "One small workbook, CPU, under a minute expected. No GPU or new software.",
+    "implementation": "A pinned 117-line offline calculation and two pre-existing workbook modules. No raw waveform or image processing."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "f83e511ad9d7926c375859ed4a80ce0c8191ef10",
+    "paths": [
+      "knowledge/reviews/extradrey_rotation.py",
+      "knowledge/reviews/extradrey_coverage.py",
+      "knowledge/reviews/extradrey_time_baseline.py"
+    ]
+  }
+}
