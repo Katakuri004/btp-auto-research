@@ -1,0 +1,21 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "4d2bf531b925fe34c5c3c9702aa4f207c499ae0cb734c60ad13c0e7a67983a96",
+  "method": "Compared the prospective plan with all three pinned modules and the admitted workbook, time-baseline and extrapolation evidence. Traced both fold assignments, model weights, exposure units and sign criteria. Verified the canonical fingerprint without running the comparison.",
+  "evidence": [
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/plan.json",
+    "knowledge/reviews/extradrey_exposure_axis.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/reviews/extradrey_time_baseline.py",
+    "knowledge/reviews/extradrey-coverage.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "At fixed cutting speed, replacing time with nominal travel merely rescales the feature. With a whole speed held out, it changes how trajectories at different speeds contribute to the same fit. Geometry, heat, time convention and support differences remain rival explanations for any changes in error. The calculation can compare the two specified proxies on these rows.",
+    "method": "Both axes use identical folds, training wear labels, equal total weight per training parent, a nonnegative-slope affine line and a zero floor. Training speed weights can differ because the design weights parents. The held-out speed mean equally weights its two parent MAEs and keeps all extrapolated visits. CT013 contributes both middle-speed edges as a single training parent. Computing nominal metres as listed m/min times seconds divided by 60 is dimensionally consistent. Keeping rows fixed while replacing R with Q tests clock sensitivity.",
+    "criteria": "A directional finding needs all eight unrounded parent-by-clock differences beyond 1e-10 mm in the same direction. A sign mix or tie within the tolerance is inconclusive. Disagreement with independent arithmetic is a separate validity failure. Check threshold classification independently alongside the larger score reproduction tolerance, with sufficient precision to resolve cases near the boundary. The gate tests consistency across this finite panel and does not supply a practical wear margin, uncertainty about new parents or a general transfer result.",
+    "resources": "Three pinned standard-library modules and the previously checksum-verified public workbook are sufficient. No signal, machine or private data are needed. The review used only shared plans, code and admitted historical evidence. New scores were left to the executor."
+  }
+}

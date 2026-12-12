@@ -1,0 +1,43 @@
+{
+  "hypothesis_id": "time-or-distance",
+  "run_id": "2026-12-12-01-held-speed",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Verified ExtraDrey v1.0 public workbook e57d3e95-a8f7-4794-a306-94ca4af93fcf, 109333 bytes, hash enforced by extradrey_coverage.py. Reuse the earlier nominal C45 diameter-independent coverage panel restricted to one SE004 setup, C2839 batch, geometry CNMG160608-MM5, f 0.25 mm/rev and ap 1.6 mm. Positive VBmax rows. Counts, settings, prior time baseline and common-range limitation known. No scores from this new comparison used to select the panel.",
+  "command": "python knowledge/reviews/extradrey_exposure_axis.py data/public/extradrey-v1/workbook.xlsx",
+  "baseline": "Training-parent weighted median and earlier affine elapsed cutting time line (nonnegative slope, predictions floored at zero) using cumulative end R in seconds. Average absolute error within each held-out parent. Both CT013 edges count as one parent, with equal weights on its rows.",
+  "comparator": "Substitute nominal tangential travel T R/60 in m using cutting speed T in m/min. Keep all other estimator and weight choices identical. Hold out 130 then 300 m/min, training on both remaining speeds. Refit with Q start time for both axes as label-timing sensitivity. Record min and max train exposure and every parent count outside the range, keeping those test rows. No access to the withheld labels during fitting. No tuning, pooled performance claim, nominal distance-as-wear law or real contact distance assertion.",
+  "independent_unit": "Finite diagnostic on five distinct parent IDs and 95 repeated measurements. Extreme-speed folds each hold out two parents. CT013 alone supplies the middle speed, with two edges. Shared training information and only two target parents per speed preclude calibrated population inference. This study does not satisfy the three-parent transfer gate or test an A/B intervention.",
+  "metric": "Difference in MAE (time minus distance) in mm of workbook VBmax for each of four held-out parents under each time convention. Report parent-equal speed means, baseline median and out-of-training-range counts for both axes. No independent weighting of visits across parents.",
+  "positive_if": "In this panel, all four parent differences are strictly positive beyond 1e-10 mm under both timing conventions. This would support carrying nominal travel as a demanding baseline into the pilot. The tolerance handles arithmetic roundoff and has no practical wear interpretation.",
+  "negative_if": "All four differences strictly negative beyond 1e-10 mm under both conventions reject a consistent travel advantage in favor of time in this finite test. Mixed signs, clock reversals or ties are inconclusive. Do not promote a winner from a pooled error. Preserve any consistent speed-level difference as descriptive evidence.",
+  "validity_checks": "Check the pinned workbook, 687 unique IDs, 57/25/13 eligible positive labels at 130/230/300 and exact parents CT011/012, CT013, CT014/015. Verify time order, valid fields and separation of parents in both folds. Independently reconstruct every MAE, axis range, out-of-range count, parent and speed difference to 1e-8 mm for scores and 1e-8 in axis units for bounds. Verify directional classifications on unrounded estimates. Any conflicting sign, source, grouping or score is invalid. Inaccessible workbook is blocked.",
+  "method_basis": "At fixed cutting speed within an edge, cumulative seconds times m/min divided by 60 is a nominal travel coordinate. At constant f and ap this is an elementary exposure control distinct from elapsed time across speeds. The two models have equal flexibility. Differences in speed, support, heat, administration or test wear ranges may explain a result. The study is an exploration of baseline fragility on the selected rows.",
+  "literature": [
+    "C05",
+    "C12",
+    "C15",
+    "C29",
+    "C30",
+    "C54"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library. Independent verification can use a second linear algebra implementation.",
+    "access": "Previously checked local public documentation workbook only. No sensor, private lab or machine data accessed.",
+    "compute": "CPU, one 109333-byte workbook, seconds expected, no GPU.",
+    "implementation": "One new 78-line analysis and the pinned legacy workbook loader and weighted-fit routine. No package changes."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "7f8883eceb11685d8cebf7cce8b3f7292af6cdb8",
+    "paths": [
+      "knowledge/reviews/extradrey_exposure_axis.py",
+      "knowledge/reviews/extradrey_coverage.py",
+      "knowledge/reviews/extradrey_time_baseline.py"
+    ]
+  }
+}
