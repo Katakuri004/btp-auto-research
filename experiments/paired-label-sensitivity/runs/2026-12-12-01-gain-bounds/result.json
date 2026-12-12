@@ -1,0 +1,59 @@
+{
+  "plan_sha256": "19592f6a4e43bce20c88458b0307be91a117c240baa07f4f82d6191321fd2888",
+  "design_commit": "03be16a1875802bcbdcd34f728367392933e191a",
+  "executor": "integration-agent",
+  "outcome": "positive",
+  "decision": "advance",
+  "summary": "With a 5 µm illustrative gain criterion, 512 synthetic pairs passed at the midpoint, 242 under all shared widths, 180 allowing 3 µm change, and 72 anywhere in the box. Allowing 3 µm change cost 62 shared-label decisions.",
+  "limitations": "Deterministic grid of fixed predictions. No cutting trials, uncertainty probabilities or application thresholds. The uncertainty interval and possible change must be justified by separate pilot evidence. A shock, occlusion, wear history or bias outside the set is untested.",
+  "ready": false,
+  "next_action": "Keep this conditional sensitivity analysis in the proposed study. Obtain calibrated pilot repeats and before/after images. Agree a shared envelope, inter-pass variation bound and useful gain before scoring. Use identical held-out visits and whole-insert weighting.",
+  "resources_used": {
+    "software": "Python 3.12.10 standard library.",
+    "access": "Only the specified synthetic integer grid, with no network or measured data.",
+    "compute": "0.27 seconds wall time including Python startup on CPU. Peak memory unmeasured. No GPU.",
+    "implementation": "65 lines of pinned analytic code with integer arithmetic. No changes after preflight."
+  },
+  "artifacts": [
+    "experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/gain-grid.json"
+  ],
+  "claims": [],
+  "metrics": [
+    {
+      "name": "ordered_grid",
+      "value": 1681,
+      "unit": "synthetic prediction pairs"
+    },
+    {
+      "name": "nominal_pass",
+      "value": 512,
+      "unit": "synthetic prediction pairs"
+    },
+    {
+      "name": "shared_robust",
+      "value": 242,
+      "unit": "synthetic prediction pairs"
+    },
+    {
+      "name": "bounded_change_robust",
+      "value": 180,
+      "unit": "synthetic prediction pairs"
+    },
+    {
+      "name": "full_box_robust",
+      "value": 72,
+      "unit": "synthetic prediction pairs"
+    },
+    {
+      "name": "lost_with_three",
+      "value": 62,
+      "unit": "synthetic prediction pairs"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}

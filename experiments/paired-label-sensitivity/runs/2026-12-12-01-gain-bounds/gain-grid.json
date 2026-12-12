@@ -1,0 +1,107 @@
+{
+  "unit": "micrometre",
+  "interval": [
+    95,
+    105
+  ],
+  "center": 100,
+  "margin": 5,
+  "total_pairs": 1681,
+  "nominal_pass": 512,
+  "lost_with_three": 62,
+  "among_nominal": {
+    "0": {
+      "robust": 242,
+      "reversible": 148,
+      "below_margin": 122
+    },
+    "3": {
+      "robust": 180,
+      "reversible": 148,
+      "below_margin": 184
+    },
+    "10": {
+      "robust": 72,
+      "reversible": 270,
+      "below_margin": 170
+    }
+  },
+  "examples": [
+    {
+      "a": 100,
+      "b": 100,
+      "center_gain": 0,
+      "bounds": {
+        "0": [
+          0,
+          0
+        ],
+        "3": [
+          -3,
+          3
+        ],
+        "10": [
+          -5,
+          5
+        ]
+      }
+    },
+    {
+      "a": 112,
+      "b": 94,
+      "center_gain": 6,
+      "bounds": {
+        "0": [
+          -4,
+          16
+        ],
+        "3": [
+          -4,
+          16
+        ],
+        "10": [
+          -4,
+          16
+        ]
+      }
+    },
+    {
+      "a": 112,
+      "b": 106,
+      "center_gain": 6,
+      "bounds": {
+        "0": [
+          6,
+          6
+        ],
+        "3": [
+          3,
+          9
+        ],
+        "10": [
+          -4,
+          16
+        ]
+      }
+    },
+    {
+      "a": 118,
+      "b": 100,
+      "center_gain": 18,
+      "bounds": {
+        "0": [
+          8,
+          18
+        ],
+        "3": [
+          8,
+          21
+        ],
+        "10": [
+          8,
+          23
+        ]
+      }
+    }
+  ]
+}
