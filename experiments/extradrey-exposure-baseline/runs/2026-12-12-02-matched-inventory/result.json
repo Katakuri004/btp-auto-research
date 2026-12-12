@@ -1,0 +1,76 @@
+{
+  "plan_sha256": "8a8276a2ed03cb49e725775e1109dc8248d491b1c85f58cfe08945a5dcfdb0c9",
+  "design_commit": "44f5d64aa5a850856900215a76a3fd1cf519b263",
+  "executor": "integration-agent",
+  "outcome": "negative",
+  "decision": "drop",
+  "summary": "No regular MATLAB member appeared in either additional archive. The documented lookup yielded 0/9 CT018 and 0/18 CT019 keys and 0/11 in the CT017 control. There were no case-insensitive basename matches elsewhere within each archive.",
+  "limitations": "Three selected public edge archives only. The inventory enumerated TAR members and did not inspect compressed contents or other releases. No inference about the existence, usability or predictive value of recordings elsewhere.",
+  "ready": false,
+  "next_action": "Close this direct lookup. Reopen the sensor comparison only with a separately verified same-key source. Preserve workbook-only baselines and image tests as separate results.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library, including hashlib and tarfile.",
+    "access": "Reused 3,132,344,320 bytes in the three public local caches with the frozen hash and size controls. No download, extraction or private records.",
+    "compute": "8.37 s elapsed including interpreter startup. CPU only, 4 MiB read blocks for hashing, no GPU. Peak RAM unmeasured.",
+    "implementation": "Unchanged pinned 75-line audit and earlier key catalogue, no additional dependencies or channel parsing."
+  },
+  "artifacts": [
+    "experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/inventory.json"
+  ],
+  "claims": [
+    "C12",
+    "C15",
+    "C35",
+    "C36",
+    "C37",
+    "C47"
+  ],
+  "metrics": [
+    {
+      "name": "parent_archives",
+      "value": 3,
+      "unit": "archives"
+    },
+    {
+      "name": "new_keys",
+      "value": 27,
+      "unit": "keys"
+    },
+    {
+      "name": "new_exact_matches",
+      "value": 0,
+      "unit": "keys"
+    },
+    {
+      "name": "new_basename_matches",
+      "value": 0,
+      "unit": "keys"
+    },
+    {
+      "name": "all_keys",
+      "value": 38,
+      "unit": "keys"
+    },
+    {
+      "name": "all_exact_matches",
+      "value": 0,
+      "unit": "keys"
+    },
+    {
+      "name": "mat_members",
+      "value": 0,
+      "unit": "files"
+    },
+    {
+      "name": "regular_members",
+      "value": 623,
+      "unit": "files"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}

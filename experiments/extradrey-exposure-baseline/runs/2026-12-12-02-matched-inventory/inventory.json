@@ -1,0 +1,208 @@
+{
+  "CT017": {
+    "bytes": 923494400,
+    "md5": "9fb25ee35caec47be98fe4c6732fc2d1",
+    "sha256": "ac4fcde0b90bf006b30c045c56fcf451baec4aae602884f0728edff44320cac7",
+    "tail_zero_bytes": 5632,
+    "regular": 180,
+    "directories": 5,
+    "other_members": 0,
+    "extensions": {
+      ".gz": 90,
+      ".jpg": 90
+    },
+    "experiment_directory": true,
+    "regular_under_experiment_directory": 0,
+    "mat_members": 0,
+    "by_visit": {
+      "ES003_67": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_68": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_69": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_70": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_71": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_72": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_73": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_74": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_75": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_76": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_77": {
+        "exact": 0,
+        "basename_anywhere": 0
+      }
+    }
+  },
+  "CT018": {
+    "bytes": 965416960,
+    "md5": "86efe738f65dd030b9fdf19e198152b0",
+    "sha256": "3b4d34bde0c06e8553273122871b3ed99b752d977788c1d4c5915fba7f39fb14",
+    "tail_zero_bytes": 3584,
+    "regular": 192,
+    "directories": 5,
+    "other_members": 0,
+    "extensions": {
+      ".gz": 96,
+      ".jpg": 96
+    },
+    "experiment_directory": true,
+    "regular_under_experiment_directory": 0,
+    "mat_members": 0,
+    "by_visit": {
+      "ES003_80": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_81": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_82": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_83": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_84": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_85": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_86": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_87": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_88": {
+        "exact": 0,
+        "basename_anywhere": 0
+      }
+    }
+  },
+  "CT019": {
+    "bytes": 1243432960,
+    "md5": "21d82c73aff15b53ce13d4457bac8b1a",
+    "sha256": "c01a17665e588d3c8c761ad9d036ed42c52d65ffd38e11beb423e8118d399094",
+    "tail_zero_bytes": 5120,
+    "regular": 251,
+    "directories": 5,
+    "other_members": 0,
+    "extensions": {
+      ".gz": 125,
+      ".jpg": 126
+    },
+    "experiment_directory": true,
+    "regular_under_experiment_directory": 0,
+    "mat_members": 0,
+    "by_visit": {
+      "ES003_97": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_98": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_99": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_100": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_101": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_102": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_103": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_104": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_105": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_106": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_107": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_108": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_109": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_110": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_111": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_112": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_113": {
+        "exact": 0,
+        "basename_anywhere": 0
+      },
+      "ES003_114": {
+        "exact": 0,
+        "basename_anywhere": 0
+      }
+    }
+  }
+}
