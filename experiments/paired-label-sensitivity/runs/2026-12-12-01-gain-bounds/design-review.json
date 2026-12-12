@@ -1,0 +1,19 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "19592f6a4e43bce20c88458b0307be91a117c240baa07f4f82d6191321fd2888",
+  "method": "Compared the frozen analytic plan with the pinned source and optical decision gate. Checked the candidate extrema construction, integer-grid equivalence and decision rubric by derivation and static inspection. Verified the canonical plan fingerprint.",
+  "evidence": [
+    "experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/plan.json",
+    "scripts/paired_gain.py",
+    "docs/pilot-protocol.md",
+    "docs/study-gates.md"
+  ],
+  "checks": {
+    "problem": "A robust gain under a shared optical label can depend on cancellation of the two absolute errors. Hold predictions fixed while allowing separate feasible widths to isolate the sensitivity of the gain to that assumption. This tests the scoring decision and leaves observation physics, training response and field prevalence unresolved.",
+    "method": "Clipping the width rectangle by the two change limits and splitting at x=a and y=b gives affine cells. Their vertices are feasible grid-line intersections or intersections with the two diagonal limits. Clipping a diagonal candidate to the width interval leaves it feasible because clipping moves it toward the coordinate already inside the interval. The domain can also collapse to a diagonal segment or a point, both covered by the candidate construction. All relevant vertices are integer for the registered inputs, so an independently enumerated feasible integer set will check the continuous bounds.",
+    "criteria": "The caps 0, 3 and 10 give nested sets and retain the common midpoint. The 10 micrometre cap admits the full box. The grid driver counts a loss only when the shared-width lower bound reaches the target and the 3 micrometre lower bound falls below it. Such a pair already meets the nominal condition. The second condition requires a worst-case survivor at the largest cap. Independent verification should check both bounds for every pair and cap and the nesting, swap symmetry and known-label reductions. The margin and label allowances are illustrative, with physical tolerances to be established separately.",
+    "resources": "The standard-library vertex enumeration and an independent direct enumeration are bounded CPU calculations with no project measurements, external inputs or hardware dependency. The scored grid was left to the executor after approval."
+  }
+}

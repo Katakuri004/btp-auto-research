@@ -1,0 +1,34 @@
+{
+  "hypothesis_id": "paired-label-sensitivity",
+  "run_id": "2026-12-12-01-gain-bounds",
+  "origin": "prospective",
+  "mode": "analytic",
+  "data_access": "synthetic",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Deterministic synthetic stress test only. Both predictions a and b are integer micrometres from 80 to 120 inclusive. Both possible true widths x and y lie in [95,105] µm. The common midpoint is 100 µm. Illustrative nominal advantage and robust lower limit must reach 5 µm. These settings are chosen for arithmetic, with no inference from literature, the CT017 scale or any laboratory measurements.",
+  "command": "python scripts/paired_gain.py",
+  "baseline": "The provisional paired-cut protocol in docs/pilot-protocol.md at 4c0022bbdbf60e7bda043012fd5501797c749161 uses a common VB reading. Freeze predictions across all scenarios. Compare the midpoint score with the full interval under x=y.",
+  "comparator": "Perturb the same uncertainty interval by permitting |x−y| ≤3 µm or ≤10 µm (full independence inside this box). Report the exact extrema of |a−x|−|b−y|. The three cases are nested. For the fixed grid partition nominal successes into robust (minimum ≥5), reversible (minimum <0) or below margin without reversal (0 to <5). Show pairs (112,106), (112,94), (118,100) and (100,100) regardless of outcome.",
+  "independent_unit": "No physical samples. Exhaust all 41×41 ordered predictions on the finite synthetic grid. Each visit is a conditional calculation for fixed predictions. No training data response, experimental prevalence, sample uncertainty or generalization.",
+  "metric": "Count prediction pairs whose worst-case gain meets the illustrative 5 µm decision under a shared uncertain label and falls below 5 µm under the 3 µm within-visit change allowance. Report the partition of all nominal passes and interval endpoints in µm.",
+  "positive_if": "At least one exact counterexample to the robustness of the shared-label decision under the 3 µm relaxation, and at least one nominal pass remains robust even with the 10 µm allowance. Both conditions demonstrate that a bounded-change check could alter some decisions without automatically defeating every gain.",
+  "negative_if": "No grid decision is lost on the 0 to 3 µm change test. If some are lost and none survive the largest envelope, retain as inconclusive for the combined rubric. A disagreement with the independent calculation or validity failure is invalid.",
+  "validity_checks": "Check 1681 predictions ×3 scenarios. Independently enumerate all feasible integer x,y from 95 to 105 at each cap and compare every bound. Splitting at x=a, y=b and the two change boundaries gives integer vertices on these inputs, so enumeration checks the continuous extrema too. Verify each interval contains the midpoint gain, successive bounds nest, swapping a,b negates and reverses the bounds, and a single known label reduces to the ordinary gain. Check the category sums and example rows. Do not infer a laboratory effect or uncertainty coverage.",
+  "method_basis": "A shared width moves both absolute errors together until a prediction is crossed. A genuine change between cuts can break this cancellation. The objective is affine on cells split by the prediction lines, so extrema occur at vertices. A symmetric change allowance avoids assuming monotonic wear in obscured images. This is a self-contained mathematical design check. Any actual pilot envelope and useful gain need independent team approval.",
+  "literature": [],
+  "resources": {
+    "software": "Python 3.12 standard library only.",
+    "access": "Synthetic arithmetic, no instrumentation, private data, model weights or external access.",
+    "compute": "A few seconds on CPU and <100 MB expected. No GPU or new packages.",
+    "implementation": "One 65-line function and grid driver plus separate reviewer computation over feasible widths."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "86779940fb1e2aac3fac03dd907604972778a6f7",
+    "paths": [
+      "scripts/paired_gain.py"
+    ]
+  }
+}
