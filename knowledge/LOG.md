@@ -64,3 +64,21 @@ Project scaffold created.
 - Acquired and verified the smallest official CT017 TAR. A complete independently checked listing contradicted the documented MATLAB paths for the matched visits. The official predecessor's workbook contains no selected ES003 keys.
 - Registered and checked the optical alternative. Eleven end-time keys have both flank magnifications and heightmap names, with no matching masks. A ten-time overlap with start keys leaves label timing unresolved.
 - Elevated optical calibration and shared-region screening as the next ready study step. Kept the physical paired probe awaiting lab approval and the public sensor model conditional on matched waveform access.
+
+## 2026-12-12 · Optical identity and reference metrology
+
+- Two independent CT017 checks failed to recover a reliable datum. Logged scale and support outcomes without reporting physical widths.
+- Both fresh edges paired correctly at all 23 known-present checks. Removing the true file exposed four errors at three CT019 times. Added a private visit index with blind image IDs.
+- The independently enumerated CT017–CT019 archives have no direct MATLAB match for any of the 38 selected keys. Preserved numerical evidence and kept the public files local.
+
+## 2026-12-12 · Observation design and geometric controls
+
+- Validated the shared-label gain calculation and an order-bias counterexample independently. Distinguished the paired estimate, first-position diagnostic and policy question.
+- A three-edge RPM check was mixed. Reconstructed all 687 listed RPM values using nominal finished diameter and identified out-of-range predictions on CT019.
+- Derived and independently checked 25 joint order and speed limits. Added the diameter chart to proposal page 4 and a planning calculator. Physical settings remain subject to approval.
+
+## 2026-12-12 · Held-speed baselines and proposal handoff
+
+- Held out complete extreme speeds in a matched 95-row panel. Time and travel reversed rank and a weighted median beat both on each test parent. A separate reconstruction checked all 24 parent-clock errors.
+- Added a proposed per-speed median check, page 3 comparison table, reproducible pilot assignments and public rerun instructions. Rebuilt and visually checked the six-page PDF.
+- The 18 hypotheses and 19 attempts have no pending reviews. Resume with apparatus and metrology approvals when available or the M05 boundary-definition source check in STATE.md. No private data or physical claims were added.
