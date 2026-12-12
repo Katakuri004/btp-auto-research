@@ -10,6 +10,7 @@ from unittest.mock import patch
 import paired_gain
 import pilot_schedule
 import probe_order
+import rotational_margin
 
 
 class PlanningChecks(unittest.TestCase):
@@ -30,6 +31,23 @@ class PlanningChecks(unittest.TestCase):
         self.assertEqual(paired_gain.gain_bounds(1, 2, 1, 1, 0), (-1, -1))
         with self.assertRaises(ValueError):
             paired_gain.gain_bounds(1, 2, 3, 2, 0)
+
+    def test_geometric_bound_and_public_example(self):
+        root = Path(__file__).resolve().parents[1]
+        panel = root / "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json"
+        output = root / "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/margins.json"
+        observed = rotational_margin.example(json.loads(panel.read_text(encoding="utf-8")))
+        for key, saved in json.loads(output.read_text(encoding="utf-8")).items():
+            for rule, expected in saved["minimum_fraction"].items():
+                self.assertAlmostEqual(observed[key]["minimum_fraction"][rule], expected, places=12)
+            self.assertEqual(observed[key]["feasible_at_two_percent"], saved["feasible_at_two_percent"])
+        # With one common RPM the relative minimax error is the diameter
+        # difference divided by the diameter sum, regardless of target speed.
+        self.assertAlmostEqual(rotational_margin.minimum_fraction(30, 50, 100, 0), 0.25)
+        self.assertEqual(rotational_margin.minimum_fraction(40, 40, 100, 0), 0)
+        for args in ((0, 50, 1, 0), (50, 40, 1, 0), (40, 50, float("nan"), 0), (1, 1, 1, -1)):
+            with self.assertRaises(ValueError):
+                rotational_margin.minimum_fraction(*args)
 
     def test_adjacent_orders_and_lands(self):
         for n, land in product((6, 8, 10), ("near", "far", "either")):

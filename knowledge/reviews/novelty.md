@@ -47,3 +47,11 @@ For the public benchmark, use tool-disjoint splits for the main results. If test
 5. **Can this prove an industrial policy?** The paired study measures an intervention under paired histories. A lifetime comparison needs separately assigned trajectories. If the first-position diagnostic disagrees, report the paired finding with its scope and defer deployment.
 
 The [decision sheet](../../docs/measurement-decision.md) gives the controls. Physical access, station reproducibility, the smallest useful gain and credible change bounds remain open.
+
+## What the common speed actually controls · 12 December 2026
+
+A jury can reasonably ask whether B fixes rotational excitation. The [listed-speed check](../../experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) shows a mixed span across three edges at the same Vc. [Every listed RPM value](../../experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md) in this workbook can be recovered from nominal geometry. The [interval calculation](../../experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) translates that observation into a design condition on workpiece preparation.
+
+The proposal can now distinguish **matching the two lands at one visit** from **holding a comparable reference diameter over the wear history**. Compare independently observed RPM and the diameter-defined setting. On the same eligible visits compare a time-and-setting baseline to A and B. Check if the gain survives excluding rotation-linked features in a prespecified sensitivity analysis. If it disappears, report that dependence. This check cannot identify a particular contact mechanism.
+
+The derivation is elementary kinematics. The candidate research contribution is a controlled test of whether the measured benefit of a reference observation survives geometry, sequence and measurement controls at a justifiable burden. The present arithmetic gives no evidence of priority or of an actual decrease in VB error.

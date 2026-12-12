@@ -33,10 +33,10 @@
 {\large A paired vibration experiment in longitudinal CNC turning\par}
 \medskip
 
-\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Research question.} At the same wear checkpoint, does a short cut at a common observation speed reduce the error in estimating mean flank-wear width $\VB$ (mm), relative to an otherwise matched cut at production speed? Is the reduction worth the extra cycle time and material?}}
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Research question.} For a planned diagnostic cut, does switching from production speed (A) to a common cutting speed (B) reduce the error in estimating mean flank-wear width $\VB$ (mm)? Does the gain justify the added time and material?}}
 
 \gaphead{Why make two short cuts?}
-Production speed helps determine how wear develops. Observation speed can change chip and flank-contact forces, spindle orders and the regenerative delay between successive revolutions \citep{kuntoglu2021indirect,insperger2007delay}. The measured acceleration combines those forces with the machine's dynamic response. Pairing cuts on the same edge and balancing their order controls many differences between observations. Mechanical speed settling can precede thermal settling, so the pilot checks timing and within-cut drift \citep{kesriklioglu2018interface,liu2024temperature}.
+Production speed helps determine how wear develops. Observation speed can change chip and flank-contact forces, spindle orders and the regenerative delay between successive revolutions \citep{kuntoglu2021indirect,insperger2007delay}. The measured acceleration combines those forces with the machine's dynamic response. We match the two cuts on one edge, balance their order and check how diameter changes the spindle frequency across visits. Mechanical speed settling can precede thermal settling, so the pilot checks timing and within-cut drift \citep{kesriklioglu2018interface,liu2024temperature}.
 
 \medskip
 \begin{tabularx}{\linewidth}{@{}Y c Y c Y@{}}
@@ -51,7 +51,7 @@ Randomize AB or BA. Reimage selected pilot pairs after both cuts \\
 \end{tabularx}
 
 \gaphead{What the study can contribute}
-Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs and an explicit check that the probe pair leaves the wear label comparable.
+Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair.
 
 \gaphead{Hypotheses and decision}
 \textbf{H1.} The common-speed observation reduces mean absolute error (MAE) by a useful margin over both the production-speed probe and a time-and-settings model. Test the gain at each held-out speed. \textbf{H2.} Switching probe speed keeps time, stock use and wear change within agreed limits. A claim about adding a probe to ordinary production also requires a synchronized passive comparator and the full cost of interruption. Freeze thresholds with the supervisor before the main runs.
@@ -65,11 +65,11 @@ A paired win applies to the tested sequence. Compare the first cuts from randomi
 \toprule
 \textbf{Item} & \textbf{Proposed design}\\
 \midrule
-Apparatus & One CNC lathe, one bar grade, heat or lot, and material condition, one insert geometry, grade and lot, one coolant regime. Log accelerometer mount, orientation, calibration and sample rate. Use an indexed optical fixture with a calibrated length scale.\\
+Apparatus & One CNC lathe, one bar grade and material lot, one insert geometry and grade from one lot, and one coolant regime. Log accelerometer mount, orientation, calibration and sample rate. Use an indexed optical fixture with a calibrated length scale.\\
 Wear histories & Target nine independently mounted inserts, three per production \Vc{} level, with one fresh edge per insert. Reserve one or two separate pilot edges. Interleave speed assignments across lab sessions. Keep feed $f$ (mm/rev) and depth $a_p$ (mm) fixed.\\
-Matched cuts & Keep the insert seated. Match measured land diameter, surface preparation, support and axial position. Balance which speed goes first within adjacent visit blocks. Balance the land separately where feasible. Count equal steady revolutions at actual RPM and record all time, including settling.\\
+Matched cuts & Keep the insert seated. Match land diameter, preparation, support and axial position. Balance AB and BA within two visits and first land within four when feasible. Match steady revolutions and record all time, including settling.\\
 Same-speed control & Use the middle speed as the reference, subject to approval. These nominal repeats check land and position effects. Seek short same-speed pilot repeats at the extremes where feasible.\\
-Checkpoint visits & Target 6--10 usable measured checkpoints per edge, subject to wear progression and machine time. Schedule visits from the pilot by recorded exposure. Keep cumulative production and probe time and cutting length in separate fields. Retain speed, condition, diameter, cut order and edge photos.\\
+Checkpoint visits & Plan 6--10 usable checkpoints per edge from pilot exposure. Record production and diagnostic exposure separately. Link every file to its assigned visit and phase. Keep missing rows and blind image readers to sequence.\\
 \bottomrule
 \end{tabularx}
 
@@ -87,7 +87,7 @@ Checkpoint visits & Target 6--10 usable measured checkpoints per edge, subject t
 
 \clearpage
 \section*{\color{accent}2 \quad Analysis and decision rules}
-\textbf{Features and baselines.} Fit a training median, a ridge model on pre-pair exposure and production settings, then add the same vibration features from either A or B. Keep tuning and feature selection within training inserts. Prior turning results motivate the exposure comparator \citep{namboodri2026processaware}. Freeze RMS and a small set of resolvable features. Use a common steady duration for the fixed-Hz peak comparison. Check rotation-linked features over equal revolutions with a measured rotation reference.
+\textbf{Features and baselines.} Fit a training median, a ridge model on pre-pair exposure and production settings, then add the same vibration features from either A or B. Keep tuning and feature selection within training inserts. Prior turning results motivate the exposure comparator \citep{namboodri2026processaware}. Freeze root mean square (RMS) acceleration and a few resolvable features. Use a common steady duration for the fixed-Hz peak comparison. Check rotation-linked features over equal revolutions with a measured rotation reference.
 
 \gaphead{Validation split}
 Hold out all inserts at the low speed and then all at the high speed. Train on the other two cohorts in each fold. Use the middle cohort as a same-speed repeat control. Score all methods on identical valid visits with a common pre-pair optical label. Record exclusions by speed, wear stage and order. Report the full eligible range and a common-range sensitivity. Fit all transforms without any held-out data.
@@ -105,41 +105,66 @@ Average visits within each insert, weight inserts equally within speed and give 
 \gaphead{What has been tested so far}
 An exploratory split audit on public Vicomtech turning features compared the same test rows and training counts. Five-nearest-neighbour MAE rose from 59.72 to 104.73 in native CSV units when whole tools were held out. A simple training median ranked best on unseen tools. This is an evaluation-design result. The release has no matched probe pairs, and direct and interpolated label origins cannot be separated from the released table.\footnote{Reproducible audit and input provenance in the project repository, \texttt{knowledge/reviews/public-benchmark.md}. See \citet{debarrena2023brnn} for the companion study.}
 
-In a separate ExtraDrey workbook audit, a time-only fit at one production speed reduced held-out parent-tool MAE from 0.0421 to 0.0249 mm on the selected maximum-wear labels. This exploratory result motivates a serious exposure baseline \citep{schibsdat2026extradrey}.
+A time-only fit on nine ExtraDrey parent IDs reduced held-out MAE for maximum wear from 0.0421 to 0.0249 mm at one nominal speed \citep{schibsdat2026extradrey}. In a matched three-parent subset, 18 of 20 CT019 RPM values exceeded the training range. Adding RPM raised that edge's MAE from 0.0311 to 0.1610 mm. Flag extrapolation in every fold. \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/reference-speed-rpm/runs/2026-12-12-01-rotation}{Workbook audit}
 
 \gaphead{Deliverables and fallback}
-Deliver an indexed imaging protocol, wear profiles, paired predictions and a cost--error table. A checked ExtraDrey archive (CT017) lacked MATLAB sensor records. The \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment}{two-threshold outline check} failed at all eleven selected CT017 times \citep{schibsdat2026extradrey}. A public vibration comparison requires a verified signal source. Calibrated no-cut repeatability is the fallback with worn inserts.
+Deliver a calibrated image index, paired predictions and a cost--error table. No MATLAB file matched the 38 selected keys in \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory}{three ExtraDrey archives}. Removing the true image caused four incorrect matches in \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate}{42 challenges}. Keep original visit keys. If paired cuts prove infeasible, study optical agreement on worn inserts.
 
 \clearpage
 \section*{\color{accent}3 \quad What the pilot must distinguish}
-\begin{tabularx}{\linewidth}{@{}p{34mm}Y Y@{}}
+\begingroup
+\small
+\begin{tabularx}{\linewidth}{@{}p{29mm}Y Y@{}}
 \toprule
-\textbf{Influence} & \textbf{Check} & \textbf{If the check fails}\\
+\textbf{Influence} & \textbf{Pilot check} & \textbf{Consequence}\\
 \midrule
-Cut exposure & Match diameter, engagement and steady revolutions. Record actual RPM. Compare equal-duration segments in sensitivity analysis. & A difference that depends on the analysis window may be partly due to recording time or bandwidth.\\
-Heat and order & Check same-speed repeats and record entry, exit, coolant and elapsed intervals. Compare early and late steady segments. & A drift or order effect limits interpretation. Fix the wait rule if feasible and report which sequences the result describes.\\
-Dynamics & Compare no-cut and cut spectra, with matched mounts and land positions. Flag unstable segments using rules fixed in pilot. & One speed can lose more usable checkpoints than another. Report the resulting coverage alongside error.\\
-Wear geometry & Log a flank profile and damaged or obscured areas. Separate a second reading of the same image from a new image after reorientation. & If the probe-induced change is smaller than the uncertainty, evaluate whether the resulting bound fits the tolerance before assuming comparable wear.\\
+Exposure & Match local diameter, feed, depth and steady revolutions. Log actual RPM. & Equal removal can leave unequal recording time. Compare common-duration windows.\\
+Heat and order & Log dwell and coolant. Compare early and late steady segments at one speed. & If the response drifts, standardize timing and limit the claim to the tested sequence.\\
+Dynamics & Check no-cut spectra and land position. Flag unstable segments. & Report usable coverage by speed, order and wear stage alongside error.\\
+Wear geometry & Compare blind rereads and fresh images after repositioning. & A hidden boundary or unresolved wear change limits the paired claim.\\
 \bottomrule
 \end{tabularx}
-\gaphead{Why the same revolutions still produce different observations}
-At local diameter $D$ in mm and measured speed $n$ in rev/min,
-\[
-  \Vc=\frac{\pi D n}{1000}\quad(\mathrm{m/min}),\qquad
-  \ell=fN\quad(\mathrm{mm}),\qquad
-  T=\frac{60N}{n}\quad(\mathrm{s}).
-\]
-For the same $D$, $f$, radial depth and counted revolutions $N$, the nominal removed stock is the same. A faster cut shortens the observation. Cutting force, heat partition and cooling may vary. Check a common elapsed window for fixed-Hz features and use phase timing to examine thermal drift.
+\endgroup
 
-\gaphead{Why balance alone is insufficient}
-Suppose the second cut adds prediction error $p+u$ after A and $p+v$ after B. With equal AB and BA counts, the common penalty $p$ cancels, leaving
-\[
- \Delta_{\rm paired}=\Delta_{\rm first}+(v-u)/2 .
-\]
-In a \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/second-cut-history/runs/2026-12-12-01-order-bias}{synthetic test}, a true first-position gain of 2.5~$\mu$m appears as 6.5~$\mu$m if $v-u=8~\mu$m. Randomly assign AB and BA once each per two-visit block. Compare first-cut errors across the assigned visits using frozen fits. This check has fewer observations and does not resolve carryover from previous visits.
+\gaphead{Match the diameter across visits}
+At local diameter $D$ (mm), the spindle speed for a fixed $\Vc$ (m/min) is $n=1000\Vc/(\pi D)$ in rev/min. In \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/reference-speed-rpm/runs/2026-12-12-02-diameter}{all 687 ExtraDrey rows}, the nominal finished diameter reproduced the listed RPM \citep{schibsdat2026extradrey}. Record both diameters and verify rotation independently.
 
-\gaphead{Before approving the main runs}
-Confirm the lathe, stock, inserts, microscope, machine time and supervision. Use pilot evidence to set minimum common coverage, useful gain and maximum wear, stock and time burdens. Freeze speed levels, randomized order, feature windows, exclusions and code before testing.
+Let $H,L$ be the highest and lowest RPM needed for the target $\Vc$. To keep order $k$ within one frequency spacing over $T$ seconds, allow a total RPM span $W=60/(kT)$. Even with ideal control, the minimum fractional cutting-speed allowance is
+\[
+  H(1-e) \le L(1+e)+W \qquad\Longrightarrow\qquad
+  e_{\min}=\max\!\left(0,\frac{H-L-W}{H+L}\right).
+\]
+{\small\textbf{Worked example.} At 230~m/min with $k=5$ and $T=4$~s, $W=3$~rev/min. Bars show the \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/diameter-order-budget/runs/2026-12-12-01-feasibility}{minimum allowance} on documented diameter ranges. The 2\% line is illustrative.\par}
+\begin{center}
+\begin{tikzpicture}[x=.465cm,y=.67cm,font=\footnotesize]
+\fill[panel] (0,.4) rectangle (2,4.6);
+\draw[ink!50] (0,.4)--(0,4.6);
+\foreach \row/\name/\diam/\value/\barcol in {
+  4/CT017/142.3--146.3/1.09/accent,
+  3/CT018/142.0--145.2/0.82/accent,
+  2/CT019/99.0--142.0/17.60/risk,
+  1/Pooled/99.0--146.3/19.04/risk}{
+  \node[anchor=west] at (-10.6,\row) {\name};
+  \node[anchor=east] at (-.4,\row) {\diam~mm};
+  \fill[\barcol] (0,\row-.18) rectangle (\value,\row+.18);
+  \node[anchor=west] at ({max(2.16,\value+.12)},\row) {\value\%};
+}
+\draw[accent,densely dashed] (2,.4)--(2,4.7);
+\node[text=accent,anchor=west] at (2.3,4.98) {Illustrative limit of 2\%};
+\draw[accent,thin] (2,4.69)--(2.3,4.98);
+\draw[ink!50] (0,.28)--(20,.28);
+\foreach \i in {0,5,10,15,20} {
+  \draw[ink!50] (\i,.28)--(\i,.15);
+  \node[anchor=north] at (\i,.15) {\i\%};
+}
+\end{tikzpicture}
+\end{center}
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Design consequence.} Match the probe diameter across wear stages as well as within each pair. The two narrower ranges meet the example limit. CT019 alone exceeds it. If geometry varies, compare rotation-linked features against measured angle.}}
+
+This calculation concerns where an order would fall on a frequency grid. The pilot must establish whether a corresponding vibration peak exists and carries wear information.
+
+\gaphead{Why balancing AB and BA can still mislead}
+If the second observation adds absolute error $p+u$ after A and $p+v$ after B, balanced order cancels $p$ but leaves $(v-u)/2$. A \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/second-cut-history/runs/2026-12-12-01-order-bias}{synthetic first-position gain} of 2.5~$\mu$m appears as 6.5~$\mu$m when $v-u=8~\mu$m. Randomize AB and BA once each per adjacent two-visit block. Compare first cuts separately using frozen fits. Earlier visits can still affect both histories.
 \clearpage
 \section*{\color{accent}4 \quad Would the gain survive a different wear reading?}
 \textbf{Primary comparison.} Both predictions estimate the same mean flank width before either probe. Compare absolute errors against that one measured width. Then ask whether a plausible measurement offset or a small change between cuts could alter the interpretation.

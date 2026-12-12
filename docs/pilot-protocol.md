@@ -95,3 +95,25 @@ py -3.12 scripts/pilot_schedule.py example-pilot --edges 2 --visits 8 --land eit
 - Preserve `allocation.txt` with its seed and SHA-256 and the original `assigned.csv`. Record actuals in a separate copy. Reserve a post-image ID even when only selected pilot pairs will be bracketed. Mark each phase as acquired, missing, unusable or unplanned. Link the pre-image, both pass IDs and the clock event before closing a visit. Log actual order and land even when interrupted.
 - Readers receive randomly ordered images under the blind IDs, with timestamps and other revealing metadata hidden on review copies. Keep the original images, key, seed and visit map private. The assignment list itself reveals order and is unsuitable for readers.
 - Keep every scheduled row. Predefine how to handle camera failures, aborted blocks and partial pairs. Do not redraw after seeing readings. Four deliberately incomplete triplets gave wrong matches in the [image challenge](../experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md). Quarantine a disputed file instead of filling a missing slot by visual similarity.
+
+## Check the geometry across visits before allocating stock
+
+**Hold the definition of cutting speed fixed.** Specify which diameter the controller or calculation refers to. Record incoming and outgoing diameters, radial depth, production and diagnostic commands and independently observed RPM on each pass. Preserve actual timed readings, sensor source, synchronization uncertainty and validity. Keep a missing tachometer reading missing. None of the public workbook's 687 listed RPM values supplies independent evidence of speed tracking because [all reconstruct from settings](../experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md).
+
+For the proposed B reference, set out each planned diameter by visit. Include across-edge variation in the planned range. Try to keep it narrow without changing the support, surface preparation, bar history or axial station. CAD can document the land and chuck locations. Charge preparation time, discarded stock and any extra bar to the feasibility budget. Repeatedly reducing one bar may change both dynamics and the available rotational range.
+
+For order k over T seconds, an allowable shift of one frequency spacing gives a full RPM span W = 60/(kT). If H and L are the highest and lowest exact-target RPMs from local diameter, the minimum symmetric fractional Vc allowance is max(0, (H − L − W)/(H + L)). This is an ideal lower bound, with separately adjustable steady RPM at each visit. [Derivation, examples and controls](../experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md)
+
+```powershell
+py -3.12 scripts/rotational_margin.py --panel experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json
+```
+
+The optional `--geometry D_MIN D_MAX VC` arguments accept mm, mm and m/min. The fifth order, four-second window and 2% tolerance are examples only. Select orders from independent pilot observations, justify the steady window and freeze the acceptable movement before scoring. This calculator gives no operating authorization.
+
+| When | What to record | Consequence |
+|---|---|---|
+| Before preparing lands | Reference diameter convention, range across scheduled visits, allowed Vc deviation, relevant order and usable duration | If both limits cannot hold, narrow the geometry if practical or explicitly separate fixed-Hz and rotation-linked analyses. Keep the approved cutting envelope. |
+| At the visit | Start and end diameter, actual RPM trace, matched geometry and steady window | Check tracking from the trace. Compute actual kT(max n − min n)/60 between visits and inspect within-window changes separately. |
+| During analysis | Training and held-out RPM ranges, visits outside the training range, order features and exclusions | Preserve out-of-range errors. Repeat with rotation-linked features removed on identical visits. Report whether the apparent advantage depends on those features. |
+
+The [CT019 example](../experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) is a warning about extrapolation. Adding RPM to elapsed cutting time increased held-out maximum-wear error for that edge. It leaves the effect on mean VB with actual vibration unknown.

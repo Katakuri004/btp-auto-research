@@ -23,6 +23,10 @@ Record why a gate did or did not pass. Use **blocked** for missing access, **inv
 
 With worn inserts and calibrated optics, choose an agreement study across readers and remounts. With data access alone, preserve the workbook-only comparison. A public acceleration benchmark needs a new source with verified experiment IDs, signal channels and label alignment. Its workbook has insufficient matched replication for the planned multi-speed test. Use these alternatives to answer their scoped questions about metrology or single-condition monitoring. [ExtraDrey coverage audit](../knowledge/reviews/extradrey-coverage.md)
 
+## Match reference geometry across the history
+
+The [planning bound](../experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) checks how much variation in cutting speed is necessary to retain a given rotational range as diameter changes. The illustrative values are not operating limits. Use the approved settings and actual apparatus to choose the geometry, optical station and usable time. Verify the independently measured RPM trace. Record whether features extrapolate beyond training RPMs in each holdout. [Pilot worksheet](pilot-protocol.md#check-the-geometry-across-visits-before-allocating-stock)
+
 ## Limits on adoption claims · 12 December 2026
 
 Use the [measurement and order decision sheet](measurement-decision.md) to qualify the paired comparison. Require an independently located optical reference and an explicit pre-pair target. A positive paired result can support a claim about the paired protocol. Use randomized first-position observations to probe order dependence. A full standalone comparison requires assigned policy trajectories. The [reviewed synthetic check](../experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) shows why the two claims can disagree.

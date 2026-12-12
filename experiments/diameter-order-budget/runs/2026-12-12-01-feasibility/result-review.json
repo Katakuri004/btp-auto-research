@@ -1,0 +1,26 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "7ba28c9dd7f16ea46805b7c031ac62fe41e19ec861997489ef980e9fa0bc5cb5",
+  "result_commit": "3be6abcb7238f7c6041e788ab8201ec7243b89b9",
+  "method": "Reran the pinned command and matched margins.json line for line. Independently reconstructed diameter and RPM endpoints from the committed panel with high-precision decimal arithmetic. For a candidate fractional allowance, assigned a feasible speed at each limiting diameter by lifting each lower allowed endpoint to at least the smallest upper endpoint. Computed the minimum resulting spread and bisected on that feasibility test rather than evaluating the closed-form fraction.",
+  "next_action": "Use the joint diameter and order check in advance of the pilot. Compare geometry across visits as well as within pairs. Check the assumptions with measured local diameter, actual RPM and usable steady duration under team-approved settings. Preserve rotation-referenced interpretation or a narrower scope if these constraints cannot be met.",
+  "evidence": [
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/plan.json",
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/design-review.json",
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/result.json",
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md",
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/margins.json",
+    "scripts/rotational_margin.py",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/result-review.json"
+  ],
+  "checks": {
+    "provenance": "Execution pin 724096ad35ab5972739283508d3b5fb8b65dcb8f precedes approved design and recorded preflight 197a27be8dd27e168ab31e183bb30a5b605d1c37 and provisional result 3be6abcb7238f7c6041e788ab8201ec7243b89b9. Both pinned paths and the reviewed files match their committed snapshots. Plan and result fingerprints match. Prior positive review of the stored diameter convention is present at the design revision.",
+    "reproduction": "Confirmed the three edge summaries cover 49 visits with complete diameter coverage, reconstructed both ends of each range using material diameter minus 3.2 mm, and built the pooled and equal-diameter ranges independently. All six recorded RPM endpoints agree to 1.03e-13 rev/min. For a fixed allowance e, no assignment can have span less than the largest lower RPM endpoint minus the smallest upper RPM endpoint, floored at zero. Taking the maximum of each allowed lower endpoint and the smallest upper endpoint is feasible for every diameter and attains this bound. For e between zero and one, both bounds increase with nominal RPM, so only the two extremes are needed. A 145-step decimal bisection found all 25 minima within 6.42e-17 of the saved fractions. Every positive minimum attains its allowed width, with each extreme at its binding interval endpoint. Moving down by 1e-11 failed every positive case and moving up passed. Zero allowances were explicitly feasible where returned. All 25 classifications and rounded table entries agree. Required allowance increases weakly as permitted width tightens.",
+    "criteria": "Fifth order over four seconds gives the primary permitted width of 60/(5 times 4), or 3 rev/min. At an allowance of 0.02 the smallest possible pooled spread is 214.29046 rev/min. The pooled minimum allowance is 0.1904056141, above the criterion. At the primary width CT017, CT018 and CT019 need approximately 0.0109041, 0.0082003 and 0.1760330 respectively. The equal-diameter control needs zero in all five cases. The nearest of the 25 fractions to 0.02 is 0.006139986 away, outside the numerical gray zone. Both positive conditions are satisfied.",
+    "limitations": "The three edge ranges were previously observed in one workbook cell and the pooled case reuses them. The result is a deterministic ideal kinematic bound conditional on a separately chosen steady speed for each land and continuous interval control. The fifth order, four-second Fourier grid and two-percent tolerance are illustrative. The result cannot establish a machine operating limit, actual speed tracking, a detected spectral line, spectral resolution or a wear response."
+  }
+}

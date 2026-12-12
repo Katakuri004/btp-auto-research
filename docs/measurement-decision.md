@@ -48,3 +48,9 @@ Use one unit throughout. With fixed predictions a and b and plausible wear inter
 | Time, stock and wear caps for speed switch and for added sensing | Seconds, mm³ and mm respectively | UNKNOWN |
 
 A positive paired result needs the approved gains and resource limits at both speeds. Report inconclusive evidence when a plausible label envelope crosses a useful margin. Keep the controlled study even if standalone deployment remains an open question. The team owns the final gates and physical authorization.
+
+## Before stock is ordered
+
+Record the proposed reference circle on a sketch. Agree the acceptable cutting-speed deviation, useful frequency or order range, available steady time and local diameter range **across** visits. Compare them with the [geometric check](pilot-protocol.md#check-the-geometry-across-visits-before-allocating-stock) before preparing the paired lands. Recheck actual RPM once the apparatus is available.
+
+The proposed nine main inserts and six to ten visits per insert imply **54–90 paired visits and 108–180 diagnostic engagements** at complete coverage. Include a pre-pair image for every visit. Count pilot repeats, repositioning checks, additional images, passive windows and interruptions separately. These are planned observations on nine independent insert histories. A practical target requires a stock and time estimate from the pilot.
