@@ -1,0 +1,11 @@
+{
+  "id": "reference-speed-rpm",
+  "title": "Does one nominal cutting speed hold rotational excitation fixed across visits?",
+  "topic": "M11",
+  "prediction": "A common cutting speed can coexist with an appreciable within-edge spread of listed spindle frequencies. A model may exploit this change through vibration features.",
+  "mechanism": "At a fixed surface speed the RPM depends on local diameter. A change in n moves the rotational orders in hertz and changes the delay between successive cuts on a rotating surface. Diameter history and exposure could carry some of the same information.",
+  "baseline": "docs/pilot-protocol.md",
+  "priority": 18,
+  "ready": true,
+  "next_action": "Test within-edge rotational spread on a fixed nominal public turning cell. Compare metadata-only estimates to elapsed cutting time before interpreting vibration."
+}
