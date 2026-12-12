@@ -1,0 +1,11 @@
+{
+  "id": "second-cut-history",
+  "title": "Can the first probe alter how well the second measures wear?",
+  "topic": "M07",
+  "prediction": "An effect specific to the preceding speed can push an order-balanced paired gain over the adoption margin while a single probe would fall short.",
+  "mechanism": "Cooling, surface changes or vibration settling after a probe may affect the next observation differently at different speed transitions. A shared second-position shift is a rival explanation.",
+  "baseline": "docs/study-gates.md",
+  "priority": 17,
+  "ready": true,
+  "next_action": "Check the design by enumeration. Separate the paired protocol from an isolated-probe decision before any machine trials."
+}
