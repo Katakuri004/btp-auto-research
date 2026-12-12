@@ -1,0 +1,81 @@
+{
+  "plan_sha256": "4d2bf531b925fe34c5c3c9702aa4f207c499ae0cb734c60ad13c0e7a67983a96",
+  "design_commit": "37df6c7f1e4a8ceafde3d0183bf6a70df2a0aa18",
+  "executor": "integration-agent",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "summary": "Travel reduced parent-equal end-time MAE by 0.05386 mm at 130 m/min and increased it by 0.00528 mm at 300 m/min. Both parents at each speed showed that direction under both clock conventions. The training median beat both lines on each held-out parent.",
+  "limitations": "Five parent IDs with shared training and only two test parents per extreme speed. The selected single-setup, single-batch panel reuses workbook VBmax with uncertain time association. Exposure ranges differ. No new physical measurement, general transfer claim or A/B comparison.",
+  "ready": false,
+  "next_action": "Preserve the median and both simple exposure baselines with all held-out insert errors visible. Recheck against independent replicated histories with verified optical timing. For changing speeds sum the actual history by segment.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library.",
+    "access": "Verified cached public TUHH documentation workbook only. No machine or sensor data.",
+    "compute": "0.38 s elapsed on CPU including interpreter startup. No GPU. Peak memory unmeasured.",
+    "implementation": "Frozen 78-line driver with the registered public loader and weighted fitter. No package, tuning or exclusion change."
+  },
+  "artifacts": [
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/errors.json"
+  ],
+  "claims": [
+    "C05",
+    "C12",
+    "C15",
+    "C29",
+    "C30",
+    "C54"
+  ],
+  "metrics": [
+    {
+      "name": "parents",
+      "value": 5,
+      "unit": "parent IDs"
+    },
+    {
+      "name": "visits",
+      "value": 95,
+      "unit": "rows"
+    },
+    {
+      "name": "held_out_parents",
+      "value": 4,
+      "unit": "parent IDs"
+    },
+    {
+      "name": "travel_better",
+      "value": 4,
+      "unit": "parent-clock comparisons"
+    },
+    {
+      "name": "median_beats_both",
+      "value": 8,
+      "unit": "parent-clock comparisons"
+    },
+    {
+      "name": "R_gain_130",
+      "value": 0.05386048967740743,
+      "unit": "mm"
+    },
+    {
+      "name": "R_gain_300",
+      "value": -0.005277621579325889,
+      "unit": "mm"
+    },
+    {
+      "name": "Q_gain_130",
+      "value": 0.048885127105838956,
+      "unit": "mm"
+    },
+    {
+      "name": "Q_gain_300",
+      "value": -0.006589761377081636,
+      "unit": "mm"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
