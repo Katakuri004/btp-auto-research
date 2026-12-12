@@ -1,0 +1,11 @@
+{
+  "id": "diameter-order-budget",
+  "title": "Can a common cutting speed and a narrow spindle-order range coexist across probe lands?",
+  "topic": "M03",
+  "prediction": "The minimum deviation from a common surface speed required to hold the fifth order within a one-bin span can exceed an illustrative two percent across the observed diameter range, even when matching both lands at each visit.",
+  "mechanism": "At fixed local surface speed, spindle frequency scales as inverse diameter. A matched pair can retain the same geometry internally while the rotational coordinate migrates between visits. A common observation band on the workpiece could limit that drift.",
+  "baseline": "docs/pilot-protocol.md",
+  "priority": 19,
+  "ready": true,
+  "next_action": "Derive a best-case joint tolerance for the predeclared spans. Compare with matched public diameter ranges and a constant-diameter control. Do not recommend a machine setting."
+}
