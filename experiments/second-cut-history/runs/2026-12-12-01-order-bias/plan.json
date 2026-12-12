@@ -1,0 +1,34 @@
+{
+  "hypothesis_id": "second-cut-history",
+  "run_id": "2026-12-12-01-order-bias",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "integration-agent",
+  "input_provenance": "One constructed trajectory of six ordered visits with fixed first-position absolute errors (A,B) in µm of (14,12), (15,11), (18,16), (22,21), (26,23), (32,29). No measured errors or physical speed parameters. Pair adjacent visits in three blocks with one AB and one BA per block. Enumerate the eight equiprobable blocked assignments.",
+  "command": "python scripts/probe_order.py",
+  "baseline": "The proposed balanced A/B study in docs/study-gates.md at 5a398db1efbad0d952cb64eea7aeac5d95197fbb. The baseline gain is the full-visit average first-position A error minus first-position B error. These two potential errors are only simultaneously known in the constructed example.",
+  "comparator": "For a second observation add a common absolute-error penalty p ∈ {0,2,4} µm and a transition penalty u after A or v after B. Independently vary u,v over 0,2,4,6,8,10 µm. Compare the paired gain to the first-position-only difference in average errors across assigned visits. Freeze an illustrative gain requirement of 5 µm. Never infer actual thermal or wear change from a constructed penalty.",
+  "independent_unit": "One artificial trajectory. Each of 108 penalty settings is evaluated over all eight schedules. There are no independently measured tools.",
+  "metric": "Count of 108 settings where the schedule-averaged paired gain reaches the 5 µm margin despite a smaller standalone gain. Report the range of realized first-only gain, its exact randomization average and how frequently it passes across the eight schedules.",
+  "positive_if": "At least one u≠v setting gives an apparent adoption gain at or above the margin while the standalone gain is below it. For all equal penalties, the paired gain must equal the standalone value. The enumeration average of the first-position estimator must equal the standalone value in every setting.",
+  "negative_if": "No false adoption for any tested asymmetric penalty, with all controls satisfied. This would only bound the tested example. Arithmetic faults or failed controls are invalid.",
+  "validity_checks": "Verify every schedule contains one AB and one BA in each adjacent block, all eight equally weighted. Check the paired bias identity (v−u)/2 and first-position randomization average exactly at every setting. Independently recompute all 864 schedule-by-setting cases directly. Verify the 18 equal-penalty controls and report variation among realized first-only estimates. No exclusions or missing visits, no cross-visit effects or refitting. Keep the difference in decision scope explicit.",
+  "method_basis": "Self-contained algebra for a paired design. If the effect of being second differs after the two settings, the paired protocol and a standalone decision can have different answers. First observations avoid immediate second-position effects but compare different visits and may be imbalanced in a realized assignment. The example isolates this mechanism, with no assertion of its presence at our lathe.",
+  "literature": [],
+  "resources": {
+    "software": "Python 3.12 standard library with fractions, itertools and statistics.",
+    "access": "No licence, network, tool or data requirement. Synthetic input only.",
+    "compute": "CPU under one minute and 100 MB estimated. No GPU.",
+    "implementation": "One 58-line analytic script. Record all scenario means and the eight first-only values. Separate review via independent recomputation."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "9e9b6c62d18603ee251dfd31ba4d87e6c0d8d0bc",
+    "paths": [
+      "scripts/probe_order.py"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "reviewer": "mechanics-design-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "06ac2a9b1fab97348ecbc641d0a6b69c74e4f3b71b69a0fde571ea04cb8a8f06",
+  "method": "Compared the frozen plan, the pinned scoring source and the pilot sequence. Checked the position-effect algebra, blocked assignment probabilities and threshold logic by derivation and static inspection. Verified the canonical plan fingerprint.",
+  "evidence": [
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/plan.json",
+    "scripts/probe_order.py",
+    "docs/study-gates.md",
+    "docs/pilot-protocol.md"
+  ],
+  "checks": {
+    "problem": "A common second-position error penalty is the direct rival to a penalty specific to the preceding speed. The synthetic comparison changes those inputs separately and contrasts the paired protocol with an isolated first-position target. The experiment can demonstrate a difference between scoring decisions under the assumptions. It cannot identify the mechanism or its size on a lathe.",
+    "method": "Three binary block choices give eight equally probable schedules, with each visit equally likely to start A or B. The paired gain is the mean first-position A minus B difference plus one half of v minus u because every schedule contains three AB and three BA visits. The common penalty cancels exactly. For the first-only estimator, both group denominators are three and the balanced marginal assignments make its schedule average equal the full-visit contrast.",
+    "criteria": "The script tests all 108 penalty settings on all eight schedules with exact Fraction arithmetic at the decision boundary. A paired gain at or above five micrometres only indicates a false adoption relative to the frozen standalone target when that target is below the margin. Report all 18 equal-penalty controls, and the realized first-only range and count above the margin from the exact schedule outputs. The six visits and the penalty settings are constructed quantities. Real cut losses, response to previous visits, land restrictions and visit-dependent transition effects fall outside this demonstration.",
+    "resources": "This is a small standard-library calculation with no data transfer, installation or apparatus access. The independent results check can rebuild the 864 cases from the declared visits and assignment rules. The review left the planned grid unrun."
+  }
+}
