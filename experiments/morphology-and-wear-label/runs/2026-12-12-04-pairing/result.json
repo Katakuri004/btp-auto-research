@@ -1,0 +1,80 @@
+{
+  "plan_sha256": "cc2c7daad9fba655f1f49ddef404a8c70a43c4e5fa4f98f752a28a36ae9beecb",
+  "design_commit": "8552f76708ce7f8d0dd582eb7f9a3557ea57e6ff",
+  "executor": "integration-agent",
+  "outcome": "positive",
+  "decision": "advance",
+  "summary": "The texture-count rule selected the same filename time in all 7 CT018 and 16 CT019 triplets with no wrong matches or abstentions. Geometry alone abstained in all 23. The smallest winning ratio was 798/332 at CT019 120 s.",
+  "limitations": "Two reserved parent IDs at one setting. Neighbouring triplets overlap. Every candidate set contains the correct time. No evidence yet of safe rejection when the mate is missing. Filename identity provides no workbook timing, synchronization or physical wear validation.",
+  "ready": true,
+  "next_action": "Challenge rejection with the true mate removed before using the check on incomplete collections. Preserve keyed acquisition logs, calibrate the indexing fixture and keep rejected image sets for human review.",
+  "resources_used": {
+    "software": "curl 8.22.0, CPython 3.12.10, NumPy 2.5.5, opencv-python-headless 5.1.0.95.",
+    "access": "Two public TUHH TAR downloads. Release length and MD5 confirmed. Numerical output only in Git. No private inputs.",
+    "compute": "CT018 965416960 bytes in 425.31 s, CT019 1243432960 bytes in 450.74 s, overlapping transfers. Analysis took 110.09 s including checksums. One CPU thread in OpenCV, OpenCL off. Peak memory unmeasured.",
+    "implementation": "Frozen 104-line script using the shared two CT017 modules. Separate checks of annotation locations and six orderings of each scored triplet, with no threshold changes."
+  },
+  "artifacts": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/pairing.json"
+  ],
+  "claims": [
+    "C35",
+    "C38",
+    "C39",
+    "C40",
+    "C42"
+  ],
+  "metrics": [
+    {
+      "name": "parent_ids",
+      "value": 2,
+      "unit": "parents"
+    },
+    {
+      "name": "CT018_correct",
+      "value": 7,
+      "unit": "targets"
+    },
+    {
+      "name": "CT019_correct",
+      "value": 16,
+      "unit": "targets"
+    },
+    {
+      "name": "wrong",
+      "value": 0,
+      "unit": "targets"
+    },
+    {
+      "name": "unavailable",
+      "value": 0,
+      "unit": "triplets"
+    },
+    {
+      "name": "abstained",
+      "value": 0,
+      "unit": "targets"
+    },
+    {
+      "name": "geometry_abstained",
+      "value": 23,
+      "unit": "targets"
+    },
+    {
+      "name": "candidate_permutations_checked",
+      "value": 138,
+      "unit": "orderings"
+    },
+    {
+      "name": "minimum_winner_ratio",
+      "value": 2.4036144578313254,
+      "unit": "ratio"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
