@@ -76,3 +76,9 @@ For a requested maximum spacing Δf in Hz, the faster eligible speed needs at le
 | Cycle cost | The timestamps covering production stop, preparation, speed changes, probe cuts, recovery and return, removed volume or measured stock used |
 
 Advance beyond pilot only after the supervisor accepts timing, microscope repeatability, stable cut settings, a useful common wear range, and an overhead limit. Record the minimum usable independent inserts per cohort and valid visits per insert, anticipated late-wear coverage, and time and stock limits in the main plan. Assign each failure a bounded follow-up or fallback. If capture is constrained, prioritize raw vibration, synchronized RPM and time, matched geometry, and the calibrated optical label. [Study gates](study-gates.md)
+
+## Measurement and order amendment · 12 December 2026
+
+Use [the decision sheet](measurement-decision.md) with the worksheet above. Freeze the pre-pair optical mean VB as the common target for the proposed comparison, subject to supervisor approval. Preassign AB or BA at random within adjacent two-visit blocks on each insert, once each per block. Record assigned order, actual order, first land, third-feature return error and the reason for any missing paired observation. Keep aborted blocks visible.
+
+Report the paired, first-position and passive contrasts separately. Use common elapsed duration for the fixed-Hz peak comparison. Use equal revolutions to match exposure and examine rotation-linked features. These two controls answer different questions. The 5 µm margin and 3 µm change used in the desk calculation are illustrative only.

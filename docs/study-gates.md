@@ -22,3 +22,9 @@ Record why a gate did or did not pass. Use **blocked** for missing access, **inv
 ## Fallback portfolio
 
 With worn inserts and calibrated optics, choose an agreement study across readers and remounts. With data access alone, audit raw signal and label alignment for the single-speed ExtraDrey cell and hold out complete parent tools. Its workbook has insufficient matched replication for the planned multi-speed test. Use these alternatives to answer their scoped questions about metrology or single-condition monitoring. [ExtraDrey coverage audit](../knowledge/reviews/extradrey-coverage.md)
+
+## Limits on adoption claims · 12 December 2026
+
+Use the [measurement and order decision sheet](measurement-decision.md) to qualify the paired comparison. Require an independently located optical reference and an explicit pre-pair target. A positive paired result can support a claim about the paired protocol. Use randomized first-position observations to probe order dependence. A full standalone comparison requires assigned policy trajectories. The [reviewed synthetic check](../experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) shows why the two claims can disagree.
+
+The verified CT017 archive lacks the documented MATLAB members (C37). Keep the public sensor comparison on hold for a source with matched experiment IDs. A filename match does not resolve label timing or provide measured VB.

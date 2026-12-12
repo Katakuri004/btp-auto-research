@@ -1,0 +1,50 @@
+# What would justify switching the observation speed?
+
+**Decision sheet for supervisor review · 12 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–5](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md)
+
+## Anchor the measurement before looking at prediction errors
+
+1. **Fix the reference.** Record an unworn view at the same orientation as the inspection view. Locate two stable, separated reference features outside the changing region and retain a third, noncollinear feature to test repositioning independently. Use a calibrated length scale in the flank plane and verify focus, tilt and working distance. A holder feature at another depth needs an independently checked projection. If the datum cannot be recovered, keep the image for inspection and leave VB unscored.
+2. **Separate sources of variation.** Repeat the reading on the same image under blinded IDs. Repeat imaging after the allowed no-cut repositioning. Include early and late wear. Preserve signed differences, the width trace at fixed lateral stations, a photo of every ambiguous case and the held-back feature residual. A physical reference of known size checks scale bias. Repeatability alone cannot detect a shared bias.
+3. **Record the visit independently.** Use one insert, edge, visit and phase ID linking both sensor windows and each image. Record a common clock event and before/after status at acquisition. Hide time, speed, order and model predictions from readers. Never use the strongest apparent wear correlation to resolve an ambiguous file join.
+4. **Bracket pilot pairs.** Record a pre-pair image, a post-pair image and the delay. A reseat introduces another uncertainty term. Compare with no-cut repeats under the same repositioning. A small before–after difference may conceal a transient between cuts. Use a separate interrupted pilot block if needed and feasible. If the inter-pass change cannot be bounded credibly, report a sensitivity curve and leave the equal-state interpretation open.
+
+The public [outline](../experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md) and [reference-transfer](../experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md) checks both failed on CT017. A matched scale bar or plausible registration cannot certify the local boundary. The [turning metrology study](../knowledge/cards/xiang2026optical.md) measured repositioning for maximum local width. Our mean-width measurement requires its own checks.
+
+## Separate the paired comparison from a single-probe decision
+
+**Primary estimand.** At every eligible visit the two models predict the same pre-pair width. Give both models the same pre-pair exposure variables, window eligibility and tuning budget. Use identical held-out visits for A, B and the time-and-settings baseline. Record attrition before and after pairing. Keep contact length, imaging delay, machine settling and land assignment visible by order.
+
+**Randomized order.** On each insert, block successive scheduled visits in pairs. Use a fair draw to assign AB then BA or BA then AB within each block. Prepare the schedule before observing outcomes. When either land can safely be cut first, counterbalance it separately from speed. Otherwise record the fixed position constraint. Preserve assigned and actual sequences, interrupted visits and all exclusions. Do not fill missing visits by choosing another outcome after seeing errors.
+
+**First-position diagnostic.** On the same held-out inserts, retain predictions from the frozen pipelines for A when A is first and B when B is first. Within a complete block subtract the B-first absolute error from the A-first absolute error. Average complete blocks within insert, inserts within speed and the two speed estimates equally. Report incomplete blocks and eligible insert counts. Also report an all-available first-position comparison as a sensitivity when attrition differs by order. Differential attrition can invalidate the randomization argument. Avoid a standalone conclusion when the comparison is too sparse, changes sign, or depends on the order.
+
+| Question | Evidence required | Claim limit |
+|---|---|---|
+| Which observation is better when both are taken? | Paired gain over A and exposure, with order, wear margin, stability and coverage checked at each speed | Conditional on paired histories, tested hardware and fitted models |
+| Which works better first? | Preassigned first-position contrast, credible complete coverage and consistent exposure histories | First observation of a visit after prior paired history |
+| Should a shop adopt one policy for an insert's life? | Independently allocated trajectories using only that policy and its full burden | A separate follow-up requiring resources and approval |
+| Does adding B beat passive monitoring? | Matched production signal with equivalent stable coverage and a decision-time label, including interruption and return costs | A speed switch between two extra passes cannot price the full addition |
+
+The [order calculation](../experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) demonstrates a mechanism for a decision reversal. Randomization removes the immediate second position from the diagnostic. It cannot undo prior wear or guarantee balance in a small realized sample.
+
+## Propagate what the optics can resolve
+
+Use one unit throughout. With fixed predictions a and b and plausible wear interval [L,U], compute the minimum and maximum of |a−x|−|b−y| over x,y in [L,U] and |x−y| ≤ d. The [tested function](../scripts/paired_gain.py) takes (a,b,L,U,d). Its [validation grid](../experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) uses integer micrometres. Preserve the instrument's reporting resolution when choosing units.
+
+- With d = 0, x and y represent one uncertain pre-pair label. Use the shared label for comparison to the exposure baseline as well.
+- With d > 0, ask how an alternative interpretation allowing a different state at each probe affects the result. Specify an interval wide enough to include both states. A measured repeatability standard deviation alone is not an upper bound. Freeze an engineering allowance with a stated basis or show results across a justified range.
+- Compute endpoint averages with the same weights and eligible pairs as the primary gain. Correlated errors can make the envelope conservative. It covers the selected label scenarios conditional on fixed predictions. Report between-insert sensitivity separately. Never treat this envelope as a confidence interval for model performance.
+
+## Record before the main experiment
+
+| Quantity | Evidence or units | Agreed value |
+|---|---|---|
+| Zone limits, station map and allowed independent datum residual | Calibrated profile and no-cut repeats, mm | UNKNOWN |
+| Optical envelope at each approved wear stage | Blinded rereads, scale check and reimaging, mm | UNKNOWN |
+| Within-pair change allowance and eligibility exclusions | Pilot brackets, uncertainty and time history, mm | UNKNOWN |
+| Minimum useful gains over A and over exposure | Value to a defined wear decision, mm | UNKNOWN |
+| Minimum eligible inserts and complete blocks at each speed | Pilot yield and available machining budget | UNKNOWN |
+| Time, stock and wear caps for speed switch and for added sensing | Seconds, mm³ and mm respectively | UNKNOWN |
+
+A positive paired result needs the approved gains and resource limits at both speeds. Report inconclusive evidence when a plausible label envelope crosses a useful margin. Keep the controlled study even if standalone deployment remains an open question. The team owns the final gates and physical authorization.

@@ -31,3 +31,19 @@ For the public benchmark, use tool-disjoint splits for the main results. If test
 3. **Could multiple windows inflate the result?** Use one scored value per inspection, hold out whole speeds and inserts, and fit the model and preprocessing inside training data. Show wear curves and errors per independent insert.
 4. **Does the diagnostic pass change the wear it measures?** Check pre- and post-pass microscope readings against repeatability in the pilot. Log the extra time and stock. Switch to a fallback if the pass introduces unacceptable wear or time overhead.
 5. **What if the method fails to improve MAE?** Report the effect and uncertainty per insert and speed, along with metrology repeatability and added minutes. This shows when the extra operation is worth doing for this setup. Limited replication supports a feasibility result and a design for a larger study.
+
+## 12 December 2026 · Decision under measurement and order uncertainty
+
+**Proposed contribution.** Quantify how much a common observation speed changes the held-out error for a matched extra turning cut, then test whether that difference is large enough to matter after optical uncertainty, order effects and burden are considered. Report speed-specific effects and the largest assumed change between cuts under which the useful-gain decision survives. A threshold crossing can set an engineering target for the microscope and probe duration. A failure to resolve the margin defines a concrete limit for this setup.
+
+**Prior art narrows the claim.** Diagnostic interventions already exist (C17, C18, C23). Dual magnification helps locate the original edge in earlier turning work (C40). Repositioning uncertainty has been measured with an in-machine confocal system using VBmax (C44–C45). This proposal uses an indexed mean-VB zone, blinded rereads, no-cut reacquisition, and a measured burden comparison. Its open question is the **decision to change the observation speed** under controlled histories. The screen supports a candidate comparison, with literature-wide priority still unknown.
+
+**Challenges for the jury**
+
+1. **Could B simply encounter a different edge?** Bracket selected pairs, predeclare the change cap and show how the [gain bounds](../../experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) move with it. A hidden or moving boundary can leave the comparison unresolved.
+2. **Does AB/BA balance remove heat or landing effects?** The [order counterexample](../../experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) shows a remaining transition term. Randomize within adjacent exposure blocks, record land separately and show the first-position contrast.
+3. **How can a low-cost microscope be trusted?** Verify scale and return error against independent geometry, then compare same-image and no-cut dispersion by wear stage. The [CT017 failure](../../experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md) warns against accepting a good texture match as a wear boundary.
+4. **What does an extra cut cost?** Report the incremental cost of switching a planned probe and the complete cost of adding one to passive observation separately.
+5. **Can this prove an industrial policy?** The paired study measures an intervention under paired histories. A lifetime comparison needs separately assigned trajectories. If the first-position diagnostic disagrees, report the paired finding with its scope and defer deployment.
+
+The [decision sheet](../../docs/measurement-decision.md) gives the controls. Physical access, station reproducibility, the smallest useful gain and credible change bounds remain open.

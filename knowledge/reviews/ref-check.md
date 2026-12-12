@@ -1,6 +1,6 @@
 # Bibliography metadata check (2026-12-12)
 
-Checked 24 entries. MISMATCH 1, OK 23
+Checked 25 entries. MISMATCH 1, OK 24
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -32,3 +32,4 @@ Rechecked `insperger2007delay` on 12 December. The [publisher record](https://li
 | kesriklioglu2018interface | OK | - | 10.1115/1.4038140 | Crossref |
 | jouini2026mql | OK | - | 10.3390/pr14091378 | Crossref |
 | tabaszewski2022grey | OK | - | 10.3390/ma15124359 | Crossref |
+| xiang2026optical | OK | - | 10.1007/s11740-026-01468-w | Crossref |

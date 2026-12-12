@@ -115,3 +115,17 @@ Exploratory ranked web searches without date filters. Counts are displayed resul
 | `"tool wear" turning predictive performance measurement uncertainty reference labels repeated optical measurements wear width machine learning paired cuts` | 21 |
 
 Deduplicated by DOI and title. Daicu and Colantonio were already included. [Xiang et al.](cards/xiang2026optical.md) entered from publisher full text, with the differing abstract and body ranges preserved (C44–C45). Crossref confirmed this DOI and returned exact-title matches for Kim et al. and Peng et al. The latter two remain metadata leads because the publisher texts were unavailable in this pass. No additional matched observation-speed comparison was verified in this limited screen. The specific control and remaining gaps are in the [novelty assessment](reviews/novelty.md).
+
+## 2026-12-12 · Probe order and speed history (M01, M07, M13)
+
+Exploratory ranked web searches, no date restrictions. Counts include repeated displayed links. The first two queries sought statistical background only. No clinical source was admitted as machining evidence. The synthetic order calculation stands on its own algebra and independent verification.
+
+| Query | Displayed |
+|---|---:|
+| `"differential carryover" two period crossover design bias treatment effect first period AB BA randomized` | 17 |
+| `site:online.stat.psu.edu carryover effects washout two period crossover design unequal carryover effects` | 18 |
+| `turning tool wear monitoring differential order effects cutting speed sequence wear history multi stage machining tool life experiments` | 18 |
+| `turning sequence of cutting speeds tool wear history cutting temperature varying cutting conditions prior wear "turning" speed sequence` | 20 |
+| `Abeni "A novel procedure to predict cumulative tool wear in turning" pdf Polimi 205607 open access speed sequence` | 13 |
+
+The Abeni et al. [cumulative turning study](https://doi.org/10.1016/j.wear.2024.205607) was already pending. Its publisher abstract concerns cumulative flank wear in changing speed histories. The institutional full-text link returned HTTP 403. Retain pending for the sequence protocol and validation. No new primary turning experiment entered from this round. The [constructed order check](../experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) makes no claim about physical magnitudes.
