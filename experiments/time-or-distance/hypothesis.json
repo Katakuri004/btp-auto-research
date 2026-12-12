@@ -1,0 +1,11 @@
+{
+  "id": "time-or-distance",
+  "title": "Does normalizing exposure by cutting speed improve a sensor-free wear baseline?",
+  "topic": "M01",
+  "prediction": "A linear nominal travel model can reduce error relative to the same time-only fit on both withheld production speeds.",
+  "mechanism": "At one speed elapsed time and nominal tangential distance differ by a constant. Across speeds they weight past contact differently. Speed-dependent heating, material variability and trajectory lengths could defeat simple scaling.",
+  "baseline": "docs/pilot-protocol.md",
+  "priority": 22,
+  "ready": true,
+  "next_action": "Stress-test equal-capacity exposure models under two withheld speeds and both workbook timing conventions, with a single setup and batch. Keep the small sample separate from the proposed lab evaluation."
+}
