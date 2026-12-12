@@ -9,6 +9,7 @@ The two matched cuts share a pre-pair mean flank-wear label. Randomize which spe
 | Evidence | What it changes |
 |---|---|
 | [Diameter and spindle frequency](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) | Match the reference diameter across visits. Check whether the feature can stay in the intended frequency range. [Planning calculation](docs/pilot-protocol.md#check-the-geometry-across-visits-before-allocating-stock) |
+| [Holding out whole cutting speeds](experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md) | The time and distance baselines reversed rank. Report both and compare the sensor model with the training median. |
 | [Uncertain labels](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) | Show which gains survive credible changes in the reference width. |
 | [Order effects](experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) | Report the first-position comparison separately. A paired gain cannot establish a lifetime policy. |
 | [Missing images](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md) | Link each image to its visit at acquisition. Even a strong match can point to the wrong file. |

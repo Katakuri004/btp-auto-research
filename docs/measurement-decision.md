@@ -47,7 +47,7 @@ Use one unit throughout. With fixed predictions a and b and plausible wear inter
 | Minimum eligible inserts and complete blocks at each speed | Pilot yield and available machining budget | UNKNOWN |
 | Time, stock and wear caps for speed switch and for added sensing | Seconds, mm³ and mm respectively | UNKNOWN |
 
-A positive paired result needs the approved gains and resource limits at both speeds. Report inconclusive evidence when a plausible label envelope crosses a useful margin. Keep the controlled study even if standalone deployment remains an open question. The team owns the final gates and physical authorization.
+The proposed adoption rule requires the agreed gains over A and the exposure model, an improvement over the training median and compliance with resource limits at both speeds. Report the [time and distance checks](pilot-protocol.md#freeze-sensor-free-controls-before-scoring) separately. Report inconclusive evidence when a plausible label envelope crosses a useful margin. Keep the controlled study even if standalone deployment remains an open question. The team owns the final gates and physical authorization.
 
 ## Before stock is ordered
 

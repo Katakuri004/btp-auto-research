@@ -1,6 +1,6 @@
 # Bibliography metadata check (2026-12-12)
 
-Checked 26 entries. MISMATCH 1, OK 25
+Checked 27 entries. MISMATCH 1, OK 26
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -32,3 +32,4 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | tabaszewski2022grey | OK | - | 10.3390/ma15124359 | Crossref |
 | xiang2026optical | OK | - | 10.1007/s11740-026-01468-w | Crossref |
 | twardowski2019hardened | OK | - | 10.3390/ma12193091 | Crossref |
+| zhou2003monitoring | OK | - | 10.1007/s00170-003-1569-2 | Crossref |

@@ -54,7 +54,7 @@ Randomize AB or BA. Reimage selected pilot pairs after both cuts \\
 Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair.
 
 \gaphead{Hypotheses and decision}
-\textbf{H1.} The common-speed observation reduces mean absolute error (MAE) by a useful margin over both the production-speed probe and a time-and-settings model. Test the gain at each held-out speed. \textbf{H2.} Switching probe speed keeps time, stock use and wear change within agreed limits. A claim about adding a probe to ordinary production also requires a synchronized passive comparator and the full cost of interruption. Freeze thresholds with the supervisor before the main runs.
+\textbf{H1.} The common-speed observation reduces mean absolute error (MAE) by a useful margin over both A and a time-and-settings model. It must also beat the training median. Test the gain at each held-out speed. \textbf{H2.} Switching probe speed keeps time, stock use and wear change within agreed limits. A claim about adding a probe to ordinary production also requires a synchronized passive comparator and the full cost of interruption. Freeze thresholds with the supervisor before the main runs.
 
 \gaphead{What the design can establish}
 A paired win applies to the tested sequence. Compare the first cuts from randomized visits to check whether one speed alters the conditions seen by the next cut. A claim about a full single-probe policy requires independently assigned insert histories.
@@ -87,10 +87,10 @@ Checkpoint visits & Plan 6--10 usable checkpoints per edge from pilot exposure. 
 
 \clearpage
 \section*{\color{accent}2 \quad Analysis and decision rules}
-\textbf{Features and baselines.} Fit a training median, a ridge model on pre-pair exposure and production settings, then add the same vibration features from either A or B. Keep tuning and feature selection within training inserts. Prior turning results motivate the exposure comparator \citep{namboodri2026processaware}. Freeze root mean square (RMS) acceleration and a few resolvable features. Use a common steady duration for the fixed-Hz peak comparison. Check rotation-linked features over equal revolutions with a measured rotation reference.
+\textbf{Features and baselines.} Fit a training median, separate time and distance lines, and ridge regression on exposure and production settings \citep{namboodri2026processaware}. Sum past distance by segment. Add the same vibration features from A or B to the ridge model. Freeze root mean square acceleration and a few resolvable features. Match duration for fixed-Hz peaks and revolutions for order features. Verify rotation independently.
 
 \gaphead{Validation split}
-Hold out all inserts at the low speed and then all at the high speed. Train on the other two cohorts in each fold. Use the middle cohort as a same-speed repeat control. Score all methods on identical valid visits with a common pre-pair optical label. Record exclusions by speed, wear stage and order. Report the full eligible range and a common-range sensitivity. Fit all transforms without any held-out data.
+Hold out all inserts at the low speed and then all at the high speed. Train on the other two cohorts in each fold. Use the middle cohort as a same-speed repeat control. Score all methods on identical valid visits with a common pre-pair optical label. Record exclusions by speed, wear stage and order. Report the full eligible range and a common-range sensitivity. Fit transforms and tune models using training inserts alone.
 
 \gaphead{Outcomes and limits}
 For each of the six held-out edge trajectories, compute the difference
@@ -98,14 +98,27 @@ For each of the six held-out edge trajectories, compute the difference
  \Delta_i = \mathrm{MAE}_{i,\mathrm{prod}} -
             \mathrm{MAE}_{i,\mathrm{ref}}\qquad(\mathrm{mm}).
 \]
-Average visits within each insert, weight inserts equally within speed and give both speeds equal weight. Report all six held-out gains, both speed means and leave-one-scored-insert sensitivity. Repeat against the exposure baseline. Check high-wear signed errors, order effects and label sensitivity. Shared training cohorts limit inference to the fitted models and tested conditions.
+Average visits within each insert, weight inserts equally within speed and give both speeds equal weight. Report all six held-out gains, both speed means and leave-one-scored-insert sensitivity. Repeat against each baseline. Check high-wear signed errors, order effects and label sensitivity. Shared training cohorts limit inference to the fitted models and tested conditions.
 
-\textbf{Adoption.} Compare the cost of switching from A to B separately from adding B to passive monitoring. A passive comparison requires a usable, time-aligned ordinary cut. Include interruption, return to production, removed stock and wear change. Require a useful gain at both speeds and costs within caps. A limit crossed by the sensitivity range leaves the decision unresolved.
+\textbf{Adoption.} Compare the cost of switching from A to B separately from adding B to passive monitoring. A passive comparison requires a usable, time-aligned ordinary cut. Include interruption, return to production, removed stock and wear change. Require a useful gain over A and the exposure model at both speeds, improvement over the training median and costs within caps. A limit crossed by the sensitivity range leaves the decision unresolved.
 
 \gaphead{What has been tested so far}
-An exploratory split audit on public Vicomtech turning features compared the same test rows and training counts. Five-nearest-neighbour MAE rose from 59.72 to 104.73 in native CSV units when whole tools were held out. A simple training median ranked best on unseen tools. This is an evaluation-design result. The release has no matched probe pairs, and direct and interpolated label origins cannot be separated from the released table.\footnote{Reproducible audit and input provenance in the project repository, \texttt{knowledge/reviews/public-benchmark.md}. See \citet{debarrena2023brnn} for the companion study.}
+On public Vicomtech features, holding out whole tools raised five-nearest-neighbour MAE from 59.72 to 104.73 in native units. The median ranked first on unseen tools.\footnote{Project \href{https://github.com/Katakuri004/btp-auto-research/blob/main/knowledge/reviews/public-benchmark.md}{split audit} on released turning features. The file does not identify interpolated labels. See \citet{debarrena2023brnn}.}
 
-A time-only fit on nine ExtraDrey parent IDs reduced held-out MAE for maximum wear from 0.0421 to 0.0249 mm at one nominal speed \citep{schibsdat2026extradrey}. In a matched three-parent subset, 18 of 20 CT019 RPM values exceeded the training range. Adding RPM raised that edge's MAE from 0.0311 to 0.1610 mm. Flag extrapolation in every fold. \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/reference-speed-rpm/runs/2026-12-12-01-rotation}{Workbook audit}
+We compared simple controls on a single setup and batch in the ExtraDrey workbook \citep{schibsdat2026extradrey}. Each row shows the mean of two held-out tool MAEs for maximum wear, using the end-time convention. The pilot targets mean $\VB$.
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Held speed} & \textbf{Median (mm)} & \textbf{Time (mm)} & \textbf{Distance (mm)}\\
+\midrule
+130 m/min & \textbf{0.07115} & 0.14749 & 0.09363\\
+300 m/min & \textbf{0.05684} & 0.05890 & 0.06417\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/time-or-distance/runs/2026-12-12-01-held-speed}{ranking of time and distance} reversed across speeds. Both lines lost to the median on every held-out tool. In a separate \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/reference-speed-rpm/runs/2026-12-12-01-rotation}{single-speed audit}, adding RPM increased one tool's error from 0.0311 to 0.1610~mm. Flag out-of-range inputs and keep all test errors visible.
 
 \gaphead{Deliverables and fallback}
 Deliver a calibrated image index, paired predictions and a cost--error table. No MATLAB file matched the 38 selected keys in \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory}{three ExtraDrey archives}. Removing the true image caused four incorrect matches in \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate}{42 challenges}. Keep original visit keys. If paired cuts prove infeasible, study optical agreement on worn inserts.

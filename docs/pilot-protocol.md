@@ -117,3 +117,11 @@ The optional `--geometry D_MIN D_MAX VC` arguments accept mm, mm and m/min. The 
 | During analysis | Training and held-out RPM ranges, visits outside the training range, order features and exclusions | Preserve out-of-range errors. Repeat with rotation-linked features removed on identical visits. Report whether the apparent advantage depends on those features. |
 
 The [CT019 example](../experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) is a warning about extrapolation. Adding RPM to elapsed cutting time increased held-out maximum-wear error for that edge. It leaves the effect on mean VB with actual vibration unknown.
+
+## Freeze sensor-free controls before scoring
+
+On each training fold compute a weighted median with equal total mass per insert. Fit two separate single-feature lines on accumulated cutting time and on accumulated nominal travel. Form the latter by summing Vc × engaged seconds / 60 over **past** segments, including diagnostic cuts at their own speed, keeping production and diagnostic subtotals. Never multiply the latest speed by the entire mixed history. Use only information available before this visit's pair.
+
+Keep the time-and-settings ridge as the shared exposure model. Train the A and B extensions with the same settings and capacity, differing only in which branch supplies the vibration features. Fit all centering, scaling and model choices within the training inserts. Keep every method's error at each held speed on the same eligible visits. Report training coverage and extrapolated errors.
+
+**Proposed practical gate.** In addition to the supervisor's useful gains over A and the exposure ridge, require B to improve on the training median at each held-out speed for an adoption claim. Report both simple lines as fixed comparators. Keep a speed-specific scientific result even if adoption fails. In the [workbook stress test](../experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md), time and distance reversed rank and both lost to the median. Its four test parents and maximum-width labels cannot set a practical threshold for this study.

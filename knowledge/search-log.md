@@ -142,3 +142,18 @@ Exploratory ranked web searches for turning experiments reporting both speed def
 | `turning tool wear machine learning prediction confounding tool age cutting time proxy baselines sensor features constant speed wear extraDrey` | 20 |
 
 The two publisher and PMC links to Twardowski and Wiciak-Pikuła refer to [one turning paper](cards/twardowski2019hardened.md). Checked §2 and §3 in full text and compared title, authors, year and article number against [Crossref](https://api.crossref.org/works/10.3390/ma12193091). Rechecked Colantonio et al. as an existing speed-history comparator. Neither passage verifies a paired reference-speed intervention. Reviewed the ExtraDrey workbook headers for diameter I, cutting speed T, rpm V and cumulative end time R with the previously pinned SHA-256. Record V as the listed RPM and keep actual dynamic speed and the controller mode UNKNOWN.
+
+## 2026-12-12 · Exposure baselines across speeds (M01, M13)
+
+Exploratory web search for turning evidence that could already establish the use of a time or distance feature when cutting speed varies. No date filter. Counts are displayed links, including duplicate versions. Only selected directly relevant primary records were screened, with process tags preserved.
+
+| Query | Displayed |
+|---|---:|
+| `"cutting distance" "cutting speed" "flank wear" "turning" versus cutting time sliding length uncoated wear curve carbon steel` | 18 |
+| `turning "cutting length" "flank wear" "cutting time" speed conditions assessment length of cut wear rate tool exposure` | 18 |
+| `longitudinal turning flank wear prediction "accumulated cutting" length speed empirical wear C45 various cutting speeds predictive model tool wear` | 18 |
+| `turning "equivalent cutting time" tool wear changing cutting speed flank wear tool life calibration cutting velocity` | 18 |
+
+Merged the two Lund listings of [Zhou et al.](cards/zhou2003monitoring.md) using DOI and title. The accessible university abstract establishes an accumulated-time input, and Crossref matches the bibliographic record. The publisher page was unavailable through this search. The Abeni study was already pending. The US10401271 and EP3074748B1 index leads have similar titles. Both direct pages failed to open here. Track them together as one pending retrieval task until their relationship is checked. No technical or legal conclusion from patent snippets.
+
+The [public calculation](../experiments/time-or-distance/runs/2026-12-12-01-held-speed/plan.json) uses the same simple affine estimator on both exposure axes. At fixed nominal Vc the travel proxy Vc × time / 60 follows unit conversion. Its predictive importance across speeds remains a testable question.

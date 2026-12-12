@@ -1,0 +1,26 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "inconclusive",
+  "result_sha256": "e1ef42ab4443f1be1208cccbbb350e71adfdf8d2f7e123e1f421a59c58861686",
+  "result_commit": "680dd7f97cd5caab718722beaecaf073833e43d9",
+  "method": "Reran the pinned script with the cached workbook and matched errors.json line for line. Independently parsed the worksheet XML and rebuilt the cohort and holdouts. Used exact rational exposure coordinates and reciprocal parent counts. Reconstructed the weighted median with rational cumulative weights and solved weighted affine fits by NumPy least squares with an explicit intercept, centered and scaled exposure, and square-root row weights. Applied the nonnegative-slope constraint and zero floor before independently scoring each held-out parent.",
+  "next_action": "Retain the training median, time and nominal travel as separately reported controls in later comparisons. Use independently time-linked and replicated insert histories to reassess the axis comparison. Accumulate travel by segment when speeds vary and retain all extrapolated visits and individual insert errors.",
+  "evidence": [
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/plan.json",
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/design-review.json",
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/result.json",
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md",
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/errors.json",
+    "knowledge/reviews/extradrey_exposure_axis.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/reviews/extradrey_time_baseline.py"
+  ],
+  "checks": {
+    "provenance": "Execution pin 7f8883eceb11685d8cebf7cce8b3f7292af6cdb8 precedes approved design and recorded preflight 37df6c7f1e4a8ceafde3d0183bf6a70df2a0aa18 and provisional result 680dd7f97cd5caab718722beaecaf073833e43d9. All three pinned source files are identical across these snapshots and the checked working copies. The plan and result fingerprints match. The 109333-byte cached public workbook hashes to 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb. No network or private inputs were used.",
+    "reproduction": "Verified 687 unique keys and 95 eligible positive-label rows. Counts were 21 and 36 rows on CT011 and CT012 at 130 m/min, 25 on CT013 at 230, and 6 and 7 on CT014 and CT015 at 300. CT013's 16 and 9 rows on its two edges form one parent with unit training weight. Each extreme-speed fold holds out both target parents completely. All six edges have chronological nonoverlapping rows and R minus Q is 30 s in all selected rows. Recomputed all 24 parent-clock MAEs, eight parent gains and four speed gains within 1.12e-16 mm of the commitments. Both report tables agree. All 16 training endpoints and 16 outside counts match exactly. The outside totals at 130 are 25 time versus 10 travel under R and 25 versus 9 under Q. All 300 m/min visits lie within both ranges under either clock. All eight affine fits have full rank and positive slopes, with zero floored predictions.",
+    "criteria": "Both 130 m/min parents favor travel under both clocks, for four positive parent-clock gains. Both 300 m/min parents favor time under both clocks, for four negative gains. The smallest absolute difference is 0.00406245 mm, well beyond the 1e-10 mm arithmetic tie threshold. Parent-equal gains at 130 and 300 are respectively +0.05386049 and -0.00527762 mm under R and +0.04888513 and -0.00658976 mm under Q. Neither consistent-direction rule applies, so the frozen outcome is inconclusive. The weighted training median has lower MAE than both lines in all eight parent-clock cases, a descriptive control that does not change the direction rubric.",
+    "limitations": "This panel has only two target parents per speed and shares the same middle-speed parent in both training sets. Changing the axis changes extrapolation coverage. The two clocks reuse the same rows and do not establish the timing of the workbook VBmax labels. The test uses nominal travel at a recorded fixed setting and evaluates neither actual contact distance nor a causal wear mechanism. No sensor, paired intervention, physical mean VB, or general transfer performance was measured."
+  }
+}
