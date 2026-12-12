@@ -1,0 +1,74 @@
+{
+  "plan_sha256": "7a0dabd5fd0915618ef63e8dc7cc27251085a450c8f63fb3117d9dab4ca2f08e",
+  "design_commit": "84e8627550549061cf7d85fae6c2da72ec2dea2c",
+  "executor": "integration-agent",
+  "outcome": "positive",
+  "decision": "advance",
+  "summary": "All 147 discovery rows and 540 remaining rows reconstruct column V within 0.000001 rev/min from 1000 T / [π (I − 2 S)]. The material and mid-depth diameter rules had no matches. All three depth strata agree.",
+  "limitations": "One finite release. This establishes a geometric identity for stored fields only. Parent IDs overlap across strata. No statement about actual motion, controller mode, causal order of calculations or tool-wear measurement.",
+  "ready": false,
+  "next_action": "Record the diameter convention and both diameters. Use an independently acquired rotational trace to check motion. Test whether a proposed reference geometry can limit order drift across scheduled visits.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library. No extra software.",
+    "access": "Verified 109333-byte cached public TUHH workbook, no other data or downloads.",
+    "compute": "0.45 s elapsed including interpreter startup, CPU only. No GPU, peak memory unmeasured.",
+    "implementation": "Ran the frozen 59-line three-formula calculation with the pinned public workbook loaders. No modifications or fitting."
+  },
+  "artifacts": [
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/diameter.json"
+  ],
+  "claims": [
+    "C15",
+    "C25",
+    "C35",
+    "C50"
+  ],
+  "metrics": [
+    {
+      "name": "rows",
+      "value": 687,
+      "unit": "rows"
+    },
+    {
+      "name": "parents",
+      "value": 24,
+      "unit": "parent IDs"
+    },
+    {
+      "name": "discovery_matches",
+      "value": 147,
+      "unit": "rows"
+    },
+    {
+      "name": "remaining_matches",
+      "value": 540,
+      "unit": "rows"
+    },
+    {
+      "name": "material_matches",
+      "value": 0,
+      "unit": "rows"
+    },
+    {
+      "name": "mid_depth_matches",
+      "value": 0,
+      "unit": "rows"
+    },
+    {
+      "name": "post_cut_matches",
+      "value": 687,
+      "unit": "rows"
+    },
+    {
+      "name": "max_post_cut_error",
+      "value": 1.1368683772161603e-13,
+      "unit": "rev/min"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}

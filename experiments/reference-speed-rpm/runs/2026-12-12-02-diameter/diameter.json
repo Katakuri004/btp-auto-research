@@ -1,0 +1,221 @@
+{
+  "tolerance_rpm": 1e-06,
+  "all": {
+    "rows": 687,
+    "parents": 24,
+    "rules": {
+      "material": {
+        "matches": 0,
+        "min_error_rpm": 4.503811174707096,
+        "max_error_rpm": 27.567469679896362,
+        "first_mismatches_by_id": [
+          "ES001_1",
+          "ES001_10",
+          "ES001_100",
+          "ES001_101",
+          "ES001_102"
+        ]
+      },
+      "mid_depth": {
+        "matches": 0,
+        "min_error_rpm": 2.2701028042210396,
+        "max_error_rpm": 14.022931973830282,
+        "first_mismatches_by_id": [
+          "ES001_1",
+          "ES001_10",
+          "ES001_100",
+          "ES001_101",
+          "ES001_102"
+        ]
+      },
+      "after_depth": {
+        "matches": 687,
+        "min_error_rpm": 0.0,
+        "max_error_rpm": 1.1368683772161603e-13,
+        "first_mismatches_by_id": []
+      }
+    }
+  },
+  "strata": {
+    "depth_1.1_mm": {
+      "rows": 8,
+      "parents": 2,
+      "rules": {
+        "material": {
+          "matches": 0,
+          "min_error_rpm": 8.52233748635399,
+          "max_error_rpm": 17.552011229748018,
+          "first_mismatches_by_id": [
+            "ES001_73",
+            "ES001_74",
+            "ES001_75",
+            "ES001_76",
+            "ES001_77"
+          ]
+        },
+        "mid_depth": {
+          "matches": 0,
+          "min_error_rpm": 4.297731033485036,
+          "max_error_rpm": 8.876773946568846,
+          "first_mismatches_by_id": [
+            "ES001_73",
+            "ES001_74",
+            "ES001_75",
+            "ES001_76",
+            "ES001_77"
+          ]
+        },
+        "after_depth": {
+          "matches": 8,
+          "min_error_rpm": 0.0,
+          "max_error_rpm": 1.1368683772161603e-13,
+          "first_mismatches_by_id": []
+        }
+      }
+    },
+    "depth_1.2_mm": {
+      "rows": 251,
+      "parents": 11,
+      "rules": {
+        "material": {
+          "matches": 0,
+          "min_error_rpm": 4.503811174707096,
+          "max_error_rpm": 16.075650284872495,
+          "first_mismatches_by_id": [
+            "ES001_1",
+            "ES001_10",
+            "ES001_11",
+            "ES001_12",
+            "ES001_126"
+          ]
+        },
+        "mid_depth": {
+          "matches": 0,
+          "min_error_rpm": 2.2701028042210396,
+          "max_error_rpm": 8.119983491421976,
+          "first_mismatches_by_id": [
+            "ES001_1",
+            "ES001_10",
+            "ES001_11",
+            "ES001_12",
+            "ES001_126"
+          ]
+        },
+        "after_depth": {
+          "matches": 251,
+          "min_error_rpm": 0.0,
+          "max_error_rpm": 1.1368683772161603e-13,
+          "first_mismatches_by_id": []
+        }
+      }
+    },
+    "depth_1.6_mm": {
+      "rows": 428,
+      "parents": 21,
+      "rules": {
+        "material": {
+          "matches": 0,
+          "min_error_rpm": 6.087101206850775,
+          "max_error_rpm": 27.567469679896362,
+          "first_mismatches_by_id": [
+            "ES001_100",
+            "ES001_101",
+            "ES001_102",
+            "ES001_103",
+            "ES001_104"
+          ]
+        },
+        "mid_depth": {
+          "matches": 0,
+          "min_error_rpm": 3.0765653896320373,
+          "max_error_rpm": 14.022931973830282,
+          "first_mismatches_by_id": [
+            "ES001_100",
+            "ES001_101",
+            "ES001_102",
+            "ES001_103",
+            "ES001_104"
+          ]
+        },
+        "after_depth": {
+          "matches": 428,
+          "min_error_rpm": 0.0,
+          "max_error_rpm": 1.1368683772161603e-13,
+          "first_mismatches_by_id": []
+        }
+      }
+    },
+    "discovery": {
+      "rows": 147,
+      "parents": 9,
+      "rules": {
+        "material": {
+          "matches": 0,
+          "min_error_rpm": 10.711305912909438,
+          "max_error_rpm": 27.567469679896362,
+          "first_mismatches_by_id": [
+            "ES002_169",
+            "ES002_170",
+            "ES002_171",
+            "ES002_172",
+            "ES002_173"
+          ]
+        },
+        "mid_depth": {
+          "matches": 0,
+          "min_error_rpm": 5.413591054698998,
+          "max_error_rpm": 14.022931973830282,
+          "first_mismatches_by_id": [
+            "ES002_169",
+            "ES002_170",
+            "ES002_171",
+            "ES002_172",
+            "ES002_173"
+          ]
+        },
+        "after_depth": {
+          "matches": 147,
+          "min_error_rpm": 0.0,
+          "max_error_rpm": 1.1368683772161603e-13,
+          "first_mismatches_by_id": []
+        }
+      }
+    },
+    "remainder": {
+      "rows": 540,
+      "parents": 17,
+      "rules": {
+        "material": {
+          "matches": 0,
+          "min_error_rpm": 4.503811174707096,
+          "max_error_rpm": 27.5654380743581,
+          "first_mismatches_by_id": [
+            "ES001_1",
+            "ES001_10",
+            "ES001_100",
+            "ES001_101",
+            "ES001_102"
+          ]
+        },
+        "mid_depth": {
+          "matches": 0,
+          "min_error_rpm": 2.2701028042210396,
+          "max_error_rpm": 13.992143068133373,
+          "first_mismatches_by_id": [
+            "ES001_1",
+            "ES001_10",
+            "ES001_100",
+            "ES001_101",
+            "ES001_102"
+          ]
+        },
+        "after_depth": {
+          "matches": 540,
+          "min_error_rpm": 0.0,
+          "max_error_rpm": 1.1368683772161603e-13,
+          "first_mismatches_by_id": []
+        }
+      }
+    }
+  }
+}
