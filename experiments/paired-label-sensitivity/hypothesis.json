@@ -1,0 +1,11 @@
+{
+  "id": "paired-label-sensitivity",
+  "topic": "M06",
+  "title": "How optical uncertainty and within-pair change affect a probe decision",
+  "prediction": "A reference-speed advantage can be robust to a shared optical offset yet lose the decision margin when the two probes can see different wear states.",
+  "mechanism": "Absolute errors move together when both predictions are on one side of a common wear value. Wear between cuts, a changing deposit or different observed positions can break that cancellation.",
+  "baseline": "docs/pilot-protocol.md",
+  "priority": 16,
+  "ready": true,
+  "next_action": "Check the exact bounds on a synthetic grid. Use only calibrated no-cut and bracketed measurements to propose a physical uncertainty envelope."
+}
