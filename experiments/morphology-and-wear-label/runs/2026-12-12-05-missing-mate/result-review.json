@@ -1,0 +1,27 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "b05cac91814e49ce690ba85c9afd93efefe78fe45f4d8d3c0054f2b4f6987c2c",
+  "result_commit": "92f34cacfeffe0b6815f32c662c64770f82bf60e",
+  "method": "Reran the frozen scorer from the two previously verified local archives. Independently enumerated each allowed offset set from the declared archive windows, recomputed both decisions from saved diagnostics in JavaScript, and checked all six permutations of every triplet with both that calculation and the pinned selector. Compared the original controls with the frozen prior diagnostic file.",
+  "next_action": "Drop standalone acceptance on incomplete or ambiguous image sets. Use an acquisition manifest with independently recorded visit keys, quarantine unresolved sets, and preserve them in the coverage denominator. Apply image ranking only as a human-reviewed diagnostic on independently confirmed complete sets.",
+  "evidence": [
+    "experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/plan.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/design-review.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/result.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/missing.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/pairing.json",
+    "experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/result-review.json",
+    "knowledge/reviews/extradrey_missing_mate.py",
+    "knowledge/reviews/extradrey_pairing.py"
+  ],
+  "checks": {
+    "provenance": "The previously reviewed original result c7deeff6d49b759d2a23a7ddc22a138cf4b2d64b precedes the execution pin f9db069ee87d628fa91d1a9d92e09baa3fc3c2d1, approved design bc5f923324c5a314a8ed61b88988e65f3f34d324 and provisional result 92f34cacfeffe0b6815f32c662c64770f82bf60e. The four scripts and pinned original diagnostic file are unchanged across the execution, design and result snapshots and match the checked working files. The original result review is present by the design snapshot. The plan and result fingerprints match, and the provisional commit adds the report, result and observation before this review.",
+    "reproduction": "All 69 original inlier counts and full usability flags match the frozen pairing diagnostics. Independently reconstructed the original geometric decisions from the saved matrices, inlier counts and support spans. Both selectors reproduce the original 23 choices: texture picked offset 0 each time and geometry always abstained. The registered windows admit 12 absent triplets on CT018 and 30 on CT019, with one unavailable replacement at each boundary per parent. The 42 admitted substitutions use one additional link each, yielding 111 links overall. All 65 mapped decisions match in each of 390 permutations, 138 known-present and 252 absent. The frozen image rerun verified both archive SHA-256 values and matched missing.json line for line.",
+    "criteria": "No false selections occurred in 12 CT018 absent sets. Four of 30 CT019 absent sets falsely accepted the -30 s candidate, split evenly by replacement direction and affecting three distinct targets: 210 s with +60, 510 s with -60 and +60, and 570 s with -60. The winning ratios were 4.0, 3.625, 6.304 and 2.667 respectively. Geometry alone falsely selected -30 s only at 570 s with the -60 s replacement. The texture rule abstained on the other 38 absent sets. One wrong acceptance suffices under the frozen negative rubric, and the independently reproduced positive control preserves the earlier narrow known-present result.",
+    "limitations": "The two parent IDs and all candidate image pools are reused. Substitutions share targets and nearby candidates, and the original adjacent inlier counts were known when this stress test was designed. This is a finite counterexample to reliable standalone abstention at the tested offsets. It provides no field error probability, cross-setup estimate, independent workbook time link, physical synchronization or wear-boundary validation."
+  }
+}

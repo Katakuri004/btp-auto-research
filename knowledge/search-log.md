@@ -129,3 +129,16 @@ Exploratory ranked web searches, no date restrictions. Counts include repeated d
 | `Abeni "A novel procedure to predict cumulative tool wear in turning" pdf Polimi 205607 open access speed sequence` | 13 |
 
 The Abeni et al. [cumulative turning study](https://doi.org/10.1016/j.wear.2024.205607) was already pending. Its publisher abstract concerns cumulative flank wear in changing speed histories. The institutional full-text link returned HTTP 403. Retain pending for the sequence protocol and validation. No new primary turning experiment entered from this round. The [constructed order check](../experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) makes no claim about physical magnitudes.
+
+## 2026-12-12 · Does fixed surface speed fix the rotational signal? (M03, M11, M12)
+
+Exploratory ranked web searches for turning experiments reporting both speed definitions, diameter or elapsed-time comparators. No date or venue restrictions. Counts cover returned links including duplicates across engines and queries. Screened primary papers are recorded in the source ledger. No systematic-review totals were inferred.
+
+| Query | Displayed |
+|---|---:|
+| `"tool wear" turning monitoring "workpiece diameter" variation "spindle speed" vibration cutting conditions flank wear constant cutting speed` | 19 |
+| `CNC turning tool condition monitoring "constant cutting speed" diameter change "rotational speed" vibration wear signals machine learning` | 18 |
+| `"turning" "diameter" workpiece "spindle speed" flank wear monitoring accelerometer signal "constant surface speed" features` | 19 |
+| `turning tool wear machine learning prediction confounding tool age cutting time proxy baselines sensor features constant speed wear extraDrey` | 20 |
+
+The two publisher and PMC links to Twardowski and Wiciak-Pikuła refer to [one turning paper](cards/twardowski2019hardened.md). Checked §2 and §3 in full text and compared title, authors, year and article number against [Crossref](https://api.crossref.org/works/10.3390/ma12193091). Rechecked Colantonio et al. as an existing speed-history comparator. Neither passage verifies a paired reference-speed intervention. Reviewed the ExtraDrey workbook headers for diameter I, cutting speed T, rpm V and cumulative end time R with the previously pinned SHA-256. Record V as the listed RPM and keep actual dynamic speed and the controller mode UNKNOWN.
