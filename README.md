@@ -1,6 +1,17 @@
 # CNC turning tool-wear research
 
-This project tests whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex) and [pilot worksheet](docs/pilot-protocol.md). The team approves the scientific scope and physical trials.
+This project tests whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex), [pilot worksheet](docs/pilot-protocol.md) and [supervisor decision sheet](docs/measurement-decision.md). The team approves the scientific scope and physical trials.
+
+## What the pilot must show
+
+The two matched cuts share a pre-pair mean flank-wear label. Randomize which speed comes first within adjacent visits. A useful result must survive checks of measurement uncertainty, order, usable coverage and the time and stock required. [Prepare a private assignment sheet](docs/pilot-protocol.md#prepare-the-assignment-and-image-index) after supervisor approval.
+
+| Evidence | What it changes |
+|---|---|
+| [Uncertain labels](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) | Show which gains survive credible changes in the reference width. |
+| [Order effects](experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) | Report the first-position comparison separately. A paired gain cannot establish a lifetime policy. |
+| [Missing images](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md) | Link each image to its visit at acquisition. Even a strong match can point to the wrong file. |
+| [Public sensor files](experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md) | No MATLAB members matched the 38 selected keys in three archives. The public baseline currently uses workbook fields. |
 
 ## Research flow
 

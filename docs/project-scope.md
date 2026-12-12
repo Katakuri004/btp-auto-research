@@ -1,12 +1,12 @@
 # Bachelor’s project scope
 
-**Proposed for supervisor approval on 10 December 2026.** The [LaTeX proposal](research-proposal.tex) and [compiled PDF](research-proposal.pdf) are the current design. The team records an approved research question in [the research brief](research-brief.md).
+**Revised 12 December 2026 for supervisor approval.** The [LaTeX proposal](research-proposal.tex) and [compiled PDF](research-proposal.pdf) are the current design. The team records an approved research question in [the research brief](research-brief.md).
 
-The [11 December pilot worksheet](pilot-protocol.md) specifies kinematic matching, thermal and vibration controls, optical repeatability checks and the data fields for testing them.
+The [pilot worksheet](pilot-protocol.md) specifies kinematic matching, thermal and vibration controls, optical repeatability checks and the data fields for testing them.
 
 ## Recommended study
 
-**Does a common observation speed improve optical flank-wear estimation enough to justify an extra CNC turning operation?** The wear target is mean VB (mm) measured with calibrated optics. At each visit, make two otherwise matched short cuts on the same worn insert, one at production speed and one at the common reference speed. Balance their order within each speed. Run the same-speed pair on inserts accumulating wear at the middle speed to assess ordinary repeat and order differences.
+**For a planned diagnostic cut, does a common observation speed improve flank-wear estimation enough to justify the switch from production speed?** The wear target is mean VB (mm) measured with calibrated optics. At each visit, make two otherwise matched short cuts on the same worn insert, one at production speed and one at the common reference speed. Randomize AB and BA once each per adjacent two-visit block on each edge. Use a pre-pair optical label. The [supervisor decision sheet](measurement-decision.md) separates this paired comparison, a first-position check and the cost of adding an extra cut to passive monitoring. Run the same-speed pair on inserts accumulating wear at the middle speed to assess ordinary repeat and order differences.
 
 Propose one material lot, one insert grade and geometry, one coolant regime, one accelerometer and nine independent inserts across three production speeds. Keep one or two pilot inserts separate. The main comparison holds out all inserts from the low speed and then the high speed. Match scored checkpoints, feature sets and model capacity, and include a cutting-time/setting baseline. Freeze the practical gain and burden limits after the pilot and before main runs.
 
@@ -18,4 +18,4 @@ The earlier proposal compared ordinary cutting vibration with a dedicated test c
 
 Approve or revise the lathe, stock, inserts, sensor, optical reference, availability of machine hours and stop criteria. Use the pilot to check the observable wear range, repeatability, probe-induced wear and speed-change burden. CAD can document fixtures. Reserve ANSYS or a measured impact response for a specific mounting or resonance question.
 
-If the pilot supports just two speeds, treat cross-speed transfer as exploratory and prioritize replicated whole-insert holdout. If neither lab design is practical, choose a public turning benchmark (see [ExtraDrey](../knowledge/cards/schibsdat2026extradrey.md)) or optical measurement agreement (see [Lazar et al.](../knowledge/cards/lazar2024registration.md)).
+If the pilot supports just two speeds, treat cross-speed transfer as exploratory and prioritize replicated whole-insert holdout. If neither lab design is practical, consider optical measurement agreement (see [Lazar et al.](../knowledge/cards/lazar2024registration.md)).

@@ -1,0 +1,26 @@
+{
+  "reviewer": "benchmark-result-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "956faa318fafa41cff87cb26e768f4b32bb8af2018c42e4939f13d4219e5a973",
+  "result_commit": "15c062f388ad9f027d73fb8f5f0f7c681201e68e",
+  "method": "Reran the pinned script offline and matched the committed diameter.json line for line. For the independent calculation read the ZIP worksheet XML directly, copied the stored decimal strings without binary conversion and divided T by pi times the corresponding diameter in metres under a 56-digit Decimal context. Classified each row against the frozen absolute tolerance, independently grouped exact depth and discovery-panel membership, and compared every aggregate and mismatch example with the provisional output.",
+  "next_action": "Carry the documented diameter convention into the pilot as a settings check. Record incoming and outgoing diameters, radial depth, commanded speed and independently measured rotation for each reference pass. Use the observed rotational spread to assess the intended acquisition grid.",
+  "evidence": [
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/plan.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/design-review.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/result.json",
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md",
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/diameter.json",
+    "knowledge/reviews/extradrey_diameter.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md"
+  ],
+  "checks": {
+    "provenance": "Execution pin 9db48d08ac6b508b6a7175f032d5d5de64059f14 precedes the approved design and recorded preflight 84e8627550549061cf7d85fae6c2da72ec2dea2c and provisional result 15c062f388ad9f027d73fb8f5f0f7c681201e68e. All four pinned modules match across snapshots and working copies, and the provisional artifacts follow the frozen plan and design review. Both fingerprints match. Verified the 109333-byte local workbook SHA-256 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb. No network or lab data were used.",
+    "reproduction": "Verified 687 distinct experiment keys across 24 parent IDs, with positive finite I, S, T and V and all candidate diameters positive. The smallest candidate diameter is 90.6 mm. Exactly 147 rows meet the earlier positive-VBmax C45 cell and 540 are its complement, with nine and seventeen parents respectively and two overlapping parent IDs. Exact stored depth groups are 1.1, 1.2 and 1.6 mm with 8, 251 and 428 rows and 2, 11 and 21 parents. Recomputed all 2061 residuals. Group counts, first mismatch IDs and reported extrema agree, with extrema differing by at most 1.92e-13 rev/min when using the stored decimals instead of binary arithmetic. The largest independent I minus 2S residual was 2.031e-13 rev/min on ES002_146. The frozen binary maximum of 1.137e-13 rev/min reproduced exactly on rerun.",
+    "criteria": "Using the predeclared 1e-6 rev/min absolute tolerance, the post-cut formula matches all 147 and 540 rows in the two partitions and all 687 overall. Examined every row and found no post-cut exceptions. The material and mid-depth formulas match zero rows in every group, with minimum discrepancies of 4.503811 and 2.270103 rev/min respectively. Both requirements of the positive rubric hold with a wide margin relative to numeric rounding.",
+    "limitations": "This is a census of stored columns in one release, including unlabeled rows and repeated parents. The tolerance tests arithmetic and carries no physical RPM interpretation. The identity cannot determine actual rotation, measurement accuracy, controller mode, which field was generated first or any effect on wear. The prior mixed rotation-span result remains a separate coordinate description."
+  }
+}

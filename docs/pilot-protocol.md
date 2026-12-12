@@ -47,7 +47,7 @@ For intuition, assume one lumped thermal capacity C, one heat-loss conductance G
 
 For the optical gate, use a signed measured change ΔVB. If a defensible uncertainty bound UΔ is available from paired repeat measurements, a conservative local acceptance screen is |ΔVB| + UΔ ≤ εwear for the audited pairs. εwear must be set before the main study. Report the measurement repeat sample count and what the bound covers. Agreement across audited pairs does not establish unchanged wear under all future visits. [Optical wear zones and procedure](https://doi.org/10.3390/sym14030469) · [Morphology observed in dry SAE 1045 turning](https://doi.org/10.1155/2013/519686)
 
-**Allocate the paired sequence in the pilot.** Let A be the matched cut at production speed and B the matched cut at reference speed. When both lands can be visited in either order, randomize each four-visit block over the allocations below. Save the assignment list before cutting. If access forces near-first visits, balance the first two allocations and interpret the same-speed control as a joint order-and-position check. Keep planned and actual order when a stop interrupts a block.
+**Allocate the paired sequence in the pilot.** Let A be the matched cut at production speed and B the matched cut at reference speed. When both lands can be visited in either order, use all four allocations below in each complete four-visit group. First randomize AB and BA once each within each successive pair of visits. For the first pair, draw the first land independently for AB and BA. In the next pair reverse that land for each order. This preserves adjacent order balance while crossing order with first land every four visits. A final two-visit block balances order alone. If access forces near-first or far-first visits, balance the two permitted allocations and interpret the same-speed control as a joint order-and-position check.
 
 | Allocation | First cut | Second cut |
 |---|---|---|
@@ -82,3 +82,16 @@ Advance beyond pilot only after the supervisor accepts timing, microscope repeat
 Use [the decision sheet](measurement-decision.md) with the worksheet above. Freeze the pre-pair optical mean VB as the common target for the proposed comparison, subject to supervisor approval. Preassign AB or BA at random within adjacent two-visit blocks on each insert, once each per block. Record assigned order, actual order, first land, third-feature return error and the reason for any missing paired observation. Keep aborted blocks visible.
 
 Report the paired, first-position and passive contrasts separately. Use common elapsed duration for the fixed-Hz peak comparison. Use equal revolutions to match exposure and examine rotation-linked features. These two controls answer different questions. The 5 µm margin and 3 µm change used in the desk calculation are illustrative only.
+
+## Prepare the assignment and image index
+
+After the supervisor approves the pilot, assign real edges to anonymous slots and lock the exposure schedule and land constraints. For example, the following creates a private example with two edge slots and eight scheduled visits per edge. It issues no machine commands.
+
+```powershell
+py -3.12 scripts/pilot_schedule.py example-pilot --edges 2 --visits 8 --land either
+```
+
+- The [generator](../scripts/pilot_schedule.py) writes a new `data/meta/<run-id>/` folder. Select `near` or `far` for a fixed first land. Each slot represents one independent insert with one edge. Production speed and exposure times belong in the locked local slot and visit ledger. This program only allocates within-edge order and first land.
+- Preserve `allocation.txt` with its seed and SHA-256 and the original `assigned.csv`. Record actuals in a separate copy. Reserve a post-image ID even when only selected pilot pairs will be bracketed. Mark each phase as acquired, missing, unusable or unplanned. Link the pre-image, both pass IDs and the clock event before closing a visit. Log actual order and land even when interrupted.
+- Readers receive randomly ordered images under the blind IDs, with timestamps and other revealing metadata hidden on review copies. Keep the original images, key, seed and visit map private. The assignment list itself reveals order and is unsuitable for readers.
+- Keep every scheduled row. Predefine how to handle camera failures, aborted blocks and partial pairs. Do not redraw after seeing readings. Four deliberately incomplete triplets gave wrong matches in the [image challenge](../experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md). Quarantine a disputed file instead of filling a missing slot by visual similarity.
