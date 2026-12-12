@@ -1,0 +1,327 @@
+# START HERE · CNC tool wear research
+
+**Can a short test cut tell us how worn a lathe tool is?** We want to know whether measuring vibration at one common speed gives a better estimate of wear, and whether the gain justifies the time and metal used.
+
+This is a mechanical engineering bachelor’s project. We keep paper summaries, tests and decisions here so another person and their AI agent can continue without the original chat.
+
+[Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
+
+> [!IMPORTANT]
+> **Where we are on 12 December 2026**
+>
+> We have checked public data and tested parts of the design with calculations. The team still needs to approve and run the lathe trial. We do not yet know whether the common speed improves wear estimates.
+
+## Start with your agent
+
+1. **Clone the repository or your fork** with its full Git history. The checks need past commits. If you already have a copy, save your work and bring it up to date.
+2. **Open the folder containing [AGENTS.md](AGENTS.md)** in Codex or another agent. Git and Python 3.10 or newer cover the basic checks.
+3. **Paste this prompt.**
+
+```text
+Continue the work left by the previous agent.
+Follow AGENTS.md. Read knowledge/STATE.md and the last three entries
+in knowledge/LOG.md. Run python scripts/research.py status.
+Pick one ready task. If everything is on hold, follow the desk research
+option in STATE.md or tell me which approval or input is missing.
+Keep local data private. Follow both review steps for any new test.
+Finish with the project checks and a handoff for the next person.
+```
+
+On Windows, `py -3.12` can replace `python`. If your agent can only read files, ask it to summarize the next step and flag any checks it could not run.
+
+```mermaid
+flowchart TD
+    A["Read the current state and recent log"] --> B{"Is a task ready?"}
+    B -->|Yes| C["Take one small task"]
+    B -->|No| D{"Can we work from published evidence?"}
+    D -->|Yes| E["Check one open question in the literature"]
+    D -->|No| F["Record what is missing and wait for it"]
+    C --> G["Write down what to do next"]
+    E --> G
+    F --> G
+```
+
+## The proposed experiment
+
+A lathe spins a workpiece while a tool removes metal. The worn strip on the side of the cutting edge is called **flank wear**. Wear, speed and heat can all change the vibration. To separate those effects, we plan two short cuts with the **same edge** at each checkpoint. We vary which cut comes first.
+
+```mermaid
+flowchart TD
+    A["Measure the worn edge under a microscope"] --> B["A • Cut at production speed"]
+    A --> C["B • Cut at a common speed"]
+    B --> D["Use vibration to estimate wear for each cut"]
+    C --> D
+    D --> E["Compare both estimates with the microscope reading"]
+    E --> F["Is the improvement worth the time and metal?"]
+```
+
+We plan to test on tools and production speeds the model has never seen. We compare its errors with simpler estimates, including one based on cutting time alone. The [supervisor sheet](docs/measurement-decision.md) explains how we will judge the results.
+
+## How an idea becomes evidence
+
+A **hypothesis** is an idea we can test. A **run** is one attempt to test it. We save each attempt so the next person can see what worked, what failed and why.
+
+**Why keep failed tests?** An image matcher got [23 of 23 complete sets](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md) right. When we removed the correct photo, it still chose a wrong one in [4 of 42 challenges](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md). Now the plan requires a recorded link between each photo and its visit.
+
+```mermaid
+flowchart TD
+    A["Find an idea in a book, paper or earlier result"] --> B{"Could it improve the study?"}
+    B -->|No| C["Write down why we set it aside"]
+    B -->|Yes| D["Register the idea and write what would disprove it"]
+    D --> E{"Independent design review"}
+    E -->|Revise| D
+    E -->|Approved| F["Commit the approved plan and run the checks"]
+    F --> K{"Required approvals in place?"}
+    K -->|No| L["Record what is missing and pause"]
+    K -->|Yes| G["Run the test and commit the provisional result"]
+    G --> H{"Independent result review"}
+    H -->|More evidence needed| I["Keep the original and plan a follow-up"]
+    H -->|Checked| J["Commit the review and record the decision"]
+```
+
+A different person or agent must review the design before testing. The result reviewer must be independent of whoever proposed or ran the test. The team approves scientific decisions and all physical trials. Ask before deleting files, changing the research question or replacing someone’s manuscript text.
+
+| If the result says… | What we do |
+|---|---|
+| **Positive** | Keep the idea within the limits of the test. |
+| **Negative** | Record why it failed. Set it aside or test a specific revision. |
+| **Inconclusive** | Explain what further evidence would settle it. |
+| **Invalid** | Preserve the failed attempt and correct the method before trying again. |
+| **Blocked** | Record the missing data, equipment or approval. |
+
+## Where the evidence goes
+
+```mermaid
+flowchart LR
+    A["Log the search"] --> B["List each source"]
+    B --> C["Write a paper note"]
+    C --> D["Verify the claim"]
+    D --> E["Cite it in a draft"]
+```
+
+Use legally accessible sources. Mark missing facts **UNKNOWN** and keep turning evidence separate from milling. Only verified claims belong in the manuscript.
+
+For a test, read the dated [REPORT.md](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) for the story and [result-review.json](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/result-review.json) for what a second reviewer checked.
+
+## Passing the work on
+
+```mermaid
+flowchart TD
+    A["Check the records and set private files aside"] --> B["Write down the next task"]
+    B --> C["Update STATE, LOG and DECISIONS"]
+    C --> D["Commit the shareable work"]
+    D --> E["Share the branch or open a pull request"]
+    E --> F["GitHub Actions checks the files and code"]
+    F --> G["Next teammate pulls the shared changes"]
+```
+
+- **Working together?** Use separate branches and experiment folders. One person combines the changes and updates shared records. To contribute from a fork, send the team a pull request.
+- **Keep private files local.** Never upload anything from `data/` to GitHub, an AI chat or another service. Keep textbooks, restricted PDFs, credentials and raw agent logs private.
+- **Before handing over**, run `python scripts/research.py check` and record what failed or remains open. GitHub checks the files and code. Independent reviewers assess the science.
+
+## Tools and plugins
+
+**No external plugin is required to get started.** The project includes nine skills, each a short set of written instructions. An agent without built-in skill support can read the same files directly.
+
+| What we use | What it does |
+|---|---|
+| Codex and the [project skills](.agents/skills/) | Guide each research task when you ask the agent to work. |
+| Web search, Crossref and DataCite | Find papers and check publication details. A person or agent still checks the actual passage. |
+| Git, the GitHub connector and GitHub Actions | Git shares changes. The connector shows check results. GitHub Actions runs tests on pushes and pull requests. |
+| Mermaid | Draws the diagrams in this file on GitHub. If your editor shows code, open the file on GitHub. |
+| Python, NumPy, OpenCV and h5py | Python runs the basic checks. Particular data and image studies use the additional libraries. |
+| LaTeX and BibTeX | Rebuild the proposal. Anyone can read the finished PDF. |
+
+**Optional connectors.** Zotero MCP can connect a personal paper library. Paper Search MCP can provide extra search sources. Both need separate setup. A fork does not inherit another person’s accounts or plugins. [Optional configuration](config/codex-config.example.toml) · [Setup instructions](SETUP.md)
+
+## File map
+
+Start with the question you have. Expand a section below for individual files.
+
+| I want to… | Open |
+|---|---|
+| Understand the project | [README.md](README.md) and the [proposal PDF](docs/research-proposal.pdf) |
+| Resume the research | [STATE.md](knowledge/STATE.md), [LOG.md](knowledge/LOG.md) and [AGENTS.md](AGENTS.md) |
+| Find out why something changed | [DECISIONS.md](knowledge/DECISIONS.md) |
+| Set up another computer | [SETUP.md](SETUP.md) |
+| Read a completed test | [Experiment guide](experiments/README.md) and the report index below |
+| Check a source | [SOURCES.md](knowledge/SOURCES.md), [paper notes](knowledge/cards/) and [CLAIMS.md](knowledge/CLAIMS.md) |
+| Plan a lab meeting | [Project scope](docs/project-scope.md), [pilot worksheet](docs/pilot-protocol.md) and [decision sheet](docs/measurement-decision.md) |
+
+<details>
+<summary><strong>Project folders and top-level files</strong></summary>
+
+| Location | What lives here |
+|---|---|
+| [START-HERE.md](START-HERE.md) | This guide. Share it with a new teammate. |
+| [README.md](README.md) | The study overview and workflow diagram. |
+| [AGENTS.md](AGENTS.md) | Instructions the agent follows, including permissions and privacy. |
+| [SETUP.md](SETUP.md) | How to check the project and reproduce existing results. |
+| [docs/](docs/) | The proposed study and how to run it. |
+| [experiments/](experiments/) | One folder per idea, with dated tests and findings. |
+| [knowledge/](knowledge/) | The shared research record, including papers, decisions and progress. |
+| [scripts/](scripts/) | Tools for checking records, planning the pilot and repeating calculations. |
+| [refs/](refs/) | The shared [bibliography](refs/library.bib). Keep restricted papers local. |
+| [manuscript/](manuscript/) | Drafts for publication. Ask before replacing a human’s writing. |
+| [books/](books/) | Local textbooks. The [library guide](books/README.md) explains what a clone includes. |
+| [data/](data/) | Private readings, images, assignments and local downloads. See the [data guide](data/README.md). |
+| [config/](config/) | Optional connection settings. Keep credentials out of Git. |
+| [.agents/](.agents/) → [skills/](.agents/skills/) | Each skill has its own SKILL.md instructions. The citation skill also contains [checking scripts](.agents/skills/verify-claims/scripts/). |
+| [.github/](.github/) → [workflows/](.github/workflows/) | The [automated checks](.github/workflows/research-validation.yml) GitHub runs. |
+| [.gitignore](.gitignore) | Which local files Git normally skips. Check what you share anyway. |
+
+</details>
+
+<details>
+<summary><strong>Study documents in docs/</strong></summary>
+
+| File | Use it to… |
+|---|---|
+| [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the six-page proposal or edit its source. |
+| [project-scope.md](docs/project-scope.md) | Understand the current idea and alternatives. |
+| [research-brief.md](docs/research-brief.md) | Find the team’s approved question and boundaries once filled in. The team owns this file. |
+| [domain-primer.md](docs/domain-primer.md) | Learn the basics of wear. Check original sources before citing. |
+| [topic-discovery.md](docs/topic-discovery.md) | Turn a textbook topic into a question worth testing. |
+| [research-workflow.md](docs/research-workflow.md) | Follow one idea from registration to handoff. |
+| [independent-validation.md](docs/independent-validation.md) | See who can review each step and what evidence they need. |
+| [pilot-protocol.md](docs/pilot-protocol.md) | Plan a small trial before the main study. |
+| [measurement-decision.md](docs/measurement-decision.md) | Agree with the supervisor on what counts as a useful improvement. |
+| [study-gates.md](docs/study-gates.md) | Decide when to proceed, redesign or use a fallback. |
+| [venues.md](docs/venues.md) | Compare possible journals and conferences. Recheck dates before submission. |
+
+</details>
+
+<details>
+<summary><strong>Research records in knowledge/</strong></summary>
+
+| File or folder | What it tells you |
+|---|---|
+| [STATE.md](knowledge/STATE.md) | Where the team stopped, next steps and what is missing. |
+| [LOG.md](knowledge/LOG.md) | What each session added, in date order. Add new entries at the end. |
+| [DECISIONS.md](knowledge/DECISIONS.md) | Why we chose one approach over another. |
+| [MECHANICAL-TOPICS.md](knowledge/MECHANICAL-TOPICS.md) | Engineering subjects and ideas to investigate. |
+| [search-log.md](knowledge/search-log.md) | What we searched for and where. |
+| [SOURCES.md](knowledge/SOURCES.md) | Which papers we included, excluded or still need to check. |
+| [cards/](knowledge/cards/) | One note per included source. Each records how much of the source was read. |
+| [CLAIMS.md](knowledge/CLAIMS.md) | What a source supports, where to find it and whether it has been checked. |
+| [reviews/](knowledge/reviews/) | Comparisons across studies and the scripts for public data checks. |
+
+</details>
+
+<details>
+<summary><strong>The nine agent skills</strong></summary>
+
+| Open the instructions | Purpose |
+|---|---|
+| [lit-search](.agents/skills/lit-search/SKILL.md) | Find papers and keep a record of each search. |
+| [paper-card](.agents/skills/paper-card/SKILL.md) | Summarize one source and its limitations. |
+| [verify-claims](.agents/skills/verify-claims/SKILL.md) | Check references and match statements to source passages. |
+| [synthesize-review](.agents/skills/synthesize-review/SKILL.md) | Compare findings across studies. |
+| [gap-to-novelty](.agents/skills/gap-to-novelty/SKILL.md) | Check whether someone has already tested an idea. |
+| [experiment-design](.agents/skills/experiment-design/SKILL.md) | Plan a fair turning study and choose measurements. |
+| [hypothesis-loop](.agents/skills/hypothesis-loop/SKILL.md) | Register, test and review one prediction. |
+| [manuscript-draft](.agents/skills/manuscript-draft/SKILL.md) | Draft a paper section using verified evidence. |
+| [session-handoff](.agents/skills/session-handoff/SKILL.md) | Save progress so the next person knows where to begin. |
+
+</details>
+
+<details>
+<summary><strong>Experiments and their individual test reports</strong></summary>
+
+Read [experiments/README.md](experiments/README.md) for the layout. Each idea has a `hypothesis.json` describing the prediction. Each test gets a dated folder under `runs/`. Earlier tests stay in place, including ones that failed.
+
+| File in a dated folder | Question it answers |
+|---|---|
+| `plan.json` | What did we agree to test? |
+| `design-review.json` | Did someone independent check the plan first? |
+| `result.json` | What happened and what resources did it take? |
+| `REPORT.md` | What does it mean in plain language? |
+| `result-review.json` | What did the second check confirm or challenge? |
+
+Three early tests predate the two review files. Use the full process for new tests. Extra files in a test folder contain supporting numbers.
+
+| Open the idea | Question | Open a REPORT.md |
+|---|---|---|
+| [coolant-vibration](experiments/coolant-vibration/) | Does the coolant add vibration? | No report yet |
+| [diameter-order-budget](experiments/diameter-order-budget/) | How closely should diameters match? | [Diameter limits](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) |
+| [extradrey-cross-speed-coverage](experiments/extradrey-cross-speed-coverage/) | Are there enough comparable tools at each speed? | [Speed coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) |
+| [extradrey-exposure-baseline](experiments/extradrey-exposure-baseline/) | What can we learn from time alone, and are the sensor files available? | [Time alone](experiments/extradrey-exposure-baseline/runs/2026-12-11-01-time-only/REPORT.md) · [File catalog](experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md) · [Partial download](experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/REPORT.md) · [First archive](experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/REPORT.md) · [All three archives](experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md) |
+| [matched-land-compliance](experiments/matched-land-compliance/) | Does the workpiece bend differently at the two cutting positions? | No report yet |
+| [matched-reference-speed](experiments/matched-reference-speed/) | Does one common test speed improve the estimate? | No report yet |
+| [morphology-and-wear-label](experiments/morphology-and-wear-label/) | Can the pictures locate and measure the worn edge? | [Available photos](experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/REPORT.md) · [Edge outline](experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md) · [Original edge position](experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md) · [Matching pairs](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md) · [Missing photos](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md) |
+| [paired-label-sensitivity](experiments/paired-label-sensitivity/) | Could an uncertain microscope reading change the decision? | [Uncertain readings](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) |
+| [paired-mechanics-residual](experiments/paired-mechanics-residual/) | Do features based on cutting mechanics improve the prediction? | No report yet |
+| [reference-probe-burden](experiments/reference-probe-burden/) | When would an extra cut be worth its cost? | No report yet |
+| [reference-speed-rpm](experiments/reference-speed-rpm/) | Does one cutting speed keep the rotation rate steady? | [Rotation range](experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) · [Diameter formula](experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md) |
+| [same-speed-thermal-carryover](experiments/same-speed-thermal-carryover/) | Does heat from the previous cut affect a repeat? | No report yet |
+| [second-cut-history](experiments/second-cut-history/) | Does taking one reading first change the next one? | [Cut order](experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) |
+| [sensor-mount-repeatability](experiments/sensor-mount-repeatability/) | Does moving the sensor change what it measures? | No report yet |
+| [spectral-window-length](experiments/spectral-window-length/) | Does the recording length change the apparent vibration? | [Recording length](experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/REPORT.md) |
+| [time-or-distance](experiments/time-or-distance/) | Is time or distance a better way to track wear? | [Time vs distance](experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md) |
+| [tool-group-split-audit](experiments/tool-group-split-audit/) | Do models perform differently on tools they have never seen? | [Unseen tools](experiments/tool-group-split-audit/runs/2026-12-10-01-vicomtech/REPORT.md) |
+| [warmup-observation-drift](experiments/warmup-observation-drift/) | Do the readings change as the machine warms up? | No report yet |
+
+</details>
+
+<details>
+<summary><strong>Topic guides and evidence summaries in knowledge/reviews/</strong></summary>
+
+| Summary | What to look for |
+|---|---|
+| [book-chapter-mechanics.md](knowledge/reviews/book-chapter-mechanics.md) | Where to find mechanics, materials and design topics in the books. |
+| [book-chapter-thermal.md](knowledge/reviews/book-chapter-thermal.md) | Where to find heat, fluid and production topics. |
+| [evidence-matrix.md](knowledge/reviews/evidence-matrix.md) | Which studies support each part of the proposal. |
+| [proposal-research.md](knowledge/reviews/proposal-research.md) | How the proposal developed. |
+| [novelty.md](knowledge/reviews/novelty.md) | What may be new and which questions a jury could ask. |
+| [diagnostic-prior-art.md](knowledge/reviews/diagnostic-prior-art.md) | Earlier uses of special cuts to check wear. |
+| [mechanics-options.md](knowledge/reviews/mechanics-options.md) | Which mechanical changes might improve the study. |
+| [thermal-wear-theory.md](knowledge/reviews/thermal-wear-theory.md) | How heat left by an earlier cut can matter. |
+| [turning-dynamics-theory.md](knowledge/reviews/turning-dynamics-theory.md) | How rotation and machine vibration affect the comparison. |
+| [lubrication-screen.md](knowledge/reviews/lubrication-screen.md) | How coolant and lubrication could affect readings. |
+| [metallurgy-metrology.md](knowledge/reviews/metallurgy-metrology.md) | How material damage and measurement errors can look alike. |
+| [computational-methods.md](knowledge/reviews/computational-methods.md) | When a calculation or a machine learning model is useful. |
+| [extradrey-coverage.md](knowledge/reviews/extradrey-coverage.md) | Which tools and speeds can be compared in ExtraDrey. |
+| [public-benchmark.md](knowledge/reviews/public-benchmark.md) | What changed when we tested on unseen tools. |
+| [ref-check.md](knowledge/reviews/ref-check.md) | Which bibliography entries match publication records. |
+
+</details>
+
+<details>
+<summary><strong>Individual paper, dataset and patent notes in knowledge/cards/</strong></summary>
+
+Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md). Open the note to check whether we read the full text, abstract or release documentation.
+
+| Source note | Topic |
+|---|---|
+| [colantonio2024bootstrap.md](knowledge/cards/colantonio2024bootstrap.md) | Uncertainty in turning wear predictions. |
+| [daicu2022methodology.md](knowledge/cards/daicu2022methodology.md) | Measuring wear with a microscope. |
+| [debarrena2023brnn.md](knowledge/cards/debarrena2023brnn.md) | Remaining tool life and the Vicomtech data. |
+| [insperger2007delay.md](knowledge/cards/insperger2007delay.md) | How one revolution affects the next. |
+| [jouini2026mql.md](knowledge/cards/jouini2026mql.md) | Dry turning compared with small amounts of lubricant. |
+| [kesriklioglu2018interface.md](knowledge/cards/kesriklioglu2018interface.md) | Temperature where the tool meets a chip. |
+| [kisel2025testcut.md](knowledge/cards/kisel2025testcut.md) | Using chips from a test cut to study wear. |
+| [koren1991flank.md](knowledge/cards/koren1991flank.md) | Estimating wear under changing cutting conditions. |
+| [kummel2013turning.md](knowledge/cards/kummel2013turning.md) | Metal sticking to the cutting edge. |
+| [kuntoglu2021indirect.md](knowledge/cards/kuntoglu2021indirect.md) | Overview of indirect ways to monitor tools. |
+| [lazar2024registration.md](knowledge/cards/lazar2024registration.md) | Aligning images for wear measurement. |
+| [li2023vibration.md](knowledge/cards/li2023vibration.md) | Machine vibration during turning. |
+| [lim2026selfreferencing.md](knowledge/cards/lim2026selfreferencing.md) | A comparison method from milling. |
+| [liu2024temperature.md](knowledge/cards/liu2024temperature.md) | Temperature in continuous and interrupted turning. |
+| [moriwaki2004cycles.md](knowledge/cards/moriwaki2004cycles.md) | Extra turning cycles to measure wear. |
+| [namboodri2026processaware.md](knowledge/cards/namboodri2026processaware.md) | Comparing time and settings with sensor models. |
+| [pusmajurado2026fewshot.md](knowledge/cards/pusmajurado2026fewshot.md) | Predicting wear with few inspection readings. |
+| [salame2024identification.md](knowledge/cards/salame2024identification.md) | Sensors for distinguishing sharp and worn tools. |
+| [schibsdat2025greybox.md](knowledge/cards/schibsdat2025greybox.md) | An earlier turning study with multiple camera views. |
+| [schibsdat2026extradrey.md](knowledge/cards/schibsdat2026extradrey.md) | The ExtraDrey data, image tests and workbook checks. |
+| [schibsdat2026sensorvergleich.md](knowledge/cards/schibsdat2026sensorvergleich.md) | Comparing sensor types in turning. |
+| [siddhpura2013flank.md](knowledge/cards/siddhpura2013flank.md) | Overview of flank wear monitoring in turning. |
+| [tabaszewski2022grey.md](knowledge/cards/tabaszewski2022grey.md) | Monitoring wear when turning grey cast iron. |
+| [twardowski2019hardened.md](knowledge/cards/twardowski2019hardened.md) | Force and vibration when turning hardened steel. |
+| [wang2026csakansformer.md](knowledge/cards/wang2026csakansformer.md) | Combining features to classify wear in turning. |
+| [werthwein2023testmachining.md](knowledge/cards/werthwein2023testmachining.md) | Patent on test cuts with a milling example. |
+| [xiang2026optical.md](knowledge/cards/xiang2026optical.md) | Optical measurements with a robot. |
+| [zhou2003monitoring.md](knowledge/cards/zhou2003monitoring.md) | Combining cutting time and force readings. |
+
+</details>
+
+[Back to the starter prompt](#start-with-your-agent) · [Current research state](knowledge/STATE.md)

@@ -2,6 +2,8 @@
 
 **12 December 2026 · Proposal and pilot design.** The [six-page proposal](../docs/research-proposal.pdf) tests whether switching a planned turning observation from production speed A to a common speed B improves pre-pair mean VB estimation. Scope, acceptance limits and lathe trials await supervisor approval. No physical outcome has been observed.
 
+New to the project? [START-HERE.md](../START-HERE.md) explains the study, shows the workflow and gives you a prompt for your agent.
+
 ## Resume here
 
 1. Read [AGENTS.md](../AGENTS.md), this file and the last three [log entries](LOG.md). Run `python scripts/research.py status`, `coverage` and `check` from a full Git clone. Windows may use `py -3.12`. The [setup guide](../SETUP.md#reproduce-the-proposal-calculations) gives the data checksums and reruns.
@@ -10,7 +12,7 @@
 4. Without lab details, next investigate M05. Contrast how published **turning** studies handle adhered material at the wear boundary. Look for paired images of the same edge before and after cleaning and a quantitative effect on mean VB. Start with C26–C27, C33 and C40–C41, then the pending Ahmed source. Log whether the measurement can actually distinguish deposit from loss. Keep this a source audit until independent images and a reference method exist. Do not clean between A and B.
 5. For a new attempt follow the [two-review procedure](../docs/independent-validation.md). Pin shared files, approve design, commit, preflight, run, then commit provisional artifacts and obtain an independent result review. Integrate the signed decision before updating shared ledgers.
 
-## What changed this session
+## Recent research
 
 - [Reference geometry](../experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) now connects diameter spread to allowable movement of a rotation-linked feature. With the illustrative fifth order and four seconds, the pooled public range needs ±19.04% surface-speed allowance. Equal diameters need zero in the ideal model. This is a planning bound.
 - [RPM reconstruction](../experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md) matched all 687 workbook values with nominal finished diameter. The [three-edge span](../experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) was mixed. Keep observed rotation separate and show out-of-training-range errors.

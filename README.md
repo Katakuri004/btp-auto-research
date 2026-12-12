@@ -1,5 +1,10 @@
 # CNC turning tool-wear research
 
+> [!TIP]
+> **[START HERE — A guide for new teammates and their AI agents](START-HERE.md)**
+>
+> [Copy the starter prompt](START-HERE.md#start-with-your-agent) · [See how ideas get tested](START-HERE.md#how-an-idea-becomes-evidence) · [Tools and plugins](START-HERE.md#tools-and-plugins) · [File map](START-HERE.md#file-map)
+
 This project tests whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex), [pilot worksheet](docs/pilot-protocol.md) and [supervisor decision sheet](docs/measurement-decision.md). The team approves the scientific scope and physical trials.
 
 ## What the pilot must show

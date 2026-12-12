@@ -82,3 +82,9 @@ Project scaffold created.
 - Held out complete extreme speeds in a matched 95-row panel. Time and travel reversed rank and a weighted median beat both on each test parent. A separate reconstruction checked all 24 parent-clock errors.
 - Added a proposed per-speed median check, page 3 comparison table, reproducible pilot assignments and public rerun instructions. Rebuilt and visually checked the six-page PDF.
 - The 18 hypotheses and 19 attempts have no pending reviews. Resume with apparatus and metrology approvals when available or the M05 boundary-definition source check in STATE.md. No private data or physical claims were added.
+
+## 2026-12-12 · Collaborator guide
+
+- Linked [START-HERE.md](../START-HERE.md) from the top of the README and the research state. It introduces the study and gives new teammates a prompt to use with their own agent.
+- Mapped the project folders, research records and nine local skills. Listed the two optional research connectors separately so a new clone can start without them.
+- Checked the five diagrams, seven expandable sections and all guide links against the 95 Markdown files and other tracked paths. The research plan, results and next task are unchanged.
