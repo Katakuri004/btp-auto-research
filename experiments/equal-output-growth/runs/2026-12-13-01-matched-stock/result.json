@@ -1,0 +1,77 @@
+{
+  "plan_sha256": "24411dcdbcf5dbe37218b32afd6fa54607076084d07058cde82d6ad7d23db062",
+  "design_commit": "c6fd4c07618c182b14b07375c8ae9c165832001e",
+  "executor": "integration-agent",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "summary": "VBmax was higher on both fast histories than both slow histories at each common landmark, even with the illustrative perturbation. Additional wear gave three positive and one negative point contrast under each convention. The nominal end-time mean difference of +0.02592 mm hides a −0.01303 mm reversal.",
+  "limitations": "Two parent IDs per speed with earlier panel reuse, different durations and interruption counts, uncertain label alignment and no measured volume or optical error. Interpolation envelopes assume no local overshoot. VBmax may move along the edge. No mean VB inference, independent replication or evidence of the A/B intervention.",
+  "ready": false,
+  "next_action": "On fresh approved histories, image before engagement and directly at two or more common stock milestones. Register a fixed optical zone, interruption count, timing, actual stock removal and no-cut repeatability. Test level and later increment separately.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library.",
+    "access": "Local copy of the public ExtraDrey v1 documentation workbook only.",
+    "compute": "0.50 s on CPU including startup. No GPU. Peak RAM unmeasured.",
+    "implementation": "127-line frozen driver with the three pinned imports, no new dependencies or exclusions. Used py -3.12 as interpreter."
+  },
+  "artifacts": [
+    "experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/contrasts.json"
+  ],
+  "claims": [
+    "C12",
+    "C15",
+    "C26",
+    "C29",
+    "C55",
+    "C59",
+    "C60"
+  ],
+  "metrics": [
+    {
+      "name": "parents",
+      "value": 4,
+      "unit": "parent IDs"
+    },
+    {
+      "name": "visits",
+      "value": 70,
+      "unit": "rows"
+    },
+    {
+      "name": "early_min",
+      "value": 0.026328698304491152,
+      "unit": "mm"
+    },
+    {
+      "name": "late_min",
+      "value": 0.04394834343308737,
+      "unit": "mm"
+    },
+    {
+      "name": "growth_lower",
+      "value": -0.024437752490972756,
+      "unit": "mm"
+    },
+    {
+      "name": "growth_upper",
+      "value": 0.10525535007577302,
+      "unit": "mm"
+    },
+    {
+      "name": "growth_mean_nominal_end",
+      "value": 0.025919027069555345,
+      "unit": "mm"
+    },
+    {
+      "name": "growth_positive_points",
+      "value": 12,
+      "unit": "dependent contrasts"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
