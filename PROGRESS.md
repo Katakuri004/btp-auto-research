@@ -2,7 +2,7 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**4 queue items** · 4 waiting · 0 in progress · 0 completed · 0 need help
+**4 queue items** · 3 waiting · 1 in progress · 0 completed · 0 need help
 
 **12 of 26 hypotheses have results** across 21 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-14 01:36 IST (UTC+05:30). **Next at that update** [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json).
+**Last queue update** 2026-12-14 01:59 IST (UTC+05:30). **Next at that update** [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+| [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | 🟡 Claimed | codex-modal-1 | Updated 2026-12-14 01:59<br>Lease ends 2026-12-14 05:59 |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
 | [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
 | [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
@@ -83,6 +83,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
 | codex-intake | 4 | 0 | 0 | 0 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
+| codex-modal-1 | 0 | 1 | 0 | 0 | 0 |
 | mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |
 | Unrecorded | 0 | 0 | 0 | 3 | 0 |
 
