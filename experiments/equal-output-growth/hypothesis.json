@@ -1,0 +1,11 @@
+{
+  "id": "equal-output-growth",
+  "title": "At equal stock removal, do the faster edges accumulate more additional flank wear?",
+  "topic": "M01",
+  "prediction": "The four fast-minus-slow contrasts in VBmax increment from 120 to 300 cm³ stay positive across timing and geometry conventions and an illustrative width perturbation.",
+  "mechanism": "Sliding distance per output is nominally fixed by feed and depth. A speed-sensitive wear process could change subsequent loss per unit output. An early offset alone can separate final widths without changing later increments.",
+  "baseline": "docs/pilot-protocol.md",
+  "priority": 23,
+  "ready": true,
+  "next_action": "Compare two fixed output landmarks on the public C45 workbook panel. Use the result to decide which wear landmarks merit independent optical follow-up."
+}
