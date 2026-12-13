@@ -95,3 +95,16 @@ Project scaffold created.
 - Queued M05 on hold for independent turning inserts and an adequate reference. Corrected an older post-pair instruction. Proposed scoring complete pre-pair grids and checking the gain again on the no-suspected-deposit subset with coverage counts.
 - Added a private reader-sheet generator and validator. Six new software tests and all 30 local tests passed with Python 3.12. The [pilot instructions](../docs/pilot-protocol.md#read-a-fixed-zone-under-blind-ids) explain the required statuses and reader handoff. No physical test or approval was recorded.
 - Rebuilt the six-page [proposal](../docs/research-proposal.pdf) with MiKTeX and BibTeX and inspected every page with Poppler. All 18 cited keys have verified claims. The registry still lists the earlier online year for Insperger. [Next steps](STATE.md) cover supervisor decisions and M16. Desktop token totals were unavailable.
+
+## 2026-12-13 · Matched stock removal and electrical monitoring
+
+- Added [two independently checked diagnostics](reviews/output-and-energy.md), seven source cards and C77–96. Screening added 17 records and promoted Han after reading the publisher abstract. The [search trail](search-log.md) separates targeted discovery from systematic review.
+- The public VBmax gap was present at the early landmark. Additional growth was mixed. Direct energy inversion lost to a median on one published setting. Preserve both findings and the dependency on actual measurements for peak location.
+- The citation checker matched 39 of 41 DOIs. The journal PDF and CNKI agency check support Zhao 2020. Insperger has separate online and volume years. No raw data, machine trial, scope change or manuscript edit.
+
+## 2026-12-14 · Parallel team queue and hypothesis design
+
+- Merged the teammate's shared ring with 12 local commits, preserving the Git snapshots required by experiment reviews. Added a [generator procedure](../docs/hypothesis-design.md) and [team instructions](../docs/parallel-queue-guide.md). Replaced destructive synchronization with clean fast-forward checks and isolated pushes.
+- Registered four unclaimed desk proposals in `3c6fbc0`. Start from live queue status and claim one item per worker. A separate researcher reviews each design and result. Only the integrator writes common ledgers.
+- Passed 52 research tests and three reference-tool tests including local competing Git pushes. Ledger validation covers 26 hypotheses and 21 attempts, with 18 independently reviewed. Checked the [newcomer map](../START-HERE.md) and all 117 Markdown files for local link targets.
+- Main has no pending research branch or active lock at handoff. Physical testing and scope remain subject to supervisor approval. Desktop token counts are UNKNOWN.

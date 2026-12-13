@@ -10,6 +10,10 @@ Zotero is useful when the team has legally obtained PDFs. Start with Zotero's lo
 
 The [paper-search MCP server](https://github.com/openags/paper-search-mcp) offers broader metadata search and documents an optional Sci-Hub path. The default setup uses public search and direct registries. If you add the server later, allowlist specific metadata search tools and get full texts directly from legal sources. Keep API keys and institutional credentials outside the project.
 
+## Parallel work
+
+Use the [team guide](docs/parallel-queue-guide.md) before editing the queue. The [hypothesis design guide](docs/hypothesis-design.md) has a copyable generator prompt. A queue clone needs a clean checkout, Git author identity and push access to the same origin as the other workers. Keep draft batches outside that checkout. Read-only checks and previews need no remote credentials.
+
 ## Reproduce the proposal calculations
 
 For a clean clone use Python 3.12, full Git history and the repository root. The ordinary offline tests run without a GPU, account, workbook or image archive. The commands below reproduce existing computations. Register a new plan to change a rule, input or comparison.
@@ -41,7 +45,11 @@ if ((Get-FileHash -LiteralPath $workbook -Algorithm SHA256).Hash -ne '6c44272f39
 py -3.12 knowledge/reviews/extradrey_rotation.py $workbook
 py -3.12 knowledge/reviews/extradrey_diameter.py $workbook
 py -3.12 knowledge/reviews/extradrey_exposure_axis.py $workbook
+py -3.12 knowledge/reviews/extradrey_equal_output.py $workbook
+py -3.12 knowledge/reviews/energy_inversion.py
 ```
+
+The [matched-output run](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md) reads only the pinned public workbook. The [power check](experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md) uses published numbers built into its script and runs without the workbook.
 
 ### Optional public image checks
 
@@ -70,7 +78,7 @@ $researchCodex = (Get-Command codex.exe -ErrorAction Stop).Source
 py -3.12 .agents/skills/verify-claims/scripts/verify_refs.py refs/library.bib --out knowledge/reviews/ref-check.md
 ```
 
-On 10 December 2026, the npm PowerShell shim resolved to Codex CLI 0.44.0 and rejected the current `model_reasoning_effort = "max"` configuration. The desktop's bundled `codex.exe` resolved directly and loaded the configuration. On another machine, use the current [official CLI install](https://developers.openai.com/codex/cli) if the executable is unavailable. The verifier uses Python's standard library and contacts Crossref and DataCite for bibliography metadata. Review the claim ledger separately against the paper's cited sections.
+On 10 December 2026, the npm PowerShell shim resolved to Codex CLI 0.44.0 and rejected the current `model_reasoning_effort = "max"` configuration. The desktop's bundled `codex.exe` resolved directly and loaded the configuration. On another machine, use the current [official CLI install](https://developers.openai.com/codex/cli) if the executable is unavailable. The verifier uses Python's standard library and contacts Crossref and DataCite for bibliography metadata. Review the claim ledger separately against the paper's cited sections. The current report flags [Insperger's online versus issue year](knowledge/cards/insperger2007delay.md) and the [CNKI-registered Zhao paper](knowledge/cards/zhao2020specific.md), which is outside both queried registries. Keep the flags visible and check any additional warnings.
 
 Use the local Git history to review changes between sessions. Stage only the files you intend to version. The ignore rules cover local experimental data and PDFs. Keep experimental data under `data/` and out of remote folders, tool payloads, and automation prompts.
 

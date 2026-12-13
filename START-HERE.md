@@ -7,7 +7,9 @@ This is a mechanical engineering bachelor’s project. We keep paper summaries, 
 [Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
 
 > [!IMPORTANT]
-> **Where we are on 13 December 2026**
+> **Where we are on 14 December 2026**
+>
+> **Several people can now work at once.** [See available work](queue/QUEUE.json), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
 >
 > We have checked public data and tested parts of the design with calculations. A [new reader sheet](docs/pilot-protocol.md#read-a-fixed-zone-under-blind-ids) withholds a wear estimate if any required point is hidden. The team still needs to approve and run the lathe trial. We do not yet know whether the common speed improves wear estimates.
 
@@ -21,8 +23,11 @@ This is a mechanical engineering bachelor’s project. We keep paper summaries, 
 Continue the work left by the previous agent.
 Follow AGENTS.md. Read knowledge/STATE.md and the last three entries
 in knowledge/LOG.md. Run python scripts/research.py status.
-Pick one ready task. If everything is on hold, follow the desk research
-option in STATE.md or tell me which approval or input is missing.
+Read docs/parallel-queue-guide.md. Run queue list and queue verify.
+For team work, use the authorized shared remote and a unique agent ID.
+Claim one item and wait for LOCK HELD. Work in a separate checkout.
+If the team needs new ideas, follow docs/hypothesis-design.md instead.
+Preview a batch and publish only with permission. Leave new work free.
 Keep local data private. Follow both review steps for any new test.
 Finish with the project checks and a handoff for the next person.
 ```
@@ -32,9 +37,9 @@ On Windows, `py -3.12` can replace `python`. If your agent can only read files, 
 ```mermaid
 flowchart TD
     A["Read the current state and recent log"] --> B{"Is a task ready?"}
-    B -->|Yes| C["Take one small task"]
+    B -->|Yes| C["Reserve one task before starting"]
     B -->|No| D{"Can we work from published evidence?"}
-    D -->|Yes| E["Check one open question in the literature"]
+    D -->|Yes| E["Check sources and propose a testable question"]
     D -->|No| F["Record what is missing and wait for it"]
     C --> G["Write down what to do next"]
     E --> G
@@ -158,6 +163,7 @@ Start with the question you have. Expand a section below for individual files.
 | [AGENTS.md](AGENTS.md) | Instructions the agent follows, including permissions and privacy. |
 | [SETUP.md](SETUP.md) | How to check the project and reproduce existing results. |
 | [docs/](docs/) | The proposed study and how to run it. |
+| [queue/](queue/README.md) | Public task list, current owners, failed attempts and activity records. |
 | [experiments/](experiments/) | One folder per idea, with dated tests and findings. |
 | [knowledge/](knowledge/) | The shared research record, including papers, decisions and progress. |
 | [scripts/](scripts/) | Tools for checking records, planning the pilot and repeating calculations. |
@@ -182,6 +188,8 @@ Start with the question you have. Expand a section below for individual files.
 | [research-brief.md](docs/research-brief.md) | Find the team’s approved question and boundaries once filled in. The team owns this file. |
 | [domain-primer.md](docs/domain-primer.md) | Learn the basics of wear. Check original sources before citing. |
 | [topic-discovery.md](docs/topic-discovery.md) | Turn a textbook topic into a question worth testing. |
+| [hypothesis-design.md](docs/hypothesis-design.md) | Turn a finding into a testable idea and publish a batch. |
+| [parallel-queue-guide.md](docs/parallel-queue-guide.md) | Reserve work, renew the time limit, finish or report a blocker. |
 | [research-workflow.md](docs/research-workflow.md) | Follow one idea from registration to handoff. |
 | [independent-validation.md](docs/independent-validation.md) | See who can review each step and what evidence they need. |
 | [pilot-protocol.md](docs/pilot-protocol.md) | Plan a small trial before the main study. |
@@ -243,6 +251,13 @@ Three early tests predate the two review files. Use the full process for new tes
 | Open the idea | Question | Open a REPORT.md |
 |---|---|---|
 | [coolant-vibration](experiments/coolant-vibration/) | Does the coolant add vibration? | No report yet |
+| [energy-inversion](experiments/energy-inversion/) | Can the energy reading recover wear on one published case? | [Median comparison](experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md) |
+| [equal-output-growth](experiments/equal-output-growth/) | Did the faster edges add more wear after the first inspection? | [Four histories](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md) |
+| [peak-location](experiments/peak-location/) | Did the widest spot change location? | Waiting for calibrated images |
+| [order-mode-crossing](experiments/order-mode-crossing/) | Can a shrinking bar move a resonance into our measurement? | [Queue](queue/QUEUE.json) |
+| [wear-alert-blind-interval](experiments/wear-alert-blind-interval/) | Could an inspection miss a wear warning? | [Queue](queue/QUEUE.json) |
+| [wear-grid-offset](experiments/wear-grid-offset/) | Can a different spacing help us catch narrow patches? | [Queue](queue/QUEUE.json) |
+| [thermal-history-equivalence](experiments/thermal-history-equivalence/) | Can equal cutting time leave different temperatures? | [Queue](queue/QUEUE.json) |
 | [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
 | [diameter-order-budget](experiments/diameter-order-budget/) | How closely should diameters match? | [Diameter limits](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) |
 | [extradrey-cross-speed-coverage](experiments/extradrey-cross-speed-coverage/) | Are there enough comparable tools at each speed? | [Speed coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) |
@@ -280,6 +295,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [turning-dynamics-theory.md](knowledge/reviews/turning-dynamics-theory.md) | How rotation and machine vibration affect the comparison. |
 | [lubrication-screen.md](knowledge/reviews/lubrication-screen.md) | How coolant and lubrication could affect readings. |
 | [metallurgy-metrology.md](knowledge/reviews/metallurgy-metrology.md) | How material damage and measurement errors can look alike. |
+| [output-and-energy.md](knowledge/reviews/output-and-energy.md) | What the public wear and power checks mean for our pilot. |
 | [wear-boundary.md](knowledge/reviews/wear-boundary.md) | How we check whether the whole wear boundary can be seen. |
 | [computational-methods.md](knowledge/reviews/computational-methods.md) | When a calculation or a machine learning model is useful. |
 | [extradrey-coverage.md](knowledge/reviews/extradrey-coverage.md) | Which tools and speeds can be compared in ExtraDrey. |
@@ -307,6 +323,13 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [jouini2026mql.md](knowledge/cards/jouini2026mql.md) | Dry turning compared with small amounts of lubricant. |
 | [kesriklioglu2018interface.md](knowledge/cards/kesriklioglu2018interface.md) | Temperature where the tool meets a chip. |
 | [kisel2025testcut.md](knowledge/cards/kisel2025testcut.md) | Using chips from a test cut to study wear. |
+| [abbas2020wiper.md](knowledge/cards/abbas2020wiper.md) | Why two points on a wear curve may represent different inserts. |
+| [cuppini1990power.md](knowledge/cards/cuppini1990power.md) | Idle spindle demand changes as a machine warms. |
+| [gavahian2023current.md](knowledge/cards/gavahian2023current.md) | Electrical signals and remaining cycles. |
+| [han2025power.md](knowledge/cards/han2025power.md) | Spindle power in straight cuts and facing. |
+| [jaen2021fusion.md](knowledge/cards/jaen2021fusion.md) | Why repeated windows from one insert need careful evaluation. |
+| [zhao2020specific.md](knowledge/cards/zhao2020specific.md) | Testing whether power can recover a wear width. |
+| [zhao2023titanium.md](knowledge/cards/zhao2023titanium.md) | Comparing wear after the same amount of titanium was removed. |
 | [koren1991flank.md](knowledge/cards/koren1991flank.md) | Estimating wear under changing cutting conditions. |
 | [kummel2013turning.md](knowledge/cards/kummel2013turning.md) | Metal sticking to the cutting edge. |
 | [kuntoglu2021indirect.md](knowledge/cards/kuntoglu2021indirect.md) | Overview of indirect ways to monitor tools. |

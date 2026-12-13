@@ -34,6 +34,12 @@ Work equality in this example comes from the assumed common force and travel. He
 
 For intuition, assume one lumped thermal capacity C, one heat-loss conductance G and a fixed heat fraction η into the tool. During constant power P, the excess temperature θ evolves as C dθ/dt = ηP − Gθ, with τ = C/G. At equal work E = P T, the heating contribution to the end-of-cut temperature is (ηE/C)(1 − exp(−T/τ))/(T/τ), plus the initial-state term θ₀ exp(−T/τ). The dimensionless heating factor is 0.787 at T/τ = 0.5 and 0.704 at T/τ = 0.75. Thus matching work would still leave a duration effect in this simplified model. The tool's actual heat fraction, time constant and edge temperature are UNKNOWN. In real cutting the spatial heat field and boundary conditions may vary during the pair. [Measured transition in oblique cutting](https://doi.org/10.1115/1.4038140)
 
+## Choose common inspection landmarks
+
+Use the [matched-output and power checks](../knowledge/reviews/output-and-energy.md) to plan measurement timing. Keep the fresh-edge image, an early usable checkpoint and a later common output within the existing visit budget. Choose feasible amounts in the separate pilot. The two volumes in the public test are examples only. Record actual diameter and travel by segment, previous diagnostic passes, elapsed cutting time, interruptions, coolant and timing. For the same edge compare width already present at the early checkpoint with width added later. Preserve complete-grid mean VB as primary. If the grid resolves it, retain the maximum and its lateral coordinate separately. Treat ties, obscured stations and registration errors explicitly.
+
+Use existing read-only spindle telemetry only if permitted and defined. Check units, rate, smoothing, matched-RPM idle readings, thermal state and alignment first. Specify a separate held-insert comparison against exposure and vibration before evaluating incremental benefit. The one-setting inverse check does not validate a power-based wear label.
+
 ## Pilot sequence and decision gates
 
 | Check | Minimal pilot action | Decision |

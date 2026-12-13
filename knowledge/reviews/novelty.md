@@ -61,3 +61,7 @@ The derivation is elementary kinematics. The candidate research contribution is 
 ## Separate sensor value from an easy baseline
 
 A [hard-turning abstract](../cards/zhou2003monitoring.md) already combines accumulated time and sensor features (C57–C58). In the [small public speed comparison](../../experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md) travel helped at one withheld speed and hurt at the other. Both lines lost to the training median (C59–C60). This supports a stronger test of added sensor information at each speed. A gain against a weak exposure fit alone could be misleading. The new experiment asks whether controlling observation conditions adds value when all comparators share pre-pair histories and the optical target.
+
+## 14 December · Proposal decisions and queued questions
+
+The [turning evidence review](output-and-energy.md) distinguishes early wear separation from later growth. It also rejects direct inversion of one energy formula at its published verification setting. Equal-output endpoints and electrical monitoring have precedent. Preserve the distinction between the history creating wear and the setting used to observe it. The [four initial desk proposals](../../queue/QUEUE.json) challenge geometry, inspection timing, spatial resolution and duty cycle before adding hardware. Review each against its closest work and record contrary findings before making any novelty claim.

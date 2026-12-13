@@ -7,12 +7,28 @@
 
 This project tests whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex), [pilot worksheet](docs/pilot-protocol.md) and [supervisor decision sheet](docs/measurement-decision.md). The team approves the scientific scope and physical trials.
 
+## Work in parallel
+
+**[Design and submit hypotheses](docs/hypothesis-design.md) · [Claim a test](docs/parallel-queue-guide.md) · [See the shared ring](queue/QUEUE.json)**
+
+One agent can develop questions from the evidence while others test different ideas and independent reviewers check their work. Keep a clean checkout for assignments and a separate one for research. Each team member uses a unique ID and the same shared remote. A personal fork has a separate queue.
+
+```sh
+python scripts/research.py queue ideas --count 3
+python scripts/research.py queue list
+python scripts/research.py queue verify
+```
+
+These commands only inspect the project. Use the [team guide](queue/README.md) before claiming or publishing.
+
 ## What the pilot must show
 
 The two matched cuts share a pre-pair mean flank-wear label. Randomize which speed comes first within adjacent visits. A useful result must survive checks of measurement uncertainty, order, usable coverage and the time and stock required. [Prepare a private assignment sheet](docs/pilot-protocol.md#prepare-the-assignment-and-image-index) after supervisor approval.
 
 | Evidence | What it changes |
 |---|---|
+| [Wear at matched output](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md) | Both faster edges showed greater early width. Later increments were mixed. Preserve the early image and the identity of each edge. |
+| [Power and wear](experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md) | The inverted energy model lost to a simple median on one setting. [Evidence and implications](knowledge/reviews/output-and-energy.md) |
 | [Diameter and spindle frequency](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) | Match the reference diameter across visits. Check whether the feature can stay in the intended frequency range. [Planning calculation](docs/pilot-protocol.md#check-the-geometry-across-visits-before-allocating-stock) |
 | [Holding out whole cutting speeds](experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md) | The time and distance baselines reversed rank. Report both and compare the sensor model with the training median. |
 | [Uncertain labels](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) | Show which gains survive credible changes in the reference width. |
@@ -25,7 +41,9 @@ The two matched cuts share a pre-pair mean flank-wear label. Randomize which spe
 
 ```mermaid
 flowchart TD
-    A["Check prior art and feasibility<br/>Log sources and register hypothesis.json"] --> B["Plan a dated attempt<br/>Freeze the comparison, criteria and execution files"]
+    A["Check prior work, a rival mechanism and a falsifier"] --> P["Preview and publish an evidence-backed batch"]
+    P --> Q["Claim one item on the shared branch"]
+    Q --> B["Plan a dated attempt<br/>Freeze the comparison, criteria and execution files"]
     B --> C{"Independent design review<br/>design-review.json"}
     C -->|Revise| B
     C -->|Approve| D["Commit the approved design and pass preflight<br/>Wait here if required lab or data access is pending"]
@@ -35,8 +53,8 @@ flowchart TD
     F -->|Revise or inconclusive| H["Preserve the provisional result<br/>Record the next test or blocker"]
     G --> I["Commit result-review.json<br/>Update STATE.md, LOG.md and relevant ledgers"]
     H --> I
-    I --> K["Next agent resumes from STATE.md and the status queue"]
-    I -->|When sharing| J["Push or open a pull request<br/>GitHub Actions checks records, Git order and tooling"]
+    K["Complete the reviewed item or release its blocker"] --> Q
+    I --> J["Merge reviewed history and check the shared ledger"]
     J --> K
 ```
 
@@ -44,7 +62,7 @@ Use the [study gates](docs/study-gates.md) to choose a useful comparison, assess
 
 ## Resume after cloning
 
-Open the folder in an agent and say **“Continue the work left by the previous agent.”** The agent starts with [AGENTS.md](AGENTS.md), [current state](knowledge/STATE.md) and the [session log](knowledge/LOG.md). The queue is derived from committed records.
+Open the folder in an agent and say **“Continue the work left by the previous agent.”** The agent starts with [AGENTS.md](AGENTS.md), [current state](knowledge/STATE.md) and the [session log](knowledge/LOG.md). Use the shared queue to reserve work. The experiment ledger records the evidence and decisions.
 
 ```text
 python scripts/research.py status
@@ -58,7 +76,8 @@ Use Python 3.10+ for the core workflow. On Windows, `py -3.12` can replace `pyth
 | Path | Contents |
 |---|---|
 | [docs/](docs/) | Team-owned brief, proposal, workflow and physical pilot protocol |
-| [experiments/](experiments/) | Hypothesis queue and separate, auditable attempts |
+| [queue/](queue/README.md) | Current assignments, owner leases and recovery records |
+| [experiments/](experiments/) | Hypotheses and separate, auditable attempts |
 | [knowledge/](knowledge/) | Topic map, source cards, verified claims, reviews, decisions and handoff |
 | [refs/](refs/) | Bibliographic library and local legal full texts |
 | [data/](data/) | Ignored local inputs and outputs, with a tracked layout guide |

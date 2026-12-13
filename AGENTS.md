@@ -18,6 +18,8 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 - `docs/research-workflow.md`: standard experiment files, evidence levels, decisions and portable resume
 - `docs/study-gates.md`: shortlist, pilot and main evaluation decisions for the turning study
 - `docs/independent-validation.md`: independent design and result reviews, Git snapshots and preflight
+- `docs/hypothesis-design.md` and `docs/parallel-queue-guide.md`: evidence checks, proposal batches and shared assignment
+- `queue/QUEUE.json`: live assignments and leases. Use the queue CLI from a clean queue checkout
 - `docs/topic-discovery.md`: textbook coverage, novelty screening and computational method selection
 - `experiments/<hypothesis-id>/`: hypothesis and dated attempts. Preserve negative, invalid and blocked results.
 - `knowledge/MECHANICAL-TOPICS.md`: mechanical-engineering discovery lanes and suggested falsifiers
@@ -48,7 +50,9 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 ## Working style
 - Prefer small, complete steps that update files over long chat answers. Chat is not memory; files are.
 - For a resume request, run `python scripts/research.py status` after the session reads. Follow `docs/research-workflow.md`. Close a bounded attempt with `python scripts/research.py check` and a committed handoff.
-- In parallel work, assign distinct experiment paths. The integrator updates shared ledgers and checks the merged work.
+- For shared work, read `docs/parallel-queue-guide.md` and run `python scripts/research.py queue list` and `queue verify`. Status and next are previews. With authorized access use your own stable agent ID and start one queue item only after an online LOCK HELD response. Use separate clones for queue operations and research. Renew before expiry. Release blockers with a public note. Complete only after the reviewed branch merges with its Git history intact.
+- When asked to design ideas or when the ring needs more work, follow `docs/hypothesis-design.md`. Run `queue ideas`, check prior attempts, challenge novelty and preview a JSON batch with `queue generate --from-file`. Publish only with authorization. Keep equipment and private-data dependencies on hold. A title or a claim does not approve a test.
+- In parallel work, keep one exclusive experiment path per assignment. Hand the integrator your branch, base and head, review status, evidence and next action. Only the integrator updates shared ledgers and checks merged work. Keep raw data local.
 - While the team is choosing a research question, use `docs/project-scope.md` for provisional study options and label the search rounds exploratory. The team records the chosen scope in `docs/research-brief.md`.
 - Write in plain technical English. Units in SI. Cutting parameters as Vc (m/min), f (mm/rev), ap (mm). Flank wear as VB (mm).
 - When uncertain, say so in the file (`> UNCERTAIN: ...`) rather than smoothing it over.

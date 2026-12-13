@@ -2,7 +2,7 @@
 
 ## Choose and test one candidate
 
-1. Read [AGENTS.md](../AGENTS.md), [STATE](../knowledge/STATE.md) and the last three [LOG](../knowledge/LOG.md) entries. Run `python scripts/research.py status`. Resume planned work if ready, otherwise take the highest-priority ready item that fits the request. Leave unavailable hardware, data or approvals on hold.
+1. Read [AGENTS.md](../AGENTS.md), [STATE](../knowledge/STATE.md) and the last three [LOG](../knowledge/LOG.md) entries. Run `python scripts/research.py status`. Check `queue list` and `queue verify`. Resume your own live assignment or follow the [shared assignment procedure](parallel-queue-guide.md) to claim one. If more questions are needed, use [hypothesis design](hypothesis-design.md) for a validated batch. Leave unavailable hardware, data or approvals on hold.
 2. Use the [paired turning baseline](project-scope.md). Rotate through the [mechanical topic map](../knowledge/MECHANICAL-TOPICS.md), [textbook discovery guide](topic-discovery.md) and dated [search log](../knowledge/search-log.md). Identify a mechanism, observable, competing explanation, and project decision the evidence could change. Search for disconfirming evidence and comparable prior art. Log process, query, source, access and decision.
 3. Use the cheapest check that can change the decision. Progress from dimensional or analytic checks through synthetic controls, comparable public data, and approved bench or lathe tests as appropriate. Use separate attempts when stages test different predictions. A calculation or synthetic result can justify a measurement or reject an assumption. A physical wear claim requires physical evidence.
 
@@ -44,9 +44,9 @@ Retain negative and invalid attempts as evidence for future agents. Scientific a
 
 ## Parallel work and handoff
 
-The integrator assigns an exclusive hypothesis or run path and supplies a clean base commit. Use separate branches or worktrees for independent contributors. Workers return their branch, changed paths, rerun command and blockers. They leave shared README, STATE, LOG and evidence ledgers to the integrator. Reserve run sequence numbers before delegating within one hypothesis. The integrator reviews overlap, folds verified evidence into the shared ledgers, checks the repository and records any unmerged branches by base and head commit.
+An accepted queue claim assigns an exclusive hypothesis. The integrator coordinates exceptional or held work outside the ring. Use a clean base commit containing the registration and claim. Use separate branches or worktrees for independent contributors. Workers return their branch, changed paths, rerun command and blockers. They leave shared README, STATE, LOG and evidence ledgers to the integrator. Reserve run sequence numbers before delegating within one hypothesis. The integrator reviews overlap, folds verified evidence into the shared ledgers, checks the repository and records any unmerged branches by base and head commit.
 
-Run `python scripts/research.py check`. Use [session-handoff](../.agents/skills/session-handoff/SKILL.md) to update state, session log and decisions. Commit the sanitized deliverables. A new agent can resume from a clone without the original host chat. Review staged paths and content for private artifacts and personal or machine details before sharing.
+Run `python scripts/research.py check`. Use [session-handoff](../.agents/skills/session-handoff/SKILL.md) to update state, session log and decisions. Commit the sanitized deliverables. Merge with the original reviewed commits preserved. The owner completes the item from the clean queue clone only after the run path and both reviews are on the shared branch. A new agent can resume from a clone without the original host chat. Review staged paths and content for private artifacts and personal or machine details before sharing.
 
 ## Token accounting
 
