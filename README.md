@@ -17,6 +17,7 @@ The two matched cuts share a pre-pair mean flank-wear label. Randomize which spe
 | [Holding out whole cutting speeds](experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md) | The time and distance baselines reversed rank. Report both and compare the sensor model with the training median. |
 | [Uncertain labels](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) | Show which gains survive credible changes in the reference width. |
 | [Order effects](experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) | Report the first-position comparison separately. A paired gain cannot establish a lifetime policy. |
+| [Deposits on the edge](knowledge/reviews/wear-boundary.md) | Check every station on a [blind reader sheet](docs/pilot-protocol.md#read-a-fixed-zone-under-blind-ids). Keep partial readings and leave their mean blank. |
 | [Missing images](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md) | Link each image to its visit at acquisition. Even a strong match can point to the wrong file. |
 | [Public sensor files](experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md) | No MATLAB members matched the 38 selected keys in three archives. The public baseline currently uses workbook fields. |
 

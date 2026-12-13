@@ -1,0 +1,11 @@
+{
+  "id": "deposit-boundary",
+  "title": "Suspected deposits can bias a readable mean flank-width measurement",
+  "topic": "M05",
+  "prediction": "On independent turning inserts matched by material and wear range, readable profiles flagged for a suspected deposit show a larger absolute mean-VB discrepancy from a verified fixed-station reference than clear profiles, beyond the agreed practical allowance.",
+  "mechanism": "Transferred material near the transition to unworn tool can hide the boundary or move its apparent position. Repositioning and contrast can mimic that shift. Compare no-cut repeats and report loss of readable profiles separately.",
+  "baseline": "docs/project-scope.md",
+  "priority": 51,
+  "ready": false,
+  "next_action": "Keep on hold. See knowledge/reviews/wear-boundary.md and C61-C72. Obtain independent retired turning edges, supervisor approval and a validated boundary reference. Define matched clear controls, no-cut repeats, coverage and an error margin in mm before independent design review. Never clean between A and B."
+}

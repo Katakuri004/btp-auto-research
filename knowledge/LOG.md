@@ -88,3 +88,10 @@ Project scaffold created.
 - Linked [START-HERE.md](../START-HERE.md) from the top of the README and the research state. It introduces the study and gives new teammates a prompt to use with their own agent.
 - Mapped the project folders, research records and nine local skills. Listed the two optional research connectors separately so a new clone can start without them.
 - Checked the five diagrams, seven expandable sections and all guide links against the 95 Markdown files and other tracked paths. The research plan, results and next task are unchanged.
+
+## 2026-12-13 · Deposits and the optical reference
+
+- Followed five primary citation lists in both directions and added eight notes and 16 verified claims. [M05 review](reviews/wear-boundary.md) distinguishes widths, local images, volumes and force or acoustic signals. The quantitative cleaning example concerned milling VBmax.
+- Queued M05 on hold for independent turning inserts and an adequate reference. Corrected an older post-pair instruction. Proposed scoring complete pre-pair grids and checking the gain again on the no-suspected-deposit subset with coverage counts.
+- Added a private reader-sheet generator and validator. Six new software tests and all 30 local tests passed with Python 3.12. The [pilot instructions](../docs/pilot-protocol.md#read-a-fixed-zone-under-blind-ids) explain the required statuses and reader handoff. No physical test or approval was recorded.
+- Rebuilt the six-page [proposal](../docs/research-proposal.pdf) with MiKTeX and BibTeX and inspected every page with Poppler. All 18 cited keys have verified claims. The registry still lists the earlier online year for Insperger. [Next steps](STATE.md) cover supervisor decisions and M16. Desktop token totals were unavailable.

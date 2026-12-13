@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{accent}MECHANICAL ENGINEERING \enspace / \enspace BACHELOR'S PROJECT}
 \fancyhead[R]{\small Supervisor review}
-\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 12 December 2026}
+\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 13 December 2026}
 \fancyfoot[R]{\small\thepage}
 \hypersetup{pdftitle={Does a reference-speed cut improve flank-wear estimation?}}
 \newcommand{\VB}{\ensuremath{V_{\!B}}}
@@ -76,21 +76,23 @@ Checkpoint visits & Plan 6--10 usable checkpoints per edge from pilot exposure. 
 \gaphead{Pilot checks before freezing the protocol}
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item Confirm stable cutting and log actual RPM, production-stop to first probe time, inter-probe delay and coolant state. On pilot repeats, inspect early versus late steady windows and compare against a speed-matched no-cut trace and same-speed pairs.
-\item Image the same fixed main flank zone immediately before the pair. Hold imaging delay constant and log it. Repeat after selected pilot pairs. Keep the insert seated where feasible and test no-cut reimaging separately. Record the width profile, local maximum, chips, notch and suspected deposits \citep{daicu2022methodology,kummel2013turning}.
+\item Image the same flank zone immediately before the pair, then after selected pilot pairs. Fix and record the delay. Keep the insert seated where possible. Test no-cut reimaging separately. Record the profile, maximum, chips, notch and suspected deposits \citep{daicu2022methodology,kummel2013turning}.
 \item Calibrate the optical scale and check repeatability at several wear stages. Freeze the wear-change bound, minimum common wear range, stable settings and stop criteria with the supervisor.
 
 \end{itemize}
 
-\textbf{Reference check.} At a fixed orientation, locate the original edge relative to stable features outside the wear zone. Reserve a third feature to measure return error after repositioning. Reject the reading if this check fails or the boundary is hidden. Keep the same exclusion for all scoring methods.
+\textbf{Can we see the boundary?} Adhered metal can obscure the flank surface \citep{hoier2018topography}. Locate the original edge with two stable features and check return error on a third. Read the same equally spaced stations every time. If the check fails or any boundary is hidden, keep the image and reason but leave the mean blank for every model. Never clean between A and B.
+
+\textbf{Could a deposit explain the gain?} Turning researchers have used acoustic emission and force to estimate built-up edge height \citep{seidahmed2020wavelet}. Our accelerometer may respond differently. Flag suspected deposits before scoring. Repeat the comparison on profiles marked clear at every station with the same fitted models and report how many visits remain.
 
 \textbf{CAD and ANSYS.} CAD can document the accelerometer bracket and calibrated microscope fixture. If the pilot shows unstable resonances or mounting-sensitive features, an instrumented stationary tap test can check the response at the chosen mount \citep{li2023vibration}. Reserve ANSYS for a measured mode or mounting question. Repositioning has been studied for in-machine maximum wear \citep{xiang2026optical}. Verify it locally for mean $\VB$.
 
 \clearpage
 \section*{\color{accent}2 \quad Analysis and decision rules}
-\textbf{Features and baselines.} Fit a training median, separate time and distance lines, and ridge regression on exposure and production settings \citep{namboodri2026processaware}. Sum past distance by segment. Add the same vibration features from A or B to the ridge model. Freeze root mean square acceleration and a few resolvable features. Match duration for fixed-Hz peaks and revolutions for order features. Verify rotation independently.
+\textbf{Features and baselines.} Compare a training median, separate time and distance lines, and ridge regression on exposure and settings \citep{namboodri2026processaware}. Sum travel by segment. Add the same prespecified vibration features to A and B, including RMS acceleration. Match duration for fixed-Hz spectra and revolutions for order features. Verify rotation independently.
 
 \gaphead{Validation split}
-Hold out all inserts at the low speed and then all at the high speed. Train on the other two cohorts in each fold. Use the middle cohort as a same-speed repeat control. Score all methods on identical valid visits with a common pre-pair optical label. Record exclusions by speed, wear stage and order. Report the full eligible range and a common-range sensitivity. Fit transforms and tune models using training inserts alone.
+Hold out all low-speed inserts, then all high-speed inserts. Fit transforms and tune on the other two cohorts only. The middle speed also checks same-speed repeats. Score all methods on identical visits against pre-pair $\VB$. Report the full valid range and a common-range check. Count exclusions by speed, order and known wear stage.
 
 \gaphead{Outcomes and limits}
 For each of the six held-out edge trajectories, compute the difference
@@ -98,14 +100,14 @@ For each of the six held-out edge trajectories, compute the difference
  \Delta_i = \mathrm{MAE}_{i,\mathrm{prod}} -
             \mathrm{MAE}_{i,\mathrm{ref}}\qquad(\mathrm{mm}).
 \]
-Average visits within each insert, weight inserts equally within speed and give both speeds equal weight. Report all six held-out gains, both speed means and leave-one-scored-insert sensitivity. Repeat against each baseline. Check high-wear signed errors, order effects and label sensitivity. Shared training cohorts limit inference to the fitted models and tested conditions.
+Average visits within insert, inserts within speed and both speeds equally. Show all six gains, both speed means and sensitivity to omitting each scored insert. Repeat against each baseline. Check signed late-wear errors, order and label uncertainty. Conclusions apply to these fits and conditions.
 
-\textbf{Adoption.} Compare the cost of switching from A to B separately from adding B to passive monitoring. A passive comparison requires a usable, time-aligned ordinary cut. Include interruption, return to production, removed stock and wear change. Require a useful gain over A and the exposure model at both speeds, improvement over the training median and costs within caps. A limit crossed by the sensitivity range leaves the decision unresolved.
+\textbf{Adoption.} At each speed require useful gains over A and exposure, improvement over the median and costs within limits. A sensitivity range crossing a limit leaves the decision open. Price switching separately from adding B to passive sensing. The latter needs an aligned ordinary cut and all interruption, return, stock and wear costs.
 
 \gaphead{What has been tested so far}
 On public Vicomtech features, holding out whole tools raised five-nearest-neighbour MAE from 59.72 to 104.73 in native units. The median ranked first on unseen tools.\footnote{Project \href{https://github.com/Katakuri004/btp-auto-research/blob/main/knowledge/reviews/public-benchmark.md}{split audit} on released turning features. The file does not identify interpolated labels. See \citet{debarrena2023brnn}.}
 
-We compared simple controls on a single setup and batch in the ExtraDrey workbook \citep{schibsdat2026extradrey}. Each row shows the mean of two held-out tool MAEs for maximum wear, using the end-time convention. The pilot targets mean $\VB$.
+ExtraDrey results below average two held-out tools per speed from one setup and batch \citep{schibsdat2026extradrey}. They use end times and maximum width. Our pilot targets mean $\VB$.
 
 \begingroup\small
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
@@ -226,6 +228,7 @@ On a synthetic grid of 1,681 prediction pairs, 242 retained the example margin u
 Use calibrated repeats and bracketed pilot images to justify the real bounds. Report the measured MAE first and average the sensitivity limits with the same insert and speed weights. Keep the effect of sampling and model fitting separate.
 \clearpage
 \small
+\setlength{\bibsep}{2pt}
 \bibliographystyle{unsrtnat}
 \bibliography{../refs/library}
 \end{document}

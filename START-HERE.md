@@ -7,9 +7,9 @@ This is a mechanical engineering bachelor’s project. We keep paper summaries, 
 [Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
 
 > [!IMPORTANT]
-> **Where we are on 12 December 2026**
+> **Where we are on 13 December 2026**
 >
-> We have checked public data and tested parts of the design with calculations. The team still needs to approve and run the lathe trial. We do not yet know whether the common speed improves wear estimates.
+> We have checked public data and tested parts of the design with calculations. A [new reader sheet](docs/pilot-protocol.md#read-a-fixed-zone-under-blind-ids) withholds a wear estimate if any required point is hidden. The team still needs to approve and run the lathe trial. We do not yet know whether the common speed improves wear estimates.
 
 ## Start with your agent
 
@@ -243,6 +243,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | Open the idea | Question | Open a REPORT.md |
 |---|---|---|
 | [coolant-vibration](experiments/coolant-vibration/) | Does the coolant add vibration? | No report yet |
+| [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
 | [diameter-order-budget](experiments/diameter-order-budget/) | How closely should diameters match? | [Diameter limits](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) |
 | [extradrey-cross-speed-coverage](experiments/extradrey-cross-speed-coverage/) | Are there enough comparable tools at each speed? | [Speed coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) |
 | [extradrey-exposure-baseline](experiments/extradrey-exposure-baseline/) | What can we learn from time alone, and are the sensor files available? | [Time alone](experiments/extradrey-exposure-baseline/runs/2026-12-11-01-time-only/REPORT.md) · [File catalog](experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md) · [Partial download](experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/REPORT.md) · [First archive](experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/REPORT.md) · [All three archives](experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md) |
@@ -270,7 +271,7 @@ Three early tests predate the two review files. Use the full process for new tes
 |---|---|
 | [book-chapter-mechanics.md](knowledge/reviews/book-chapter-mechanics.md) | Where to find mechanics, materials and design topics in the books. |
 | [book-chapter-thermal.md](knowledge/reviews/book-chapter-thermal.md) | Where to find heat, fluid and production topics. |
-| [evidence-matrix.md](knowledge/reviews/evidence-matrix.md) | Which studies support each part of the proposal. |
+| [evidence-matrix.md](knowledge/reviews/evidence-matrix.md) | How the first 22 sources shaped the study. |
 | [proposal-research.md](knowledge/reviews/proposal-research.md) | How the proposal developed. |
 | [novelty.md](knowledge/reviews/novelty.md) | What may be new and which questions a jury could ask. |
 | [diagnostic-prior-art.md](knowledge/reviews/diagnostic-prior-art.md) | Earlier uses of special cuts to check wear. |
@@ -279,6 +280,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [turning-dynamics-theory.md](knowledge/reviews/turning-dynamics-theory.md) | How rotation and machine vibration affect the comparison. |
 | [lubrication-screen.md](knowledge/reviews/lubrication-screen.md) | How coolant and lubrication could affect readings. |
 | [metallurgy-metrology.md](knowledge/reviews/metallurgy-metrology.md) | How material damage and measurement errors can look alike. |
+| [wear-boundary.md](knowledge/reviews/wear-boundary.md) | How we check whether the whole wear boundary can be seen. |
 | [computational-methods.md](knowledge/reviews/computational-methods.md) | When a calculation or a machine learning model is useful. |
 | [extradrey-coverage.md](knowledge/reviews/extradrey-coverage.md) | Which tools and speeds can be compared in ExtraDrey. |
 | [public-benchmark.md](knowledge/reviews/public-benchmark.md) | What changed when we tested on unseen tools. |
@@ -293,9 +295,14 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 
 | Source note | Topic |
 |---|---|
+| [ahmed2017edge.md](knowledge/cards/ahmed2017edge.md) | How cutting force varied as metal built up on an edge. |
+| [ahmed2019acoustic.md](knowledge/cards/ahmed2019acoustic.md) | Earlier work on estimating deposit height from force and acoustic emissions. |
 | [colantonio2024bootstrap.md](knowledge/cards/colantonio2024bootstrap.md) | Uncertainty in turning wear predictions. |
 | [daicu2022methodology.md](knowledge/cards/daicu2022methodology.md) | Measuring wear with a microscope. |
 | [debarrena2023brnn.md](knowledge/cards/debarrena2023brnn.md) | Remaining tool life and the Vicomtech data. |
+| [hoier2018topography.md](knowledge/cards/hoier2018topography.md) | What a thin layer can hide on a worn turning tool. |
+| [hoier2019transfer.md](knowledge/cards/hoier2019transfer.md) | Why a surface can still carry material after cleaning. |
+| [holst2025segmentation.md](knowledge/cards/holst2025segmentation.md) | A cleaning comparison in milling, measured on the widest point. |
 | [insperger2007delay.md](knowledge/cards/insperger2007delay.md) | How one revolution affects the next. |
 | [jouini2026mql.md](knowledge/cards/jouini2026mql.md) | Dry turning compared with small amounts of lubricant. |
 | [kesriklioglu2018interface.md](knowledge/cards/kesriklioglu2018interface.md) | Temperature where the tool meets a chip. |
@@ -309,11 +316,14 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [liu2024temperature.md](knowledge/cards/liu2024temperature.md) | Temperature in continuous and interrupted turning. |
 | [moriwaki2004cycles.md](knowledge/cards/moriwaki2004cycles.md) | Extra turning cycles to measure wear. |
 | [namboodri2026processaware.md](knowledge/cards/namboodri2026processaware.md) | Comparing time and settings with sensor models. |
+| [parsi2020duplex.md](knowledge/cards/parsi2020duplex.md) | Why a final inspection cannot correct each earlier reading. |
 | [pusmajurado2026fewshot.md](knowledge/cards/pusmajurado2026fewshot.md) | Predicting wear with few inspection readings. |
 | [salame2024identification.md](knowledge/cards/salame2024identification.md) | Sensors for distinguishing sharp and worn tools. |
 | [schibsdat2025greybox.md](knowledge/cards/schibsdat2025greybox.md) | An earlier turning study with multiple camera views. |
 | [schibsdat2026extradrey.md](knowledge/cards/schibsdat2026extradrey.md) | The ExtraDrey data, image tests and workbook checks. |
 | [schibsdat2026sensorvergleich.md](knowledge/cards/schibsdat2026sensorvergleich.md) | Comparing sensor types in turning. |
+| [seidahmed2017volume.md](knowledge/cards/seidahmed2017volume.md) | The difference between a deposit’s volume and a wear width. |
+| [seidahmed2020wavelet.md](knowledge/cards/seidahmed2020wavelet.md) | How a study tried to tell deposits apart from wear signals. |
 | [siddhpura2013flank.md](knowledge/cards/siddhpura2013flank.md) | Overview of flank wear monitoring in turning. |
 | [tabaszewski2022grey.md](knowledge/cards/tabaszewski2022grey.md) | Monitoring wear when turning grey cast iron. |
 | [twardowski2019hardened.md](knowledge/cards/twardowski2019hardened.md) | Force and vibration when turning hardened steel. |

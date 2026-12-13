@@ -41,7 +41,7 @@ For intuition, assume one lumped thermal capacity C, one heat-loss conductance G
 | Kinematics and mounting | Assign equivalent lands; physically check D and the reference to the chuck/support; log RPM and axis locations while checking both modes. Record one non-cutting spectrum at each speed, with normal mounting and coolant state if feasible | Identify spindle-synchronous peaks, runout and invalid speed transitions before choosing features. Compare idle spectra for diagnosis; keep signal subtraction outside the main protocol unless validated |
 | Thermal and order sensitivity | At representative wear levels counterbalance AB/BA. Record production disengagement, each probe engagement/disengagement, exact inter-probe interval and coolant state. Compare preselected early and late steady windows. If budget permits, repeat a common-speed cut at two preplanned safe delays in a separate pilot block at comparable optical wear and inspect the difference against the same-speed repeat variation | If order, elapsed interval or within-cut drift explains the apparent gain, standardize the timing or report the dependence. This diagnoses state sensitivity without assigning a measured edge temperature |
 | Wear changed by probing | Image before and after a representative in-seat probe pair. If imaging requires reseating, bracket a separate pilot block, log interruption and account for no-cut reseat/reimage variation. Only add an inter-probe image if it preserves seating and timing, or treat its sequence separately | Freeze a wear-change tolerance. Bound change at the audited states against the measurement uncertainty. Redesign or flag unresolved when that uncertainty can hide a practically meaningful change |
-| Label repeatability and morphology | Take a scale reading at the same magnification and viewing geometry. Blind rereads of the same image estimate annotation repeatability. No-cut reimage/reseat pairs estimate the wider measurement contribution. Use a fixed main flank-wear zone with an unworn reference. Preserve the lateral profile, local maximum and images before any cleaning | Main response stays mean VB. Report notch, suspected deposit, crater and chips separately, and specify which obscured edges are invalid. Never apply cleaning or scrape away deposits between A/B |
+| Label repeatability and morphology | Take a scale reading at the same magnification and viewing geometry. Blind rereads of the same image estimate annotation repeatability. No-cut reimage/reseat pairs estimate the wider measurement contribution. Use a fixed main flank-wear zone with an unworn reference. Preserve the lateral profile, local maximum and images before any cleaning | Main response stays mean VB. Report notch, suspected deposit, crater and chips separately, and withhold the mean for a failed datum or even one unresolved station. Never apply cleaning or scrape away deposits between A/B |
 | Common valid envelope | Run representative stable cuts at all speeds; record clipping, obvious contact anomalies, unstable segments, insufficient steady revolutions and unreadable images | Freeze quality rules before main measurements. Report invalid pairs and cause by speed, order and wear stage. Restrict comparison to a common reliable wear range as a separately specified sensitivity check |
 | Cost and budget | Time production-stop to first eligible probe, each engagement, changeovers, return to production, imaging and consumables separately | Record incremental reference-versus-production visit cost as well as both full visit costs. Project total machine time and physical stock from the pilot |
 
@@ -95,6 +95,39 @@ py -3.12 scripts/pilot_schedule.py example-pilot --edges 2 --visits 8 --land eit
 - Preserve `allocation.txt` with its seed and SHA-256 and the original `assigned.csv`. Record actuals in a separate copy. Reserve a post-image ID even when only selected pilot pairs will be bracketed. Mark each phase as acquired, missing, unusable or unplanned. Link the pre-image, both pass IDs and the clock event before closing a visit. Log actual order and land even when interrupted.
 - Readers receive randomly ordered images under the blind IDs, with timestamps and other revealing metadata hidden on review copies. Keep the original images, key, seed and visit map private. The assignment list itself reveals order and is unsuitable for readers.
 - Keep every scheduled row. Predefine how to handle camera failures, aborted blocks and partial pairs. Do not redraw after seeing readings. Four deliberately incomplete triplets gave wrong matches in the [image challenge](../experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md). Quarantine a disputed file instead of filling a missing slot by visual similarity.
+
+## Read a fixed zone under blind IDs
+
+A reader who skips an obscured station changes the part of the edge being averaged. [The turning evidence](../knowledge/reviews/wear-boundary.md) gives no general correction for that change. The following is a proposed control for supervisor review.
+
+**Before reading.** The team fixes the main flank zone, the orientation, a calibrated scale, the datum return tolerance, the number of equally spaced positions and a numbered station map on the fresh edge. Use the same positions in the same order at every visit. Measure perpendicular to the original edge. Preserve the map, scale checks, return residuals and reader identities in the private calibration record. The tool below checks the record structure. The reader still has to check the geometry.
+
+**For the coordinator.** Preserve `assigned.csv` and `allocation.txt` as generated. Enter observations on a copy named `actual.csv` alongside them. Keep all rows and all original assignment fields. Resolve the identity and status of each image before preparing reader sheets. For both `pre_status` and `post_status` use `acquired`, `missing` or `unusable`. Only a post image can be `unplanned`. Explain unavailable views in the local ledger. Mark a disputed link unusable until resolved.
+
+```powershell
+py -3.12 scripts/wear_readings.py example-pilot --stations 5
+```
+
+Five stations illustrate the syntax. The pilot must determine the grid. The [local reader tool](../scripts/wear_readings.py) checks the saved assignment digest, visits and image IDs. It creates `optics/index.json` and `optics/blind.csv` once under the run folder. Keep the index private. Supply each authorized reader only a separate copy of the blank sheet, metadata-stripped review images in blind-ID order and the calibrated station map. Blind IDs are pseudorandom. Do not show sequence, condition, phase or predictions. Use a distinct reader code for each independent return. Log the code privately.
+
+| What the reader sees at a station | `boundary` | `width_mm` |
+|---|---|---|
+| Both boundaries identifiable and geometry accepted | `visible` | Nonnegative width in mm, with a decimal point if needed |
+| Material or another object hides the boundary | `hidden` | Blank |
+| The reader cannot choose a defensible boundary | `uncertain` | Blank |
+| The independent reference or return check failed | `datum-failed` on every row for the image | Blank |
+
+Every row also needs `suspected_deposit` set to `yes`, `no` or `unknown`. A visible width can coexist with a suspected deposit. Retain every ID and station, including unresolved ones. A zero means a measured zero. Record any chip, notch or other reason separately with the same blind ID. Do not clean between the cuts.
+
+**After independent readings.** Save each completed copy as `optics/<reader-code>.csv`. For example, after receiving `optics/r1.csv`, the coordinator runs the following command locally.
+
+```powershell
+py -3.12 scripts/wear_readings.py example-pilot --reader r1
+```
+
+The result `optics/r1-summary.csv` preserves one row per scheduled phase, including every missing or unplanned image. `pre_mean_mm` supplies a candidate primary reading only when **all** stations are visible. `post_check_mm` is reserved for assessing change. The peak is the largest sampled width on a complete grid. A single `yes` marks a suspected deposit. Otherwise any `unknown` keeps the flag unresolved. Only an all-`no` profile enters the sensitivity subset with no suspected deposit. Retain the original sheets and summaries. Use a fresh code for a corrected return and document why.
+
+**Before scoring.** Freeze the independent reading and disagreement rule, signal quality criteria and minimum usable counts. The summary is one reader's record. It cannot authorize a trial, adjudicate disagreement or establish signal eligibility. Keep a count from scheduled visits to acquired images, complete pre-profiles and eligible pairs by speed, insert and assigned order. Keep wear stage unknown when unavailable. Compare all predictors on identical eligible visits. With the same fitted models, repeat the comparison on the prespecified all-`no` subset and report the resulting coverage. If an insert or speed disappears, flag that loss and limit the interpretation. This check cannot isolate a causal effect of deposits.
 
 ## Check the geometry across visits before allocating stock
 

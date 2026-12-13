@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-12)
+# Bibliography metadata check (2026-12-13)
 
-Checked 27 entries. MISMATCH 1, OK 26
+Checked 34 entries. MISMATCH 1, OK 33
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -33,3 +33,10 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | xiang2026optical | OK | - | 10.1007/s11740-026-01468-w | Crossref |
 | twardowski2019hardened | OK | - | 10.3390/ma12193091 | Crossref |
 | zhou2003monitoring | OK | - | 10.1007/s00170-003-1569-2 | Crossref |
+| ahmed2017edge | OK | - | 10.3390/ma10111230 | Crossref |
+| seidahmed2017volume | OK | - | 10.3390/coatings7080127 | Crossref |
+| hoier2018topography | OK | - | 10.1016/j.procir.2018.08.239 | Crossref |
+| parsi2020duplex | OK | - | 10.1007/s42452-020-03570-9 | Crossref |
+| holst2025segmentation | OK | - | 10.18154/rwth-2025-01423 | DataCite |
+| ahmed2019acoustic | OK | - | 10.1007/s00170-019-03607-3 | Crossref |
+| seidahmed2020wavelet | OK | - | 10.1016/j.measurement.2020.107478 | Crossref |

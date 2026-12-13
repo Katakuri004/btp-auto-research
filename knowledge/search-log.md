@@ -157,3 +157,66 @@ Exploratory web search for turning evidence that could already establish the use
 Merged the two Lund listings of [Zhou et al.](cards/zhou2003monitoring.md) using DOI and title. The accessible university abstract establishes an accumulated-time input, and Crossref matches the bibliographic record. The publisher page was unavailable through this search. The Abeni study was already pending. The US10401271 and EP3074748B1 index leads have similar titles. Both direct pages failed to open here. Track them together as one pending retrieval task until their relationship is checked. No technical or legal conclusion from patent snippets.
 
 The [public calculation](../experiments/time-or-distance/runs/2026-12-12-01-held-speed/plan.json) uses the same simple affine estimator on both exposure axes. At fixed nominal Vc the travel proxy Vc × time / 60 follows unit conversion. Its predictive importance across speeds remains a testable question.
+
+## 2026-12-13 · M05 · Does removing adhered metal change the measured mean wear width?
+
+Exploratory screen under the [provisional scope](../docs/project-scope.md). No year or venue filter. Seek metal turning, the same worn edge at the same inspection, surface state identified independently, the same measurement stations, and paired mean flank width in mm. Retain partial methods as comparators and mark milling separately. Exclude tool repair and duplicate evidence. Follow-up queries targeted specific texts and figures. Ranked web results count displayed links, including duplicate editions and irrelevant results. Only selected records received individual screening. Keep these counts separate from any systematic review.
+
+| Query | Displayed |
+|---|---:|
+| `turning "flank wear" "before and after" removing adhered material built-up edge tool wear measurement etched VB cleaning insert` | 18 |
+| `turning "flank wear" "before and after" cleaning cutting insert adhered material flank wear width measured tool SEM adhesion` | 18 |
+| `turning "flank wear" "removal" "adhered" etching measurement VB wear land before after built up edge titanium inconel steel` | 18 |
+| `"flank wear" "built-up edge" before after etching "turning" measurement VB average BUE flank land tool` | 18 |
+| `wear measurement "flank wear" removal of built-up edge "turning" mean wear width cleaning deposit measurement error optical 3D` | 18 |
+| `"flank wear" "before and after etching" OR "before and after pickling" turning VB tool "width" measurement` | 13 |
+| `"flank wear" "before cleaning" "after cleaning" turning tool wear measurement built up edge CNC inserts` | 15 |
+| `turning variability measuring flank wear adhered workpiece material "measurement error" built-up edge flank wear land computer vision VBmax deposit` | 18 |
+| `"adhered material" "flank wear" "before and after" chemical removal 3d tool cutting edge turning "wear volume" measurement average flank wear` | 12 |
+| `turning tool wear measurement "before and after" dissolving adhered work material "VB" wear flank land cleaning adhesion effect uncertainty tool wear width measurement accuracy` | 18 |
+| `turning "flank wear" "with and without" adhesion "after etching" adherent cutting tool VB cleaning speed microscopy workpiece layer notching microscopy` | 13 |
+| `"oxygen-rich" "flank wear" etching "Hoier" stainless steel workpiece B transfer layer turning non-metallic oxides 316L` | 8 |
+| `Hoier "The effect of workpiece material and its microstructure" thesis doi Chalmers 2019` | 14 |
+| `Carsten Holst "Automated flank wear segmentation" thesis site:publications.rwth-aachen.de DOI 2025` | 9 |
+| `"Quantification of tool wear mechanisms" AISI 316L filetype:pdf oxides wear land before etching` | 18 |
+| `"Surface Layer States" Kümmel adhesion steel 1045 turning tool buildup adhesion chemical removal tool flank microscope dry site:kit.edu` | 18 |
+| `"Microstructural variations in 316L" tool wear Hoier oxygen-rich etching flank land micrograph turning filetype:pdf` | 18 |
+
+### Backward and forward links
+
+OpenAlex Works, same date. Retrieve each seed by DOI, then request its referenced works by joined OpenAlex IDs and citing works with `filter=cites:<id>`. Each request used `per_page=100&select=title,doi,id`. Counts below are records actually returned, before overlap. The headline cited-by totals for W2766281943 and W2750151602 were 78 and 53, respectively. Use the retrieved lists for screening.
+
+| Seed | Work ID | Backward | Forward |
+|---|---|---:|---:|
+| Ahmed, AISI 304 | W2766281943 | 26 | 76 |
+| Hoier, Alloy 718 | W2892778670 | 14 | 9 |
+| Seid Ahmed, UNS S32750 | W2750151602 | 29 | 52 |
+| Parsi, UNS S32750 | W3095966094 | 41 | 45 |
+| Lazar, registration | W4404636187 | 45 | 8 |
+
+Case-insensitive title filter `built.up|optical|measure.*wear|wear.*measur|adhere|adhesion|automated.*wear|topograph.*wear|etching|tool wear.*microsc|imaging|vision.*wear|tool wear.*vision|quantif.*wear`. Selected the material comparator from Hoier's citations and three built-up-edge leads from the two Ahmed papers. Reconciled DOI and title against the [source ledger](SOURCES.md). Review seeds remain separate from this primary-method search.
+
+### Disposition and limits
+
+Rechecked C26, C27, C33, C40–41 and moved Ahmed's AISI 304 study from pending to included. Added five other cards, four pending retrievals and two exclusions. The Chalmers thesis (title-page ISBN) and Paper VI cover the same 316L comparison. The thesis supplies the transfer-layer observation. Read the publisher or university texts and inspected printed p. 538 of the Alloy 718 study and p. 42 of the thesis visually. The five added DOI records use Crossref or DataCite. The comparison with explicit cleaning error numbers was a **milling VBmax** comparison. See the [boundary audit](reviews/wear-boundary.md). The effect on our mean width remains UNKNOWN.
+
+Research used ranked web search, OpenAlex, registry metadata, Python 3.12 standard library and local Poppler inspection. No private data, CAD, GPU training or new physical test. Local source copies stay outside Git. Token counts unavailable.
+
+## 2026-12-13 · M05 follow-up · Can a signal indicate built-up edge?
+
+Exploratory follow-up to three OpenAlex leads. Seek a turning study with separate deposit and wear labels and direct vibration evidence. No date restriction. Domain and file preferences below were typed into the web queries. Some returned links were outside the requested domains or formats. Counts are displayed records, including duplicates.
+
+| Query | Displayed |
+|---|---:|
+| `"Use of acoustic emission and cutting force signals" "built-up edge" stainless steel turning Ahmed pdf amplitude measurement microscopy AISI 304` | 18 |
+| `"Application of the wavelet transform to acoustic emission signals" edge built-up 107478 Yassmin Ahmed PDF micrometer` | 18 |
+| `"New observations on built-up edge structures" Ahmed stainless steel pdf McMaster built up tool wear` | 18 |
+| `turning stainless steel "built-up edge" "vibration" in situ monitoring cutting acceleration sensor measured height tool wear deposit` | 18 |
+| `site:macsphere.mcmaster.ca "Built-up Edge" "Yassmin" acoustic emission 304 stainless steel thesis Yassmin Seid Ahmed` | 0 |
+| `"Use of acoustic emission and cutting force signals" "built-up" filetype:pdf new insert BUE height time AISI 304 231 signals AE thesis` | 18 |
+| `"Application of the wavelet transform to acoustic emission signals" pdf built up edge 178 tests site:macsphere.mcmaster.ca OR site:link.springer.com OR site:kfupm.edu.sa` | 17 |
+| `site:experts.mcmaster.ca "new observations" edge structures superduplex 2019` | 8 |
+
+KFUPM university abstracts resolved the objectives of [Ahmed 2019](cards/ahmed2019acoustic.md) and [Seid Ahmed 2020](cards/seidahmed2020wavelet.md). Both moved from pending to included for method context only. Crossref checked both DOIs. Neither abstract establishes synchronized ground truth, independence of the test sets or an accelerometer result. The [McMaster abstract](https://experts.mcmaster.ca/scholarly-works/1652767) confirms the material and imaging scope of the 2019 structure paper. Leave it pending for methods and timing.
+
+Added four exclusions for other processes or mismatched endpoints. The J-STAGE paper ID was resolved by Crossref `query.bibliographic=In-process Ultrasonic Monitoring Method for Cutting Process Hayato Yoshioka 3419` with `rows=3` (three returned, one matching title). No priority claim or formal PRISMA flow follows from this search.

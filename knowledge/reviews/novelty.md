@@ -24,13 +24,15 @@ The exploratory searches for reference cuts, diagnostic cuts, and standard measu
 
 For the public benchmark, use tool-disjoint splits for the main results. If testing the effect of mixing tools across splits, match scored observations and training size where practical, then explicitly document which training groups overlap the test tools. Score optical inspections separately from interpolated targets when available. Compare effects within each dataset to respect differences in wear definition and units.
 
-## Five questions for the jury
+## Six questions for the jury
 
 1. **What is the research contribution?** A test of whether a small, standardized measurement pass yields a better VB estimate across production speeds, and whether the improvement justifies the extra cycle time.
 2. **Why might a separate pass help?** It keeps the sensing settings common at each checkpoint. Wear produced at different working speeds can still differ in morphology. Retained images and the per-speed results help interpret where the method works.
 3. **Could multiple windows inflate the result?** Use one scored value per inspection, hold out whole speeds and inserts, and fit the model and preprocessing inside training data. Show wear curves and errors per independent insert.
 4. **Does the diagnostic pass change the wear it measures?** Check pre- and post-pass microscope readings against repeatability in the pilot. Log the extra time and stock. Switch to a fallback if the pass introduces unacceptable wear or time overhead.
 5. **What if the method fails to improve MAE?** Report the effect and uncertainty per insert and speed, along with metrology repeatability and added minutes. This shows when the extra operation is worth doing for this setup. Limited replication supports a feasibility result and a design for a larger study.
+
+6. **Could stuck metal explain the result?** It could change the signal or hide a wear boundary. Turning work already used force and acoustic emission to investigate deposit height (C73–76). Our [boundary review](wear-boundary.md) separates that question from measuring mean width. We propose blind visibility and deposit flags, scoring on complete pre-pair profiles, and repeating the comparison on profiles with no suspected deposit. Show how many visits and tools remain. A shift in gain would limit interpretation without proving why it changed.
 
 ## 12 December 2026 · Decision under measurement and order uncertainty
 
