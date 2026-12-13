@@ -1,0 +1,25 @@
+{
+  "reviewer": "independent-output-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "24411dcdbcf5dbe37218b32afd6fa54607076084d07058cde82d6ad7d23db062",
+  "method": "Recomputed the plan fingerprint, compared the plan at eb11f73a1517133865974aba3feca0d445029e75 with the working copy and traced all four modules pinned at 16d3747a76e7c2317a2934e89200c32acbc0cb4b. Checked historical cohort counts, label definition, RPM convention, workbook size and checksum. Derived the volume, landmark support and error bounds independently without running the comparison or inspecting new outcomes.",
+  "evidence": [
+    "experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/plan.json",
+    "knowledge/reviews/extradrey_equal_output.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/reviews/extradrey_rotation.py",
+    "knowledge/reviews/extradrey_time_baseline.py",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/schibsdat2026extradrey.md",
+    "knowledge/reviews/extradrey-coverage.md",
+    "experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md",
+    "experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md"
+  ],
+  "checks": {
+    "problem": "A gap already present by 120 cm³ can persist at 300 cm³ even if subsequent increments agree. Subtracting each edge's early width addresses this additive offset. Initial wear state may still influence later growth, and speed remains confounded with parent, elapsed time and number of interrupted cuts. C26 motivates caution about apparent width and morphology. C59 and C60 document prior use of the panel. This exploratory screen can prioritize optical checkpoints for new histories. It cannot establish a speed mechanism, mean VB response or probe benefit.",
+    "method": "The earlier 95-row panel supplies 57 slow and 13 fast rows on four distinct parent IDs. Excluding CT013 removes the only middle-speed parent and its two edges. All four cross-pairs reuse these four IDs. Their mean weights parents equally within speed. There is no fitted model or split. Nominal output per 30 s is 26 cm³ at 130 m/min and 60 cm³ at 300 m/min. Even the six-row fast history reaches 300 cm³ under Q. Annular volume follows from the area difference between I and I − 2 ap multiplied by Y. Given the C55 RPM and feed identities, this changes each nominal increment by the factor (I − ap)/(I − 2 ap). Both conventions assume full engagement. Neither independently measures removed stock. Code checks history completeness and target support, handles exact hits, and subtracts opposing endpoints even when adjacent labels decrease. Bounds rely on no intervening overshoot and a common timing convention. A changing peak location, deposits or inconsistent label timing can violate those assumptions.",
+    "criteria": "Each level contrast can shift by 0.010 mm and each difference of increments by 0.020 mm if individual widths shift by up to 0.005 mm. Taking the minimum lower and maximum upper over four pairs and four conventions implements the unanimity rule. Check strict clearance beyond the 1e-10 mm tolerance using unrounded values separately from reproduction to 1e-8 mm. Secondary levels and sign-only results cannot decide growth. Two parents per speed can resolve this finite-panel rule only. The perturbation is illustrative, with no measured repeatability or practical adoption threshold. Mixed or insufficient clearance warrants direct measurements at both landmarks on fresh matched histories.",
+    "resources": "The cached public workbook has 109333 bytes and SHA-256 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb as enforced by the pinned reader. The four modules cover the driver and all local imports. The command reads the local file with CPython 3.12 and standard-library modules. A single CPU process and seconds of runtime are credible. No machine, private records, sensor archives or additional dependencies are required."
+  }
+}
