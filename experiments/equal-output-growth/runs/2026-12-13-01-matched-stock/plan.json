@@ -1,0 +1,45 @@
+{
+  "hypothesis_id": "equal-output-growth",
+  "run_id": "2026-12-13-01-matched-stock",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Public ExtraDrey v1 workbook e57d3e95-a8f7-4794-a306-94ca4af93fcf, 109333 bytes, SHA-256 enforced. Exploratory reuse of the time-or-distance panel with counts, aggregate ranges and prior prediction results already known. C45, SE004, C2839, CNMG160608-MM5, f 0.25 mm/rev and ap 1.6 mm. Include entire 130 and 300 m/min histories. Exclude the middle speed a priori because both edges belong to CT013 alone. No new wear contrasts inspected to set landmarks.",
+  "command": "python knowledge/reviews/extradrey_equal_output.py data/public/extradrey-v1/workbook.xlsx",
+  "baseline": "Within each edge, subtract the early 120 cm³ VBmax from the later 300 cm³ VBmax. Compare each 300 m/min edge's increment against each 130 m/min edge's increment. The rival is a level difference already present by 120 cm³ with no further difference in increments. Record the two cross-speed level gaps separately.",
+  "comparator": "Use nominal cumulative cm³ = t Vc f ap / 60 with cumulative end R (seconds) primary, start Q as sensitivity. Repeat both using summed full annular volume π ap (I − ap) Y / 1000 per row with material diameter I and axial length Y in mm. Include current row under R, omit it under Q. Use a common convention across histories. At either target, take an exact hit within 1e-9 cm³ or interpolate linearly between the two adjacent labels. Never extrapolate or assign a fresh width. Bracket each interpolated width by those two readings assuming no intervening overshoot. Keep exact hits at their label. Subtract intervals using opposing extremes for both within-edge increments and cross-edge gaps.",
+  "independent_unit": "Four parent tool IDs, one edge per ID, two parents at each speed. The four cross-pairs share parents. Repeated readings, pairs and four timing/volume conventions supply sensitivity checks, not extra units. No model fitting, independent replication, causal contrast or population interval.",
+  "metric": "AG/1000 gives VBmax in mm. For the early, late and growth contrasts report each fast minus slow point and its envelope, plus equal parent means and extrema per convention. Pool only worst bounds for decisions. As a desk robustness test allow an additional independent ±0.005 mm at each width. Two widths give 0.010 mm on a level difference and four give 0.020 mm on a growth contrast. Also report the sign-only sensitivity at zero. This round-number 5 µm challenge shows whether small width shifts could matter. It is neither measured accuracy nor a shop benefit threshold.",
+  "positive_if": "All 16 growth contrast lower bounds exceed +0.020 mm by more than 1e-10 mm. Prioritize an independent later-growth check on newly measured edges. Secondary levels use +0.010 mm and identical logic. Neither levels nor sign-only checks rescue the main result.",
+  "negative_if": "All 16 growth upper bounds below −0.020 mm by more than 1e-10 mm support opposite growth in this panel. For secondary levels use −0.010 mm. For each endpoint any tie, mixed direction or insufficient clearance is inconclusive. Resolve by directly sampling both landmarks with verified timing and repeatability on independent matched histories. Avoid claims of equal growth from inconclusive evidence.",
+  "validity_checks": "Verify pinned source, 687 unique keys, full CT011_4, CT012_1, CT014_4 and CT015_1 histories of 21, 36, 6 and 7 positive widths. Check distinct parent IDs, contiguous 30 s intervals from zero, X duration, nominal RPM within 1e-6 rev/min via C55, Y closure to 1e-9 mm/rev, and target support. Require independent reconstruction of every edge, pair and envelope, summary to 1e-8 mm and all classifications on unrounded values. A discrepancy or unsupported target invalidates the comparison. Missing input blocks execution.",
+  "method_basis": "At common f and ap, nominal output fixes nominal travel. Two and five 30 s fast intervals give 120 and 300 cm³ and are supported under either clock even for the shortest history. The diameter check changes the assumed reference circle. Both axes assume full engagement. This is an exploratory mechanical screen for where to schedule images. Finite differences cannot identify temperature, wear mode, entry damage, parent confounding, the instant of onset or a causal speed response. Public VBmax differs from the proposed pre-pair mean VB.",
+  "literature": [
+    "C12",
+    "C15",
+    "C26",
+    "C29",
+    "C55",
+    "C59",
+    "C60"
+  ],
+  "resources": {
+    "software": "CPython 3.12 and standard library only.",
+    "access": "Cached public dataset documentation. No raw lab, private, sensor or machine access.",
+    "compute": "Single CPU process, 109333-byte workbook. Expect seconds, no GPU or solver.",
+    "implementation": "127-line driver plus three pinned local modules including transitive imports. No new packages."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "16d3747a76e7c2317a2934e89200c32acbc0cb4b",
+    "paths": [
+      "knowledge/reviews/extradrey_equal_output.py",
+      "knowledge/reviews/extradrey_coverage.py",
+      "knowledge/reviews/extradrey_rotation.py",
+      "knowledge/reviews/extradrey_time_baseline.py"
+    ]
+  }
+}
