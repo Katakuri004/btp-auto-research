@@ -1,0 +1,7 @@
+{
+  "action": "heartbeat",
+  "agent_id": "codex-modal-1",
+  "at": "2026-12-13T20:42:42Z",
+  "queue_id": "q-0001",
+  "state": "reviewed"
+}
