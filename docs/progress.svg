@@ -3,7 +3,7 @@
 <rect width="1032" height="248" rx="16" fill="#10273b"/>
 <g font-family="Arial,Helvetica,sans-serif" fill="#f5f9fe">
 <text x="32" y="37" font-size="17" font-weight="bold" letter-spacing="2" fill="#bbd3e3">SHARED QUEUE · 4 ITEMS</text>
-<text x="1000" y="37" font-size="17" text-anchor="end" fill="#bbd3e3">Last queue update · 2026-12-14 01:59 IST</text>
+<text x="1000" y="37" font-size="17" text-anchor="end" fill="#bbd3e3">Last queue update · 2026-12-14 02:06 IST</text>
 <text x="32" y="99" font-size="44" font-weight="700" fill="#8dd8ff">3</text><text x="32" y="133" font-size="22">Waiting</text><text x="286" y="99" font-size="44" font-weight="700" fill="#ffd48c">1</text><text x="286" y="133" font-size="22">In progress</text><text x="540" y="99" font-size="44" font-weight="700" fill="#6ce0bb">0</text><text x="540" y="133" font-size="22">Closed in queue</text><text x="794" y="99" font-size="44" font-weight="700" fill="#ffa999">0</text><text x="794" y="133" font-size="22">Needs help</text>
 <path d="M32 158H1000" stroke="#3c566b"/>
 <text x="32" y="196" font-size="22" font-weight="bold">12 of 26 hypotheses have results</text>
