@@ -1,0 +1,25 @@
+{
+  "reviewer": "independent-output-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "cc92ad92cc41b274a3682b6c8d272d83a9f53a431c38b34914d9450d016c9bf6",
+  "result_commit": "03c8ad415200c39d0933a942389b8af050c04bb2",
+  "method": "Reconstructed Eq. (11) and Tables 2–4 from the journal page using independent 55-digit decimal logarithms and exponentials. Checked all 32 coefficient corners with both energy and reference endpoints, all 65536 calibration-width endpoint combinations and the central values. Compared against the committed output, report and metrics without importing the analysis code.",
+  "next_action": "Archive unmodified inversion at this setting. Consider a separate machine-specific telemetry study only with approved access, matched idle readings, verified timing and whole-insert comparisons against exposure and vibration.",
+  "evidence": [
+    "experiments/energy-inversion/runs/2026-12-13-01-verification/plan.json",
+    "experiments/energy-inversion/runs/2026-12-13-01-verification/design-review.json",
+    "experiments/energy-inversion/runs/2026-12-13-01-verification/result.json",
+    "experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md",
+    "experiments/energy-inversion/runs/2026-12-13-01-verification/inversion.json",
+    "knowledge/reviews/energy_inversion.py",
+    "knowledge/cards/zhao2020specific.md"
+  ],
+  "checks": {
+    "provenance": "Verified unchanged execution pin 79e950bf17dc5b587b75871973b61f636a8ad034, approved design 27adec3f5907230c204fe7caa46780a024d13aaa and direct provisional child. Canonical plan digest d581fb7162e321626ba149ff642e9edaf8e0106796d105a57a96a7968d04dcd3 matches both records. The 1452284-byte journal PDF matches the planned SHA-256. All transcribed values and units agree with p. 389.",
+    "reproduction": "All 26 numerical output and metric entries agree within 1.38e-14 in their respective units. Positivity and round trips passed. Reconstructed energy was 2.58673237 J/mm³. The range 2.58400410–2.58946281 contains the full rounding interval around 2.5860. Inversion yielded 0.12091082 mm against 0.1420 mm. The calibration median was 0.15250 mm. The report's signed errors and percentage sensitivities agree.",
+    "criteria": "The inverse absolute error spans 0.02062742–0.02155064 mm and the median error 0.01040–0.01060 mm. Conservative gain spans −0.01115064 to −0.01002742 mm. The minimum inverse error exceeds 0.010 mm and maximum gain is below zero, each by more than 1e-10 mm on unrounded values. Both negative conditions hold.",
+    "limitations": "The bounds describe last-digit variation alone. Published verification values were visible before design. One setting with unknown insert independence and before/after group VB cannot establish population performance, pre-pair wear accuracy or the incremental value of telemetry. The result concerns the unmodified inverse alone."
+  }
+}
