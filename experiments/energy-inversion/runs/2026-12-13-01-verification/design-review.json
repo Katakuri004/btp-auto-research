@@ -1,0 +1,19 @@
+{
+  "reviewer": "independent-output-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "d581fb7162e321626ba149ff642e9edaf8e0106796d105a57a96a7968d04dcd3",
+  "method": "Verified the journal PDF checksum and inspected pp. 386–389, including the image of Eq. (11) and Tables 2–4. Compared every transcribed value and the calculation logic at 79e950bf17dc5b587b75871973b61f636a8ad034 with the frozen plan at 413d22cf3defeae0f4d8c550ccc3c6a8854250ac. Recomputed the plan fingerprint without running the analysis.",
+  "evidence": [
+    "experiments/energy-inversion/runs/2026-12-13-01-verification/plan.json",
+    "knowledge/reviews/energy_inversion.py",
+    "knowledge/cards/zhao2020specific.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "A good forward energy prediction can still yield poor wear recovery if losses, process variation or model residuals mask the contribution of wear. The calibration median tests whether inversion beats ignoring energy on one additional setting. It cannot isolate the value of energy beyond settings or exposure. The published inputs, reference and forward residual were visible before design. This is a worked diagnostic with unknown insert independence.",
+    "method": "All 16 Table 2 widths, five coefficients and signs, verification settings, reference VB and measured and predicted energies match p. 389. The inverse uses measured net specific energy in J/mm³, ap in mm, f in mm/rev and n in rev/min. Section 3.1 defines group VB by averaging before and after processing. The script keeps that reference out of both predictions. Its positive exponent permits a unique inverse. Endpoint enumeration covers the monotone factors and reciprocal exponent, and the absolute-error calculation includes zero crossings. Allowing opposite shifts of the shared reference makes gain bounds conservative.",
+    "criteria": "Use the unrounded error and gain bounds jointly with strict 1e-10 mm clearance. Mixed or tied evidence remains inconclusive. Forward interval overlap, positivity and round-trip checks guard validity. Half-digit bounds address printed precision only. The illustrative 0.010 mm screen can reject a ready-made estimator at this setting or motivate independent calibration. It cannot establish practical accuracy or rule out an independently calibrated power channel.",
+    "resources": "The 1452284-byte local journal PDF matches SHA-256 54a7591f3648aa9ad83dde418138d9ea00ad81a69a53a65a9a883508ac4e8f98. The single pinned standard-library script and available CPython 3.12 suffice. No machine, private measurements, additional packages or external computation are needed."
+  }
+}
