@@ -401,9 +401,13 @@ def main():
     flight.add_argument("path")
     metering = commands.add_parser("usage", help="Read only completion usage from one Codex JSONL stream on stdin")
     metering.add_argument("--stage", choices=STAGES, required=True)
+    import research_queue
+    research_queue.add_parser(commands)
     args = parser.parse_args()
     try:
-        if args.command == "fingerprint":
+        if args.command == "queue":
+            research_queue.run(args)
+        elif args.command == "fingerprint":
             path = repo_file(ROOT, args.path)
             require(path.name in {"plan.json", "result.json"} and path.is_relative_to(ROOT / "experiments"),
                     "expected an experiment plan.json or result.json")

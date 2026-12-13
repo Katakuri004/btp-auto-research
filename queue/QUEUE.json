@@ -1,0 +1,9 @@
+{
+  "cursor": 0,
+  "dispatch_mode": "ring",
+  "items": [],
+  "lease_seconds": 14400,
+  "max_attempts": 3,
+  "max_in_flight": 3,
+  "schema_version": 1
+}
