@@ -207,6 +207,22 @@ class IndependentValidationTest(unittest.TestCase):
         }
         return self.write("result-review.json", {**review, **overrides})
 
+    def test_queue_gate_requires_committed_review_and_matching_run(self):
+        import research_queue
+
+        item = {"hypothesis_id": self.hypothesis_id}
+        lock = {"run_path": self.folder.relative_to(self.root).as_posix()}
+        files = self.write_result(self.commit_design())
+        result_commit = self.commit("provisional result", *files)
+        review_path = self.write_review(result_commit)
+        with self.assertRaisesRegex(ValueError, "committed independent evidence"):
+            research_queue.completion_evidence(self.root, item, lock)
+        self.commit("independent review", review_path)
+        result, _ = research_queue.completion_evidence(self.root, item, lock)
+        self.assertEqual(result["decision"], "advance")
+        with self.assertRaisesRegex(ValueError, "does not belong"):
+            research_queue.completion_evidence(self.root, {"hypothesis_id": "other"}, lock)
+
     def test_reviewed_attempt_follows_git_order(self):
         self.assertEqual(self.check()[:2], ("awaiting design review", False))
         self.write("design-review.json", self.design)

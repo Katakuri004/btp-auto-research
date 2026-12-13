@@ -448,8 +448,21 @@ def main():
                 return
             print(f"{len(entries)} hypotheses, {attempts} registered attempts")
             if args.command == "status":
+                ring = {}
+                if (ROOT / "queue/QUEUE.json").is_file():
+                    ring = {x["hypothesis_id"]: x for x in research_queue.load_config(ROOT)["items"]
+                            if x.get("hypothesis_id") and x["state"] != "done"}
                 for _, key, topic, status, ready, action in sorted(entries, key=lambda entry: not entry[4]):
                     availability = "READY" if ready else "HOLD"
+                    if key in ring:
+                        item = ring[key]
+                        availability = f"{item['state'].upper()} {item['id']}"
+                        if item["state"] == "queued":
+                            action = "Claim via queue claim before starting. " + action
+                        elif item["state"] == "claimed":
+                            action = "Reserved. Check queue list for the owner and lease."
+                        else:
+                            action = "Inspect queue dlq before requeuing."
                     print(f"{availability} {key} ({topic}) - {status}")
                     print(f"  {action}")
     except (OSError, ValueError) as error:

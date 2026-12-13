@@ -2,15 +2,18 @@
 
 The lock is the push. Two agents cannot both fast-forward the same ref from one
 parent commit, so a successful push to the shared branch *is* the mutual exclusion.
-A rejected push means another agent won the race; the claim loop rebases and retries.
+A rejected push means another agent won the race; retry the operation from a fresh clone.
 """
 
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
+import sys
 
-from research import ROOT, SLUG, fingerprint, git, record, require, shared_path
+import hypothesis_intake as intake
+from queue_git import checked, online, publish
+from research import ROOT, SLUG, check_attempt, fingerprint, record, require, shared_path, verified_claim_ids
 
 QUEUE_DIR = "queue"
 CONFIG_NAME = "QUEUE.json"
@@ -87,10 +90,17 @@ def check_config(config):
     items = config.get("items")
     require(isinstance(items, list), "items must be a list")
     seen = set()
+    active = set()
     for item in items:
         check_item(item)
         require(item["id"] not in seen, f"duplicate queue id: {item['id']}")
         seen.add(item["id"])
+        key = item.get("hypothesis_id")
+        if key and item["state"] in ("queued", "claimed"):
+            require(key not in active, f"duplicate active hypothesis {key}")
+            active.add(key)
+        if item["state"] == "queued":
+            require(item["attempts"] < config["max_attempts"], "exhausted item must enter dead-letter")
     require(config["cursor"] < max(len(items), 1), "cursor is outside the ring")
 
 
@@ -225,37 +235,6 @@ def reap(root, config, locks, *, reference=None):
     return events
 
 
-def sync(root, branch, *, offline=False):
-    """Hard-align the local branch with the remote so no claim is decided on a stale read."""
-    if offline:
-        return
-    dirty = git(root, "status", "--porcelain", "--untracked-files=no").stdout.strip()
-    require(not dirty, "commit or stash tracked changes before touching the queue")
-    fetched = git(root, "fetch", "origin", branch)
-    require(fetched.returncode == 0, f"could not fetch origin/{branch}: {fetched.stderr.strip()}")
-    reset = git(root, "reset", "--hard", f"origin/{branch}")
-    require(reset.returncode == 0, f"could not align with origin/{branch}: {reset.stderr.strip()}")
-
-
-def publish(root, branch, message, *, offline=False):
-    """Stage the queue folder and push. True when the remote accepted the update."""
-    added = git(root, "add", "--", QUEUE_DIR)
-    require(added.returncode == 0, f"could not stage the queue: {added.stderr.strip()}")
-    if git(root, "diff", "--cached", "--quiet").returncode == 0:
-        return True
-    committed = git(root, "commit", "--no-verify", "-m", message)
-    require(committed.returncode == 0, f"could not commit the queue: {committed.stderr.strip()}")
-    if offline:
-        return True
-    return git(root, "push", "origin", f"HEAD:{branch}").returncode == 0
-
-
-def abandon(root, branch, *, offline=False):
-    if offline:
-        return
-    git(root, "reset", "--hard", f"origin/{branch}")
-
-
 def op_init(root, args):
     path = queue_root(root) / CONFIG_NAME
     require(not path.is_file(), "the queue already exists")
@@ -269,105 +248,120 @@ def op_init(root, args):
 
 
 def op_generate(root, args):
+    if not args.from_file:
+        require(args.title and args.topic, "supply --from-file or a draft --title and --topic")
+        require(not args.publish and not args.offline, "a title alone cannot enter the live queue")
+        return [json.dumps([intake.template(args.topic, args.title, args.hypothesis_id or "", args.priority)],
+                           indent=2)]
+    require(not (args.title or args.topic or args.hypothesis_id), "set all proposal fields inside the batch")
     config = load_config(root)
-    queue_id = next_queue_id(config["items"])
-    item = {
-        "id": queue_id,
-        "title": args.title,
-        "topic": args.topic,
-        "hypothesis_id": args.hypothesis_id,
-        "priority": args.priority,
-        "state": "queued",
-        "attempts": 0,
-        "created_at": stamp(now()),
-        "created_by": args.agent,
-    }
-    check_item(item)
-    config["items"].append(item)
+    batch = intake.prepare(root, config, args.from_file)
+    if not (args.publish or args.offline):
+        return [f"Preview only: {len(batch)} validated proposal(s), no files changed"] + [
+            f"  {p['topic']} {p['id']} - {p['title']}" for p in batch]
+    paths, messages = [], []
+    for hypothesis in batch:
+        slug = hypothesis["id"]
+        queue_id = next_queue_id(config["items"])
+        item = {key: hypothesis[key] for key in ("title", "topic", "priority")}
+        item.update(id=queue_id, state="queued", attempts=0, created_by=args.agent, created_at=stamp(now()),
+                    hypothesis_id=slug, proposal_version=1)
+        config["items"].append(item)
+        paths.append(f"experiments/{slug}/hypothesis.json")
+        write_json(root / paths[-1], hypothesis)
+        audit(root, args.agent, "generate", {"queue_id": queue_id, "hypothesis_id": slug, "title": item["title"]})
+        messages.append(f"queued {queue_id}: {slug}")
     save_config(root, config)
-    audit(root, args.agent, "generate", {"queue_id": queue_id, "title": args.title})
-    return [f"queued {queue_id}: {args.title}"]
+    verify(root)
+    publish(root, args.branch, f"queue: register {len(batch)} proposals from {args.agent}",
+            offline=args.offline, registrations=paths)
+    return messages
 
 
 def op_claim(root, args):
-    """Atomic claim. The push is the lock; a rejected push means someone else won."""
-    for _ in range(args.retries):
-        sync(root, args.branch, offline=args.offline)
-        config = load_config(root)
-        locks = load_locks(root)
-        reap(root, config, locks)
-        index = select(config, locks)
-        if index is None:
-            save_config(root, config)
-            publish(root, args.branch, "queue: reap expired leases", offline=args.offline)
-            return ["no claimable item: ring exhausted, window full or everything in flight"]
-        item = config["items"][index]
-        started = now()
-        lease = config["lease_seconds"]
-        lock = {
-            "queue_id": item["id"],
-            "agent_id": args.agent,
-            "state": "claimed",
-            "attempt": item["attempts"] + 1,
-            "claimed_at": stamp(started),
-            "heartbeat_at": stamp(started),
-            "expires_at": stamp(started + timedelta(seconds=lease)),
-            "lease_seconds": lease,
-            "run_path": None,
-            "hypothesis_id": item.get("hypothesis_id"),
-        }
-        check_lock(lock)
-        item["state"] = "claimed"
-        item["attempts"] += 1
-        if config["dispatch_mode"] in ("ring", "window"):
-            config["cursor"] = (index + 1) % len(config["items"])
-        write_json(lock_path(root, item["id"]), lock)
+    config = load_config(root)
+    locks = load_locks(root)
+    reap(root, config, locks)
+    index = select(config, locks)
+    if index is None:
         save_config(root, config)
-        audit(root, args.agent, "claim", {"queue_id": item["id"], "attempt": lock["attempt"],
-                                          "dispatch_mode": config["dispatch_mode"]})
-        if publish(root, args.branch, f"queue: lock {item['id']} for {args.agent}", offline=args.offline):
-            return [f"LOCK HELD {item['id']} by {args.agent}",
-                    f"  title: {item['title']}",
-                    f"  lease expires {lock['expires_at']} (attempt {lock['attempt']})",
-                    f"  hypothesis: {item.get('hypothesis_id') or 'not yet registered'}"]
-        abandon(root, args.branch, offline=args.offline)
-    return [f"could not claim after {args.retries} attempts; another agent keeps winning the race"]
+        publish(root, args.branch, "queue: reap expired leases", offline=args.offline)
+        return ["no claimable item: ring exhausted, window full or everything in flight"]
+    item = config["items"][index]
+    require(item.get("proposal_version") == 1, "register the full proposal before claiming")
+    intake.verify_registration(root, item)
+    started = now()
+    lease = config["lease_seconds"]
+    lock = {
+        "queue_id": item["id"],
+        "agent_id": args.agent,
+        "state": "claimed",
+        "attempt": item["attempts"] + 1,
+        "claimed_at": stamp(started),
+        "heartbeat_at": stamp(started),
+        "expires_at": stamp(started + timedelta(seconds=lease)),
+        "lease_seconds": lease,
+        "run_path": None,
+        "hypothesis_id": item.get("hypothesis_id"),
+    }
+    check_lock(lock)
+    item["state"] = "claimed"
+    item["attempts"] += 1
+    if config["dispatch_mode"] in ("ring", "window"):
+        config["cursor"] = (index + 1) % len(config["items"])
+    write_json(lock_path(root, item["id"]), lock)
+    save_config(root, config)
+    audit(root, args.agent, "claim", {"queue_id": item["id"], "attempt": lock["attempt"],
+                                      "dispatch_mode": config["dispatch_mode"]})
+    publish(root, args.branch, f"queue: lock {item['id']} for {args.agent}", offline=args.offline)
+    label = "OFFLINE ONLY" if args.offline else "LOCK HELD"
+    return [f"{label} {item['id']} by {args.agent}",
+            f"  title: {item['title']}",
+            f"  lease expires {lock['expires_at']} (attempt {lock['attempt']})",
+            f"  hypothesis: {item.get('hypothesis_id') or 'not yet registered'}"]
 
 
 def held_lock(root, queue_id, agent, *, force=False):
+    require(re.fullmatch(QUEUE_ID, queue_id), "invalid queue id")
     path = lock_path(root, queue_id)
     require(path.is_file(), f"no lock held on {queue_id}")
     lock = record(path)
     check_lock(lock)
+    require(lock["queue_id"] == queue_id, "lock id mismatch")
+    require(not expired(lock), "lease expired, run queue reap before continuing")
     require(force or lock["agent_id"] == agent,
             f"{queue_id} is locked by {lock['agent_id']}; use --force to override and record it")
     return lock
 
 
 def op_heartbeat(root, args):
-    sync(root, args.branch, offline=args.offline)
     lock = held_lock(root, args.queue_id, args.agent)
     beat = now()
     lock["heartbeat_at"] = stamp(beat)
     lock["expires_at"] = stamp(beat + timedelta(seconds=lock["lease_seconds"]))
     if args.state:
+        require(LOCK_STATES.index(args.state) >= LOCK_STATES.index(lock["state"]), "lock state cannot regress")
         lock["state"] = args.state
     if args.run_path:
+        parts = shared_path(args.run_path).parts
+        require(len(parts) == 4 and parts[0] == "experiments" and parts[2] == "runs" and
+                (lock.get("hypothesis_id") is None or parts[1] == lock["hypothesis_id"]),
+                "run path must belong to the locked hypothesis")
         lock["run_path"] = args.run_path
     check_lock(lock)
     write_json(lock_path(root, args.queue_id), lock)
     audit(root, args.agent, "heartbeat", {"queue_id": args.queue_id, "state": lock["state"]})
-    require(publish(root, args.branch, f"queue: heartbeat {args.queue_id}", offline=args.offline),
-            "heartbeat push rejected; rerun to pick up the remote state")
+    publish(root, args.branch, f"queue: heartbeat {args.queue_id}", offline=args.offline)
     return [f"lease extended to {lock['expires_at']} (state {lock['state']})"]
 
 
 def op_release(root, args):
-    sync(root, args.branch, offline=args.offline)
     config = load_config(root)
     lock = held_lock(root, args.queue_id, args.agent, force=args.force)
     _, item = find_item(config, args.queue_id)
-    if item["attempts"] >= config["max_attempts"] and args.reason in ("invalid", "abandon"):
+    if args.reason == "blocked":
+        require(args.note.strip(), "describe the blocker and what would resolve it")
+    if item["attempts"] >= config["max_attempts"]:
         item["state"] = "dead"
         write_json(dead_path(root, args.queue_id), {
             "queue_id": args.queue_id,
@@ -386,9 +380,9 @@ def op_release(root, args):
         outcome = f"{args.queue_id} returned to the ring"
     lock_path(root, args.queue_id).unlink(missing_ok=True)
     save_config(root, config)
-    audit(root, args.agent, "release", {"queue_id": args.queue_id, "reason": args.reason, "note": args.note})
-    require(publish(root, args.branch, f"queue: release {args.queue_id} ({args.reason})", offline=args.offline),
-            "release push rejected; rerun to pick up the remote state")
+    audit(root, args.agent, "release", {"queue_id": args.queue_id, "reason": args.reason, "note": args.note,
+                                       "previous_owner": lock["agent_id"], "forced": args.force})
+    publish(root, args.branch, f"queue: release {args.queue_id} ({args.reason})", offline=args.offline)
     return [outcome]
 
 
@@ -408,15 +402,24 @@ def completion_evidence(root, item, lock):
             "the independent result review must be approved or inconclusive before completing")
     result = record(folder / "result.json")
     require(review.get("result_sha256") == fingerprint(result), "result review refers to a different result")
+    require(folder.parent.name == "runs" and folder.parent.parent.parent == root / "experiments",
+            "unexpected experiment run layout")
+    require(record(folder / "plan.json").get("origin") == "prospective", "expected a prospective run")
+    state, _, _ = check_attempt(root, folder.parent.parent.name, folder, verified_claim_ids(root))
+    require(state.endswith("(reviewed)") or state == "result review: inconclusive",
+            f"completion requires committed independent evidence: {state}")
+    if review["status"] == "inconclusive":
+        return {"outcome": "inconclusive", "decision": "retest"}, review
     return result, review
 
 
 def op_complete(root, args):
-    sync(root, args.branch, offline=args.offline)
     config = load_config(root)
     lock = held_lock(root, args.queue_id, args.agent)
     index, item = find_item(config, args.queue_id)
     result, review = completion_evidence(root, item, lock)
+    require(not any(x.get("run_path") == lock["run_path"] for x in config["items"]),
+            "this run already completed another item")
     if config["dispatch_mode"] == "strict":
         pending = blocking_predecessors(config, index)
         require(not pending, f"strict mode: finish {', '.join(pending)} before completing {args.queue_id}")
@@ -430,26 +433,22 @@ def op_complete(root, args):
     save_config(root, config)
     audit(root, args.agent, "complete", {"queue_id": args.queue_id, "run_path": lock["run_path"],
                                          "outcome": result["outcome"], "review_status": review["status"]})
-    require(publish(root, args.branch, f"queue: complete {args.queue_id} ({result['outcome']})", offline=args.offline),
-            "completion push rejected; rerun to pick up the remote state")
+    publish(root, args.branch, f"queue: complete {args.queue_id} ({result['outcome']})", offline=args.offline)
     return [f"{args.queue_id} done: {result['outcome']} / {result['decision']}"]
 
 
 def op_reap(root, args):
-    sync(root, args.branch, offline=args.offline)
     config = load_config(root)
     locks = load_locks(root)
     events = reap(root, config, locks)
     if not events:
         return ["no expired leases"]
     save_config(root, config)
-    require(publish(root, args.branch, f"queue: reap {len(events)} expired lease(s)", offline=args.offline),
-            "reap push rejected; rerun to pick up the remote state")
+    publish(root, args.branch, f"queue: reap {len(events)} expired lease(s)", offline=args.offline)
     return [f"{event['action']} {event['queue_id']} (was {event['agent_id']})" for event in events]
 
 
 def op_requeue(root, args):
-    sync(root, args.branch, offline=args.offline)
     config = load_config(root)
     path = dead_path(root, args.queue_id)
     require(path.is_file(), f"{args.queue_id} is not in the dead-letter queue")
@@ -459,8 +458,7 @@ def op_requeue(root, args):
     path.unlink()
     save_config(root, config)
     audit(root, args.agent, "requeue", {"queue_id": args.queue_id, "note": args.note})
-    require(publish(root, args.branch, f"queue: requeue {args.queue_id}", offline=args.offline),
-            "requeue push rejected; rerun to pick up the remote state")
+    publish(root, args.branch, f"queue: requeue {args.queue_id}", offline=args.offline)
     return [f"{args.queue_id} returned to the ring with the attempt counter reset"]
 
 
@@ -522,12 +520,22 @@ def verify(root):
         require(item["state"] == "claimed", f"{queue_id} is locked but its state is {item['state']}")
         require(not expired(lock, reference), f"stale lock on the shared branch: {queue_id}; run queue reap")
         require(lock["attempt"] <= config["max_attempts"], f"{queue_id} exceeded max_attempts")
+    completed = set()
     for queue_id, item in items.items():
+        require(item.get("proposal_version") == 1, "missing or unsupported proposal version")
+        intake.verify_registration(root, item)
         if item["state"] == "claimed":
             require(queue_id in locks, f"{queue_id} is marked claimed but holds no lock file")
+            require(locks[queue_id]["attempt"] == item["attempts"] and
+                    locks[queue_id].get("hypothesis_id") == item.get("hypothesis_id"),
+                    f"{queue_id} lock and queue disagree")
         if item["state"] == "done":
             require(queue_id not in locks, f"completed item still locked: {queue_id}")
             require(isinstance(item.get("run_path"), str), f"completed item without a run_path: {queue_id}")
+            result, _ = completion_evidence(root, item, item)
+            require(item["run_path"] not in completed, "reused completion evidence")
+            completed.add(item["run_path"])
+            require(all(item.get(k) == result[k] for k in ("outcome", "decision")), "completion mismatch")
         if item["state"] == "dead":
             require(dead_path(root, queue_id).is_file(), f"dead item without a dead-letter record: {queue_id}")
     folder = queue_root(root) / "dead-letter"
@@ -546,7 +554,7 @@ def op_verify(root, args):
 
 
 OPERATIONS = {
-    "init": op_init, "generate": op_generate, "claim": op_claim, "heartbeat": op_heartbeat,
+    "ideas": intake.ideas, "init": op_init, "generate": op_generate, "claim": op_claim, "heartbeat": op_heartbeat,
     "release": op_release, "complete": op_complete, "reap": op_reap, "requeue": op_requeue,
     "list": op_list, "next": op_next, "dlq": op_dlq, "verify": op_verify,
 }
@@ -569,11 +577,22 @@ def add_parser(commands):
     started = actions.add_parser("init", help="Create the queue folder and config")
     started.add_argument("--dispatch-mode", choices=DISPATCH_MODES, default="ring")
 
-    made = shared(actions.add_parser("generate", help="Append a hypothesis to the ring"))
-    made.add_argument("--title", required=True)
-    made.add_argument("--topic", required=True, help="mechanical topic map ID, e.g. M16")
-    made.add_argument("--hypothesis-id", default=None, help="existing experiments/<id> slug when known")
+    themes = actions.add_parser("ideas", help="Find lightly covered mechanical topics and prior attempts")
+    themes.add_argument("--topic", help="focus on one topic, e.g. M14")
+    themes.add_argument("--count", default=3, type=int)
+    themes.add_argument("--template", action="store_true", help="print editable JSON for a proposal batch")
+
+    made = shared(actions.add_parser("generate", help="Draft, preview or register a desk-research batch"))
+    made.add_argument("--from-file", type=Path, help="JSON array of proposals, previews by default")
+    made.add_argument("--title", help="start a draft only, with --topic")
+    made.add_argument("--topic", help="mechanical topic ID for a new draft")
+    made.add_argument("--hypothesis-id", help="unused hypothesis ID for a new draft")
     made.add_argument("--priority", type=int, default=50)
+    made.add_argument("--branch", default="main")
+    made.add_argument("--retries", type=int, default=5)
+    mode = made.add_mutually_exclusive_group()
+    mode.add_argument("--publish", action="store_true", help="register and push the batch atomically")
+    mode.add_argument("--offline", action="store_true", help="register and commit only in a clean offline clone")
 
     taken = shared(actions.add_parser("claim", help="Atomically claim the next item"), remote=True)
     taken.add_argument("--retries", type=int, default=5, help="compare-and-swap attempts before giving up")
@@ -607,5 +626,20 @@ def add_parser(commands):
 
 
 def run(args, root=ROOT):
-    for line in OPERATIONS[args.action](root, args):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    operation = OPERATIONS[args.action]
+    if hasattr(args, "agent"):
+        require(re.fullmatch(AGENT_ID, args.agent), "invalid agent id")
+    if hasattr(args, "queue_id"):
+        require(re.fullmatch(QUEUE_ID, args.queue_id), "invalid queue id")
+    if args.action in WRITES_REMOTE or getattr(args, "publish", False) or getattr(args, "offline", False):
+        if args.offline:
+            require(not checked(root, "status", "--porcelain"), "offline rehearsal requires a clean clone")
+            lines = operation(root, args)
+        else:
+            lines = online(root, args, operation)
+    else:
+        lines = operation(root, args)
+    for line in lines:
         print(line)
