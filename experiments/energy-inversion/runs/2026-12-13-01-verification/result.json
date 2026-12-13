@@ -1,0 +1,63 @@
+{
+  "plan_sha256": "d581fb7162e321626ba149ff642e9edaf8e0106796d105a57a96a7968d04dcd3",
+  "design_commit": "27adec3f5907230c204fe7caa46780a024d13aaa",
+  "executor": "integration-agent",
+  "outcome": "negative",
+  "decision": "drop",
+  "summary": "At the one published verification setting, inverting specific energy underestimated group VB by 0.02109 mm. The calibration median erred by 0.01050 mm. Even the smallest inverse error after last-digit variation exceeded 0.010 mm and the largest baseline error.",
+  "limitations": "One setting, unknown insert identities, known published verification values before design, group-average labels and last-digit sensitivity only. No instrumentation accuracy, transfer or comparison of current against vibration or exposure.",
+  "ready": false,
+  "next_action": "Archive this direct inversion. If approved telemetry is available, develop a separate within-machine comparison using matched idle readings and whole-insert holdout against the existing exposure and vibration controls.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library.",
+    "access": "Publisher PDF, visually checked p. 389, and fixed source values in the pinned script. No machine or private data.",
+    "compute": "0.21 s CPU run including startup, no GPU. Peak RAM unmeasured.",
+    "implementation": "83-line standalone analysis, unchanged. Used py -3.12. No package additions."
+  },
+  "artifacts": [
+    "experiments/energy-inversion/runs/2026-12-13-01-verification/inversion.json"
+  ],
+  "claims": [
+    "C77",
+    "C78",
+    "C79"
+  ],
+  "metrics": [
+    {
+      "name": "settings",
+      "value": 1,
+      "unit": "verification group"
+    },
+    {
+      "name": "estimated_VB",
+      "value": 0.12091082417570287,
+      "unit": "mm"
+    },
+    {
+      "name": "inverse_AE",
+      "value": 0.02108917582429712,
+      "unit": "mm"
+    },
+    {
+      "name": "median_AE",
+      "value": 0.01050000000000001,
+      "unit": "mm"
+    },
+    {
+      "name": "minimum_AE",
+      "value": 0.020627424175491543,
+      "unit": "mm"
+    },
+    {
+      "name": "highest_gain",
+      "value": -0.010027424175491545,
+      "unit": "mm"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "test",
+      "source": "unavailable"
+    }
+  ]
+}

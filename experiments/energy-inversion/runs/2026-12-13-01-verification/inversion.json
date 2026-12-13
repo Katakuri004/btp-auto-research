@@ -1,0 +1,35 @@
+{
+  "forward_J_mm3": 2.5867323740548165,
+  "forward_rounding_J_mm3": [
+    2.5840041025581026,
+    2.5894628072020396
+  ],
+  "predicted_VB_mm": 0.12091082417570287,
+  "predicted_rounding_mm": [
+    0.12049935800677569,
+    0.12132257582450845
+  ],
+  "signed_error_mm": -0.02108917582429712,
+  "absolute_error_mm": 0.02108917582429712,
+  "error_rounding_mm": [
+    0.020627424175491543,
+    0.02155064199322429
+  ],
+  "median_mm": 0.1525,
+  "median_absolute_error_mm": 0.01050000000000001,
+  "median_error_rounding_mm": [
+    0.01040000000000002,
+    0.010599999999999998
+  ],
+  "gain_bounds_mm": [
+    -0.01115064199322427,
+    -0.010027424175491545
+  ],
+  "illustrated_limit_mm": 0.01,
+  "exact_model_energy_change_percent": [
+    -2.273164449384968,
+    2.3055275645344153
+  ],
+  "measured_vs_forward_percent": -4.756285392677018,
+  "outcome": "negative"
+}
