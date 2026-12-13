@@ -1,0 +1,164 @@
+[
+  {
+    "band": 0.01,
+    "per_panel": {
+      "equal": {
+        "fixed": 2,
+        "moving": 2,
+        "added": 0,
+        "removed": 0,
+        "buffered_added": 0,
+        "envelope": 2,
+        "low_order_hits": 0
+      },
+      "CT017": {
+        "fixed": 4,
+        "moving": 5,
+        "added": 1,
+        "removed": 0,
+        "buffered_added": 1,
+        "envelope": 7,
+        "low_order_hits": 0
+      },
+      "CT018": {
+        "fixed": 3,
+        "moving": 5,
+        "added": 2,
+        "removed": 0,
+        "buffered_added": 0,
+        "envelope": 7,
+        "low_order_hits": 0
+      },
+      "CT019": {
+        "fixed": 31,
+        "moving": 33,
+        "added": 6,
+        "removed": 4,
+        "buffered_added": 5,
+        "envelope": 50,
+        "low_order_hits": 0
+      },
+      "wide": {
+        "fixed": 45,
+        "moving": 47,
+        "added": 7,
+        "removed": 5,
+        "buffered_added": 7,
+        "envelope": 68,
+        "low_order_hits": 0
+      }
+    },
+    "best_shared_margin": 0.0012726503230347987,
+    "best_spring_N_m": 100000,
+    "best_order": 19,
+    "shared_buffered": []
+  },
+  {
+    "band": 0.02,
+    "per_panel": {
+      "equal": {
+        "fixed": 5,
+        "moving": 5,
+        "added": 0,
+        "removed": 0,
+        "buffered_added": 0,
+        "envelope": 5,
+        "low_order_hits": 0
+      },
+      "CT017": {
+        "fixed": 9,
+        "moving": 8,
+        "added": 0,
+        "removed": 1,
+        "buffered_added": 0,
+        "envelope": 9,
+        "low_order_hits": 0
+      },
+      "CT018": {
+        "fixed": 6,
+        "moving": 7,
+        "added": 1,
+        "removed": 0,
+        "buffered_added": 1,
+        "envelope": 9,
+        "low_order_hits": 0
+      },
+      "CT019": {
+        "fixed": 33,
+        "moving": 35,
+        "added": 6,
+        "removed": 4,
+        "buffered_added": 6,
+        "envelope": 54,
+        "low_order_hits": 0
+      },
+      "wide": {
+        "fixed": 48,
+        "moving": 49,
+        "added": 6,
+        "removed": 5,
+        "buffered_added": 6,
+        "envelope": 70,
+        "low_order_hits": 0
+      }
+    },
+    "best_shared_margin": -0.0002223570277359692,
+    "best_spring_N_m": 100000,
+    "best_order": 19,
+    "shared_buffered": []
+  },
+  {
+    "band": 0.05,
+    "per_panel": {
+      "equal": {
+        "fixed": 11,
+        "moving": 11,
+        "added": 0,
+        "removed": 0,
+        "buffered_added": 0,
+        "envelope": 11,
+        "low_order_hits": 0
+      },
+      "CT017": {
+        "fixed": 11,
+        "moving": 12,
+        "added": 1,
+        "removed": 0,
+        "buffered_added": 1,
+        "envelope": 15,
+        "low_order_hits": 0
+      },
+      "CT018": {
+        "fixed": 11,
+        "moving": 12,
+        "added": 1,
+        "removed": 0,
+        "buffered_added": 0,
+        "envelope": 14,
+        "low_order_hits": 0
+      },
+      "CT019": {
+        "fixed": 37,
+        "moving": 40,
+        "added": 7,
+        "removed": 4,
+        "buffered_added": 7,
+        "envelope": 56,
+        "low_order_hits": 0
+      },
+      "wide": {
+        "fixed": 50,
+        "moving": 53,
+        "added": 6,
+        "removed": 3,
+        "buffered_added": 6,
+        "envelope": 73,
+        "low_order_hits": 0
+      }
+    },
+    "best_shared_margin": 0.002009204377287646,
+    "best_spring_N_m": 0,
+    "best_order": 17,
+    "shared_buffered": []
+  }
+]

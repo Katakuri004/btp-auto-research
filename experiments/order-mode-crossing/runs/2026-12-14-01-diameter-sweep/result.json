@@ -1,0 +1,81 @@
+{
+  "plan_sha256": "e6a1c0ddf7b7caddc9bf10942a46782d21137647be3bf8991c8aa8bd26ca9549",
+  "design_commit": "642c77fd709df8eefbced3b2df38f301bc8f232c",
+  "executor": "codex-modal-1",
+  "outcome": "negative",
+  "decision": "drop",
+  "ready": false,
+  "summary": "No same spring and order caused a buffered extra hit across both narrow diameter ranges at the 2% screen. The best common margin was −0.000222357 in frequency ratio. One extra hit occurred for CT018 alone. Orders 1 through 5 stayed outside all three bands in this panel.",
+  "limitations": "Deterministic existence test of a uniform, unpreloaded shaft under constant surface speed. CT labels supply only fractional ranges. No observed harmonics, damping, amplitude, pilot conditions, chatter or wear effects. Wide sweeps change decisions in both directions. The numerical sign is close to zero and a different illustrative band gives a different score.",
+  "next_action": "Drop the claim that both narrow spans require the extra screen. Keep the interval bound as a conditional diagnostic for an observed order near an identified mode. Check actual geometry, rotational speed, support and repeatability with the supervisor before using any affected band. Do not infer a VB effect.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library and Git. Invoked with py -3.12 on Windows.",
+    "access": "Only frozen public aggregates and transcribed paper parameters. No private data, GPU, lab or licensed software.",
+    "compute": "One local CPU process, 0.232 s wall time including startup. CSV 133268 bytes and summary 3397 bytes in the execution checkout. Memory not measured.",
+    "implementation": "Unchanged 144-line solver. Two output tables. A descriptive SVG was drawn separately from the reported rows after analysis. No change in analysis or thresholds."
+  },
+  "artifacts": [
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/clearance.csv",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/summary.json",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/comparison.svg"
+  ],
+  "claims": [
+    "C21",
+    "C53",
+    "C55",
+    "C56"
+  ],
+  "metrics": [
+    {
+      "name": "best_shared_margin",
+      "value": -0.0002223570277359692,
+      "unit": "fraction"
+    },
+    {
+      "name": "trajectories",
+      "value": 960,
+      "unit": "model cases"
+    },
+    {
+      "name": "shared_buffered",
+      "value": 0,
+      "unit": "spring-order pairs"
+    },
+    {
+      "name": "best_order",
+      "value": 19,
+      "unit": "order"
+    },
+    {
+      "name": "best_stiffness",
+      "value": 100000,
+      "unit": "N/m"
+    },
+    {
+      "name": "minimum_moving_separation_orders_1_to_5",
+      "value": 0.09990457170000933,
+      "unit": "fraction"
+    },
+    {
+      "name": "extra_flags_ct018",
+      "value": 1,
+      "unit": "model cases"
+    },
+    {
+      "name": "extra_flags_ct017",
+      "value": 0,
+      "unit": "model cases"
+    },
+    {
+      "name": "extra_flags_ct019",
+      "value": 6,
+      "unit": "model cases"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}

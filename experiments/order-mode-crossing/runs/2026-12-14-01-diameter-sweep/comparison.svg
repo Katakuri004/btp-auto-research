@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 414" width="960" height="414" role="img" aria-labelledby="title desc">
+<title id="title">Why the same order did not change both decisions</title>
+<desc id="desc">Closest approach of the simulated 19th order to the first bending mode at 100 kN/m. The fixed mode falls inside the two percent screen for CT017 and outside it for CT018. Both moving modes fall inside. Only CT018 changes classification.</desc>
+<rect width="960" height="414" fill="#fafbf8" rx="14"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#173348">
+<text x="32" y="37" font-size="15" font-weight="bold" letter-spacing="1.8" fill="#40637c">TURNING  /  MODEL CALCULATION     •     19× ORDER     •     100 kN/m SUPPORT</text>
+<text x="32" y="76" font-weight="bold" font-size="29">Only one diameter range changes the decision</text>
+<text x="32" y="106" font-size="18">Closest approach to the structural peak, as a percentage of its frequency</text>
+<rect x="196" y="151" width="448" height="148" fill="#d8eee8" rx="3"/>
+<rect x="532" y="151" width="224" height="148" fill="#d3ab59" fill-opacity="0.17"/>
+<path d="M196 151v148" stroke="#b5c1c7" stroke-width="1" stroke-dasharray="3 5"/><text x="196" y="321" text-anchor="middle" font-size="16">0%</text>
+<path d="M308 151v148" stroke="#b5c1c7" stroke-width="1" stroke-dasharray="3 5"/><text x="308" y="321" text-anchor="middle" font-size="16">0.5%</text>
+<path d="M420 151v148" stroke="#b5c1c7" stroke-width="1" stroke-dasharray="3 5"/><text x="420" y="321" text-anchor="middle" font-size="16">1%</text>
+<path d="M532 151v148" stroke="#b5c1c7" stroke-width="1" stroke-dasharray="3 5"/><text x="532" y="321" text-anchor="middle" font-size="16">1.5%</text>
+<path d="M644 151v148" stroke="#7c5211" stroke-width="2" /><text x="644" y="321" text-anchor="middle" font-size="16">2%</text>
+<path d="M756 151v148" stroke="#b5c1c7" stroke-width="1" stroke-dasharray="3 5"/><text x="756" y="321" text-anchor="middle" font-size="16">2.5%</text>
+<path d="M868 151v148" stroke="#b5c1c7" stroke-width="1" stroke-dasharray="3 5"/><text x="868" y="321" text-anchor="middle" font-size="16">3%</text>
+<g font-size="16" font-weight="bold">
+<text x="196" y="140" fill="#126a62">Within 2% band</text>
+<text x="644" y="140" text-anchor="middle" fill="#7c5211">Cutoff</text>
+<text x="868" y="140" text-anchor="end">Outside</text>
+</g>
+<g font-size="19">
+<text x="32" y="193" font-weight="bold">CT017 ratio</text><text x="32" y="214" font-size="15">Both flagged</text>
+<path d="M196 195 H639.0192025787143" stroke="#536878" stroke-width="3"/>
+<circle cx="196" cy="195" r="9" fill="#00675a" stroke="white" stroke-width="2"/>
+<text x="210" y="184" fill="#00675a" font-weight="bold">0.000%</text>
+<rect x="631.0192025787143" y="187" width="16" height="16" fill="#284b8c" stroke="white" stroke-width="2"/>
+<text x="625.0192025787143" y="184" text-anchor="end" font-weight="bold" fill="#284b8c">1.978%</text>
+</g>
+<g font-size="19">
+<text x="32" y="266" font-weight="bold">CT018 ratio</text><text x="32" y="287" font-size="15">Flag changes</text>
+<path d="M391.4926327640205 268 H758.0700780238003" stroke="#536878" stroke-width="3"/>
+<circle cx="391.4926327640205" cy="268" r="9" fill="#00675a" stroke="white" stroke-width="2"/>
+<text x="405.4926327640205" y="257" fill="#00675a" font-weight="bold">0.873%</text>
+<rect x="750.0700780238003" y="260" width="16" height="16" fill="#284b8c" stroke="white" stroke-width="2"/>
+<text x="744.0700780238003" y="257" text-anchor="end" font-weight="bold" fill="#284b8c">2.509%</text>
+</g>
+<circle cx="40" cy="355" r="8" fill="#00675a"/><text x="57" y="361" font-size="17">Moving mode</text>
+<rect x="224" y="347" width="16" height="16" fill="#284b8c"/><text x="251" y="361" font-size="17">Fixed mode</text>
+<rect x="395" y="347" width="23" height="16" fill="#d3ab59" fill-opacity=".47"/><text x="430" y="361" font-size="17">Buffer of 0.5 percentage point on each side</text>
+<text x="32" y="393" font-size="16" fill="#435a6b">Only the diameter fractions come from public turning records. The frequencies are calculated.</text>
+</g>
+</svg>

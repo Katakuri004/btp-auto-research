@@ -1,0 +1,34 @@
+{
+  "reviewer": "modal-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "091377c85876ff61280e0609e9898dfb372ea35a61656cf80455b41c72447afa",
+  "result_commit": "4c89f99a2000ff0704686acf603c8e82851986cf",
+  "method": "Reran scripts/order_mode.py under CPython 3.12.10 with a temporary output directory. Both generated files matched the provisional Git blobs byte for byte. Independently reconstructed the diameter fractions from the RPM ratios and solved the beam by Rayleigh–Ritz in independent_check.py using NumPy 2.5.2. Twice-integrated shifted Legendre polynomials enforce the clamp. Gaussian quadrature forms the consistent mass and the spring adds tip energy to the bending stiffness. Compared 8 and 12 basis terms. Projected unity onto each continuous frequency-ratio interval and checked every classification, paired score and panel count at all three bands.",
+  "next_action": "Drop the claim that both narrow spans require an extra modal check. Retain the conditional interval screen for a repeatable spindle order close to an identified structural peak. Before adopting an affected band, verify actual geometry, support, RPM and stationary and in-cut responses in an approved pilot.",
+  "evidence": [
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/plan.json",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/design-review.json",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/basis.md",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/result.json",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/clearance.csv",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/summary.json",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/comparison.svg",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/independent_check.py",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json",
+    "scripts/order_mode.py"
+  ],
+  "checks": {
+    "provenance": "Verified the fingerprint and Git chain from baseline 07adfa8bb4b01bfa5fa988f7fd8c00cd37a5200d through execution pin 6ce176eea7d980b54c8458b98274bdef81d52f33, approved design 642c77fd709df8eefbced3b2df38f301bc8f232c and provisional result 4c89f99a2000ff0704686acf603c8e82851986cf. The design added only the plan and approval. The provisional commit added the report, result and three listed artifacts. Pinned inputs and code were unchanged. All six RPM endpoints reconstructed within 1e-8 rev/min. No outcome tuning, exclusions or wear labels entered the sweep.",
+    "reproduction": "The rerun passed the root, scaling, equal-diameter, monotonicity, bandwidth and envelope controls. All 960 unique trajectories and 192 two-range pairs were present. Across the 20 panel and support combinations, refinement changed frequencies by at most 1.64e-8 Hz. The 12-term solution agreed with saved frequencies within 3.42e-13 Hz, all detunings within 7.78e-16 and every paired score within 4.45e-16. All three bands gave identical classifications, buffered pairs and summary counts. At 2% the envelope missed no moving hit and added 0, 1, 2, 19 and 21 flags for equal, CT017, CT018, CT019 and wide respectively. The nearest band boundary was 6.233e-6 away for the fixed CT017 order 30 at 1400 kN/m. No tested boundary lay within 1e-6.",
+    "criteria": "At 2% the independent maximum shared margin was -0.0002223570277360802 at 100 kN/m and order 19. The initial frequency was 358.707889 Hz. CT018 changed from 0.025092414 to 0.008727350 detuning. CT017 already reached 0.019777643 in the fixed case and zero in the moving case, which defeats the shared criterion. The entire numerical interval is below zero. The best margins at 1% and 5% were 0.001272650 and 0.002009204, both in the inconclusive gap. No band yielded a shared pair at the 0.005 buffer. The minimum moving detuning among orders 1–5 was 0.099904572.",
+    "limitations": "These are linked deterministic calculations on nested narrow ranges with zero independent physical trials. The wider examples add hits at lower support stiffnesses and remove hits at higher stiffnesses. A change in the illustrative band changes the sign of the best score. The uniform unloaded shaft, constant surface speed and continuous geometry assumptions limit transfer. Actual mode identity, excitation, damping, sensor response, chatter and wear effects remain unmeasured."
+  },
+  "interval": {
+    "lower": -0.00022335702773596918,
+    "upper": -0.0002213570277359692,
+    "basis": "Applied the frozen ±1e-6 numerical sensitivity to the recorded best_shared_margin of -0.0002223570277359692 after independent solver agreement and identical classifications. The upper endpoint is below the negative threshold of zero. The interval describes numerical sensitivity only and excludes physical and sampling uncertainty."
+  }
+}
