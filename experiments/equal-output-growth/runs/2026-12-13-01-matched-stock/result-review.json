@@ -1,0 +1,25 @@
+{
+  "reviewer": "independent-output-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "inconclusive",
+  "result_sha256": "3900a44b5f290c5448767a9eedea83d434b7b1b8512583293aa838161f96c143",
+  "result_commit": "ce39f01d9c4e506aaaddae87694e3dd1fde1ac26",
+  "method": "Independently parsed the local workbook XML without importing the analysis code. Used 50-digit decimal arithmetic, cumulative interval volumes from the difference of circular areas, adjacent interpolation and enumeration of endpoint combinations. Rebuilt parent means directly from edges and tested each unrounded contrast against the frozen rules. Compared all fields with the committed contrasts, result metrics and report tables.",
+  "next_action": "On fresh approved histories, image the same optical zone before engagement and directly at common measured output landmarks. Verify timing and no-cut repeatability, record interruptions and peak position, and assess early levels separately from later increments.",
+  "evidence": [
+    "experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/plan.json",
+    "experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/design-review.json",
+    "experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/result.json",
+    "experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md",
+    "experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/contrasts.json",
+    "knowledge/reviews/extradrey_equal_output.py",
+    "knowledge/reviews/extradrey-coverage.md"
+  ],
+  "checks": {
+    "provenance": "Verified the execution pin 16d3747a76e7c2317a2934e89200c32acbc0cb4b precedes design c6fd4c07618c182b14b07375c8ae9c165832001e and its direct provisional child. All four modules remained unchanged. Canonical plan hash 24411dcdbcf5dbe37218b32afd6fa54607076084d07058cde82d6ad7d23db062 matches both records. The 109333-byte public workbook hashes to 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb.",
+    "reproduction": "Of 687 unique keys, 95 matched the settings. The 25 middle-speed rows belonged to CT013 alone. All 21 CT011_4, 36 CT012_1, 6 CT014_4 and 7 CT015_1 rows passed parent, timing, positive width, RPM, feed and landmark support checks. Recomputed every edge and pair under both clocks and both volume definitions. All 348 point, envelope and summary values agreed within 5.71e-17 mm. All eight result metrics, six directional classifications and both report tables matched.",
+    "criteria": "The smallest early and late lower bounds were 0.02632870 and 0.04394834 mm, each above 0.010 mm plus tolerance. Growth bounds spanned −0.02443775 to +0.10525535 mm before perturbation. CT014_4 minus CT011_4 was negative in all four point comparisons, including −0.013028 mm alongside a primary mean of +0.025919 mm. The other 12 points were positive. Neither unanimous growth direction holds at zero or 0.020 mm. The secondary levels cannot override the inconclusive growth result.",
+    "limitations": "Four parent IDs provide two per speed. All four negative estimates reuse one cross-pair. The calculation reuses prior histories and assumes full engagement, a shared clock convention and no overshoot between adjacent labels. Timing, optical uncertainty, peak movement, interruptions and elapsed exposure remain unresolved. This is an independent recomputation of public VBmax, with no fresh replication, causal speed inference or paired mean VB evaluation."
+  }
+}
