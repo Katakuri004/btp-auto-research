@@ -1,0 +1,9 @@
+{
+  "action": "complete",
+  "agent_id": "codex-modal-1",
+  "at": "2026-12-13T20:43:40Z",
+  "outcome": "negative",
+  "queue_id": "q-0001",
+  "review_status": "approved",
+  "run_path": "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep"
+}
