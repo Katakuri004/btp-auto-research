@@ -1,0 +1,11 @@
+{
+  "id": "peak-location",
+  "title": "Does the widest measured wear region move farther than optical repositioning can explain?",
+  "topic": "M04",
+  "prediction": "At fixed early and later output, independent inserts show a change in peak location and a loss of local width information beyond same-state reimaging limits.",
+  "mechanism": "Local wear, edge damage and deposits can change the shape of the wear profile. Repositioning, pixel noise and competing maxima can mimic a change in the widest station. The change of a maximum need not describe growth at a fixed location.",
+  "baseline": "docs/pilot-protocol.md",
+  "priority": 25,
+  "ready": false,
+  "next_action": "Obtain approved complete calibrated profiles with stable spatial references and independent no-cut repeats. Freeze registration, tie and censoring rules and effect thresholds, then review a plan before testing. Public scalar VBmax cannot locate a peak."
+}

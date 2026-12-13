@@ -17,3 +17,7 @@ Equation (11) on p. 389 predicts specific energy from ap, f, n and VB with a pow
 ## Limits for this project
 
 The authors supply wear to estimate energy. Inverting their formula to estimate wear is our proposed diagnostic. Using Table 2 to evaluate the fitted formula as if it were independent would reuse calibration outcomes. Only one additional group is available and insert reuse is UNKNOWN. No exposure-only comparison, continuous optical prediction on held-out tools or generalization to our lathe follows. Seek acquisition metadata and new validation inserts before considering a sensor claim.
+
+## Secondary calculation
+
+The [inverse test](../../experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md) gave larger absolute wear error than the calibration median on the one separate setting (C93–94). Our diagnostic asks a different prediction question from the authors' energy fit.

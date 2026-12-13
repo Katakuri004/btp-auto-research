@@ -220,3 +220,68 @@ Exploratory follow-up to three OpenAlex leads. Seek a turning study with separat
 KFUPM university abstracts resolved the objectives of [Ahmed 2019](cards/ahmed2019acoustic.md) and [Seid Ahmed 2020](cards/seidahmed2020wavelet.md). Both moved from pending to included for method context only. Crossref checked both DOIs. Neither abstract establishes synchronized ground truth, independence of the test sets or an accelerometer result. The [McMaster abstract](https://experts.mcmaster.ca/scholarly-works/1652767) confirms the material and imaging scope of the 2019 structure paper. Leave it pending for methods and timing.
 
 Added four exclusions for other processes or mismatched endpoints. The J-STAGE paper ID was resolved by Crossref `query.bibliographic=In-process Ultrasonic Monitoring Method for Cutting Process Hayato Yoshioka 3419` with `rows=3` (three returned, one matching title). No priority claim or formal PRISMA flow follows from this search.
+
+## 13 December 2026 · Matched stock removal and electrical signals
+
+Exploratory follow-up to M01 and M16 under the [provisional scope](../docs/project-scope.md) and expanded turning remit. Seek direct turning evidence on exposure, early versus later wear, net cutting energy and acquisition of current or power. Prefer independently measured labels and complete tool histories. Keep other processes out of turning conclusions. Counts below are ranked web results displayed including duplicates, without a date or language filter. Only records selected for screening enter the source ledger. These counts cannot support a systematic flow diagram.
+
+### Spindle signals and exposure models
+
+| Query | Displayed |
+|---|---:|
+| `"Process analysis and tool wear monitoring with spindle motor power and current signals" Han 2025 pdf turning` | 18 |
+| `longitudinal turning flank wear "spindle" "idle" "power" insert wear net power no-load cutting experiments monitoring cutting time` | 18 |
+| `turning CNC dataset "spindle current" "flank wear" turning open data experimental tool condition monitoring measured wear data turning lathe github zenodo` | 19 |
+| `longitudinal turning tool wear motor current flank wear measured "power" cutting force model speed and current idle Siemens CNC lathe power ploughing` | 24 |
+| `tool wear turning lathe "wear" "cutting time" speed equivalent cutting time power law Taylor wear curve flank wear across cutting speeds prediction mild steel` | 21 |
+| `flank wear width turning "equivalent" cutting time "Taylor" cumulative damage model variable cutting speed flank wear width turning cutting speed change sequence prediction normalised wear curve` | 18 |
+
+### Equal removal, current and idle power
+
+| Query | Displayed |
+|---|---:|
+| `"flank wear" turning "same volume" material removed cutting speed steel equal material removal insert wear volume removed effect initial wear` | 18 |
+| `tool wear "material removed" "turning" cutting speed equivalent volume flank wear cutting distance initial steady wear mm per cm3 cost steel` | 19 |
+| `"spindle motor power" han "longitudinal" "VB150" turning filetype:pdf OR site:hal.science OR site:researchgate.net` | 1 |
+| `real-time tool wear turning "spindle" current electrical motor flank wear cutting time cutting force lathe indirect tool wear monitoring motor current longitudinal feed turning lathe experiment open access` | 21 |
+| `spindle power unloaded versus cutting power tool wear "turning" "idle" lathe specific cutting energy tool flank wear land steel Vb cutting force regression idle spindle lathe power face` | 18 |
+
+### Direct challenges to interpretation
+
+| Query | Displayed |
+|---|---:|
+| `"Process analysis and tool wear monitoring" "Sangil Han" "Cici" longitudinal turning Vb site:hal.science OR site:cnrs.fr OR site:emse.fr OR site:univ-lyon1.fr OR site:sciencedirect.com` | 1 |
+| `"Prediction Model for Net Cutting Specific Energy in CNC Turning" VB energy "flank wear" Zhao predicting tool wear specific energy inversion monitoring CNC turning` | 7 |
+| `"flank wear" turning "specific cutting energy" tool wear prediction "energy" net energy wear monitoring turning prediction flank wear 1045 tool energy per volume inverse model lathe` | 18 |
+| `"flank wear" turning speed "initial wear" "volume" equal removed volume turning running-in wear early stage steady state C45 machining measured` | 18 |
+
+The ScienceDirect abstracts support limited statements on longitudinal power versus facing exit time (Han) and idle correction (Cuppini). Direct article opens were unavailable. No additional full text for Han was identified. Rechecked Namboodri and the KIT copy of Kümmel. Retained the prior classifications for both and Abeni. Equal volume as an endpoint has precedent (C88 and C90). A single width after fixed removal does not identify when separation developed.
+
+### Citation links and identifier checks
+
+OpenAlex work by DOI on 13 December. Backward queries used `filter=openalex_id:` with the listed referenced work IDs joined by OR. Forward queries used `filter=cites:` with the seed work ID. Both requested `per_page=100&select=id,doi,title`. Values are work IDs returned over IDs requested backward or rows returned over query count forward. The first attempt to send each long review list in a single filter returned HTTP 400. Retried with batches of 50. Review citations are first pages only. Counts refer to matched query results, which can differ from the landing record's citation count.
+
+| Seed | OpenAlex | Backward | Forward |
+|---|---|---:|---:|
+| Han | W4409171588 | 15/15 | 9/9 |
+| Cuppini | W1973614642 | 2/3 | 92/92 |
+| Gavahian | W4385346693 | 45/45 | 5/5 |
+| Jaen-Cuellar | W4200370649 | 39/39 | 30/30 |
+| Kümmel | W2050045622 | 13/13 | 17/17 |
+| Zhao, titanium | W4381149212 | 24/24 | 20/20 |
+| Kuntoğlu review | W3114814413 | 158/158 | 100/356 |
+| Siddhpura review | W2167218164 | 136/136 | 100/345 |
+
+Filtered linked titles for power, current, specific energy, energy consumption or material removal plus turning, wear or lathe. Prioritized the Jaen-Cuellar and Augustine articles for process checks. Treat all other unscreened links as discovery leads. The [Zhao energy article](cards/zhao2020specific.md) returned 404 by DOI in OpenAlex and zero from `filter=title.search:Prediction Model for Net Cutting Specific Energy in CNC Turning&per_page=5&select=id,title,doi`. The [agency response](https://doi.org/doiRA/10.16356/j.1005-1120.2020.03.005) identifies CNKI. The DOI redirect check returned 403, and Crossref and DataCite had no record. The open journal PDF was retrieved directly and checked against its title page and p. 389 by both reviewers. The Han Crossref lookup succeeded on retry after a rate limit.
+
+[Screening ledger](SOURCES.md) adds 13 records and upgrades Han from pending after abstract inspection. Six additional cards cover the two Zhao studies, Han, Cuppini, Jaen-Cuellar and Gavahian. The five exclusions and three retained leads give process or scope reasons. [Claim ledger](CLAIMS.md) C77–94 distinguishes author claims from the two independently recomputed diagnostics. No priority claim or blanket conclusion on power or growth follows.
+
+### Position of maximum width · same exploratory round
+
+| Query | Displayed |
+|---|---:|
+| `"flank wear" turning "wear profile" VBmax location cutting edge tracking flank wear measurement profile along edge position of maximum tool wear turning insert wear nonuniform` | 20 |
+| `turning insert local flank wear "along the cutting edge" wear width distribution progression VBmax non-uniform profile structured light image comparison maximum tool wear width turning carbide` | 19 |
+| `"flank wear" "position" maximum "profile" VBmax "turning" registration image width cutting edge profile instrument maximum location lathe non uniform wear measurement pointwise VB automated` | 18 |
+
+Reviewed the [KIT copy of Abbas et al.](cards/abbas2020wiper.md) to check whether the plotted points follow the same edge. The authors describe replacing inserts between most lengths. This limits which differences can be read as growth. OpenAlex W3102298134 returned 48/48 backward and 23/23 forward using the same filters. Excluded two milling measurement studies. Crossref `query.title=New approach in tool wear measuring technique using CCD vision system&rows=3` gave one matching title out of three. Retain Jurkovic for method inspection because the publisher full text was unavailable. The four additional records bring this session to 17 new records plus one reclassification. The focused search does not establish priority for a peak-location comparison.

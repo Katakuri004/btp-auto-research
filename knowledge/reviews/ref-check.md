@@ -1,12 +1,13 @@
 # Bibliography metadata check (2026-12-13)
 
-Checked 34 entries. MISMATCH 1, OK 33
+Checked 41 entries. MISMATCH 1, NOT FOUND 1, OK 39
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
 | Key | Status | Details | Registry DOI | Registry |
 |---|---|---|---|---|
 | insperger2007delay | MISMATCH | year 2007, registry: 2006 | 10.1007/s11071-006-9068-2 | Crossref |
+| zhao2020specific | NOT FOUND | HTTP 404 |  | - |
 | siddhpura2013flank | OK | - | 10.1007/s00170-012-4177-1 | Crossref |
 | schibsdat2025greybox | OK | - | 10.1016/j.wear.2025.206348 | Crossref |
 | kuntoglu2021indirect | OK | - | 10.3390/s21010108 | Crossref |
@@ -40,3 +41,9 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | holst2025segmentation | OK | - | 10.18154/rwth-2025-01423 | DataCite |
 | ahmed2019acoustic | OK | - | 10.1007/s00170-019-03607-3 | Crossref |
 | seidahmed2020wavelet | OK | - | 10.1016/j.measurement.2020.107478 | Crossref |
+| han2025power | OK | - | 10.1016/j.procir.2025.02.019 | Crossref |
+| cuppini1990power | OK | - | 10.1016/0043-1648(90)90052-c | Crossref |
+| gavahian2023current | OK | - | 10.3390/machines11080781 | Crossref |
+| jaen2021fusion | OK | - | 10.3390/s21248431 | Crossref |
+| zhao2023titanium | OK | - | 10.3390/mi14061263 | Crossref |
+| abbas2020wiper | OK | - | 10.3390/ma13225233 | Crossref |
