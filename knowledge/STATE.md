@@ -2,7 +2,7 @@
 
 **14 December 2026 · Parallel desk tests and pilot design.** The [six-page proposal](../docs/research-proposal.pdf) tests whether switching a planned turning observation from production speed A to a common speed B improves pre-pair mean VB estimation. Scope, acceptance limits and lathe trials await supervisor approval. No physical outcome has been observed.
 
-New to the project? [START-HERE.md](../START-HERE.md) explains the study, shows the workflow and gives you a prompt for your agent.
+Open [PROGRESS.md](../PROGRESS.md) for current assignments, tests, reviewers and timing. [START-HERE.md](../START-HERE.md) explains the study, shows the workflow and gives you a prompt for your agent.
 
 ## Resume here
 
@@ -13,6 +13,8 @@ New to the project? [START-HERE.md](../START-HERE.md) explains the study, shows 
 5. For a new attempt follow the [two-review procedure](../docs/independent-validation.md). Pin shared files, approve design, commit, preflight, run, then commit provisional artifacts and obtain an independent result review. Integrate the signed decision before updating shared ledgers.
 
 ## 14 December handoff
+
+- The [README banner](../docs/progress.svg) and [progress report](../PROGRESS.md) update with every published queue change. Queued results count after completion. For changes outside the queue, the integrator runs `python scripts/research.py progress` and checks `progress --check`. No assignment changed during this update.
 
 - Teammate commit `961cdda` and the 12 local commits through `9e16027` joined in `19c4a43` without conflicts. Main is the integration branch. No separate pending research branch, unfinished design review or active machine trial.
 - [Queue intake](../scripts/hypothesis_intake.py), [isolated publisher](../scripts/queue_git.py) and [tests](../scripts/test_hypothesis_intake.py) cover evidence, duplicates, concurrent claims and simultaneous proposals. The [starter prompt](../START-HERE.md) and [workflow](../docs/research-workflow.md) use the same gates.

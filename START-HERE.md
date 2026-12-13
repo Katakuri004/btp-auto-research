@@ -4,12 +4,12 @@
 
 This is a mechanical engineering bachelor’s project. We keep paper summaries, tests and decisions here so another person and their AI agent can continue without the original chat.
 
-[Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
+[Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](PROGRESS.md) · [Read the handoff](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
 
 > [!IMPORTANT]
 > **Where we are on 14 December 2026**
 >
-> **Several people can now work at once.** [See available work](queue/QUEUE.json), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
+> **Several people can now work at once.** [See available work](PROGRESS.md#shared-queue), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
 >
 > We have checked public data and tested parts of the design with calculations. A [new reader sheet](docs/pilot-protocol.md#read-a-fixed-zone-under-blind-ids) withholds a wear estimate if any required point is hidden. The team still needs to approve and run the lathe trial. We do not yet know whether the common speed improves wear estimates.
 
@@ -160,6 +160,7 @@ Start with the question you have. Expand a section below for individual files.
 |---|---|
 | [START-HERE.md](START-HERE.md) | This guide. Share it with a new teammate. |
 | [README.md](README.md) | The study overview and workflow diagram. |
+| [PROGRESS.md](PROGRESS.md) | Queue, publisher, owner, timing, results, reviewers and daily progress. The queue updates this page and the README graphic together. |
 | [AGENTS.md](AGENTS.md) | Instructions the agent follows, including permissions and privacy. |
 | [SETUP.md](SETUP.md) | How to check the project and reproduce existing results. |
 | [docs/](docs/) | The proposed study and how to run it. |

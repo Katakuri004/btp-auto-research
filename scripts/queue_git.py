@@ -30,7 +30,9 @@ class PushRejected(ValueError):
 
 
 def publish(root, branch, message, *, offline=False, registrations=()):
-    paths = ["queue", *registrations]
+    # Only the winning queue transaction publishes a dashboard, including after a retry.
+    from research_progress import refresh
+    paths = ["queue", *registrations, *refresh(root)]
     checked(root, "add", "--", *paths)
     if git(root, "diff", "--cached", "--quiet").returncode == 0:
         return

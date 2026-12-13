@@ -1,5 +1,9 @@
 # CNC turning tool-wear research
 
+[![Shared queue counts and research coverage](docs/progress.svg)](PROGRESS.md)
+
+**[Open PROGRESS.md](PROGRESS.md)** · [Who owns each idea](PROGRESS.md#shared-queue) · [Test results and timing](PROGRESS.md#results-by-hypothesis) · [Daily progress](PROGRESS.md#progress-by-day)
+
 > [!TIP]
 > **[START HERE — A guide for new teammates and their AI agents](START-HERE.md)**
 >

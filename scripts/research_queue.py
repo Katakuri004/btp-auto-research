@@ -281,11 +281,12 @@ def op_generate(root, args):
 def op_claim(root, args):
     config = load_config(root)
     locks = load_locks(root)
-    reap(root, config, locks)
+    events = reap(root, config, locks)
     index = select(config, locks)
     if index is None:
-        save_config(root, config)
-        publish(root, args.branch, "queue: reap expired leases", offline=args.offline)
+        if events:
+            save_config(root, config)
+            publish(root, args.branch, "queue: reap expired leases", offline=args.offline)
         return ["no claimable item: ring exhausted, window full or everything in flight"]
     item = config["items"][index]
     require(item.get("proposal_version") == 1, "register the full proposal before claiming")
@@ -427,6 +428,7 @@ def op_complete(root, args):
     item["outcome"] = result["outcome"]
     item["decision"] = result["decision"]
     item["run_path"] = lock["run_path"]
+    item["claimed_at"] = lock["claimed_at"]
     item["completed_at"] = stamp(now())
     item["completed_by"] = args.agent
     lock_path(root, args.queue_id).unlink(missing_ok=True)

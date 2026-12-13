@@ -20,6 +20,7 @@ You are the research agent for a small team preparing (1) a rigorous literature 
 - `docs/independent-validation.md`: independent design and result reviews, Git snapshots and preflight
 - `docs/hypothesis-design.md` and `docs/parallel-queue-guide.md`: evidence checks, proposal batches and shared assignment
 - `queue/QUEUE.json`: live assignments and leases. Use the queue CLI from a clean queue checkout
+- `PROGRESS.md` and `docs/progress.svg` are generated. Queue commands publish them together. Keep both off worker branches. For changes outside the queue, the integrator runs `python scripts/research.py progress` in a full clone and commits both outputs if changed.
 - `docs/topic-discovery.md`: textbook coverage, novelty screening and computational method selection
 - `experiments/<hypothesis-id>/`: hypothesis and dated attempts. Preserve negative, invalid and blocked results.
 - `knowledge/MECHANICAL-TOPICS.md`: mechanical-engineering discovery lanes and suggested falsifiers

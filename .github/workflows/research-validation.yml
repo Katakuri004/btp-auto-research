@@ -21,6 +21,8 @@ jobs:
         run: python scripts/research.py check
       - name: Validate the hypothesis queue
         run: python scripts/research.py queue verify
+      - name: Check generated progress report
+        run: python scripts/research.py progress --check
       - name: Test the research tooling
         run: python -m unittest discover -s scripts
       - name: Test the claims verifier offline

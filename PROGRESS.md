@@ -1,0 +1,105 @@
+# RESEARCH PROGRESS
+
+[![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
+
+**4 queue items** · 4 waiting · 0 in progress · 0 completed · 0 need help
+
+**12 of 26 hypotheses have results** across 21 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+
+[Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
+
+## Shared queue
+
+**Last queue update** 2026-12-14 01:36 IST (UTC+05:30). **Next at that update** [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json).
+
+All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
+
+| Item and question | Published by · date | Progress | Agent | Last update or reason |
+|---|---|---|---|---|
+| [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+| [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+| [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+| [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+
+## Results by hypothesis
+
+**9 positive** · **7 negative** · **5 inconclusive**
+
+**18 of 21 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+
+**Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
+
+| Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
+|---|---|---|---|---:|
+| [At equal stock removal, do the faster edges accumulate more additional flank wear?](experiments/equal-output-growth/hypothesis.json)<br>[2026-12-13 · public-data · matched-stock](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md) | 🟠 Inconclusive · retest | integration-agent | [independent-output-reviewer](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/result-review.json) | [1m 5s](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/result.json) |
+| [Can a published specific-energy equation recover flank wear at its verification setting?](experiments/energy-inversion/hypothesis.json)<br>[2026-12-13 · analytic · verification](experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md) | 🔴 Negative · drop | integration-agent | [independent-output-reviewer](experiments/energy-inversion/runs/2026-12-13-01-verification/result-review.json) | [56s](experiments/energy-inversion/runs/2026-12-13-01-verification/result.json) |
+| [Does normalizing exposure by cutting speed improve a sensor-free wear baseline?](experiments/time-or-distance/hypothesis.json)<br>[2026-12-12 · public-data · held-speed](experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md) | 🟠 Inconclusive · retest | integration-agent | [benchmark-result-reviewer](experiments/time-or-distance/runs/2026-12-12-01-held-speed/result-review.json) | [54s](experiments/time-or-distance/runs/2026-12-12-01-held-speed/result.json) |
+| [Can the first probe alter how well the second measures wear?](experiments/second-cut-history/hypothesis.json)<br>[2026-12-12 · synthetic · order-bias](experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) | 🟢 Positive · advance | integration-agent | [mechanics-design-reviewer](experiments/second-cut-history/runs/2026-12-12-01-order-bias/result-review.json) | [41s](experiments/second-cut-history/runs/2026-12-12-01-order-bias/result.json) |
+| [Does one nominal cutting speed hold rotational excitation fixed across visits?](experiments/reference-speed-rpm/hypothesis.json) · 2 tests<br>[2026-12-12 · public-data · diameter](experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md) | 🟢 Positive · advance | integration-agent | [benchmark-result-reviewer](experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/result-review.json) | [43s](experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/result.json) |
+| [How optical uncertainty and within-pair change affect a probe decision](experiments/paired-label-sensitivity/hypothesis.json)<br>[2026-12-12 · analytic · gain-bounds](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md) | 🟢 Positive · advance | integration-agent | [benchmark-result-reviewer](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/result-review.json) | [40s](experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/result.json) |
+| [Wear geometry and the mean flank-width label](experiments/morphology-and-wear-label/hypothesis.json) · 5 tests<br>[2026-12-12 · public-data · missing-mate](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md) | 🔴 Negative · drop | integration-agent | [benchmark-result-reviewer](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/result-review.json) | [6m 27s](experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/result.json) |
+| [Cutting-time baseline under parent-tool holdout](experiments/extradrey-exposure-baseline/hypothesis.json) · 5 tests<br>[2026-12-12 · public-data · matched-inventory](experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md) | 🔴 Negative · drop | integration-agent | [benchmark-result-reviewer](experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/result-review.json) | [48s](experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/result.json) |
+| [Can a common cutting speed and a narrow spindle-order range coexist across probe lands?](experiments/diameter-order-budget/hypothesis.json)<br>[2026-12-12 · analytic · feasibility](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) | 🟢 Positive · advance | integration-agent | [benchmark-result-reviewer](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/result-review.json) | [1m 2s](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/result.json) |
+| [Unequal steady windows can bias fixed-Hz feature comparisons](experiments/spectral-window-length/hypothesis.json)<br>[2026-12-11 · synthetic · fixed-hz](experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/REPORT.md) | 🟢 Positive · advance | integration-agent | [benchmark-result-reviewer](experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/result-review.json) | [37s](experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/result.json) |
+| [ExtraDrey supports a matched replicated speed transfer](experiments/extradrey-cross-speed-coverage/hypothesis.json)<br>[2026-12-11 · public-data · coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) | 🔴 Negative · drop | Unrecorded | Historical | [Unrecorded](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/result.json) |
+| [Mixed-tool validation can reverse model ranking](experiments/tool-group-split-audit/hypothesis.json)<br>[2026-12-10 · public-data · vicomtech](experiments/tool-group-split-audit/runs/2026-12-10-01-vicomtech/REPORT.md) | 🟢 Positive · advance | Unrecorded | Historical | [Unrecorded](experiments/tool-group-split-audit/runs/2026-12-10-01-vicomtech/result.json) |
+
+<details><summary>All 9 earlier attempts</summary>
+
+| Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
+|---|---|---|---|---:|
+| [Does one nominal cutting speed hold rotational excitation fixed across visits?](experiments/reference-speed-rpm/hypothesis.json)<br>[2026-12-12 · public-data · rotation](experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) | 🟠 Inconclusive · retest | integration-agent | [benchmark-result-reviewer](experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/result-review.json) | [1m 1s](experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/result.json) |
+| [Wear geometry and the mean flank-width label](experiments/morphology-and-wear-label/hypothesis.json)<br>[2026-12-12 · public-data · pairing](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md) | 🟢 Positive · advance | integration-agent | [benchmark-result-reviewer](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/result-review.json) | [11m 25s](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/result.json) |
+| [Wear geometry and the mean flank-width label](experiments/morphology-and-wear-label/hypothesis.json)<br>[2026-12-12 · public-data · datum-transfer](experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md) | 🔴 Negative · retest | integration-agent | [benchmark-result-reviewer](experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/result-review.json) | [14h 36m 6s](experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/result.json) |
+| [Wear geometry and the mean flank-width label](experiments/morphology-and-wear-label/hypothesis.json)<br>[2026-12-12 · public-data · flank-alignment](experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md) | 🔴 Negative · retest | integration-agent | [benchmark-result-reviewer](experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/result-review.json) | [1m 30s](experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/result.json) |
+| [Wear geometry and the mean flank-width label](experiments/morphology-and-wear-label/hypothesis.json)<br>[2026-12-12 · public-data · optical-coverage](experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/REPORT.md) | 🟢 Positive · advance | integration-agent | [benchmark-result-reviewer](experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/result-review.json) | [1m 30s](experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/result.json) |
+| [Cutting-time baseline under parent-tool holdout](experiments/extradrey-exposure-baseline/hypothesis.json)<br>[2026-12-12 · public-data · ct017-raw](experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/REPORT.md) | 🔴 Negative · retest | integration-agent | [benchmark-result-reviewer](experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/result-review.json) | [3m 32s](experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/result.json) |
+| [Cutting-time baseline under parent-tool holdout](experiments/extradrey-exposure-baseline/hypothesis.json)<br>[2026-12-11 · public-data · tar-members](experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/REPORT.md) | 🟠 Inconclusive · retest | integration-agent | [benchmark-result-reviewer](experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/result-review.json) | [3m 58s](experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/result.json) |
+| [Cutting-time baseline under parent-tool holdout](experiments/extradrey-exposure-baseline/hypothesis.json)<br>[2026-12-11 · public-data · archive-alignment](experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md) | 🟠 Inconclusive · retest | integration-agent | [benchmark-result-reviewer](experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/result-review.json) | [1m 18s](experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/result.json) |
+| [Cutting-time baseline under parent-tool holdout](experiments/extradrey-exposure-baseline/hypothesis.json)<br>[2026-12-11 · public-data · time-only](experiments/extradrey-exposure-baseline/runs/2026-12-11-01-time-only/REPORT.md) | 🟢 Positive · advance | Unrecorded | Historical | [Unrecorded](experiments/extradrey-exposure-baseline/runs/2026-12-11-01-time-only/result.json) |
+
+</details>
+
+## Untested outside the queue
+
+| Hypothesis | Status | What needs to happen |
+|---|---|---|
+| [M01 · Reference-speed probe improves flank-wear estimation](experiments/matched-reference-speed/hypothesis.json) | On hold | Await lab inventory and sign-off, then use the pilot worksheet to freeze wear-change tolerance, valid coverage, and added time and stock limits. |
+| [M02 · Axial land compliance can mimic a reference-pass signal difference](experiments/matched-land-compliance/hypothesis.json) | On hold | Read the beam and shaft locators in knowledge/reviews/book-chapter-mechanics.md. Obtain support geometry and local diameter/runout, bound expected deflection, and plan paired same-speed position checks only if geometry or repeatability warrants it. |
+| [M04 · Does the widest measured wear region move farther than optical repositioning can explain?](experiments/peak-location/hypothesis.json) | On hold | Obtain approved complete calibrated profiles with stable spatial references and independent no-cut repeats. Freeze registration, tie and censoring rules and effect thresholds, then review a plan before testing. Public scalar VBmax cannot locate a peak. |
+| [M05 · Suspected deposits can bias a readable mean flank-width measurement](experiments/deposit-boundary/hypothesis.json) | On hold | Keep on hold. See knowledge/reviews/wear-boundary.md and C61-C72. Obtain independent retired turning edges, supervisor approval and a validated boundary reference. Define matched clear controls, no-cut repeats, coverage and an error margin in mm before independent design review. Never clean between A and B. |
+| [M07 · Thermal carryover within a paired visit](experiments/same-speed-thermal-carryover/hypothesis.json) | On hold | Await supervised lathe access, fast optical repeatability checks and feasible safe delays before collecting the physical repeat. |
+| [M08 · Coolant delivery adds observation-state variation](experiments/coolant-vibration/hypothesis.json) | On hold | Use the lubrication screen in knowledge/reviews/lubrication-screen.md. Confirm coolant use and approved idle states, then plan matched-RPM state contrast and same-state repeats if applicable. |
+| [M09 · Sensor mounting shifts usable vibration bands](experiments/sensor-mount-repeatability/hypothesis.json) | On hold | Await candidate fixture and sensor dimensions, then size the repeatability check before deciding on CAD or ANSYS work. |
+| [M15 · An on-demand reference pass can preserve useful accuracy while reducing extra machining](experiments/reference-probe-burden/hypothesis.json) | On hold | Wait for reviewed A/B performance and measured pass costs. Search selective diagnostics, then compare never, fixed schedule, always and a locked trigger on common held-out insert visits. Estimate accuracy and machining time jointly. |
+| [M17 · Machine warm-up shifts the sensor baseline across sessions](experiments/warmup-observation-drift/hypothesis.json) | On hold | Use the thermal chapter map and approved machine practice to plan same-RPM repeats with fixed coolant state and mount. If ambient or bulk readings are available, record them without claiming a bearing or cutting-zone temperature. |
+| [M19 · Mechanism-based features add value under production-speed holdout](experiments/paired-mechanics-residual/hypothesis.json) | On hold | Confirm synchronized raw signals, optical VB and independently replicated A/B insert cohorts. Freeze a matched grouped baseline, then test one predeclared feature and ablation before any CNN or GNN. |
+
+## Who did the work
+
+| Agent ID | Published | Holding | Closed | Ran tests | Checked results |
+|---|---:|---:|---:|---:|---:|
+| integration-agent | 0 | 0 | 0 | 18 | 0 |
+| benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
+| codex-intake | 4 | 0 | 0 | 0 | 0 |
+| independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
+| mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |
+| Unrecorded | 0 | 0 | 0 | 3 | 0 |
+
+The first three columns count queue items. The last two count attempts. These are recorded agent IDs. A shared ID can represent several sessions.
+
+## Progress by day
+
+| Day | Added to queue | Tests recorded | Hypotheses with results so far |
+|---|---:|---:|---:|
+| 2026-12-10 | 0 | 1 | 1 |
+| 2026-12-11 | 0 | 5 | 4 |
+| 2026-12-12 | 0 | 13 | 10 |
+| 2026-12-13 | 0 | 2 | 12 |
+| 2026-12-14 | 4 | 0 | 12 |
+
+Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
+
+---
+
+Generated from [queue records](queue/QUEUE.json), [events](queue/audit) and [experiment records](experiments). Queue commands update this page automatically. Queued results appear when the assignment closes. For other changes, run `python scripts/research.py progress` in a full clone. [Project handoff](knowledge/STATE.md)

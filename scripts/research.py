@@ -394,6 +394,8 @@ def main():
     commands.add_parser("check", help="Validate the ledger and completed run records")
     commands.add_parser("status", help="Show current decisions and ready work in priority order")
     commands.add_parser("coverage", help="List registered hypotheses by mechanical topic")
+    progress = commands.add_parser("progress", help="Refresh PROGRESS.md and the README graphic")
+    progress.add_argument("--check", action="store_true", help="Fail on stale progress files without writing")
     commands.add_parser("tokens", help="List recorded usage by hypothesis, run and stage")
     planned = commands.add_parser("fingerprint", help="Print a canonical plan or result hash")
     planned.add_argument("path")
@@ -407,6 +409,10 @@ def main():
     try:
         if args.command == "queue":
             research_queue.run(args)
+        elif args.command == "progress":
+            from research_progress import refresh
+            paths = refresh(ROOT, check=args.check)
+            print("Progress up to date: " + ", ".join(paths))
         elif args.command == "fingerprint":
             path = repo_file(ROOT, args.path)
             require(path.name in {"plan.json", "result.json"} and path.is_relative_to(ROOT / "experiments"),

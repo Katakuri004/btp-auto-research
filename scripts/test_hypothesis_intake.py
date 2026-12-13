@@ -13,6 +13,7 @@ import hypothesis_intake as intake
 import queue_git
 import research
 import research_queue as rq
+import research_progress as progress
 
 
 def proposal(slug):
@@ -159,6 +160,12 @@ class Intake(unittest.TestCase):
         config, locks = rq.verify(self.root)
         self.assertEqual(config["items"][1]["state"], "queued")
         self.assertEqual(locks["q-0001"]["state"], "designed")
+        progress.refresh(self.root, check=True)
+        page = queue_git.checked(self.root, "show", "HEAD:PROGRESS.md")
+        self.assertIn("Design ready | bob", page)
+        self.assertIn("Awaiting independent design review", page)
+        self.assertIn("Last · alice", page)
+        self.assertIn("1 waiting · 1 in progress", page)
 
     def test_registration_drift_and_exhausted_blockers(self):
         self.git_fixture()

@@ -108,3 +108,10 @@ Project scaffold created.
 - Registered four unclaimed desk proposals in `3c6fbc0`. Start from live queue status and claim one item per worker. A separate researcher reviews each design and result. Only the integrator writes common ledgers.
 - Passed 52 research tests and three reference-tool tests including local competing Git pushes. Ledger validation covers 26 hypotheses and 21 attempts, with 18 independently reviewed. Checked the [newcomer map](../START-HERE.md) and all 117 Markdown files for local link targets.
 - Main has no pending research branch or active lock at handoff. Physical testing and scope remain subject to supervisor approval. Desktop token counts are UNKNOWN.
+
+## 2026-12-14 · Shared progress dashboard
+
+- Linked [PROGRESS.md](../PROGRESS.md) from the README and newcomer guide. It tracks queue publishers, owners, stages, expiry, blockers, test decisions, reviewers and trends by day. Queue transactions refresh the report and [banner](../docs/progress.svg) in the same commit. CI checks both.
+- The four waiting items belong to publisher `codex-intake`. No active lock. Ten more ideas are on hold. Twelve hypotheses have 21 recorded attempts. Eighteen list `integration-agent` as executor. Three historical records lack an executor and pinned elapsed time. Commit intervals include pauses.
+- Passed 57 research and three reference-tool tests, including competing pushes in local clones. The ledger and queue verified. Checked all 118 Markdown files for broken local links and confirmed all 26 hypotheses and 21 distinct reports are on the dashboard.
+- No research results, pilot decisions or claims changed. Resume from the shared queue after verifying availability. At handoff the next item is [q-0001](../experiments/order-mode-crossing/hypothesis.json). Desktop token totals remain UNKNOWN.
