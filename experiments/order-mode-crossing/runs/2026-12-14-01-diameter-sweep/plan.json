@@ -1,0 +1,46 @@
+{
+  "hypothesis_id": "order-mode-crossing",
+  "run_id": "2026-12-14-01-diameter-sweep",
+  "origin": "prospective",
+  "mode": "analytic",
+  "data_access": "public",
+  "proposed_by": "codex-modal-1",
+  "input_provenance": "Read Li et al. (2023) Tables 1 and 2, sections 4.3–5.2 and Fig. 9 at doi:10.3390/app132312611. See basis.md for input mapping, measured versus imposed variables and derivation. Reuse only finished-diameter ratios from the three previously inspected ExtraDrey endpoint sets in rotation.json. Outcomes of this screen have not been inspected. No raw vibration signal, VB label or estimate of actual excitation is available.",
+  "command": "python scripts/order_mode.py --out experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep",
+  "baseline": "At 07adfa8bb4b01bfa5fa988f7fd8c00cd37a5200d the design already checks rotation (C56). For each assumed support, keep the initial structural frequency fixed over the entire diameter range as if it belonged to a stationary fixture. Sweep the same continuous spindle order under both models.",
+  "comparator": "Uniform beam with fixed root and a fixed radial tip spring. Set initial diameter to 0.022 m, model span to 0.215 m, E to 200 GPa and density to 7850 kg/m³. Zero axial load. Use K = 0, 100000, 600000, 1400000 N/m. Start at 18 rev/s and hold surface speed constant. Screen integer orders 1 through 48, all below 1600 Hz even at 12/22. Distinguish orders 1–5. End at ratios 1, CT017, CT018, CT019 and 12/22. Only the normalized diameter spans transfer, never machine settings or mode evidence. Fixed and moving cases share the exact same starting peak. The equal-diameter case must agree. Compare with a conservative interval [q0,q0/r²] using only the initial frequency.",
+  "independent_unit": "One deterministic trajectory per combination of fractional range, spring stiffness and integer order. Five ranges by four supports by 48 orders = 960 linked calculations, zero independent physical trials. CT017 and CT018 are the two separate narrow examples identified by C56 before this sweep. CT019 and 12/22 are stress tests. No frequency fit, random sample, machine prevalence or model training.",
+  "metric": "For each continuous track q = order Hz / mode Hz compute d = min |q−1|. A hit means d ≤ b. At b = 0.02 define a margin M = min(d_fixed − b, b − d_moving). Take the smaller M across CT017 and CT018 for each SAME (spring,order) and the maximum across the 192 pairs. This optimizes the frozen existence test, not a sensor choice. A 0.005 margin buffers both decisions by 0.5 percentage point of the frequency ratio. It is an engineering stress tolerance equal to one quarter of the illustrative band, not measured damping or metrology. Also report 0.01 and 0.05 bands, low orders, added and removed hits, per-support effects and excess envelope flags. No secondary endpoint changes the primary decision.",
+  "positive_if": "If the verified lower bound for best_shared_margin is at least 0.005, advance a conditional pilot screen. The same support/order must change both narrow cases with the buffer. Flag support dependence and absence of low-order evidence. A geometric hit is not a measured resonance, a wear effect or chatter.",
+  "negative_if": "If the verified upper bound is ≤ 0, drop the buffered two-range claim for the frozen panel. A verified value in the gap, a boundary unresolved by computation or conflicting reviewer evidence is inconclusive. Report any narrower or wider effects separately. Failed control, root or coverage checks invalidate the calculation.",
+  "validity_checks": "Reconstruct the 6 public RPM endpoints to 1e-8 rev/min. Check no-load cantilever scaling to 1e-12, normalized root residual below 1e-11, equal-diameter identity and monotonic ratio on 65 points to 1e-12. Prove the continuous ratio bound and verify no hit is missed by it. Check all 960 rows and paired membership. Require an independent recomputation of the first-mode frequencies and the primary metric, using different equations or a separate implementation. Compare with the original calculation to absolute 1e-6 on detuning. Use ±1e-6 around the primary score as a numerical sensitivity interval only if the independent result is within that tolerance and all primary classifications agree. Investigate any discrepancy and report near-boundary hits.",
+  "method_basis": "The Rayleigh minimum in basis.md gives a closed interval for order proximity despite a nonmonotonic frequency. Li et al. provide the scale and support rival, C21 distinguishes fixture peaks, C53/C55/C56 provide endpoint checks. Stepan et al., doi:10.1016/j.cirp.2017.04.054, motivate the limit of a uniform-shaft model. This is a preregistered design screen with illustrative tolerances, separate from an experiment on a loaded or stepped shaft.",
+  "literature": [
+    "C21",
+    "C53",
+    "C55",
+    "C56"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library and Git. Separate reviewer may use a different solver.",
+    "access": "Committed public aggregates and the paper inputs in basis.md. No private materials, network, machine or licensed solver needed for execution.",
+    "compute": "One CPU process for a small bisection sweep. Expect seconds and under 1 MB of generated tables. No GPU.",
+    "implementation": "New self-contained Python calculation with control assertions, one 960-row CSV and a summary JSON. No CAD, sensor or controller program."
+  },
+  "criterion": {
+    "type": "numeric",
+    "metric": "best_shared_margin",
+    "unit": "fraction",
+    "direction": "higher",
+    "positive": 0.005,
+    "negative": 0
+  },
+  "execution_snapshot": {
+    "commit": "6ce176eea7d980b54c8458b98274bdef81d52f33",
+    "paths": [
+      "scripts/order_mode.py",
+      "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json",
+      "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/basis.md"
+    ]
+  }
+}

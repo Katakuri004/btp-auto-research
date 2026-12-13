@@ -1,0 +1,23 @@
+{
+  "reviewer": "modal-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "e6a1c0ddf7b7caddc9bf10942a46782d21137647be3bf8991c8aa8bd26ca9549",
+  "method": "Verified the canonical plan fingerprint and checked all three execution paths against Git revision 6ce176eea7d980b54c8458b98274bdef81d52f33. Compared [Li et al.](https://www.mdpi.com/2076-3417/13/23/12611) Tables 1–2, Fig. 9 and sections 4.3–5.2 with the stated inputs. Reviewed C21, C53, C55 and C56, the endpoint file and the pilot decision. Derived the boundary determinant and interval bound independently and inspected the scoring code without running or scoring the sweep.",
+  "evidence": [
+    "experiments/order-mode-crossing/hypothesis.json",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/plan.json",
+    "experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/basis.md",
+    "scripts/order_mode.py",
+    "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json",
+    "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md",
+    "knowledge/CLAIMS.md",
+    "docs/pilot-protocol.md"
+  ],
+  "checks": {
+    "problem": "A chuck or holder peak could remain fixed while the bar mode shifts. Matching the initial frequency and imposing the same order track isolates the consequence of assuming either behavior. The screen can justify a conditional pilot measurement. It cannot identify the actual mode, establish excitation, predict chatter or infer wear. Li supplies geometry, material, the starting RPM and support cases. The free span, zero preload and constant surface speed are imposed assumptions. The public ranges supply fractional thinning only.",
+    "method": "The zero tip moment and EI y''' = K y give the positive spring term in the stated determinant. Adding nonnegative tip stiffness raises the first eigenvalue toward the clamped-pinned limit, leaving the fundamental alone in the bracket. For each trial shape, thinning multiplies the bending term of the D²ω² quotient by r⁴ and leaves the spring term unchanged. Minimization preserves both bounds. Applying this argument on every subinterval makes q monotone despite possible reversal of f. Continuity therefore permits endpoint detuning and the conservative q₀/r² envelope. Actual discrete visits can skip intermediate diameters. Stepped shafts, changing supports and preload require separate analysis.",
+    "criteria": "The same spring and order must meet both CT017 and CT018 conditions. At the 0.02 band a margin of 0.005 requires fixed detuning at least 0.025 and moving detuning at most 0.015 in both ranges. Maximizing over the 192 pairs tests existence only. The two narrow sweeps are nested and supply no independent replication. Require all 960 linked rows, six RPM endpoint checks within 1e-8 rev/min, residual below 1e-11, free-tip scaling, equal-diameter identity, 65-point monotonicity and envelope checks at 1e-12. Require independent frequencies, detunings and primary score within the planned tolerance and matching primary classifications before using ±1e-6 as numerical sensitivity. A lower bound ≥0.005 supports advancement, an upper bound ≤0 rejects the buffered claim, and unresolved boundaries or the gap remain inconclusive. Failed controls invalidate the calculation. Report support dependence, low orders, excess flags, near-boundary cases and the 0.01 and 0.05 sensitivities separately.",
+    "resources": "The pinned inputs and CPython 3.12 standard library suffice for the bounded calculation. The 1600 Hz limit constrains the order grid only. Actual sensor bandwidth, damping, support conditions and operating feasibility remain unknown. No private inputs, machine access or licensed solver are needed. This approval covers design only."
+  }
+}
