@@ -1,0 +1,38 @@
+{
+  "hypothesis_id": "energy-inversion",
+  "run_id": "2026-12-13-01-verification",
+  "origin": "prospective",
+  "mode": "analytic",
+  "data_access": "public",
+  "proposed_by": "integration-agent",
+  "input_provenance": "Zhao et al. (2020) printed Eq. (11), the 16 group widths in Table 2 and the separate setting in Tables 3–4 on p. 389. Journal PDF SHA-256 54a7591f3648aa9ad83dde418138d9ea00ad81a69a53a65a9a883508ac4e8f98 and source URL in the card. All published inputs and the authors' forward residual were visible before design. No inverse test or parameter tuning before review. This is a worked countercheck, not blind external validation.",
+  "command": "python knowledge/reviews/energy_inversion.py",
+  "baseline": "Predict the additional verification setting's group VB in mm by the unweighted median of all 16 calibration widths, averaging the middle two. No energy, history or verification labels enter this baseline. Do not score calibration groups as test cases.",
+  "comparator": "Invert printed U = b ap^c f^x n^y (1+VB)^z using measured specific energy U, with only the printed settings and coefficients. Calculate (U / (b ap^c f^x n^y))^(1/z) − 1 in the authors' empirical units. Use no adjustment or clipping. Use reported verification VB only for scoring, forward closure and the sensitivity check. Tabulated predicted energy is a closure check only.",
+  "independent_unit": "One separate group of settings in AISI 1045, no independently identified insert count. Group VB averages readings before and after processing. This finite calculation cannot estimate population error, individual pre-cut wear, effect over time or extra information beyond vibration.",
+  "metric": "Absolute error in mm for each predictor, gain = median absolute error minus inverse absolute error on the single setting. Hold specified ap, f, rpm fixed. Allow independent ±0.00005 in each four-decimal coefficient, measured energy, calibration and reference width in its own unit. Enumerate coefficient corners and energy endpoints, then bound the absolute error using the full reference interval including zero crossing. Median moves by at most half a last digit. Subtract the two error envelopes conservatively. Also show signed wear error, observed energy deviation relative to printed model and exact-model percent energy changes from observed reference to ±0.010 mm for scale.",
+  "positive_if": "Maximum absolute inverse error below 0.010 mm and minimum gain above zero, both by more than 1e-10 mm. At most recommend further calibration on independent groups. The 10 µm screen is an illustrative two-reading scale from the matched-output challenge, not an instrument specification or supervisor-approved target.",
+  "negative_if": "Minimum absolute inverse error above 0.010 mm and maximum gain below zero, both by more than 1e-10 mm. Retire the unmodified formula as a ready-made 10 µm wear estimator. Any mixed or tied criterion is inconclusive. A failed inverse here says nothing about the utility of a separately calibrated signal.",
+  "validity_checks": "Verify every source number on the actual journal page, signs, units and power direction. Require positive b and z, inversion of known forward values to 1e-10 mm, and intersection of the printed Table 4 Eq. (11) prediction interval with the full rounding envelope of recalculated forward energy. Independently check all numerical output to 1e-8 in displayed units and classify on unrounded values. A failed check invalidates interpretation. Missing source blocks the review.",
+  "method_basis": "A forward energy model with known wear and a wear estimator answer different questions. A positive exponent makes this inverse unique at positive U. With positive fixed bases each coefficient enters the logarithm monotonically for fixed other inputs, and the log inverse is monotone in reciprocal z at fixed numerator. Corner enumeration encloses the possible values. Intervals address last-digit representation only. They omit measurement uncertainty, coefficient estimation error, material variation and machine transfer. Diagnostic for M16 only.",
+  "literature": [
+    "C77",
+    "C78",
+    "C79"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library. Review against the open journal PDF.",
+    "access": "Source values transcribed into the script. No private data, machine time, controller or instrument.",
+    "compute": "Single CPU process, seconds expected, no GPU. Reviewer can inspect the 1452284-byte public PDF locally.",
+    "implementation": "83 lines in a standalone script with numerical inputs. No added packages."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "79e950bf17dc5b587b75871973b61f636a8ad034",
+    "paths": [
+      "knowledge/reviews/energy_inversion.py"
+    ]
+  }
+}
