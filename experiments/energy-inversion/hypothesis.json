@@ -1,0 +1,11 @@
+{
+  "id": "energy-inversion",
+  "title": "Can a published specific-energy equation recover flank wear at its verification setting?",
+  "topic": "M16",
+  "prediction": "Inverting the reported wear-dependent energy model at the verification point gives a smaller wear error than ignoring energy and meets an illustrative 0.010 mm limit.",
+  "mechanism": "Greater flank contact can raise cutting demand. Changes in losses, chip formation and model error may mask the contribution of wear. A small forward energy residual can correspond to appreciable wear uncertainty.",
+  "baseline": "docs/pilot-protocol.md",
+  "priority": 24,
+  "ready": true,
+  "next_action": "Check the published inverse and the calibration median on the separate setting before considering power telemetry as an optional control."
+}
