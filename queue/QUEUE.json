@@ -1,7 +1,56 @@
 {
   "cursor": 0,
   "dispatch_mode": "ring",
-  "items": [],
+  "items": [
+    {
+      "attempts": 0,
+      "created_at": "2026-12-13T20:06:06Z",
+      "created_by": "codex-intake",
+      "hypothesis_id": "order-mode-crossing",
+      "id": "q-0001",
+      "priority": 1,
+      "proposal_version": 1,
+      "state": "queued",
+      "title": "Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe?",
+      "topic": "M10"
+    },
+    {
+      "attempts": 0,
+      "created_at": "2026-12-13T20:06:06Z",
+      "created_by": "codex-intake",
+      "hypothesis_id": "wear-alert-blind-interval",
+      "id": "q-0002",
+      "priority": 2,
+      "proposal_version": 1,
+      "state": "queued",
+      "title": "Can a low average prediction error conceal a missed wear warning between inspections?",
+      "topic": "M14"
+    },
+    {
+      "attempts": 0,
+      "created_at": "2026-12-13T20:06:06Z",
+      "created_by": "codex-intake",
+      "hypothesis_id": "wear-grid-offset",
+      "id": "q-0003",
+      "priority": 3,
+      "proposal_version": 1,
+      "state": "queued",
+      "title": "Can staggered inspection points detect narrow wear bands at the same reading cost?",
+      "topic": "M18"
+    },
+    {
+      "attempts": 0,
+      "created_at": "2026-12-13T20:06:06Z",
+      "created_by": "codex-intake",
+      "hypothesis_id": "thermal-history-equivalence",
+      "id": "q-0004",
+      "priority": 4,
+      "proposal_version": 1,
+      "state": "queued",
+      "title": "Can matched cutting time and stock removal leave unequal thermal states at inspection?",
+      "topic": "M07"
+    }
+  ],
   "lease_seconds": 14400,
   "max_attempts": 3,
   "max_in_flight": 3,

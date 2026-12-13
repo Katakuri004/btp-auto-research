@@ -1,0 +1,26 @@
+{
+  "baseline": "docs/study-gates.md",
+  "closest_work": "C14 records between-visit interpolation. The matched-output analysis in C91 and C92 studied differences between wear levels and increments. Neither provides a measured within-interval crossing time.",
+  "control": "Use identical synthetic histories, anchors and alert level for both estimates. Include an exactly observed crossing and a missing last visit. Compare linear interpolation with all compatible monotone crossings.",
+  "evidence": [
+    "C14",
+    "C29",
+    "C91",
+    "C92"
+  ],
+  "falsifier": "Reject a claimed robust reversal if it vanishes when all compatible crossings are considered or when schedules are matched. Keep unresolved cases inconclusive.",
+  "id": "wear-alert-blind-interval",
+  "mechanism": "A burst of edge loss between optical visits can change when a fixed wear level was first reached while leaving both observed endpoints unchanged.",
+  "metric": "Per-history absolute error in mm and lower and upper delay in inspection intervals. Show misses separately from false alarms.",
+  "mode": "synthetic",
+  "next_action": "Freeze synthetic paths, the alert level, censoring, decision time and a practically distinct delay before enumeration. Keep model outputs fixed.",
+  "novelty_test": "Look for interval-censored flank-wear alarms scored on paired turning observations and the same held inserts. Compare any existing delay bounds with the proposed decision.",
+  "prediction": "Two candidate estimators can rank in opposite order for mean checkpoint error and worst missed-warning delay when the crossing is known only between inspections.",
+  "priority": 2,
+  "proposal_change": "If an apparent winner is sensitive to timing, report a missed-warning interval as a secondary diagnostic and ask the supervisor about inspection spacing.",
+  "ready": true,
+  "resources": "Small Python enumeration with simulated widths. Use illustrative levels only. No machine stop limit or real fault label is assumed.",
+  "rival": "The apparent reversal could come entirely from unequal inspection spacing or from arbitrary threshold selection.",
+  "title": "Can a low average prediction error conceal a missed wear warning between inspections?",
+  "topic": "M14"
+}

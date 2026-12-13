@@ -1,0 +1,8 @@
+{
+  "action": "generate",
+  "agent_id": "codex-intake",
+  "at": "2026-12-13T20:06:06Z",
+  "hypothesis_id": "wear-alert-blind-interval",
+  "queue_id": "q-0002",
+  "title": "Can a low average prediction error conceal a missed wear warning between inspections?"
+}

@@ -1,0 +1,25 @@
+{
+  "baseline": "docs/pilot-protocol.md",
+  "closest_work": "C24 and C28 motivate transient heating. The existing same-speed-thermal-carryover task changes the final delay. Here the last delay stays fixed while the preceding duty cycle changes.",
+  "control": "Permute the position of an internal pause while matching total contact duration, heat input, total idle duration and final delay. Include identical schedules and a no-cooling limit.",
+  "evidence": [
+    "C24",
+    "C28",
+    "C48"
+  ],
+  "falsifier": "Remove the proposed history feature if every schedule stays inside the frozen negligible-effect band. Limit any positive finding to affected time-constant ranges.",
+  "id": "thermal-history-equivalence",
+  "mechanism": "Earlier heat inputs decay for longer. With identical net on-time the order of heating and cooling periods can affect the thermal state carried into a probe.",
+  "metric": "End-state difference as a fraction of the modeled steady rise over a dimensionless time-constant range.",
+  "mode": "analytic",
+  "next_action": "Preregister dimensionless schedules, equal-work checks, time-constant range and tolerance. Compare the analytic recurrence with a separate numerical solution.",
+  "novelty_test": "Search turning thermal-memory models and interrupted machining experiments for the same fixed final dwell and reordered earlier interruptions. Identify the smallest schedule field the current pilot lacks.",
+  "prediction": "Moving the same idle time earlier in a sequence can change a normalized residual-temperature proxy at the first observation even with identical total work, time and final delay.",
+  "priority": 4,
+  "proposal_change": "If sensitive, preserve segment-level start and stop times alongside cumulative exposure and compare timing-only controls in the pilot.",
+  "ready": true,
+  "resources": "Closed-form one-node heat balance and an independent numerical integration using Python. No edge temperature, material constant or coolant response is assumed measured.",
+  "rival": "A very short or very long time constant, or a final delay much longer than thermal relaxation, can make schedules practically indistinguishable.",
+  "title": "Can matched cutting time and stock removal leave unequal thermal states at inspection?",
+  "topic": "M07"
+}

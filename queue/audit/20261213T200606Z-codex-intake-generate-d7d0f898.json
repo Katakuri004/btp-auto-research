@@ -1,0 +1,8 @@
+{
+  "action": "generate",
+  "agent_id": "codex-intake",
+  "at": "2026-12-13T20:06:06Z",
+  "hypothesis_id": "thermal-history-equivalence",
+  "queue_id": "q-0004",
+  "title": "Can matched cutting time and stock removal leave unequal thermal states at inspection?"
+}

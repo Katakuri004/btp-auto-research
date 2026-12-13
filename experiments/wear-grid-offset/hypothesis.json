@@ -1,0 +1,26 @@
+{
+  "baseline": "docs/pilot-protocol.md",
+  "closest_work": "C27 distinguishes mean and maximum width. Xiang et al. sampled parallel profiles (C44–45). The peak-location hypothesis concerns change over time. This test concerns a single unchanged profile.",
+  "control": "Use equal total readings and identical synthetic profiles, independently varying peak location and noise. Include flat, broad and boundary peaks. Keep the existing pilot mean grid unchanged.",
+  "evidence": [
+    "C27",
+    "C44",
+    "C45",
+    "C95"
+  ],
+  "falsifier": "Discard staggered sampling if it fails to reduce the worst miss at equal cost or violates the prespecified bias or false-peak allowance.",
+  "id": "wear-grid-offset",
+  "mechanism": "Narrow localized wear can lie between stations. Offsetting a second sampling grid changes spatial coverage while repeated positions estimate reading variation.",
+  "metric": "Worst missed peak in mm, signed mean-width bias in mm and spurious peak size on the flat control for each design.",
+  "mode": "synthetic",
+  "next_action": "Specify profile families, bandwidths, spatial registration perturbations and equal reading budgets. Seek independent design approval before computing.",
+  "novelty_test": "Check staggered line sampling in manufactured-surface inspection and turning flank metrology. Identify where the transfer fails at a flank boundary. Keep non-turning sources labelled.",
+  "prediction": "Distributing a fixed number of readings across two staggered grids can reduce missed local maxima relative to rereading one grid, with a trade-off in noise rejection.",
+  "priority": 3,
+  "proposal_change": "Only a robust benefit would justify evaluating staggered points as an extra optical diagnostic on retired edges. Keep the primary fixed grid.",
+  "ready": true,
+  "resources": "Synthetic continuous profiles and standard-library Python. No images or machine access. Analytic peak and integral supply independent references.",
+  "rival": "Extra coverage may create a noise-driven maximum or bias the mean near either end of the fixed zone.",
+  "title": "Can staggered inspection points detect narrow wear bands at the same reading cost?",
+  "topic": "M18"
+}

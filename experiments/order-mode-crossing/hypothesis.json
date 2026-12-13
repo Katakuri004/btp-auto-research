@@ -1,0 +1,26 @@
+{
+  "baseline": "docs/pilot-protocol.md",
+  "closest_work": "Li et al. used hammer testing in turning (C21). The diameter-order-budget calculation C56 tracks rotation against frequency resolution while holding structural frequencies out of the model.",
+  "control": "Compare a fixed structural frequency and a diameter-dependent beam at the same initial frequency. Use identical diameter and order tracks, plus a constant-diameter check.",
+  "evidence": [
+    "C21",
+    "C53",
+    "C55",
+    "C56"
+  ],
+  "falsifier": "Drop the extra geometry screen if moving the mode never changes the crossing decision over a frozen nondimensional range. Treat support-dependent changes as conditional.",
+  "id": "order-mode-crossing",
+  "mechanism": "A uniform beam's first bending frequency scales with diameter at fixed span and support. Rotation rate at constant surface speed varies inversely with diameter. Their ratio can therefore change faster than either frequency.",
+  "metric": "Worst normalized separation between an order and a mode, and additional band crossings by assumed support case.",
+  "mode": "analytic",
+  "next_action": "Review C21 and C56. Freeze the diameter ratios, harmonic indices, support assumptions, band width and crossing rule before a dimensionless sweep.",
+  "novelty_test": "Search turning studies combining a changing bar diameter, modal tracking and same-edge wear probes. Narrow the contribution to a low-cost exclusion test if equivalent designs exist.",
+  "prediction": "With unchanged nominal surface speed, reducing bar diameter can move a rotation harmonic into a bending-mode band even when a check using the initial mode predicts clearance.",
+  "priority": 1,
+  "proposal_change": "If the classification changes, request a stationary mode check at both pilot diameter extremes before fixing the vibration bands.",
+  "ready": true,
+  "resources": "Pencil calculation and Python standard library. Use dimensionless diameter ratios and uncertain frequency bands. No FEA licence, measured mode or lathe access required.",
+  "rival": "The relevant response could belong to the holder or chuck, which would not follow the bar's diameter.",
+  "title": "Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe?",
+  "topic": "M10"
+}
