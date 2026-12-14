@@ -2,7 +2,7 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**4 queue items** · 3 waiting · 0 in progress · 1 completed · 0 need help
+**4 queue items** · 2 waiting · 1 in progress · 1 completed · 0 need help
 
 **13 of 26 hypotheses have results** across 22 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-14 02:13 IST (UTC+05:30). **Next at that update** [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json).
+**Last queue update** 2026-12-14 14:30 IST (UTC+05:30). **Next at that update** [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+| [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | 🟡 Claimed | codex-interval-1 | Updated 2026-12-14 14:30<br>Lease ends 2026-12-14 18:30 |
 | [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
 | [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
@@ -85,6 +85,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | codex-intake | 4 | 0 | 0 | 0 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
+| codex-interval-1 | 0 | 1 | 0 | 0 | 0 |
 | mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |
 | modal-reviewer | 0 | 0 | 0 | 0 | 1 |
 | Unrecorded | 0 | 0 | 0 | 3 | 0 |
