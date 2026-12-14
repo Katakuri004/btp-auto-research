@@ -2,7 +2,7 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**4 queue items** · 1 waiting · 0 in progress · 3 completed · 0 need help
+**4 queue items** · 0 waiting · 1 in progress · 3 completed · 0 need help
 
 **15 of 26 hypotheses have results** across 24 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-14 15:04 IST (UTC+05:30). **Next at that update** [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json).
+**Last queue update** 2026-12-14 15:08 IST (UTC+05:30).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+| [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🟡 Claimed | codex-thermal-1 | Updated 2026-12-14 15:08<br>Lease ends 2026-12-14 19:08 |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
 | [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md)<br>positive | codex-grid-1 | 2026-12-14 15:04<br>Held 15m 21s |
@@ -89,6 +89,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
+| codex-thermal-1 | 0 | 1 | 0 | 0 | 0 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | grid-reviewer | 0 | 0 | 0 | 0 | 1 |
 | mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |

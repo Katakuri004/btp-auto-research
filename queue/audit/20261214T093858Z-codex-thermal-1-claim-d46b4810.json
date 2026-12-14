@@ -1,0 +1,8 @@
+{
+  "action": "claim",
+  "agent_id": "codex-thermal-1",
+  "at": "2026-12-14T09:38:58Z",
+  "attempt": 1,
+  "dispatch_mode": "ring",
+  "queue_id": "q-0004"
+}
