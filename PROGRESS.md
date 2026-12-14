@@ -2,7 +2,7 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**4 queue items** · 2 waiting · 0 in progress · 2 completed · 0 need help
+**4 queue items** · 1 waiting · 1 in progress · 2 completed · 0 need help
 
 **14 of 26 hypotheses have results** across 23 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-14 14:45 IST (UTC+05:30). **Next at that update** [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json).
+**Last queue update** 2026-12-14 14:49 IST (UTC+05:30). **Next at that update** [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
+| [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | 🟡 Claimed | codex-grid-1 | Updated 2026-12-14 14:49<br>Lease ends 2026-12-14 18:49 |
 | [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
@@ -87,6 +87,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
+| codex-grid-1 | 0 | 1 | 0 | 0 | 0 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |
 | modal-reviewer | 0 | 0 | 0 | 0 | 1 |
