@@ -1,0 +1,9 @@
+{
+  "action": "complete",
+  "agent_id": "codex-grid-1",
+  "at": "2026-12-14T09:34:27Z",
+  "outcome": "positive",
+  "queue_id": "q-0003",
+  "review_status": "approved",
+  "run_path": "experiments/wear-grid-offset/runs/2026-12-14-01-sampling"
+}

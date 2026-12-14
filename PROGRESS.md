@@ -2,35 +2,36 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**4 queue items** · 1 waiting · 1 in progress · 2 completed · 0 need help
+**4 queue items** · 1 waiting · 0 in progress · 3 completed · 0 need help
 
-**14 of 26 hypotheses have results** across 23 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**15 of 26 hypotheses have results** across 24 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
 ## Shared queue
 
-**Last queue update** 2026-12-14 15:03 IST (UTC+05:30). **Next at that update** [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json).
+**Last queue update** 2026-12-14 15:04 IST (UTC+05:30). **Next at that update** [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | 🟡 Reviewed | codex-grid-1 | Updated 2026-12-14 15:03<br>Lease ends 2026-12-14 19:03 |
 | [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Unassigned | — |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
+| [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md)<br>positive | codex-grid-1 | 2026-12-14 15:04<br>Held 15m 21s |
 
 ## Results by hypothesis
 
-**10 positive** · **8 negative** · **5 inconclusive**
+**11 positive** · **8 negative** · **5 inconclusive**
 
-**20 of 23 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**21 of 24 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
+| [Can staggered inspection points detect narrow wear bands at the same reading cost?](experiments/wear-grid-offset/hypothesis.json)<br>[2026-12-14 · synthetic · sampling](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) | 🟢 Positive · advance | codex-grid-1 | [grid-reviewer](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result-review.json) | [6m 53s](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result.json) |
 | [Can a low average prediction error conceal a missed wear warning between inspections?](experiments/wear-alert-blind-interval/hypothesis.json)<br>[2026-12-14 · synthetic · paired-delay](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) | 🟢 Positive · advance | codex-interval-1 | [delay-reviewer](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/result-review.json) | [2m 4s](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/result.json) |
 | [Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe?](experiments/order-mode-crossing/hypothesis.json)<br>[2026-12-14 · analytic · diameter-sweep](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) | 🔴 Negative · drop | codex-modal-1 | [modal-reviewer](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/result-review.json) | [2m 16s](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/result.json) |
 | [At equal stock removal, do the faster edges accumulate more additional flank wear?](experiments/equal-output-growth/hypothesis.json)<br>[2026-12-13 · public-data · matched-stock](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md) | 🟠 Inconclusive · retest | integration-agent | [independent-output-reviewer](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/result-review.json) | [1m 5s](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/result.json) |
@@ -84,11 +85,12 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | integration-agent | 0 | 0 | 0 | 18 | 0 |
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
 | codex-intake | 4 | 0 | 0 | 0 | 0 |
+| codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
-| codex-grid-1 | 0 | 1 | 0 | 0 | 0 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
+| grid-reviewer | 0 | 0 | 0 | 0 | 1 |
 | mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |
 | modal-reviewer | 0 | 0 | 0 | 0 | 1 |
 | Unrecorded | 0 | 0 | 0 | 3 | 0 |
@@ -103,7 +105,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-11 | 0 | 5 | 4 |
 | 2026-12-12 | 0 | 13 | 10 |
 | 2026-12-13 | 0 | 2 | 12 |
-| 2026-12-14 | 4 | 2 | 14 |
+| 2026-12-14 | 4 | 3 | 15 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 
