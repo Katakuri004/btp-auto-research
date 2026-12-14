@@ -1,0 +1,20 @@
+{
+  "reviewer": "delay-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "e5064521ad332324ff9962ad6d0ea4ae15d9ea473bed55775fce187a117b0ceb",
+  "method": "Verified the canonical fingerprint and matched the working script to Git blob d8b78382c4846927dd3868d8d9f6f542a6b72679 at 1be9c5e0b56603a6962080fa14aeaf204b896ad4. Checked C14, C29, C91, C92 and [Wan et al., preprint, §2.3](https://www.preprints.org/manuscript/202611.2487/v1). Derived the bounds and inspected scoring and controls without executing the study.",
+  "evidence": [
+    "experiments/wear-alert-blind-interval/hypothesis.json",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/plan.json",
+    "scripts/wear_alarm.py",
+    "docs/study-gates.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "Matching visits and thresholds removes unequal spacing as an explanation. All three primary levels occupy the same gap. The 90 and 130 µm sensitivities probe dependence on that choice. This test addresses existence within a constructed family, without estimating frequency, identifying a physical burst or setting an operational threshold.",
+    "method": "Exact monotone right-continuous paths permit every crossing in (L,R]. The delay at L is a limiting bound. For eligible alarms a,b ≥ R the paired difference is (a−τ)−(b−τ) = a−b throughout. Timing uncertainty affects absolute delays but cannot reverse this ordering. Forecasts use fixed offsets. Interpolation is retrospective. An observed crossing without an alarm has no finite delay. Removing the last label at 190 µm leaves every observed anchor below threshold. Keep forecasts and censor crossing-dependent scores without inferring a miss.",
+    "criteria": "Require the same ordered pair across all nine cells, two finite non-early alarms, at least 18000 nm less total absolute error over nine visits and at least one interval more delay. Check 2250 full rows, monotonicity, distinct forecasts, linear containment, 125 stipulated crossings at 3.5 and 375 censoring controls. Require independent exact agreement on counts, witness and sensitivities before a singleton bound. One or more qualifying pairs supports existence. Zero rejects it within this family. Disagreement remains inconclusive and failed controls invalidate the test.",
+    "resources": "Python 3.12 standard-library integers and fractions suffice. No machine, private measurements or additional software are needed. Approval covers this synthetic design only."
+  }
+}
