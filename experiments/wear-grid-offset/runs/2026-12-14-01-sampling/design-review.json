@@ -1,0 +1,23 @@
+{
+  "reviewer": "grid-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "7deeb9bb695e76158ece9299acfb5dd374a9000135f5b7c850cdd63d363e1f77",
+  "method": "Independently verified the canonical plan hash and matched the working script to Git blob f70a272db06150010d660e7b95d9e806c6d36f5a at 6395176c57d612df617dc7211a0fd83531660378. Checked C27, C44, C45 and C95 against the extraction cards and inspected the equations, controls and code without executing the experiment.",
+  "evidence": [
+    "experiments/wear-grid-offset/hypothesis.json",
+    "experiments/wear-grid-offset/runs/2026-12-14-01-sampling/plan.json",
+    "scripts/wear_grid.py",
+    "docs/pilot-protocol.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/daicu2022methodology.md",
+    "knowledge/cards/xiang2026optical.md",
+    "knowledge/cards/abbas2020wiper.md"
+  ],
+  "checks": {
+    "problem": "The strongest rival is a noise-driven maximum when ten individual readings replace five averages. Flat controls expose that cost. The one-sided shift probes endpoint bias. The comparison concerns two complete reading policies on the same unchanged profile. The pilot retains its fixed mean VB grid.",
+    "method": "All layouts use ten in-zone readings per profile and the same nine displacement pairs. Integrating each clipped half-cap to distance t gives excess area 60[t − t^(p+1)/((p+1)h^p)]. The integer scaling preserves this area and the station averages exactly for both powers. Monotonicity gives the adverse common error endpoints. The maximum minus the observed mean is convex, so vertices suffice for its upper bound. Centres and shifts are exhaustive finite cases with no exclusions or fitted parameters. They provide no independent insert replication.",
+    "criteria": "Require at least 0.010 mm reduction in worst miss and at most 0.005 mm absolute stagger mean error in every primary cell. Apply the flat limits of 0.002 mm above truth and 0.004 mm above measured mean. These limits follow from the error envelope, so retain the sign-law counts and expectation to show noise sensitivity. A failed guard or nonpositive primary gain rejects the claim. Smaller positive gains with guards met remain inconclusive. Stress widths cannot rescue the primary result. Verify the unshifted gap formula, symmetry, boundary and flat controls and independent agreement on all bounds and counts before promotion.",
+    "resources": "Standard-library Python and exact integer and fraction arithmetic suffice. The synthetic inputs require no private data, instruments or licences. Approval covers a finite computational screen for an optional retired-edge comparison. Measurement tolerances, acquisition time and physical benefit remain unknown."
+  }
+}
