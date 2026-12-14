@@ -1,0 +1,9 @@
+{
+  "action": "complete",
+  "agent_id": "codex-interval-1",
+  "at": "2026-12-14T09:15:48Z",
+  "outcome": "positive",
+  "queue_id": "q-0002",
+  "review_status": "approved",
+  "run_path": "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay"
+}
