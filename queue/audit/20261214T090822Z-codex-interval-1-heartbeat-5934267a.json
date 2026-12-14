@@ -1,0 +1,7 @@
+{
+  "action": "heartbeat",
+  "agent_id": "codex-interval-1",
+  "at": "2026-12-14T09:08:22Z",
+  "queue_id": "q-0002",
+  "state": "designed"
+}
