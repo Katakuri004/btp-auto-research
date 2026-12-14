@@ -67,6 +67,15 @@ python knowledge/reviews/extradrey_missing_mate.py data/public/extradrey-v1
 
 Keep all workbook copies, archives, temporary extracts and lab assignments out of Git. Only the reviewed numerical summaries of public checks belong in the run folders.
 
+### Reproduce the diameter and mode screen
+
+The [calculation](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) uses only the committed endpoints, published scale parameters and the Python standard library. Supply a fresh output directory outside Git. Compare its tables with [the recorded summary](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/summary.json). The second command independently checks the committed tables with a Rayleigh–Ritz solver. It was tested with CPython 3.12.10 and NumPy 2.5.2.
+
+```sh
+python scripts/order_mode.py --out ../modal-replay
+python experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/independent_check.py
+```
+
 ## Verify a run on Windows
 
 Run these commands from the project root in PowerShell.

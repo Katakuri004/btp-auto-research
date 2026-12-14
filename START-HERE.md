@@ -255,7 +255,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [energy-inversion](experiments/energy-inversion/) | Can the energy reading recover wear on one published case? | [Median comparison](experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md) |
 | [equal-output-growth](experiments/equal-output-growth/) | Did the faster edges add more wear after the first inspection? | [Four histories](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md) |
 | [peak-location](experiments/peak-location/) | Did the widest spot change location? | Waiting for calibrated images |
-| [order-mode-crossing](experiments/order-mode-crossing/) | Can a shrinking bar move a resonance into our measurement? | [Queue](queue/QUEUE.json) |
+| [order-mode-crossing](experiments/order-mode-crossing/) | Can a shrinking bar move a resonance into our measurement? | [The decision changed in one of two narrow ranges](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) · [Why](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/basis.md) |
 | [wear-alert-blind-interval](experiments/wear-alert-blind-interval/) | Could an inspection miss a wear warning? | [Queue](queue/QUEUE.json) |
 | [wear-grid-offset](experiments/wear-grid-offset/) | Can a different spacing help us catch narrow patches? | [Queue](queue/QUEUE.json) |
 | [thermal-history-equivalence](experiments/thermal-history-equivalence/) | Can equal cutting time leave different temperatures? | [Queue](queue/QUEUE.json) |
@@ -335,7 +335,8 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [kummel2013turning.md](knowledge/cards/kummel2013turning.md) | Metal sticking to the cutting edge. |
 | [kuntoglu2021indirect.md](knowledge/cards/kuntoglu2021indirect.md) | Overview of indirect ways to monitor tools. |
 | [lazar2024registration.md](knowledge/cards/lazar2024registration.md) | Aligning images for wear measurement. |
-| [li2023vibration.md](knowledge/cards/li2023vibration.md) | Machine vibration during turning. |
+| [li2023vibration.md](knowledge/cards/li2023vibration.md) | Machine vibration, support and changing shaft diameter during turning. |
+| [stepan2017chatter.md](knowledge/cards/stepan2017chatter.md) | How removing material changes a flexible workpiece during turning. |
 | [lim2026selfreferencing.md](knowledge/cards/lim2026selfreferencing.md) | A comparison method from milling. |
 | [liu2024temperature.md](knowledge/cards/liu2024temperature.md) | Temperature in continuous and interrupted turning. |
 | [moriwaki2004cycles.md](knowledge/cards/moriwaki2004cycles.md) | Extra turning cycles to measure wear. |

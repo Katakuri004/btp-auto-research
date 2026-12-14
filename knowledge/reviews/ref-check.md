@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-13)
+# Bibliography metadata check (2026-12-14)
 
-Checked 41 entries. MISMATCH 1, NOT FOUND 1, OK 39
+Checked 42 entries. MISMATCH 1, NOT FOUND 1, OK 40
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -47,3 +47,4 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | jaen2021fusion | OK | - | 10.3390/s21248431 | Crossref |
 | zhao2023titanium | OK | - | 10.3390/mi14061263 | Crossref |
 | abbas2020wiper | OK | - | 10.3390/ma13225233 | Crossref |
+| stepan2017chatter | OK | - | 10.1016/j.cirp.2017.04.054 | Crossref |

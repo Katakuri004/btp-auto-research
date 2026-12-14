@@ -115,3 +115,10 @@ Project scaffold created.
 - The four waiting items belong to publisher `codex-intake`. No active lock. Ten more ideas are on hold. Twelve hypotheses have 21 recorded attempts. Eighteen list `integration-agent` as executor. Three historical records lack an executor and pinned elapsed time. Commit intervals include pauses.
 - Passed 57 research and three reference-tool tests, including competing pushes in local clones. The ledger and queue verified. Checked all 118 Markdown files for broken local links and confirmed all 26 hypotheses and 21 distinct reports are on the dashboard.
 - No research results, pilot decisions or claims changed. Resume from the shared queue after verifying availability. At handoff the next item is [q-0001](../experiments/order-mode-crossing/hypothesis.json). Desktop token totals remain UNKNOWN.
+
+## 2026-12-14 · Does diameter confound the reference observation?
+
+- [q-0001](../experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) used work branch `codex/q-0001-order-mode` from `07adfa8`. The approved plan `642c77f` led to provisional result `4c89f99`, independent review `d0d7caf`, integration `21bab3c` and queue completion `92a4644`. No active lease remains for this work.
+- A Rayleigh–Ritz check reproduced the classifications for all 960 cases and three band widths. The same order and support failed to add a buffered flag in both narrow spans. Keep the conservative bound conditional. No vibration or VB was measured on our machine.
+- [Search](search-log.md) added 14 records, including [Stepan](cards/stepan2017chatter.md), and expanded [Li](cards/li2023vibration.md). Verified C97–C102. Registry matched 40/42 with the previously documented Insperger date and Zhao registry exceptions. All 18 proposal keys have verified rows.
+- Rebuilt the six-page draft and checked all pages visually. The [supervisor sheet](../docs/measurement-decision.md) now asks whether to repeat the paired analysis without a suspect band. Check q-0002 next. Desktop token totals are UNKNOWN.

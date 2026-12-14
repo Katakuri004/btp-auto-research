@@ -157,6 +157,17 @@ The optional `--geometry D_MIN D_MAX VC` arguments accept mm, mm and m/min. The 
 
 The [CT019 example](../experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) is a warning about extrapolation. Adding RPM to elapsed cutting time increased held-out maximum-wear error for that edge. It leaves the effect on mean VB with actual vibration unknown.
 
+### Check whether an observed order can reach a structural peak
+
+A rotating feature can move in frequency as the diameter changes. The bar can also change its bending frequency. [Li et al.](../knowledge/cards/li2023vibration.md) found a support-dependent trend. [Stepan et al.](../knowledge/cards/stepan2017chatter.md) show why an evolving workpiece shape matters. A stationary holder peak is a competing explanation.
+
+1. Use independent pilot recordings to identify a repeatable spindle harmonic and a nearby structural peak. Document the measurement direction, overhang, support, diameter profile, measured RPM and frequency uncertainty. Agree on the band from repeat observations and usable resolution. If no relevant order is present, the calculation alone gives no reason to add a test.
+2. For a uniform unloaded shaft at constant surface speed, let **q₀** be the harmonic frequency divided by the initial peak frequency at the largest diameter and **r** the smallest diameter divided by the largest. Under the [fixed-support model](../experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/basis.md), the ratio stays between **q₀ and q₀/r²**. Compare this full interval with the agreed band around 1. Allow for measured uncertainty. A clear gap rules out this particular coincidence within the assumptions.
+3. If they overlap, the screen cannot decide. Compare repeatable stationary responses at both ends of the proposed diameter range where feasible under the lab procedure. Check actual in-cut spectra separately. For stepped stock, changing support or preload, or appreciable tracking error, use observations at the actual geometries. Mark unresolved peaks explicitly.
+4. Freeze the feature choice before main trials. If a suspect band is retained, predeclare a second comparison without it in **both** A and B on the same held-out visits. Report the change in paired mean-VB error gain in mm and the time required for extra checks. Preserve all visits and report exclusions. A change after removing the band identifies dependence on that feature. It cannot by itself identify the physical source.
+
+The [reviewed calculation](../experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) found **no shared buffered change** in two narrow example ranges. Orders 1–5 stayed outside even the widest example band. The 19th order and 2% band were model examples. Keep this check conditional on a measured feature.
+
 ## Freeze sensor-free controls before scoring
 
 On each training fold compute a weighted median with equal total mass per insert. Fit two separate single-feature lines on accumulated cutting time and on accumulated nominal travel. Form the latter by summing Vc × engaged seconds / 60 over **past** segments, including diagnostic cuts at their own speed, keeping production and diagnostic subtotals. Never multiply the latest speed by the entire mixed history. Use only information available before this visit's pair.

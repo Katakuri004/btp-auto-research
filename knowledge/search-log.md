@@ -285,3 +285,35 @@ Filtered linked titles for power, current, specific energy, energy consumption o
 | `"flank wear" "position" maximum "profile" VBmax "turning" registration image width cutting edge profile instrument maximum location lathe non uniform wear measurement pointwise VB automated` | 18 |
 
 Reviewed the [KIT copy of Abbas et al.](cards/abbas2020wiper.md) to check whether the plotted points follow the same edge. The authors describe replacing inserts between most lengths. This limits which differences can be read as growth. OpenAlex W3102298134 returned 48/48 backward and 23/23 forward using the same filters. Excluded two milling measurement studies. Crossref `query.title=New approach in tool wear measuring technique using CCD vision system&rows=3` gave one matching title out of three. Retain Jurkovic for method inspection because the publisher full text was unavailable. The four additional records bring this session to 17 new records plus one reclassification. The focused search does not establish priority for a peak-location comparison.
+
+## 14 December 2026 · Diameter, spindle orders and the source of a peak
+
+Exploratory round for [q-0001](../experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) under the provisional [scope](../docs/project-scope.md). Sought turning studies comparing same-edge wear probes, swept geometry, modal response, spindle harmonics and support or fixture alternatives. Include direct experimental dynamics controls even without VB. Keep title-only leads pending where the measurements matter. Exclude other processes and interventions outside this comparison. No date or venue filter. Counts below are displayed web records per query, with overlap. Triage for a relevant physical comparison, then screen selected records by DOI and normalized title. These counts cannot be combined into a systematic flow.
+
+| Web query | Displayed |
+|---|---:|
+| `turning tool wear monitoring "workpiece diameter" natural frequency spindle harmonics order tracking reference test cut vibration flank wear` | 19 |
+| `turning material removal changing dynamics workpiece natural frequency diameter turning shaft stepped beam experimental natural frequencies diameter reduction turning stability` | 18 |
+| `flexible workpiece turning slender shaft spindle speed harmonics forced vibration resonance natural frequency rotation frequency multiples workpiece turning measurements` | 25 |
+| `"turning" "tool wear" cutting vibration "natural frequency" spindle harmonics workpiece diameter modal tracking tool holder "flank wear"` | 18 |
+| `"Tool wear induced multimode vibration" turning tool modal interactions flank wear 205467` | 13 |
+| `turning "Tool wear monitoring through the dynamics of stable turning" flank wear natural frequency dynamics "turning" cutting` | 18 |
+| `"Tool Wear Monitoring Through the Dynamics of Stable Turning" Rao turning wear index force natural frequency tool holder vibration site:asmedigitalcollection.asme.org OR site:edu` | 17 |
+| `"A stability analysis of turning a tailstock supported flexible work-piece" stability shaft tailstock Chen "turning" beam diameter abstract` | 18 |
+
+### Citation links and access
+
+OpenAlex on the same date. Queried each seed by DOI, then `works?filter=cited_by:ID` for references and `works?filter=cites:ID` for citing works. Selected id, doi and title, sorted by cited_by_count descending, page size 200. Returned/available records below. The first two seeds were filtered on turning, shaft, slender or tool wear in the title. The rest used wear AND turning AND (vibration OR modal). Only selected titles were screened. The large forward set for the review remains partial.
+
+| Seed | References | Citing works |
+|---|---:|---:|
+| Stepan 2017 W2612443834 | 22/22 | 63/63 |
+| Li 2023 W4388945959 | 35/35 | 9/9 |
+| Mahdavinejad 2005 W2061536943 | 11/11 | 71/71 |
+| Lu 2018 W2747284938 | 33/33 | 83/83 |
+| Chen 2006 W2154509699 | 25/25 | 73/73 |
+| Kuntoğlu 2021 W3114814413 | 158/158 | 200/356 |
+
+Crossref DOI lookups supplied metadata for the selected titles. Retried Lu after HTTP 429. Crossref `query.title=Tool wear monitoring through the dynamics of stable turning&rows=3` returned three records with one matching title. Read the [Stepan university manuscript](cards/stepan2017chatter.md) and reopened [Li](cards/li2023vibration.md) for support, diameter, test conditions and the strong competing explanation. Rechecked [Rao's patent](https://patents.google.com/patent/US4559600A/en) as prior art. Reused existing Li, Lu, Rao patent and Kuntoğlu rows. Several publisher pages did not return accessible text. OpenAlex listed Zhang 2024 as closed. No result inferred from a record title. Obtain Zhang and Rao 1986 before claiming originality for modal wear tracking.
+
+[Screened sources](SOURCES.md) gained 14 distinct records, one included and carded, ten pending and three excluded including a milling paper. The screened evidence already covers geometry-dependent turning dynamics. The specific open question is whether measured order proximity changes the paired VB comparison on held-out inserts under a common reference speed. No priority inference.
