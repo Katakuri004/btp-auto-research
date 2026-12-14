@@ -10,7 +10,7 @@
 
 C27 distinguishes mean and maximum flank wear. C44–45 describe three parallel profiles on turning inserts. [Workpiece flatness](https://re.public.polimi.it/retrieve/f5195311-daf7-4b06-bd6d-dca95f6553a9/sampling%20strategy%20design_08.pdf) and [column-wise gear-tool measurements](https://publica-rest.fraunhofer.de/server/api/core/bitstreams/7ab62881-8933-419a-b57e-8c870d955773/content) are measurement analogies. Our [hypothesis](../../hypothesis.json) concerns where to read one unchanged flank image. No images, independent inserts, measured tolerances, fitting or exclusions entered this test.
 
-## Method and checks
+## Method and quality checks
 
 Use 0 to 1000 as the lateral coordinate of a fixed zone. A value of 100 is 10% of the zone length. For a peak at c, raise a 0.100 mm baseline by 0.060 mm times max(0, 1 − (|x−c|/h)ᵖ). Use p=1 for a triangle and p=2 for a parabolic cap. Clip at both zone ends. Test each integer c, four half-widths h and nine pairs of pass shifts from −10, 0, +10. Every individual reading may be off by up to 0.002 mm.
 
@@ -53,7 +53,7 @@ Each row shows the largest missed width for each layout in mm. Gain compares the
 
 A single triangular or rounded rise, a simple baseline, bounded reading errors and rigid shifts cannot represent all deposits, chips, distortions or occlusions. Width and repeatability on local inserts remain UNKNOWN. Neither physical accuracy nor priority is established.
 
-## Reproduction
+### Reproduction
 
 Preflight returned `a4ef830d7440de9d2f410d5e8f104fef4ba2b723`. Under CPython 3.12.10 the frozen standard-library script ran in 0.559 s on CPU including startup. From the project root use a fresh output directory.
 
