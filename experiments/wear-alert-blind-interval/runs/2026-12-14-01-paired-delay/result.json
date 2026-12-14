@@ -1,0 +1,72 @@
+{
+  "plan_sha256": "e5064521ad332324ff9962ad6d0ea4ae15d9ea473bed55775fce187a117b0ceb",
+  "design_commit": "1117eddce98609e6cb041de7c4a24f22cb5ae6a4",
+  "executor": "codex-interval-1",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "Twelve of 15500 ordered synthetic forecast pairs qualified over all nine primary combinations. In the example selected by the frozen rule, ID 52 has 0.005333 mm lower average error than ID 5 on each history, yet warns one full interval later for every compatible crossing. Five pairs also qualify across both shifted levels.",
+  "limitations": "Constructed fixed signals and exact monotone anchors on a common clock. Three nearby levels occupy one gap. Counts do not estimate prevalence, performance or an alarm level for any real machine. Real labels may be noisy or nonmonotone. Outcomes at an unobserved event time are unidentified.",
+  "next_action": "Retain the optional paired delay diagnostic alongside checkpoint MAE. Use an independently justified study level, an agreed common decision clock and the same held-out inserts. Keep early alerts, missed confirmations, absent alarms and unresolved event times separate. No operational threshold is set.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library with integer nanometres and exact fractional intervals.",
+    "access": "No private data or network for scoring. No lab access.",
+    "compute": "Local CPU, 0.439 s wall time including interpreter startup. Scores, pairs and summary totaled 127468 bytes. Memory not measured. No GPU.",
+    "implementation": "Unchanged 148-line script. The SVG illustrates the frozen example after scoring. No models fitted or added libraries."
+  },
+  "artifacts": [
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/scores.csv",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/pairs.csv",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/summary.json",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/alerts.svg"
+  ],
+  "claims": [
+    "C14",
+    "C29",
+    "C91",
+    "C92"
+  ],
+  "metrics": [
+    {
+      "name": "robust_reversal_pairs",
+      "value": 12,
+      "unit": "ordered pairs"
+    },
+    {
+      "name": "evaluated_pairs",
+      "value": 15500,
+      "unit": "ordered pairs"
+    },
+    {
+      "name": "five_level_pairs",
+      "value": 5,
+      "unit": "ordered pairs"
+    },
+    {
+      "name": "illustrative_mae_gain",
+      "value": 0.005333333333333333,
+      "unit": "mm"
+    },
+    {
+      "name": "illustrative_delay_gap",
+      "value": 1,
+      "unit": "inspection intervals"
+    },
+    {
+      "name": "right_censored_checks",
+      "value": 375,
+      "unit": "cases"
+    },
+    {
+      "name": "exact_checks",
+      "value": 125,
+      "unit": "cases"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}
