@@ -1,6 +1,6 @@
 # What would justify switching the observation speed?
 
-**Decision sheet for supervisor review · 13 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–5](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md)
+**Decision sheet for supervisor review · 14 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–5](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md)
 
 ## Anchor the measurement before looking at prediction errors
 
@@ -11,6 +11,8 @@
 5. **Check every station.** A [transfer layer can remain at the boundary](../knowledge/cards/hoier2019transfer.md) after preparation. Freeze a numbered, equally spaced grid. Preserve partial readings, but score mean VB only for a complete pre-pair profile with an accepted reference. Keep post-pair checks separate. [Blind reader sheet](pilot-protocol.md#read-a-fixed-zone-under-blind-ids) · [Evidence review](../knowledge/reviews/wear-boundary.md)
 
 The public [outline](../experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md) and [reference-transfer](../experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md) checks both failed on CT017. A matched scale bar or plausible registration cannot certify the local boundary. The [turning metrology study](../knowledge/cards/xiang2026optical.md) measured repositioning for maximum local width. Our mean-width measurement requires its own checks.
+
+**If maximum width matters**, test [point spacing and both zone ends](pilot-protocol.md#can-the-grid-see-a-local-maximum) on retired edges. Keep the fixed primary mean and separate repeat readings. At equal reading count a wider spread can miss less wear while giving a higher apparent peak on a flat control. Check both against registered reference profiles.
 
 ## Does a later warning matter?
 

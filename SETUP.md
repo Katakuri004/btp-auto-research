@@ -85,6 +85,15 @@ python scripts/wear_alarm.py --out ../alert-replay
 python experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/independent_check.py
 ```
 
+### Reproduce the ten-reading comparison
+
+The [optical spacing test](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) uses standard-library Python. The first command needs a fresh output directory. The second independently checks the registered tables.
+
+```sh
+python scripts/wear_grid.py --out ../grid-replay
+python experiments/wear-grid-offset/runs/2026-12-14-01-sampling/independent_check.py
+```
+
 ## Verify a run on Windows
 
 Run these commands from the project root in PowerShell.

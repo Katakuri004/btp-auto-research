@@ -228,6 +228,8 @@ With $d=0$, both errors use the same uncertain label. Allowing $d>0$ asks a diff
 On a synthetic grid of 1,681 prediction pairs, 242 retained the example margin under shared uncertainty. Allowing 3~$\mu$m of change reduced that count to 180. These are constructed cases. The frequency of decision changes in turning remains unknown.\footnote{Project calculation and independent enumeration of 5,043 bounds. See \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds}{the registered test and illustration inputs}.}
 
 Use calibrated repeats and bracketed pilot images to justify the real bounds. Report the measured MAE first and average the sensitivity limits with the same insert and speed weights. Keep the effect of sampling and model fitting separate.
+
+\textbf{Can a narrow peak be missed?} In a \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/wear-grid-offset/runs/2026-12-14-01-sampling}{synthetic test}, spreading ten readings reduced the worst missed width by 0.0200--0.0384~mm in four cases. All layouts could miss the thinnest peak. Check both end gaps and half the widest internal gap. The largest gives the greatest possible distance to the nearest station. Test coverage on retired edges and keep the mean grid fixed.
 \clearpage
 \small
 \setlength{\bibsep}{2pt}

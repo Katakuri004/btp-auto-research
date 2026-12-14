@@ -257,7 +257,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [peak-location](experiments/peak-location/) | Did the widest spot change location? | Waiting for calibrated images |
 | [order-mode-crossing](experiments/order-mode-crossing/) | Can a shrinking bar move a resonance into our measurement? | [The decision changed in one of two narrow ranges](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) · [Why](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/basis.md) |
 | [wear-alert-blind-interval](experiments/wear-alert-blind-interval/) | Can the smaller average error hide a later warning? | [Paired delay test](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) · [Example](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/alerts.svg) |
-| [wear-grid-offset](experiments/wear-grid-offset/) | Can a different spacing help us catch narrow patches? | [Queue](queue/QUEUE.json) |
+| [wear-grid-offset](experiments/wear-grid-offset/) | Can ten readings miss a narrow wear band? | [Spacing test](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) · [Example](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/sampling.svg) |
 | [thermal-history-equivalence](experiments/thermal-history-equivalence/) | Can equal cutting time leave different temperatures? | [Queue](queue/QUEUE.json) |
 | [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
 | [diameter-order-budget](experiments/diameter-order-budget/) | How closely should diameters match? | [Diameter limits](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) |
@@ -357,6 +357,8 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [wang2026csakansformer.md](knowledge/cards/wang2026csakansformer.md) | Combining features to classify wear in turning. |
 | [werthwein2023testmachining.md](knowledge/cards/werthwein2023testmachining.md) | Patent on test cuts with a milling example. |
 | [xiang2026optical.md](knowledge/cards/xiang2026optical.md) | Optical measurements with a robot. |
+| [colosimo2008sampling.md](knowledge/cards/colosimo2008sampling.md) | Choosing where to measure a turned workpiece. |
+| [kamratowski2026masks.md](knowledge/cards/kamratowski2026masks.md) | Measuring a wear mask on gear-cutting tools. |
 | [zhou2003monitoring.md](knowledge/cards/zhou2003monitoring.md) | Combining cutting time and force readings. |
 
 </details>

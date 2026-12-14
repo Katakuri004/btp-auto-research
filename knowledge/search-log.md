@@ -343,3 +343,31 @@ OpenAlex used the same DOI seed endpoints and filters as the diameter round. Fil
 | Liu W2054602691 | 15/15 | 97/97 |
 
 After DOI and title checks, six additional records, two full-text cards and four pending. [Timed force and microscopy measurements](cards/radhakrishnan2017recurrence.md) and withheld inspections in the preprint are precedents. C14 already documents linear filling of gaps. The scoped contribution to test is the relationship between a paired wear-error gain and an interval of possible alarm delays on the same held-out tools. This round does not establish priority. No restricted data were obtained.
+
+## 14 December 2026 · Where to read flank width
+
+Exploratory, no date limits. For [q-0003](../experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) sought optical local maxima on turning flanks, equal-count point selection and a test of lateral offsets with repeat-reading noise. Allowed separately labelled measurement analogies in other processes. Kept unrelated processes without a transferable procedure out of full screening. Display counts overlap, with repeated PDFs and metadata variants. No PRISMA totals inferred.
+
+| Web query | Displayed |
+|---|---:|
+| `turning flank wear VBmax optical "profiles" spacing sampling measurement maximum flank wear width parallel lines image` | 18 |
+| `dimensional metrology flatness inspection sampling strategies CMM shifted grid systematic sampling peaks surface form error sample size opposite phase` | 18 |
+| `"staggered" "sampling" "tool wear" flank wear maximum measurement profile grid offset optical turning image wear width line metrology` | 13 |
+| `flank wear width "maximum" turning image processing "columns" measurement VBmax algorithm mean cutting tool flank edge zone B` | 18 |
+| `"Manufacturing-based sampling strategies" Colosimo CMM article doi geometric tolerance inspection` | 18 |
+| `site:re.public.polimi.it Colosimo 2008 "Statistical sampling strategies" geometric tolerance Gutierrez Moya 2008` | 6 |
+
+The [Politecnico repository](https://re.public.polimi.it/handle/11311/512183) connects the accepted manuscript and journal titles. [Gear-tool paper](cards/kamratowski2026masks.md) references 3, 6, 9 and 11 supplied four leads. Checked their DOIs and both included papers against Crossref, six matches. Xiang and Daicu were already in the ledger.
+
+OpenAlex DOI seed lookups and works filters `cited_by:<seed>` for references and `cites:<seed>` for citing papers, with per_page 200 and fields id, title, doi. Returned/available counts below. Local case-insensitive title filter `stagger|grid|spacing|sampling (strateg|point|plan)|maximum (flank|wear)|width measur|profile (spacing|sampl)` retained six forward titles from Colosimo only. Repeated that forward query with all six DOIs checked on Crossref. The review's backward search is truncated.
+
+| Seed | References | Citing papers |
+|---|---:|---:|
+| Kamratowski W7130315478 | 15/15 | 0/0 |
+| Colosimo W1990521401 | 17/17 | 19/19 |
+| Xiang W7204639374 | 14/14 | 1/1 |
+| Daicu W4214727636 | 88/88 | 26/26 |
+| Abbas W3102298134 | 48/48 | 23/23 |
+| Ercetin review W4403940694 | 200/344 | 63/63 |
+
+Twelve new records after DOI and title checks. Two full-text analogies, six pending and four excluded by scope. Dense image scans and point placement both have precedents. The narrower design question is how much peak loss a limited manual reading budget allows at fixed mean accuracy. A benefit of ten distinct points could come from simple density, with no advantage of taking two passes. This search cannot establish priority.
