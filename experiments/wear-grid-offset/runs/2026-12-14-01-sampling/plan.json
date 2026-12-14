@@ -1,0 +1,39 @@
+{
+  "hypothesis_id": "wear-grid-offset",
+  "run_id": "2026-12-14-01-sampling",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-grid-1",
+  "input_provenance": "At 971a99c4d86f01359be5a5c04827f769d530c9f8 the fixed grid estimates mean VB. This optional peak diagnostic uses constructed profiles only. Normalize a closed zone to 0–1000 lateral units. True VB in µm is 100 + 60 max(0,1−(|x−c|/h)^p). Place c at every integer from 0 to 1000. Clip at zone boundaries, never wrap. Peak VB is 160 µm. Use triangles (p=1) and parabolic caps (p=2). Primary half-widths h=100 and 150 bracket half and three quarters of one repeat pitch. Stress h=40 (thinner than half the dense pitch) and 350 (broad). Add a flat control VB=100 µm. These are illustrative scales, not observed widths, precision, tolerances or stop rules. No outcomes inspected.",
+  "command": "python scripts/wear_grid.py --out experiments/wear-grid-offset/runs/2026-12-14-01-sampling",
+  "baseline": "Two passes of five readings on the same unchanged profile. Repeat both at x=100+200i, i=0…4. Average the two readings at each nominal station before taking the peak. The ten-reading mean estimates the exact spatial integral divided by 1000.",
+  "comparator": "Stagger at x=50+200i and 150+200i. Separately keep the first pass and shift only the second to x=180+200i (one_side) to expose a possible end effect. For both, take the largest reading and ten-reading mean. The symmetric union is also a single ten-midpoint grid under equal registration shifts. No time-saving claim. On each pass use a rigid displacement from {−10,0,+10} independently, all nine pairs, coupled across designs. Add arbitrary reading errors within ±2 µm per reading, including a shared offset. For worst missed width and signed mean-error extremes take all errors at each adverse endpoint, exact by monotonicity. On a flat profile also enumerate all 1024 vertices of that error box, measuring maximum minus true width and maximum minus measured mean. The latter is convex. Report expected maximum above truth and upper-endpoint counts for a separate toy law of equally likely independent signs. Do not infer lab rates.",
+  "independent_unit": "One fixed analytic profile per centre, half-width and shape, observed under identical displacement pairs and ten readings per layout. 216 rows of 1001 centres each plus three flat controls. No sampled inserts. No exclusions. Deterministic worst cases on this discrete grid, not all real profiles or a continuum of shifts.",
+  "metric": "For each shape and h separately, compare each design’s worst true peak minus reported peak over centres, shifts and bounded errors. Gain is repeat worst miss minus stagger worst miss. Report signed bounds for estimated minus integrated mean, and maximum spurious peak on flat controls relative to truth and measured mean. Keep exact rational µm tables and report mm. Distinguish a difference of maxima from a pointwise gain. Tabulate one_side, endpoint misses, both stress widths and noise trade-offs as diagnostics only.",
+  "positive_if": "Across each of the four primary shape and width combinations, stagger reduces worst miss by ≥0.010 mm, with absolute mean error ≤0.005 mm including uncertainty. Require flat peak excess ≤0.002 mm over truth and ≤0.004 mm over the measured mean. Gain must reach one sixth of the extra height and exceed the full reading-error span. The mean has half the gain budget. Flat caps equal the one-sided bound and full span. All are design screens only. Require independent agreement on every bound and count. Advance only to a comparison on retired edges while retaining the fixed main grid.",
+  "negative_if": "Drop the proposed general benefit if any primary gain is ≤0, any absolute mean error for stagger exceeds 0.005 mm in a primary cell, or a flat limit for stagger fails. A strictly positive gain below 0.010 mm with guards satisfied is inconclusive. Failed controls or arithmetic inconsistencies invalidate the calculation. An unresolved review discrepancy leaves the result inconclusive. Do not use a stress case to rescue a failed primary criterion.",
+  "validity_checks": "Verify 10 in-zone readings per design, half the full integrated excess for a boundary peak, and zero flat error without noise. For aligned passes with no shifts compare each worst miss with 60 min(1,(r/h)^p) + 2 µm for the maximum nearest-sample distance r calculated from the gaps and zone ends. For repeat use the five unique positions. Check symmetry at both ends for unshifted repeat and stagger. Inspect the position(s) of a maximum and the one_side uncovered end. Require 216 complete case rows and independent reproduction of the signed mean bounds, peak losses and flat counts with a second method.",
+  "method_basis": "C27 distinguishes mean and maximum width. C44–45 describe three optical profiles and repeat positioning. C95 warns about reattachment in a separate experiment. Colosimo et al. doi:10.1515/EQC.2008.109 §2.3 compare sampling strategies on turned workpiece flatness. Kamratowski et al. doi:10.1016/j.procir.2025.08.191 §6 scan columns in gear-tool masks. Neither is a turning wear result. The analytic zone integral, controlled registration shifts and error bounds isolate spatial miss from reading variation. Acquisition time and actual error laws remain unknown.",
+  "literature": [
+    "C27",
+    "C44",
+    "C45",
+    "C95"
+  ],
+  "resources": {
+    "software": "Standard-library Python 3.12 and Git. Integer scaling and exact fractions.",
+    "access": "No machine, raw images, licences, network or private data needed for calculation.",
+    "compute": "Local CPU, seconds to minutes, under 1 MB of tables, no GPU.",
+    "implementation": "117-line pinned script. Separate reviewer implementation permitted. No models trained."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "6395176c57d612df617dc7211a0fd83531660378",
+    "paths": [
+      "scripts/wear_grid.py"
+    ]
+  }
+}
