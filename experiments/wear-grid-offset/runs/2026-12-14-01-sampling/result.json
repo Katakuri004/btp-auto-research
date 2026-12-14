@@ -1,0 +1,77 @@
+{
+  "plan_sha256": "7deeb9bb695e76158ece9299acfb5dd374a9000135f5b7c850cdd63d363e1f77",
+  "design_commit": "a4ef830d7440de9d2f410d5e8f104fef4ba2b723",
+  "executor": "codex-grid-1",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "In the four primary synthetic shape and width cells, ten staggered readings reduced the worst missed peak by 0.0200–0.0384 mm against five repeated readings. Stagger mean error stayed within 0.00424 mm and both flat guards held. Shifting only the second grid failed to reduce the worst miss. Each layout missed the thinnest rise completely in at least one case.",
+  "limitations": "Zero independent inserts. A finite location and shift grid, two peak shapes and artificial registration and reading-error limits. Equal reading counts do not imply equal operator time. Spreading points sacrificed repeat information and increased expected apparent peak height on the toy flat control. No special two-pass effect, physical efficacy or validated threshold.",
+  "next_action": "Preserve the primary fixed mean VB grid and independent rereads. Compare coverage and real time on approved retired-edge images against independently registered dense profiles, including an equally dense one-pass comparator and edge zones. Defer this step until images and repeatability evidence are available.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library with exact integers and fractions.",
+    "access": "Synthetic inputs, local CPU. No private files, lab inputs, licensed software or network for scoring.",
+    "compute": "0.559 s including startup. Three CSV tables total 12437 bytes. Memory not measured. No GPU.",
+    "implementation": "117-line pinned calculator, no changes. Checked the 24 unshifted cases against the geometric bound. SVG drawn from the left-edge case after scoring."
+  },
+  "artifacts": [
+    "experiments/wear-grid-offset/runs/2026-12-14-01-sampling/cases.csv",
+    "experiments/wear-grid-offset/runs/2026-12-14-01-sampling/bounds.csv",
+    "experiments/wear-grid-offset/runs/2026-12-14-01-sampling/flat.csv",
+    "experiments/wear-grid-offset/runs/2026-12-14-01-sampling/sampling.svg"
+  ],
+  "claims": [
+    "C27",
+    "C44",
+    "C45",
+    "C95"
+  ],
+  "metrics": [
+    {
+      "name": "minimum_primary_gain",
+      "value": 0.02,
+      "unit": "mm"
+    },
+    {
+      "name": "maximum_primary_gain",
+      "value": 0.0384,
+      "unit": "mm"
+    },
+    {
+      "name": "max_absolute_primary_stagger_mean_error",
+      "value": 0.00424,
+      "unit": "mm"
+    },
+    {
+      "name": "stagger_flat_excess_truth",
+      "value": 0.002,
+      "unit": "mm"
+    },
+    {
+      "name": "stagger_flat_excess_mean",
+      "value": 0.0036,
+      "unit": "mm"
+    },
+    {
+      "name": "stagger_upper_flat_count",
+      "value": 1023,
+      "unit": "sign combinations"
+    },
+    {
+      "name": "repeat_upper_flat_count",
+      "value": 781,
+      "unit": "sign combinations"
+    },
+    {
+      "name": "narrow_stagger_worst_miss",
+      "value": 0.062,
+      "unit": "mm"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable"
+    }
+  ]
+}

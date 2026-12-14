@@ -1,0 +1,4 @@
+design,max_above_true_um,max_above_mean_um,mean_max_um,cases_at_upper,total
+repeat,2,16/5,195/128,781,1024
+stagger,2,18/5,511/256,1023,1024
+one_side,2,18/5,511/256,1023,1024
