@@ -256,7 +256,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [equal-output-growth](experiments/equal-output-growth/) | Did the faster edges add more wear after the first inspection? | [Four histories](experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md) |
 | [peak-location](experiments/peak-location/) | Did the widest spot change location? | Waiting for calibrated images |
 | [order-mode-crossing](experiments/order-mode-crossing/) | Can a shrinking bar move a resonance into our measurement? | [The decision changed in one of two narrow ranges](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) · [Why](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/basis.md) |
-| [wear-alert-blind-interval](experiments/wear-alert-blind-interval/) | Could an inspection miss a wear warning? | [Queue](queue/QUEUE.json) |
+| [wear-alert-blind-interval](experiments/wear-alert-blind-interval/) | Can the smaller average error hide a later warning? | [Paired delay test](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) · [Example](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/alerts.svg) |
 | [wear-grid-offset](experiments/wear-grid-offset/) | Can a different spacing help us catch narrow patches? | [Queue](queue/QUEUE.json) |
 | [thermal-history-equivalence](experiments/thermal-history-equivalence/) | Can equal cutting time leave different temperatures? | [Queue](queue/QUEUE.json) |
 | [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
@@ -317,6 +317,8 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [colantonio2024bootstrap.md](knowledge/cards/colantonio2024bootstrap.md) | Uncertainty in turning wear predictions. |
 | [daicu2022methodology.md](knowledge/cards/daicu2022methodology.md) | Measuring wear with a microscope. |
 | [debarrena2023brnn.md](knowledge/cards/debarrena2023brnn.md) | Remaining tool life and the Vicomtech data. |
+| [wan2026interval.md](knowledge/cards/wan2026interval.md) | Preprint on estimating wear between inspections, with restricted turning data. |
+| [radhakrishnan2017recurrence.md](knowledge/cards/radhakrishnan2017recurrence.md) | Checking wear at fixed intervals in turning. |
 | [hoier2018topography.md](knowledge/cards/hoier2018topography.md) | What a thin layer can hide on a worn turning tool. |
 | [hoier2019transfer.md](knowledge/cards/hoier2019transfer.md) | Why a surface can still carry material after cleaning. |
 | [holst2025segmentation.md](knowledge/cards/holst2025segmentation.md) | A cleaning comparison in milling, measured on the widest point. |

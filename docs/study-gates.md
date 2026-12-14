@@ -32,3 +32,21 @@ The [planning bound](../experiments/diameter-order-budget/runs/2026-12-12-01-fea
 Use the [measurement and order decision sheet](measurement-decision.md) to qualify the paired comparison. Require an independently located optical reference and an explicit pre-pair target. A positive paired result can support a claim about the paired protocol. Use randomized first-position observations to probe order dependence. A full standalone comparison requires assigned policy trajectories. The [reviewed synthetic check](../experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md) shows why the two claims can disagree.
 
 The [three checked edge archives](../experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md) contained no regular MATLAB members at any selected key (C52). Keep the public sensor comparison on hold for a source with matched experiment IDs. A filename match does not resolve label timing or provide measured VB.
+
+## Optional timing audit for a missed warning
+
+The [synthetic test](../experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) showed why an estimate with smaller average error can warn later. Keep the primary outcome unchanged. Offer this separate diagnostic only if the supervisor has a defensible study level and the held-out histories cover it. Never use an example value as a machine stop rule. Existing stop decisions remain with the lab.
+
+**Before scoring.** Specify the level in mm, exposure units, acceptable delay, minimum evaluable insert count at each speed, measurement uncertainty, common decision times and how missing visits are handled. Record the time when each input actually became available. Save both estimated widths and their timestamps before revealing the optical label. An estimate using either probe becomes available after acquisition. Do not backdate it to the pre-pair image. To compare at common opportunities, use the same decision time after both windows are available. Report additional acquisition time separately.
+
+**For each held-out insert.** Use the same scheduled visits and first observed warnings for A and B, under an unchanged historical sequence. Locate the last reliable visit below the level (L) and the first reliable visit at or above it (R). Under a defensible nondecreasing wear assumption the unknown first crossing lies in (L, R]. If a plausible true width spans the level, use unambiguous observations to widen the bracket. Preserve partial images and missing labels. If deposits, edge damage or repeatability defeat this assumption, mark the event unresolved.
+
+| Observation | Record |
+|---|---|
+| Finite alert at a, bracket available | Delay ranges from max(0, a − R) to a limiting max(0, a − L). Mark definitely early at or before L, ambiguous inside the gap, at confirmation at R, and late after R. |
+| Both alerts at or after R | The A minus B delay difference equals a minus b on their shared clock. The unknown crossing cancels. |
+| An alert inside the gap | Evaluate max(0, a − t) − max(0, b − t) at both ends of the **same** bracket. Keep its range. Report early-warning ambiguity separately. |
+| Observed crossing without an alert | Report no warning through the horizon and a lower bound on delay. Leave the upper bound open. |
+| No confirming image or first image already high | Report right or left censoring as applicable. Distinguish an unresolved event from an observed miss. |
+
+Summarize by insert and held speed. Show the numbers of confirmed events, early warnings, unresolved events, misses at confirmation and absent alarms. Report elapsed exposure alongside visit counts when spacing differs. Show both the full eligible denominator and the paired subset. Later inspection values can audit latency retrospectively. They cannot enter a forecast. A real replacement policy changes the future trajectory and needs its own study.

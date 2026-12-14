@@ -317,3 +317,29 @@ OpenAlex on the same date. Queried each seed by DOI, then `works?filter=cited_by
 Crossref DOI lookups supplied metadata for the selected titles. Retried Lu after HTTP 429. Crossref `query.title=Tool wear monitoring through the dynamics of stable turning&rows=3` returned three records with one matching title. Read the [Stepan university manuscript](cards/stepan2017chatter.md) and reopened [Li](cards/li2023vibration.md) for support, diameter, test conditions and the strong competing explanation. Rechecked [Rao's patent](https://patents.google.com/patent/US4559600A/en) as prior art. Reused existing Li, Lu, Rao patent and Kuntoğlu rows. Several publisher pages did not return accessible text. OpenAlex listed Zhang 2024 as closed. No result inferred from a record title. Obtain Zhang and Rao 1986 before claiming originality for modal wear tracking.
 
 [Screened sources](SOURCES.md) gained 14 distinct records, one included and carded, ten pending and three excluded including a milling paper. The screened evidence already covers geometry-dependent turning dynamics. The specific open question is whether measured order proximity changes the paired VB comparison on held-out inserts under a common reference speed. No priority inference.
+
+## 14 December 2026 · Missed warnings between inspections
+
+Exploratory screen for [q-0002](../experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md). Looked for paired turning forecasts evaluated against the same first crossing, sparse optical labels, unseen tools, prediction timing and alarm losses. Include process-specific measurement and timing controls. Tag preprints separately. Exclude unrelated fields at discovery. No date filter. Displayed results overlap across queries. Counts do not represent a systematic flow.
+
+| Web query | Displayed |
+|---|---:|
+| `CNC turning flank tool wear "interval-censored" threshold crossing RUL tool life inspections` | 18 |
+| `"turning" "flank wear" monitoring alert detection delay missed detection false alarms threshold interpolation measurement prediction mean absolute error` | 18 |
+| `"sparse inspections" "turning" tool wear monitoring warning timing threshold failure interpolation vibration measurements same edge` | 15 |
+| `"tool wear" turning "interval censoring" failure degradation threshold tool life inspection intervals machine tools` | 12 |
+
+Crossref title lookups for Wan, Radhakrishnan, Kuntoğlu (Measurement) and Liu used the exact [ledger titles](SOURCES.md) and rows=3. Each returned three with the matching title first. Resolved author spelling directly via DOI after a terminal encoding issue. Also checked Wan v1, Bahador (Wan ref. 25) and Zong by DOI. Both the [publisher](https://www.acadlore.com/article/JII/2026_4_4/jii040405) and registry place Zong's online date on 15 December, after this session. Leave it pending and do not cite it as available evidence.
+
+OpenAlex used the same DOI seed endpoints and filters as the diameter round. Filter selected titles for wear or turning and any of interval-censor, inspection, warning, threshold or alarm. The counts below are returned/available before this local title filter. No additional matching titles passed. Wan had no indexed links so we separately inspected the [preprint](cards/wan2026interval.md) bibliography. The review's forward page is incomplete.
+
+| Seed | References | Citing works |
+|---|---:|---:|
+| Pusma Jurado W7236795505 | 75/75 | 0/0 |
+| Fernández De Barrena W4318685223 | 39/39 | 48/48 |
+| Kuntoğlu review W3114814413 | 158/158 | 200/356 |
+| Wan W7240097461 | 0/0 | 0/0 |
+| Radhakrishnan W2784159927 | 13/13 | 6/6 |
+| Liu W2054602691 | 15/15 | 97/97 |
+
+After DOI and title checks, six additional records, two full-text cards and four pending. [Timed force and microscopy measurements](cards/radhakrishnan2017recurrence.md) and withheld inspections in the preprint are precedents. C14 already documents linear filling of gaps. The scoped contribution to test is the relationship between a paired wear-error gain and an interval of possible alarm delays on the same held-out tools. This round does not establish priority. No restricted data were obtained.

@@ -12,6 +12,10 @@
 
 The public [outline](../experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md) and [reference-transfer](../experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md) checks both failed on CT017. A matched scale bar or plausible registration cannot certify the local boundary. The [turning metrology study](../knowledge/cards/xiang2026optical.md) measured repositioning for maximum local width. Our mean-width measurement requires its own checks.
 
+## Does a later warning matter?
+
+Keep paired mean error primary. If a study level is meaningful, agree on a common decision clock, the minimum usable crossing count and a tolerable delay before main scoring. In a [constructed example](../experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md), the estimate with smaller average error warned a visit later. The [timing audit](study-gates.md#optional-timing-audit-for-a-missed-warning) separates early, late, absent and unresolved warnings. This exercise sets no operational limit.
+
 ## Separate the paired comparison from a single-probe decision
 
 **Primary estimand.** At every eligible visit the two models predict the same pre-pair width. Give both models the same pre-pair exposure variables, window eligibility and tuning budget. Use identical held-out visits for A, B and the time-and-settings baseline. Record attrition before and after pairing. Keep contact length, imaging delay, machine settling and land assignment visible by order.

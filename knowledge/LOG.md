@@ -122,3 +122,11 @@ Project scaffold created.
 - A Rayleigh–Ritz check reproduced the classifications for all 960 cases and three band widths. The same order and support failed to add a buffered flag in both narrow spans. Keep the conservative bound conditional. No vibration or VB was measured on our machine.
 - [Search](search-log.md) added 14 records, including [Stepan](cards/stepan2017chatter.md), and expanded [Li](cards/li2023vibration.md). Verified C97–C102. Registry matched 40/42 with the previously documented Insperger date and Zhao registry exceptions. All 18 proposal keys have verified rows.
 - Rebuilt the six-page draft and checked all pages visually. The [supervisor sheet](../docs/measurement-decision.md) now asks whether to repeat the paired analysis without a suspect band. Check q-0002 next. Desktop token totals are UNKNOWN.
+
+## 2026-12-14 · Can lower wear error hide a later warning?
+
+- [q-0002](../experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) ran on `codex/q-0002-paired-delay` from `22dd1d3`. Approved plan `1117edd`, results `44e7e6b`, independent review `02c6e53`, merge `d1ef4b7` and completion `25a3a60` are on main. No outstanding lease or worker integration.
+- The Python 3.12 standard-library calculation took 0.439 s on CPU. Independent exact arithmetic checked 2,250 scores, 15,500 ordered pairs and missing-label controls. Twelve pairs reversed the ranking across the three central levels. Five also passed both shifted levels. All histories were synthetic.
+- [Search](search-log.md) added six records and two full-text cards. [Wan](cards/wan2026interval.md) is a preprint with restricted data. [Radhakrishnan](cards/radhakrishnan2017recurrence.md) documents timed optical readings. C103–C108 verified. Crossref matched 42/44, with existing Insperger and Zhao exceptions.
+- Added a conditional [timing audit](../docs/study-gates.md#optional-timing-audit-for-a-missed-warning) to the pilot decisions and revised the six-page proposal. No physical measurements or changes to the human brief or manuscript. The queue, ledger, dashboard, 60 tests, local links and 18 proposal keys passed checks.
+- Next is [q-0003](../experiments/wear-grid-offset/hypothesis.json) on optical sampling, subject to live assignment. No study level has been selected. Desktop token counts are UNKNOWN.

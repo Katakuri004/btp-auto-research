@@ -76,6 +76,15 @@ python scripts/order_mode.py --out ../modal-replay
 python experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/independent_check.py
 ```
 
+### Reproduce the synthetic alert comparison
+
+The [timing study](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) and its independent check need only Python. Use a fresh output directory. The second command verifies the committed tables without importing the first program.
+
+```sh
+python scripts/wear_alarm.py --out ../alert-replay
+python experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/independent_check.py
+```
+
 ## Verify a run on Windows
 
 Run these commands from the project root in PowerShell.
