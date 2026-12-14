@@ -1,0 +1,44 @@
+{
+  "hypothesis_id": "wear-alert-blind-interval",
+  "run_id": "2026-12-14-01-paired-delay",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-interval-1",
+  "input_provenance": "Fully constructed test. Three exact monotone histories in µm for nine equally spaced visits i=0..8, y_i = 40 + 20i + c i(8−i)/4 with c = −2, 0, 2. Forecasts are the common base 40+20i plus a piecewise linear offset specified at 0,4,8. Use every triple from {−16,−8,0,8,16} µm in lexicographic order, IDs 0..124, without fitting or access to the true path. These test levels and deviations are illustrative and are not tolerances, stop levels, tool records or parameter estimates. No outcome has been inspected.",
+  "command": "python scripts/wear_alarm.py --out experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay",
+  "baseline": "At 22dd1d3b5c53769d50acef25daa00d4b2b8926f7 paired checkpoint errors are the primary evaluation. For each synthetic forecast compute MAE (mm) at ALL 9 optical anchors with equal weights. Compare with the delay from the retrospective piecewise linear threshold crossing. No interpolation enters a forecast or a decision.",
+  "comparator": "Trigger once at the first visit with forecast ≥ h. The first true crossing τ lies in (L,R] between the last strictly lower observation and first observation ≥ h. All nondecreasing right-continuous paths through exact anchors are eligible. Score the closure [max(0,a−R),max(0,a−L)] of delay for alarm at a. Use the SAME τ for the two alarms. Since the difference of these two positive-part functions is monotone in τ, its infimum equals the smaller endpoint difference. An early flag a<R is a false alarm under this schedule. Count a=R separately, a>R as missed at confirmation, and an absent alarm separately. No unobserved event is imputed. Check the alert, even though the hypothetical optical result is used only as a blind retrospective label.",
+  "independent_unit": "One constructed history, paired forecasts and common threshold. No independent sampled inserts. Enumerate all 125×124 ordered forecast pairs. Require the same ordered pair over every combination of c and h in {108,110,112} µm. These nearby thresholds occupy the same inspection gap, so stress nearby visits with 90 and 130 µm separately. This checks possibility, never frequency in real use.",
+  "metric": "Count qualifying ordered pairs. In each of the nine primary cells the more accurate forecast must reduce MAE by at least 0.002 mm (absolute error sum reduced by ≥18000 nm across 9 visits). Its minimum excess nonnegative delay over the full shared crossing interval must be ≥1 scheduled interval. Both alarms must be present and neither early. The MAE margin equals one tenth of a nominal step. One visit means missing a whole decision opportunity. For illustration choose the pair with largest minimum MAE advantage, then largest worst-case delay gap, then smallest ordered IDs. Report early, late, at-confirmation and absent counts separately. Include single-threshold and five-threshold intersections and linear delay as descriptive sensitivities only.",
+  "positive_if": "At least one ordered pair passes all nine cells and all controls, with exact independent agreement. Add a secondary interval audit to pilot planning only. This says nothing about which real model wins or whether an operational threshold is warranted.",
+  "negative_if": "Exactly zero qualifying ordered pairs with verified exhaustive enumeration rejects a robust reversal for this finite family. Report individual examples separately. Unresolved disagreement is inconclusive. Failed controls, inaccurate arithmetic or leakage invalidate the result.",
+  "validity_checks": "Check strict increase, distinct predictions, 2250 full score rows (3 histories, 6 levels including 190 µm, 125 outputs) and delay bounds that contain all linear point estimates for finite alarms. Verify directly timed τ=3.5 at c=0,h=110 on a stipulated linear path for all 125 outputs. For h=190 remove the final optical label, keep all forecasts, require all 375 records to be right-censored, no delay or inferred miss. Distinguish those from observed crossings with an absent alarm. Check paired cancellation for finite alarms at or after R. Independently reproduce the exact primary count, witness and sensitivity counts by a different enumeration. Give a singleton numerical interval only after exact agreement. Never use the enumeration as a probability.",
+  "method_basis": "C14 documents turning interpolation. C29, C91 and C92 document restricted tool coverage and endpoint ambiguity. Wan et al., doi:10.20944/preprints202611.2487.v1, §§2.2–2.4 (preprint), separate online estimation from hindsight reconstruction. Test a narrower question about ordering by checkpoint accuracy and delay. All arithmetic is synthetic. Monotonicity is a deliberate best case. Deposits, reading uncertainty and nonmonotone wear can make even (L,R] unjustified.",
+  "literature": [
+    "C14",
+    "C29",
+    "C91",
+    "C92"
+  ],
+  "resources": {
+    "software": "Python 3.12 standard library and Git. Exact integer nanometres and fractions.",
+    "access": "No private data, machine, raw files, licences, network or human threshold required.",
+    "compute": "CPU only, seconds expected, less than 2 MB of outputs. No GPU.",
+    "implementation": "Pinned 148-line Python script generating unrounded loss sums, alerts, intervals, ordered pairs and summary. Separate reviewer code permitted."
+  },
+  "criterion": {
+    "type": "numeric",
+    "metric": "robust_reversal_pairs",
+    "unit": "ordered pairs",
+    "direction": "higher",
+    "positive": 1,
+    "negative": 0
+  },
+  "execution_snapshot": {
+    "commit": "1be9c5e0b56603a6962080fa14aeaf204b896ad4",
+    "paths": [
+      "scripts/wear_alarm.py"
+    ]
+  }
+}

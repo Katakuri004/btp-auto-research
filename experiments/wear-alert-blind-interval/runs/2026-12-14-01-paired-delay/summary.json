@@ -1,0 +1,183 @@
+{
+  "pairs": 12,
+  "witness": {
+    "lower_mae_id": 52,
+    "earlier_id": 5,
+    "min_total_gain_nm": 48000,
+    "min_paired_delay": 1
+  },
+  "single_level_pairs": {
+    "90": 22,
+    "108": 12,
+    "110": 12,
+    "112": 12,
+    "130": 22
+  },
+  "extended_pairs": 5,
+  "exact_checks": 125,
+  "right_censored_checks": 375,
+  "cells": [
+    {
+      "curve": -2,
+      "level_um": 90,
+      "right": 3,
+      "early": 15,
+      "at-confirmation": 95,
+      "missed-at-confirmation": 15,
+      "no-alert": 0
+    },
+    {
+      "curve": -2,
+      "level_um": 108,
+      "right": 4,
+      "early": 35,
+      "at-confirmation": 65,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": -2,
+      "level_um": 110,
+      "right": 4,
+      "early": 25,
+      "at-confirmation": 75,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": -2,
+      "level_um": 112,
+      "right": 4,
+      "early": 15,
+      "at-confirmation": 85,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": -2,
+      "level_um": 130,
+      "right": 5,
+      "early": 25,
+      "at-confirmation": 85,
+      "missed-at-confirmation": 15,
+      "no-alert": 0
+    },
+    {
+      "curve": -2,
+      "level_um": 190,
+      "right": 8,
+      "early": 25,
+      "at-confirmation": 75,
+      "missed-at-confirmation": 0,
+      "no-alert": 25
+    },
+    {
+      "curve": 0,
+      "level_um": 90,
+      "right": 3,
+      "early": 15,
+      "at-confirmation": 95,
+      "missed-at-confirmation": 15,
+      "no-alert": 0
+    },
+    {
+      "curve": 0,
+      "level_um": 108,
+      "right": 4,
+      "early": 35,
+      "at-confirmation": 65,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": 0,
+      "level_um": 110,
+      "right": 4,
+      "early": 25,
+      "at-confirmation": 75,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": 0,
+      "level_um": 112,
+      "right": 4,
+      "early": 15,
+      "at-confirmation": 85,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": 0,
+      "level_um": 130,
+      "right": 5,
+      "early": 25,
+      "at-confirmation": 85,
+      "missed-at-confirmation": 15,
+      "no-alert": 0
+    },
+    {
+      "curve": 0,
+      "level_um": 190,
+      "right": 8,
+      "early": 25,
+      "at-confirmation": 75,
+      "missed-at-confirmation": 0,
+      "no-alert": 25
+    },
+    {
+      "curve": 2,
+      "level_um": 90,
+      "right": 3,
+      "early": 15,
+      "at-confirmation": 95,
+      "missed-at-confirmation": 15,
+      "no-alert": 0
+    },
+    {
+      "curve": 2,
+      "level_um": 108,
+      "right": 4,
+      "early": 35,
+      "at-confirmation": 65,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": 2,
+      "level_um": 110,
+      "right": 4,
+      "early": 25,
+      "at-confirmation": 75,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": 2,
+      "level_um": 112,
+      "right": 4,
+      "early": 15,
+      "at-confirmation": 85,
+      "missed-at-confirmation": 25,
+      "no-alert": 0
+    },
+    {
+      "curve": 2,
+      "level_um": 130,
+      "right": 5,
+      "early": 25,
+      "at-confirmation": 85,
+      "missed-at-confirmation": 15,
+      "no-alert": 0
+    },
+    {
+      "curve": 2,
+      "level_um": 190,
+      "right": 8,
+      "early": 25,
+      "at-confirmation": 75,
+      "missed-at-confirmation": 0,
+      "no-alert": 25
+    }
+  ]
+}

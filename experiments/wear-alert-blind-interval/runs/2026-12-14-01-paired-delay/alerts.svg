@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 454" width="980" height="454" role="img" aria-labelledby="t d">
+<title id="t">A smaller mean error can still mean a later warning</title>
+<desc id="d">On a synthetic trajectory with a 0.110 mm threshold, measurements first confirm crossing at visit 4. Forecast 5 warns at visit 4. Forecast 52 has lower mean error but warns at visit 5. The true crossing can lie anywhere after visit 3 through visit 4.</desc>
+<rect width="980" height="454" rx="12" fill="#f7f9fc"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#153149">
+<text x="33" y="35" fill="#246482" font-size="16" font-weight="bold" letter-spacing="1.7">SYNTHETIC EXAMPLE     /     MEAN FLANK WEAR    •    mm</text>
+<text x="32" y="78" font-weight="bold" font-size="32">Lower mean error, one inspection later</text>
+<text x="33" y="110" font-size="19">The example alert level is 0.110 mm. Both forecasts use the same nine visits.</text>
+<path d="M32 168 H948 M32 237 H948 M32 301 H948 M32 366 H948" stroke="#c0cfd9"/>
+
+<g font-size="17" fill="#49657b" text-anchor="middle">
+<text x="32" y="153" text-anchor="start">Wear reading or prediction</text>
+<text x="335" y="153">Visit 3</text><text x="509" y="153">Visit 4</text><text x="683" y="153">Visit 5</text>
+<text x="858" y="153">9-visit MAE</text>
+</g>
+<path d="M774 134 V366" stroke="#c0cfd9"/>
+<g font-size="20" font-weight="bold">
+<text x="32" y="209">Optical anchors</text>
+<text x="32" y="278" fill="#006756">Forecast 5</text>
+<text x="32" y="342" fill="#924211">Forecast 52</text>
+</g>
+<rect x="369" y="178" width="104" height="46" rx="4" fill="#dfebfa"/>
+<text x="421" y="206" font-size="14" font-weight="bold" fill="#1f5474" text-anchor="middle">Crossing →</text>
+<rect x="444" y="245" width="130" height="49" rx="7" fill="#006756"/>
+<rect x="618" y="309" width="130" height="49" rx="7" fill="#924211"/>
+<g text-anchor="middle" font-size="22">
+<text x="335" y="209">0.100</text><text x="509" y="209" font-weight="bold">0.120</text><text x="683" y="209">0.140</text><text x="858" y="209">—</text>
+<text x="335" y="278">0.090</text><text x="509" y="266" font-weight="bold" fill="#fff">0.112</text><text x="509" y="285" font-size="14" fill="#fff">First alert</text><text x="683" y="278">0.130</text><text x="858" y="278">0.01244</text>
+<text x="335" y="342">0.088</text><text x="509" y="342">0.104</text><text x="683" y="330" font-weight="bold" fill="#fff">0.128</text><text x="683" y="349" font-size="14" fill="#fff">First alert</text><text x="858" y="342" font-weight="bold">0.00711</text>
+</g>
+<text x="32" y="398" font-size="18">The true crossing is after visit 3 and no later than visit 4. Its exact time is unknown.</text>
+<text x="32" y="428" font-size="18" font-weight="bold">Every compatible crossing gives the same one-interval difference in delay.</text>
+</g>
+</svg>

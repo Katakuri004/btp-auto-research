@@ -1,0 +1,33 @@
+{
+  "reviewer": "delay-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "a64d52b59cb83290393ffbb15a7d4ddd62ec95ba4a9e8c19106839acd25dd52b",
+  "result_commit": "44e7e6b5ea764da00df64c2e91e62f3ded8b7a81",
+  "method": "Replayed the pinned script under CPython 3.12.10 in a temporary directory. All three outputs matched the provisional Git blobs byte for byte. Independently regenerated histories by first differences and forecasts from base-five IDs and slopes in half-micrometres. Used binary search, exact fractional delays and intersections of eligible pair sets to verify every score, ranked pair and summary field.",
+  "next_action": "Keep checkpoint MAE primary. Consider a secondary paired delay audit only with an approved level, a common decision clock and sufficient crossings on the same held-out inserts. Report early, late, absent and unresolved alerts separately.",
+  "evidence": [
+    "scripts/wear_alarm.py",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/plan.json",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/design-review.json",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/result.json",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/scores.csv",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/pairs.csv",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/summary.json",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/alerts.svg",
+    "experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/independent_check.py"
+  ],
+  "checks": {
+    "provenance": "Verified both fingerprints and the direct ancestry from 22dd1d3 through source pin 1be9c5e and approved design 1117edd to provisional result 44e7e6b. The design added only the plan and approval. The script was unchanged. The result added the report, result and four listed artifacts. No fitted parameters or private observations entered scoring.",
+    "reproduction": "All 2250 classifications, losses and delay fields agreed. All 125 known-time checks passed. At 190 µm, each complete history had 25 absent alarms despite a confirmed crossing. Removing the final label preserved alarm times and left all 375 cases right-censored with no inferred miss or delay. The report and illustration agree with the recomputed example.",
+    "criteria": "Exactly 12 of 15500 ordered pairs met both margins in all nine cells. The frozen ranking selected 52 versus 5. Across histories the absolute error sum fell by 48000 nm, above the 18000 nm requirement. Alerts at visits 5 and 4 were both at or beyond confirmation, so the shared crossing cancels and the excess delay is exactly one interval. Single-level counts in ascending order were 22, 12, 12, 12 and 22. Five pairs survived all five levels.",
+    "limitations": "The three primary levels share one inspection gap and the comparisons reuse the same constructed histories. There were zero independently sampled inserts. Noise or nonmonotone labels can invalidate the bracket. This supports a possible ranking reversal within the frozen family only. Its prevalence, physical cause and operational benefit remain unknown."
+  },
+  "interval": {
+    "lower": 12,
+    "upper": 12,
+    "basis": "Independent exact enumeration agreed on all qualifying pairs. This singleton bounds the finite computational count and clears the positive threshold of one. It carries no sampling or physical uncertainty estimate."
+  }
+}
