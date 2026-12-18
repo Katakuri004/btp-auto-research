@@ -2,21 +2,26 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**4 queue items** · 1 waiting · 0 in progress · 3 completed · 0 need help
+**9 queue items** · 6 waiting · 0 in progress · 3 completed · 0 need help
 
-**15 of 26 hypotheses have results** across 24 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**15 of 31 hypotheses have results** across 24 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
 ## Shared queue
 
-**Last queue update** 2026-12-19 00:20 IST (UTC+05:30). **Next at that update** [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json).
+**Last queue update** 2026-12-19 00:31 IST (UTC+05:30). **Next at that update** [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
 | [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🔵 Waiting | Last · codex-thermal-1 | 2026-12-19 00:20 · expired |
+| [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
+| [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
+| [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
+| [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
+| [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
 | [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md)<br>positive | codex-grid-1 | 2026-12-14 15:04<br>Held 15m 21s |
@@ -84,7 +89,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 |---|---:|---:|---:|---:|---:|
 | integration-agent | 0 | 0 | 0 | 18 | 0 |
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
-| codex-intake | 4 | 0 | 0 | 0 | 0 |
+| codex-intake | 9 | 0 | 0 | 0 | 0 |
 | codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
@@ -106,6 +111,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-12 | 0 | 13 | 10 |
 | 2026-12-13 | 0 | 2 | 12 |
 | 2026-12-14 | 4 | 3 | 15 |
+| 2026-12-19 | 5 | 0 | 15 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 

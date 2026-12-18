@@ -1,0 +1,26 @@
+{
+  "baseline": "docs/pilot-protocol.md",
+  "closest_work": "C117–118 give the longitudinal turning and normal-load precedent. C17 and C57 motivate condition effects and passive force monitoring. The existing energy-inversion test concerned a fitted energy equation, without a flank-load partition.",
+  "control": "Construct a collinear projected example with Ftotal = Fchip + Fflank and both contributions nonnegative. Vary the split at identical total trace. Use dV = K Fflank ds / H and a declared ideal wedge volume c times width squared. Include zero travel, known split and exact chip subtraction. Hold K, H and c fixed before varying any nuisance quantity.",
+  "evidence": [
+    "C17",
+    "C57",
+    "C117",
+    "C118"
+  ],
+  "falsifier": "Reject practical ambiguity within the stated bounds if all spans stay below the frozen tolerance. If known-load controls do not collapse to one width, invalidate the conversion.",
+  "id": "flank-load-identifiability",
+  "mechanism": "A measured force component can include both chip formation and flank contact. A wear-volume law needs a normal contact load and a separate geometric relation to convert lost volume to width.",
+  "metric": "Feasible interval of terminal VB in mm per synthetic insert history, its span and half-span lower bound on worst-case absolute error. Check load balance in N and volume in cubic mm.",
+  "mode": "analytic",
+  "next_action": "Specify the force projection, admissible fractions, length and pressure units, ideal geometry, tolerances and algebraic limiting cases for independent design review.",
+  "novelty_test": "Look for an independent normal-load measurement or a validated chip-load subtraction at matched turning geometry. Determine whether it would collapse the proposed ambiguity under the available signals.",
+  "prediction": "Admissible partitions of the same net component can produce a spread of final flank widths above a stated tolerance even when distance, initial width, geometry, wear coefficient and hardness are fixed.",
+  "priority": 8,
+  "proposal_change": "If ambiguity is material, retain force as an empirical comparator. Require an independently constrained flank load and validated volume geometry before interpreting a fitted wear coefficient.",
+  "ready": true,
+  "resources": "Python on CPU for closed-form paired traces and a separate numerical sum with consistent units. No force measurements, finite element software, material calibration or private records needed.",
+  "rival": "Fresh-edge subtraction or a constrained chip-force law could fix the load fraction. Changes in geometry or hardness could instead dominate the inferred width.",
+  "title": "Can one turning force trace support two different Archard flank-wear predictions?",
+  "topic": "M05"
+}

@@ -1,0 +1,26 @@
+{
+  "baseline": "docs/study-gates.md",
+  "closest_work": "C119–120 supply the rank and assumption. C22 and C60 motivate grouped evaluation under changed conditions. The current paired-label bounds concern optical uncertainty, not predictive coverage on future inserts.",
+  "control": "Freeze a predictor independently. Simulate equal-length trajectories with shared insert error and visit noise. Use one maximum absolute error per calibration insert. Compare matched and shifted new inserts under shared draws. Include calibration counts below nine, nine and larger cohorts. Treat out-of-range 90 percent ranks as unbounded and keep those cases separate.",
+  "evidence": [
+    "C22",
+    "C60",
+    "C119",
+    "C120"
+  ],
+  "falsifier": "If the paired coverage loss stays below the prespecified tolerance throughout the shifted grid, drop that warning for those cases. Failure of the exchangeable rank control beyond simulation uncertainty invalidates the run.",
+  "id": "insert-interval-coverage",
+  "mechanism": "A common insert offset couples errors across visits. Calibration of worst-visit error can cover a fresh trajectory under exchangeability, while an unseen speed can shift its error distribution.",
+  "metric": "Fraction of completely covered test inserts by speed, paired coverage change in percentage points, finite full width in mm, fraction unbounded and Monte Carlo uncertainty across independent repeats.",
+  "mode": "synthetic",
+  "next_action": "Freeze the score, independent unit, count grid, matched draw scheme, error scales, shift, repeats, random seeds, uncertainty criterion and unbounded-rank handling for review.",
+  "novelty_test": "Check machining interval studies for the same unit, separate fitting and calibration tools, simultaneous trajectory target and unseen-speed test. Narrow any contribution to the cost and limits of this turning design.",
+  "prediction": "For finite bands, a systematic shift at a held speed lowers simultaneous trajectory coverage relative to otherwise identical exchangeable inserts. More visits on the same tool cannot supply new independent calibration scores.",
+  "priority": 9,
+  "proposal_change": "Keep individual errors and optical bounds in the nine-insert plan. Consider separate calibration stock only if attainable width and coverage support a new reviewed design. Never infer a guarantee for unseen speeds from simulation.",
+  "ready": true,
+  "resources": "Seeded Python standard-library simulation and exact rank enumeration on CPU. Use synthetic expanded cohorts only. No extra inserts, hardware, paid service or GPU.",
+  "rival": "Conservative bands may absorb a small shift. Shorter evaluated trajectories or counting individual visits could conceal missed inserts.",
+  "title": "How does a change of turning speed affect prediction bands calibrated on whole inserts?",
+  "topic": "M13"
+}

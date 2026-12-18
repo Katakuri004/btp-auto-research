@@ -1,0 +1,26 @@
+{
+  "baseline": "docs/pilot-protocol.md",
+  "closest_work": "C16 compares sensors for maximum width, C19 compares sharp and worn tools, C20 favours a settings baseline in one study and C103 records missing runs. None of these claims identifies a gain for an extra channel on our paired mean-width target.",
+  "control": "Use fixed predictions on complete synthetic insert histories for each held speed and probe. Duplicate the vibration predictions for the null. Add an informative positive control. Mask only the optional channel under matched random and wear-dependent missing counts within insert. Compare own-available and common rows, then test the same fallback on all eligible visits.",
+  "evidence": [
+    "C16",
+    "C19",
+    "C20",
+    "C103"
+  ],
+  "falsifier": "Reject selective-loss inflation on the frozen grid if it stays below the prespecified difference from random loss. A nonzero common-row gain for duplicate forecasts invalidates the calculation.",
+  "id": "sensor-common-visits",
+  "mechanism": "Optional channels may fail on difficult late visits. A channel with no extra information could appear useful when evaluated only where it worked.",
+  "metric": "Apparent minus paired MAE improvement in mm per insert, equal-weight speed means, fraction retained by wear stage and count of whole inserts lost. Empty strata remain unscorable.",
+  "mode": "synthetic",
+  "next_action": "Freeze insert counts, visit error patterns, masks, common-support rules and effect tolerance. Specify both a null and a genuinely informative synthetic comparator for review.",
+  "novelty_test": "Seek turning studies comparing synchronized vibration, current and dynamometer inputs with exclusions reported per insert and matched optical target. Separate the effect of availability from the information in a channel.",
+  "prediction": "Selective loss at high wear gives a larger apparent MAE improvement than equally frequent random loss for an uninformative second channel. Rescoring both on common visits removes that apparent benefit for duplicate predictions.",
+  "priority": 6,
+  "proposal_change": "Require paired channel comparisons and a separate availability table before equipment spending. If coverage fails, keep primary vibration results and defer claims about the optional channel.",
+  "ready": true,
+  "resources": "CPU and standard-library Python. Write a seeded masking and scoring script with an independent enumeration for a small case. No hardware, signal files or new fitting required.",
+  "rival": "A genuinely informative channel, changed training cases or different error variance could change the ranking even with matched evaluation.",
+  "title": "Can lost high-wear records make an added sensor look better than vibration alone?",
+  "topic": "M12"
+}

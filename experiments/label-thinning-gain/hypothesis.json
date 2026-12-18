@@ -1,0 +1,26 @@
+{
+  "baseline": "docs/study-gates.md",
+  "closest_work": "C14 describes interpolation and C103–104 describe inspections hidden between cuts in hard turning. C46 perturbed a shared target while predictions stayed fixed. This test changes the labels used for fitting.",
+  "control": "Simulate nine inserts in three cohorts. Hold out each extreme in turn before masking. Compare dense, retained-only and interpolated training sets with equal insert weights and a fixed fit recipe. Retain first and last readings and alternate interior masks. Interpolate only within a training insert. Keep all observed test targets identical. Include a noiseless linear profile.",
+  "evidence": [
+    "C14",
+    "C46",
+    "C103",
+    "C104"
+  ],
+  "falsifier": "If every eligible mask stays within the prespecified distortion limit and decisions agree, drop the reversal claim for that grid. A change also present in the linear interpolation control requires diagnosis.",
+  "id": "label-thinning-gain",
+  "mechanism": "A straight line between retained flank widths can miss accelerated wear. Refitting on those labels can change the relative error of A and B even on fully measured test visits.",
+  "metric": "For each held speed, change in mean per-insert MAE(A) minus MAE(B) in mm, count of decisions crossing the frozen gain threshold and fraction of measured training widths saved.",
+  "mode": "synthetic",
+  "next_action": "Freeze visit clocks, curvature, noise, retained anchors, shift grid, fit recipe, gain threshold and null checks. Obtain independent design review before simulating.",
+  "novelty_test": "Check for a turning study that retrains both matched observation-speed models on sparse histories and scores them on the same dense, unseen inserts. Reproduce any equivalent comparator before suggesting a new contribution.",
+  "prediction": "Compared with linear wear, late acceleration increases distortion of the speed-specific mean MAE gain after thinning and interpolating training widths, enough to reverse a prespecified decision in at least one stress case.",
+  "priority": 5,
+  "proposal_change": "Keep a fully measured reference set. Use the outcome to decide which thinning schedules deserve a retrospective comparison on real histories before proposing fewer inspections.",
+  "ready": true,
+  "resources": "Python standard library on CPU. Write a small deterministic wear and signal generator, fixed ridge fit and separate interpolation check. No machine, private readings or GPU.",
+  "rival": "Fewer independent training labels or different weights can move the decision without curvature. Future anchors could leak information into validation.",
+  "title": "Can fewer training inspections reverse the advantage of a common observation speed in turning?",
+  "topic": "M06"
+}

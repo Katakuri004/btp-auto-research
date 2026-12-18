@@ -1,0 +1,29 @@
+{
+  "baseline": "docs/study-gates.md",
+  "closest_work": "C115–116 and C121–122 describe cumulative wear in turning and a small reported nonlinear effect. C91–92 compare different constant-speed histories. C48 changes diagnostic order. Thermal-history-equivalence moves an idle period, not whole production blocks.",
+  "control": "Derive and independently integrate dW/ds = a_j + b_j W with W in mm and travel s in m. Reverse low and high blocks, matching initial width, travel and time per speed, feed, depth, ideal removal and final inspection. Hold thermal effects fixed. Include equal rates, zero block length, additive and proportional cases.",
+  "evidence": [
+    "C48",
+    "C91",
+    "C92",
+    "C115",
+    "C116",
+    "C121",
+    "C122"
+  ],
+  "falsifier": "If every prespecified contrast lies below the decision bound, defer physical reversal. Any nonzero difference beyond numerical tolerance for proportional rates invalidates the model implementation.",
+  "id": "speed-block-order",
+  "mechanism": "If the wear rate per unit travel depends on existing width differently at high and low speed, the same travel at each speed can lead to different final widths when reversed.",
+  "metric": "Signed low–high minus high–low terminal mean VB in mm per matched history pair and minimum detectable contrast relative to a declared width-difference bound. Report numerical residuals separately.",
+  "mode": "analytic",
+  "next_action": "Define a dimensionally consistent parameter grid, matched-exposure identity, measurement bands and solver tolerance. Seek independent review of the controls and both source abstracts before execution.",
+  "novelty_test": "Check both Abeni studies for identical reversed exposures and a common final inspection. Treat the work as a reproducibility or detectability check if prior studies already tested that reversal.",
+  "prediction": "Two affine wear rates with different relative state dependence can produce an end-width difference beyond a declared resolution band. Additive and proportional rate laws give no order difference.",
+  "priority": 7,
+  "proposal_change": "Only a resolvable effect with a credible parameter basis merits separate randomized insert histories. Keep one production speed per main insert regardless of outcome.",
+  "ready": true,
+  "resources": "Closed-form algebra and a separate Python CPU integrator on declared illustrative ranges. No fitted tool constants, simulations of a specific machine or laboratory inserts required.",
+  "rival": "Delays, fresh-edge variation or unequal stock removal can mimic a sequence effect. Some rate laws depend on state yet commute, giving the same endpoint.",
+  "title": "When can reversing two production-speed blocks leave a measurable flank-width difference at equal output?",
+  "topic": "M01"
+}
