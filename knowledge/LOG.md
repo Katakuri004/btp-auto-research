@@ -138,3 +138,10 @@ Project scaffold created.
 - Added the [boundary example](../experiments/wear-grid-offset/runs/2026-12-14-01-sampling/sampling.svg), a conditional spacing rule and a [retired-edge check](../docs/pilot-protocol.md#can-the-grid-see-a-local-maximum) without changing primary mean VB. The six-page draft retains the failed cases. The human brief and manuscript remain unchanged.
 - [Exploratory search](search-log.md) added twelve records including two full-text method analogies. Verified C109–C114. After retrying two timed-out records, the registries matched 44/46 with earlier Insperger and Zhao exceptions. Verified all 18 proposal keys and Markdown links. The queue, dashboard, ledger and 60 tests passed.
 - Next is [q-0004](../experiments/thermal-history-equivalence/hypothesis.json) subject to live assignment. Local images, calibration and time estimates are still needed for the optical comparison. Desktop token use is UNKNOWN.
+
+## 2026-12-19 · Selection advice for the BTP
+
+- Compared the [turning proposal](../docs/research-proposal.pdf) with an external end-milling plan. Keep the paired observation-speed question as the leading option if lathe access is confirmed. The comparison does not authorize a change of scope.
+- The nine proposed main inserts imply 108–180 planned diagnostic cuts before pilots, production and repeats. Only three held-out inserts per extreme speed contribute to the primary speed-specific comparison. A time-and-stock audit is still needed.
+- Consider borrowing the alternative's staged team plan and a test of optical label quality. Preserve the same held-out tools and compare the paired advantage using dense versus thinned training labels, scoring against the original measured widths. No results are implied.
+- Added two pending leads to the [source ledger](SOURCES.md). No private files or participant details included. The expired thermal assignment on `codex/q-0004-pause` at `e3ccf84` has no committed run. Check live ownership before resuming.
