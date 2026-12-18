@@ -371,3 +371,17 @@ OpenAlex DOI seed lookups and works filters `cited_by:<seed>` for references and
 | Ercetin review W4403940694 | 200/344 | 63/63 |
 
 Twelve new records after DOI and title checks. Two full-text analogies, six pending and four excluded by scope. Dense image scans and point placement both have precedents. The narrower design question is how much peak loss a limited manual reading budget allows at fixed mean accuracy. A benefit of ten distinct points could come from simple density, with no advantage of taking two passes. This search cannot establish priority.
+
+## 19 December 2026 · Proposal comparison
+
+A targeted web check of proposed measurement strategies, with no date filter. The counts cover overlapping displayed results. No inference about priority or systematic coverage follows.
+
+| Query | Displayed |
+|---|---:|
+| `turning "test cut" wear monitoring reference cutting conditions flank wear varying conditions additional cutting cycles monitoring wear index Moriwaki wear monitoring changing feed turning` | 12 |
+| `end milling tool wear open datasets "flank wear" wear monitoring cutting parameters multiple conditions multi-sensor force vibration per flute C45 wear dataset whole lifetime end mill tool wear` | 18 |
+| `Moriwaki in process "cutting cycles" tool wear index turning detection flank wear varied feed 2004 flank wear additional cutting cycles JSME` | 14 |
+| `tool wear diagnostic test cuts "turning" flank wear variable cutting conditions measurement cutting speed monitoring reference conditions calibration of wear prediction Kisel 2025` | 18 |
+| `"A multi-feature dataset" coated end milling cutter tool wear whole life cycle data dataset site:pubmed.ncbi.nlm.nih.gov OR site:figshare.com OR site:zenodo.org OR site:github.com` | 6 |
+
+Rechecked [Moriwaki et al.](https://www.jstage.jst.go.jp/article/jsmec/47/3/47_3_933/_article/-char/en) at the publisher (C23). A diagnostic cut alone has a precedent. [QIT-CEMC](https://github.com/wwz456/QIT-CEMC-dataset) documents multiple signals and images for end milling. Look for specific advances in replication and controlled comparisons. Neither observation establishes that a particular proposed combination is unprecedented. Two pending titles were checked by DOI against Crossref. No new paper was promoted or cited in the proposal.
