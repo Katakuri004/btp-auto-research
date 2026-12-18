@@ -64,7 +64,7 @@
       "id": "q-0004",
       "priority": 4,
       "proposal_version": 1,
-      "state": "claimed",
+      "state": "queued",
       "title": "Can matched cutting time and stock removal leave unequal thermal states at inspection?",
       "topic": "M07"
     }

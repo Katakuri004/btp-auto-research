@@ -1,0 +1,8 @@
+{
+  "action": "reap",
+  "agent_id": "codex-thermal-1",
+  "at": "2026-12-18T18:50:01Z",
+  "attempt": 1,
+  "queue_id": "q-0004",
+  "reason": "expired"
+}
