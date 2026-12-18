@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-14)
+# Bibliography metadata check (2026-12-19)
 
-Checked 46 entries. MISMATCH 1, NOT FOUND 1, OK 44
+Checked 49 entries. MISMATCH 1, NOT FOUND 1, OK 47
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -52,3 +52,6 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | radhakrishnan2017recurrence | OK | - | 10.1109/bigdata.2017.8258118 | Crossref |
 | colosimo2008sampling | OK | - | 10.1515/eqc.2008.109 | Crossref |
 | kamratowski2026masks | OK | - | 10.1016/j.procir.2025.08.191 | Crossref |
+| abeni2025cumulative | OK | - | 10.1016/j.wear.2024.205607 | Crossref |
+| angelopoulos2021conformal | OK | - | 10.48550/arxiv.2107.07511 | DataCite |
+| abeni2025variable | OK | - | 10.1016/j.procir.2025.02.078 | Crossref |

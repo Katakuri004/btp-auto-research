@@ -385,3 +385,48 @@ A targeted web check of proposed measurement strategies, with no date filter. Th
 | `"A multi-feature dataset" coated end milling cutter tool wear whole life cycle data dataset site:pubmed.ncbi.nlm.nih.gov OR site:figshare.com OR site:zenodo.org OR site:github.com` | 6 |
 
 Rechecked [Moriwaki et al.](https://www.jstage.jst.go.jp/article/jsmec/47/3/47_3_933/_article/-char/en) at the publisher (C23). A diagnostic cut alone has a precedent. [QIT-CEMC](https://github.com/wwz456/QIT-CEMC-dataset) documents multiple signals and images for end milling. Look for specific advances in replication and controlled comparisons. Neither observation establishes that a particular proposed combination is unprecedented. Two pending titles were checked by DOI against Crossref. No new paper was promoted or cited in the proposal.
+
+## 19 December 2026 · Turning proposal extensions
+
+Exploratory. Screen for a comparison that could change the cost or interpretation of paired turning diagnostics, and for methods that could invalidate such a comparison. Keep direct turning studies separate from statistical methods and end milling. No year or venue filter. Web figures count displayed ranked entries including repeated pages. They are neither unique papers nor PRISMA totals. Only records taken to title or abstract screening enter [SOURCES](SOURCES.md).
+
+| Web query | Displayed |
+|---|---:|
+| `"turning" "flank wear" interpolation sparse inspections wear training labels site:preprints.org OR site:sciencedirect.com OR site:link.springer.com` | 16 |
+| `CNC turning "flank wear" vibration current dynamometer measurement sensors unseen cutting conditions maximum ExtraDrey sensor comparison` | 18 |
+| `"turning" cutting speed sequence effect order "cumulative" flank wear tool life reversed cutting speeds turning test wear accumulation` | 18 |
+| `"Archard" "flank wear" cutting turning normal pressure wear land width squared sliding distance turning forces wear rate model` | 18 |
+| `"tool wear" "conformal" unseen conditions calibration leave one tool out intervals turning new tools uncertainty` | 13 |
+| `split conformal regression finite sample calibration sample size ceil quantile n+1 infinity exchangeability conformal prediction Angelopoulos` | 25 |
+| `"A novel procedure to predict cumulative tool wear" site:iris.unibs.it OR site:iris.unimore.it OR site:re.public.polimi.it OR site:sciencedirect.com` | 11 |
+| `"Archard" "flank wear" "volume" turning tool wear force wear width analytical model carbide sliding distance cutting tool VB` | 18 |
+| `"split conformal" n+1 ceil 1-alpha scores finite sample quantile infinity arXiv "calibration" Angelopoulos Bates nontrivial calibration size` | 21 |
+| `site:portal.research.lu.se "Tool Life and Wear Modelling in Metal Cutting, Part 2" Archard` | 13 |
+| `"A Predictive Method for Cumulative Tool Wear in Variable Cutting Speed Turning Operations" cycles reversal turning` | 10 |
+
+Crossref lookup by DOI for Abeni (Wear), by bibliographic query for `Tool Life and Wear Modelling in Metal Cutting Part 2 Based on Combining the Archard and the Colding Equations` and `Conformal Prediction: A Gentle Introduction Angelopoulos Bates` (one, three and three records returned respectively). Used the Lund proceedings identifier for Ståhl. Used the DataCite DOI of the open Angelopoulos and Bates preprint that we read (one record). Kept its 2021 registration year and the 2022 revision date separate.
+
+### Backward and forward search
+
+OpenAlex lookup by each seed DOI. For each OpenAlex work ID W, query `filter=cited_by:W,title.search:turning` for references and `filter=cites:W,title.search:turning` for citing papers. Sort by cited_by_count descending and retrieve at most two per direction. Counts below are title-filtered matches, then rows retrieved. This filter misses work using other terms.
+
+| Seed | Work ID | Backward | Forward |
+|---|---|---:|---:|
+| Küntoğlu review | W3114814413 | 75 / 2 | 58 / 2 |
+| Fernández De Barrena | W4318685223 | 0 / 0 | 4 / 2 |
+| Schibsdat sensor comparison | W7162402488 | 0 / 0 | 0 / 0 |
+| Koren | W2025383739 | 1 / 1 | 11 / 2 |
+| Namboodri | W7203534458 | 29 / 2 | 0 / 0 |
+| Abeni, Wear | W4403528205 | 10 / 2 | 2 / 2 |
+
+Fifteen records returned, fourteen distinct DOIs. Marani appeared twice. Rao and Siddhpura already had records. Crossref returned all twelve remaining DOI records. Six title exclusions, five pending and one Abeni follow-up. These are screening decisions for this round only.
+
+### Which comparisons survive?
+
+- C14 and C103–104 already cover interpolation and withholding inspections. Ask whether sparse **training** readings change the A/B decision on unchanged measured test labels. C46 held the predictions fixed.
+- C16, C19 and C20 challenge any sensor priority claim. Test how missing difficult visits affect a comparison before considering new instruments.
+- C115–118 show precedents for speed histories and Archard-based turning models. Check for a measurable reversal beyond an additive law and for different possible flank loads at the same net force. The timing of two diagnostic cuts (C48) is a different question.
+- C119–120 limit the proposed interval claim. Test coverage and width on whole simulated inserts under speed shift. An ordinary window split cannot create more independent calibration inserts.
+- Leave milling parameters, equipment prices and private files outside the project. Hold additional physical histories, instrument purchases and a calibrated interval claim pending independent review and resource checks.
+
+The [Brescia record](https://iris.unibs.it/handle/11379/639345?mode=complete) supplied the abstract for C121–122. Its linked file returned HTTP 403. The authors' finding that nonlinear effects were small weighs against spending inserts on a sequence test without a resolvable prediction. Obtain both Abeni papers and compare schedules and insert IDs before treating them as independent. Across both search steps we added fourteen distinct records and promoted an existing Abeni record.

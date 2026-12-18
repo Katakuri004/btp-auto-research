@@ -317,6 +317,10 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [colantonio2024bootstrap.md](knowledge/cards/colantonio2024bootstrap.md) | Uncertainty in turning wear predictions. |
 | [daicu2022methodology.md](knowledge/cards/daicu2022methodology.md) | Measuring wear with a microscope. |
 | [debarrena2023brnn.md](knowledge/cards/debarrena2023brnn.md) | Remaining tool life and the Vicomtech data. |
+| [abeni2025variable.md](knowledge/cards/abeni2025variable.md) | How earlier turning work combined wear curves across speeds. |
+| [abeni2025cumulative.md](knowledge/cards/abeni2025cumulative.md) | What turning studies already tested when cutting speed changes. |
+| [stahl2014archard.md](knowledge/cards/stahl2014archard.md) | Which part of the cutting force can enter a wear model. |
+| [angelopoulos2021conformal.md](knowledge/cards/angelopoulos2021conformal.md) | How many independent inserts an uncertainty check needs. |
 | [wan2026interval.md](knowledge/cards/wan2026interval.md) | Preprint on estimating wear between inspections, with restricted turning data. |
 | [radhakrishnan2017recurrence.md](knowledge/cards/radhakrishnan2017recurrence.md) | Checking wear at fixed intervals in turning. |
 | [hoier2018topography.md](knowledge/cards/hoier2018topography.md) | What a thin layer can hide on a worn turning tool. |
