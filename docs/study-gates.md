@@ -19,6 +19,10 @@
 
 Record why a gate did or did not pass. Use **blocked** for missing access, **invalid** for failed measurement or matching, and **inconclusive** when usable data cannot resolve the decision. Report the specific scope of a valid negative finding. When the main sample only supports a model-conditional comparison, frame the paper around observed effects, limits and measured costs.
 
+## How secondary tests affect the decision
+
+The [campaign worksheet](turning-campaign.md) maps each proposed extension to a registered question. Test inspection frequency on the same speed holdouts and check both absolute error and the A/B decision against the [pre-agreed limits](measurement-decision.md#record-before-the-main-experiment). Compare optional sensors only where the channel sets share valid observations and document the loss of coverage. Neither analysis can rescue a failed primary comparison. Treat simulated order effects, force decompositions and calibration limits as design evidence until independently reviewed and tested in their intended settings.
+
 ## Fallback portfolio
 
 With worn inserts and calibrated optics, choose an agreement study across readers and remounts. With data access alone, preserve the workbook-only comparison. A public acceleration benchmark needs a new source with verified experiment IDs, signal channels and label alignment. Its workbook has insufficient matched replication for the planned multi-speed test. Use these alternatives to answer their scoped questions about metrology or single-condition monitoring. [ExtraDrey coverage audit](../knowledge/reviews/extradrey-coverage.md)

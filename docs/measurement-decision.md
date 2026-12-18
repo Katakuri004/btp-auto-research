@@ -1,6 +1,6 @@
 # What would justify switching the observation speed?
 
-**Decision sheet for supervisor review · 14 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–5](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md)
+**Decision sheet for supervisor review · 19 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–7](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md) · [Campaign budget](turning-campaign.md#time-stock-and-cost-worksheet)
 
 ## Anchor the measurement before looking at prediction errors
 
@@ -54,6 +54,8 @@ Use one unit throughout. With fixed predictions a and b and plausible wear inter
 | Minimum useful gains over A and over exposure | Value to a defined wear decision, mm | UNKNOWN |
 | Minimum eligible inserts and complete blocks at each speed | Pilot yield and available machining budget | UNKNOWN |
 | Time, stock and wear caps for speed switch and for added sensing | Seconds, mm³ and mm respectively | UNKNOWN |
+| Optional sparse training arm | Maximum acceptable increase in MAE in mm at either speed and minimum worthwhile reading time saved | UNKNOWN |
+| Optional sensor arm | Eligible paired visits by speed and wear stage, useful gain in mm, cost in INR and setup time | UNKNOWN |
 
 The proposed adoption rule requires the agreed gains over A and the exposure model, an improvement over the training median and compliance with resource limits at both speeds. Report the [time and distance checks](pilot-protocol.md#freeze-sensor-free-controls-before-scoring) separately. Report inconclusive evidence when a plausible label envelope crosses a useful margin. Keep the controlled study even if standalone deployment remains an open question. The team owns the final gates and physical authorization.
 
@@ -64,3 +66,5 @@ Record the proposed reference circle on a sketch. Agree the acceptable cutting-s
 **Which peak could bias the comparison?** Record a repeatable rotation harmonic and the nearest structural peak, if present. Use the [diameter and mode check](pilot-protocol.md#check-whether-an-observed-order-can-reach-a-structural-peak) only when the assumptions hold. Agree whether to compare the same held-out visits with and without the affected band. Record extra measurement time. The [calculation](../experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) gives no basis for a compulsory modal test on every bar.
 
 The proposed nine main inserts and six to ten visits per insert imply **54–90 paired visits and 108–180 diagnostic engagements** at complete coverage. Include a pre-pair image for every visit. Count pilot repeats, repositioning checks, additional images, passive windows and interruptions separately. These are planned observations on nine independent insert histories. A practical target requires a stock and time estimate from the pilot.
+
+The [campaign worksheet](turning-campaign.md) separates occupied lathe hours from offline reading time. Approve a full optical reference set first. Test reduced schedules retrospectively on training inserts only. Optional channel failures must leave the primary vibration comparison intact. No reversal of production speeds on a main insert is proposed.

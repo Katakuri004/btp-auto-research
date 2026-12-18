@@ -16,12 +16,13 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{accent}MECHANICAL ENGINEERING \enspace / \enspace BACHELOR'S PROJECT}
 \fancyhead[R]{\small Supervisor review}
-\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 14 December 2026}
+\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 19 December 2026}
 \fancyfoot[R]{\small\thepage}
-\hypersetup{pdftitle={Does a reference-speed cut improve flank-wear estimation?}}
+\hypersetup{pdftitle={CNC turning: Does a reference-speed cut improve flank-wear estimation?}}
 \newcommand{\VB}{\ensuremath{V_{\!B}}}
 \newcommand{\Vc}{\ensuremath{V_{\!c}}}
 \newcommand{\gaphead}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\qtest}[2]{\href{https://github.com/Katakuri004/btp-auto-research/blob/main/experiments/#2/hypothesis.json}{q-#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \begin{document}
 \color{ink}
@@ -51,7 +52,7 @@ Randomize AB or BA. Reimage selected pilot pairs after both cuts \\
 \end{tabularx}
 
 \gaphead{What the study can contribute}
-Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair.
+Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair. We also test whether fewer training inspections change the decision (p.~6).
 
 \gaphead{Hypotheses and decision}
 \textbf{H1.} The common-speed observation reduces mean absolute error (MAE) by a useful margin over both A and a time-and-settings model. It must also beat the training median. Test the gain at each held-out speed. \textbf{H2.} Switching probe speed keeps time, stock use and wear change within agreed limits. A claim about adding a probe to ordinary production also requires a synchronized passive comparator and the full cost of interruption. Freeze thresholds with the supervisor before the main runs.
@@ -92,7 +93,7 @@ Checkpoint visits & Plan 6--10 usable checkpoints per edge from pilot exposure. 
 \textbf{Features and baselines.} Compare a training median, separate time and distance lines, and ridge regression on exposure and settings \citep{namboodri2026processaware}. Sum travel by segment. Add the same prespecified vibration features to A and B, including RMS acceleration. Match duration for fixed-Hz spectra and revolutions for order features. Verify rotation independently.
 
 \gaphead{Validation split}
-Hold out all low-speed inserts, then all high-speed inserts. Fit transforms and tune on the other two cohorts only. The middle speed also checks same-speed repeats. Score all methods on identical visits against pre-pair $\VB$. Report the full valid range and a common-range check. Count exclusions by speed, order and known wear stage.
+Hold out all low-speed inserts, then all high-speed inserts. Fit and tune only on whole inserts from the remaining speeds. Score identical visits against pre-pair $\VB$. Show the full and common wear ranges. Count exclusions by speed, order and wear stage.
 
 \gaphead{Outcomes and limits}
 For each of the six held-out edge trajectories, compute the difference
@@ -107,7 +108,7 @@ Average visits within insert, inserts within speed and both speeds equally. Show
 \textbf{Missed warnings.} In a \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay}{synthetic example}, the lower-error estimate warned one visit later. If the team approves a study level, report early and missed warnings on the same held-out inserts. Bound the crossing between reliable readings.
 
 \gaphead{What has been tested so far}
-On public Vicomtech features, holding out whole tools raised five-nearest-neighbour MAE from 59.72 to 104.73 in native units. The median ranked first on unseen tools.\footnote{Project \href{https://github.com/Katakuri004/btp-auto-research/blob/main/knowledge/reviews/public-benchmark.md}{split audit} on released turning features. The file does not identify interpolated labels. See \citet{debarrena2023brnn}.}
+On public Vicomtech features, holding out whole tools raised five-nearest-neighbour MAE from 59.72 to 104.73 in native units. The median ranked first on unseen tools.\footnote{\href{https://github.com/Katakuri004/btp-auto-research/blob/main/knowledge/reviews/public-benchmark.md}{Split audit} on released turning features. Interpolated labels are unmarked \citep{debarrena2023brnn}.}
 
 ExtraDrey results below average two held-out tools per speed from one setup and batch \citep{schibsdat2026extradrey}. They use end times and maximum width. Our pilot targets mean $\VB$.
 
@@ -231,8 +232,77 @@ Use calibrated repeats and bracketed pilot images to justify the real bounds. Re
 
 \textbf{Can a narrow peak be missed?} In a \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/wear-grid-offset/runs/2026-12-14-01-sampling}{synthetic test}, spreading ten readings reduced the worst missed width by 0.0200--0.0384~mm in four cases. All layouts could miss the thinnest peak. Check both end gaps and half the widest internal gap. The largest gives the greatest possible distance to the nearest station. Test coverage on retired edges and keep the mean grid fixed.
 \clearpage
-\small
-\setlength{\bibsep}{2pt}
-\bibliographystyle{unsrtnat}
+\section*{\color{accent}5 \quad What could change the decision?}
+
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{First priority.} Measure every planned visit. Then ask how many training inspections the team could have skipped without changing the decision about B. No extra cutting is required for this comparison. The five linked tests below await review and execution.}}
+
+\gaphead{\qtest{0005}{label-thinning-gain} \quad How many optical readings are enough?}
+Interpolation and simulated inspection gaps have precedents \citep{debarrena2023brnn,wan2026interval}. Our question is whether missing rapid wear growth during \emph{training} changes the preferred observation speed on new inserts.
+
+\begin{tabularx}{\linewidth}{@{}p{32mm}Y@{}}
+\toprule
+\textbf{Training set} & \textbf{Within each training insert, using elapsed cutting time}\\
+\midrule
+Dense & Fit A and B with every valid measured width.\\
+Sparse & Keep endpoints and alternate interior readings. Repeat with the other offset. Fit only on retained visits.\\
+Reconstructed & Use those same anchors to interpolate interior widths offline. Refit both models with the same settings.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Example.} At eight visits, either sparse schedule uses five readings per insert. Across six training inserts that saves 18 of 48 readings (37.5\%) in a retrospective exercise. All 24 test readings stay measured. Split inserts before masking, refit each baseline and keep insert weights fixed. At each speed report the change in $\Delta_i$ and in both MAEs. Keep dense inspection if the decision changes or error rises beyond the agreed tolerance.
+
+\gaphead{\qtest{0006}{sensor-common-visits} \quad Would another sensor earn its cost?}
+If available, record spindle current and dynamometer force on the \emph{same cuts} as vibration. Compare vibration, vibration plus current, and force at each probe speed with the same exposure inputs, fitting rules and eligible visits. Optical mean $\VB$ remains the target. Compare how much each sensor changes the A/B gain. Report missing late visits, setup time and cost. Keep the primary vibration analysis on all eligible pairs. A sensor comparison on maximum width \citep{schibsdat2026sensorvergleich} leaves this question open.
+
+\gaphead{Two mechanical tests before spending more stock}
+\textbf{\qtest{0007}{speed-block-order} \enspace Does production order matter?} Earlier studies combined speed histories, with one reporting small nonlinear effects \citep{abeni2025cumulative,abeni2025variable}. Reverse two modelled speed blocks at equal travel per speed and compare terminal $\VB$ at equal removal. An additive law predicts zero difference. Test $dW/ds=a_j+b_jW$, where $W$ is flank width, $s$ is travel and $j$ indexes speed. Consider separate inserts only for a credible contrast above measurement uncertainty.
+
+\textbf{\qtest{0008}{flank-load-identifiability} \enspace Which force drives wear?} In the \href{https://portal.research.lu.se/en/publications/tool-life-and-wear-modelling-in-metal-cutting-part-2-based-on-com/}{Archard--Colding model}, the relevant load acts normal to the flank.\footnote{J.-E. St{\aa}hl et al., \emph{Tool Life and Wear Modelling in Metal Cutting, Part 2}, 6th Swedish Production Symposium, 2014, \href{https://lucris.lub.lu.se/ws/files/61815218/SPS14_Tool_Life_and_Wear_Part_2.pdf}{Fig.~2 and Eqs.~1--4}.} Partition one measured force component between chip and flank. If the same trace permits different wear widths, use force as a predictor and defer physical calibration.
+
+\gaphead{\qtest{0009}{insert-interval-coverage} \quad Can we promise 90\% coverage?}
+For ordinary split conformal prediction, use one worst-visit error per calibration insert. Rank $\lceil0.9(n+1)\rceil$ requires at least nine such inserts for a finite score \citep{angelopoulos2021conformal}. Each fold leaves six inserts for fitting and calibration combined. Even six scores would require rank seven. A new speed can also shift errors. Simulate larger cohorts and report individual errors for this study. No coverage guarantee is proposed.
+
+\clearpage
+\section*{\color{accent}6 \quad Delivery plan and resource limits}
+
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering
+\begin{tabularx}{.96\linewidth}{@{}Y c Y c Y@{}}
+\centering\Large\bfseries 9 & $\longrightarrow$ &
+\centering\Large\bfseries 54--90 & $\longrightarrow$ &
+\centering\arraybackslash\Large\bfseries 108--180\\
+\centering main inserts & & \centering paired visits & & \centering\arraybackslash diagnostic cuts
+\end{tabularx}}}
+
+At 6--10 visits per main insert, each visit needs two matched lands and one pre-pair optical profile. Budget separately for one or two pilot edges, production cuts, rejected visits and repeats. Only three independent inserts at each extreme speed test transfer.
+
+\gaphead{Two semesters, with a decision at each step}
+\begin{tabularx}{\linewidth}{@{}p{31mm}Y Y@{}}
+\toprule
+\textbf{Stage} & \textbf{Work product} & \textbf{Decision before proceeding}\\
+\midrule
+1A \enspace Prepare & Draw the lands and support, inventory channels and trace a dummy visit from image to prediction. & Confirm stock layout, a common clock, safe operating limits and access with the lab.\\
+1B \enspace Pilot & Time complete cycles. Check blind repeats, reference diameter, wear change, order and usable data. & Approve hours, stock and error limits. Freeze the split, features, exclusions and stop rule after review.\\
+2A \enspace Collect & Interleave speed cohorts. Preserve original signals, images, failed visits and reasons. & Reconcile the visit index and signal quality before revealing test errors. Keep the pilot separate.\\
+2B \enspace Evaluate & Report six gains, both speed means, cost and sensitivity to training inspections. & Independently reproduce the tables. Limit conclusions to the observed inserts and tested conditions.\\
+\bottomrule
+\end{tabularx}
+
+\gaphead{Who owns each handoff?}
+For six students, assign three pairs. \textbf{Machining and metrology} own setup, stock and blind optical readings. \textbf{Acquisition and software} own clock alignment, channel quality and visit IDs. \textbf{Modelling and analysis} own grouped splits, predictions and costs. Rotate independent checks across pairs. Keep raw files local. Share the schema, analysis code and approved summaries.
+
+\gaphead{How much time and money should we request?}
+Let $J$ be planned main visits and $t_j$ the occupied seconds from production stop to return, including both probes and any on-machine inspection. Estimate lathe hours as
+\[
+ H_{\rm lathe}=H_{\rm setup}+H_{\rm pilot}+H_{\rm production}
+ +\frac{\sum_{j=1}^{J} t_j}{3600}+H_{\rm repeats}.
+\]
+Use non-overlapping times. Price machine hours at the lab rate, then add quoted stock, inserts, fixture, instrumentation and consumables once. Record offline reading time separately. Estimate the cost of switching a single planned probe independently of this research budget.
+
+\textbf{Supervisor decision.} Confirm the lathe booking, allowed settings, stock, edge supply and optical resolution on the \href{https://github.com/Katakuri004/btp-auto-research/blob/main/docs/turning-campaign.md}{campaign worksheet}. Hours and INR remain open until the pilot and quotes. Drop optional channels first. If the core design cannot fit, review an optical repeatability study before using main inserts.
+
+\clearpage
+\fontsize{9.1}{10.4}\selectfont
+\setlength{\bibsep}{1.3pt}
+\bibliographystyle{abbrvnat}
 \bibliography{../refs/library}
 \end{document}

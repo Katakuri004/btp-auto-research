@@ -71,6 +71,12 @@ For a requested maximum spacing Δf in Hz, the faster eligible speed needs at le
 - Keep the production exposure and all diagnostic exposure in separate histories. Compare a median and time-and-settings baseline using information available at the checkpoint. A secondary cumulative cutting-distance baseline uses the measured D/n history and counts past probes explicitly. With fixed f and ap, volume and cutting distance may be nearly redundant; avoid splitting credit over collinear features. Fit and standardize using the training inserts only.
 - Evaluate the reference and matched production branches on identical valid pairs at each held-out production speed. Report near-threshold/high-wear signed error if the pilot establishes that range. Use the paired edge-level estimate and check for order, timing, diameter and morphology imbalance. Avoid attributing an entire speed effect to a single wear mechanism without material evidence.
 
+### Optional measurements on the same visits
+
+Use the [campaign rules](turning-campaign.md#rules-for-the-two-comparisons-using-the-same-cuts) if a channel comparison is feasible. Record channel ID, clock offset, bandwidth, units, calibration, valid window, missing reason, setup time and cost. Keep eligibility flags per channel. Hold the optical target and base inputs fixed. Leave the primary paired sample unchanged if an optional trace fails.
+
+Collect each planned optical profile. The sparse-label test hides selected training measurements offline. Store masks, fold, source anchor IDs and interpolated widths in derived records. Preserve every original reading and exclusion.
+
 ## Local record structure
 
 | Grain | Minimum columns or file contents |

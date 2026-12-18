@@ -7,11 +7,11 @@ This is a mechanical engineering bachelor’s project. We keep paper summaries, 
 [Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](PROGRESS.md) · [Read the handoff](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
 
 > [!IMPORTANT]
-> **Where we are on 14 December 2026**
+> **Where we are on 19 December 2026**
 >
 > **Several people can now work at once.** [See available work](PROGRESS.md#shared-queue), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
 >
-> We have checked public data and tested parts of the design with calculations. A [new reader sheet](docs/pilot-protocol.md#read-a-fixed-zone-under-blind-ids) withholds a wear estimate if any required point is hidden. The team still needs to approve and run the lathe trial. We do not yet know whether the common speed improves wear estimates.
+> The [campaign worksheet](docs/turning-campaign.md) shows how to share the work, estimate the cost and test five follow-up ideas. Start by asking whether fewer training measurements would change the preferred speed. We have checked public data and run calculations. The team still needs to approve and run the lathe trial.
 
 ## Start with your agent
 
@@ -184,7 +184,7 @@ Start with the question you have. Expand a section below for individual files.
 
 | File | Use it to… |
 |---|---|
-| [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the six-page proposal or edit its source. |
+| [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the eight-page proposal or edit its source. |
 | [project-scope.md](docs/project-scope.md) | Understand the current idea and alternatives. |
 | [research-brief.md](docs/research-brief.md) | Find the team’s approved question and boundaries once filled in. The team owns this file. |
 | [domain-primer.md](docs/domain-primer.md) | Learn the basics of wear. Check original sources before citing. |
@@ -194,6 +194,7 @@ Start with the question you have. Expand a section below for individual files.
 | [research-workflow.md](docs/research-workflow.md) | Follow one idea from registration to handoff. |
 | [independent-validation.md](docs/independent-validation.md) | See who can review each step and what evidence they need. |
 | [pilot-protocol.md](docs/pilot-protocol.md) | Plan a small trial before the main study. |
+| [turning-campaign.md](docs/turning-campaign.md) | Budget the lathe work, divide responsibilities and see how the five tests could change the plan. |
 | [measurement-decision.md](docs/measurement-decision.md) | Agree with the supervisor on what counts as a useful improvement. |
 | [study-gates.md](docs/study-gates.md) | Decide when to proceed, redesign or use a fallback. |
 | [venues.md](docs/venues.md) | Compare possible journals and conferences. Recheck dates before submission. |
@@ -259,6 +260,11 @@ Three early tests predate the two review files. Use the full process for new tes
 | [wear-alert-blind-interval](experiments/wear-alert-blind-interval/) | Can the smaller average error hide a later warning? | [Paired delay test](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) · [Example](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/alerts.svg) |
 | [wear-grid-offset](experiments/wear-grid-offset/) | Can ten readings miss a narrow wear band? | [Spacing test](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) · [Example](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/sampling.svg) |
 | [thermal-history-equivalence](experiments/thermal-history-equivalence/) | Can equal cutting time leave different temperatures? | [Queue](queue/QUEUE.json) |
+| [label-thinning-gain](experiments/label-thinning-gain/hypothesis.json) | Can fewer training readings change the preferred measurement speed? | [q-0005](PROGRESS.md#shared-queue) |
+| [sensor-common-visits](experiments/sensor-common-visits/hypothesis.json) | Do missing visits make a sensor look better? | [q-0006](PROGRESS.md#shared-queue) |
+| [speed-block-order](experiments/speed-block-order/hypothesis.json) | Does reversing production speeds change final wear at equal output? | [q-0007](PROGRESS.md#shared-queue) |
+| [flank-load-identifiability](experiments/flank-load-identifiability/hypothesis.json) | Can one measured force imply different wear predictions? | [q-0008](PROGRESS.md#shared-queue) |
+| [insert-interval-coverage](experiments/insert-interval-coverage/hypothesis.json) | Will a range calibrated on whole inserts work at a new speed? | [q-0009](PROGRESS.md#shared-queue) |
 | [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
 | [diameter-order-budget](experiments/diameter-order-budget/) | How closely should diameters match? | [Diameter limits](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) |
 | [extradrey-cross-speed-coverage](experiments/extradrey-cross-speed-coverage/) | Are there enough comparable tools at each speed? | [Speed coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) |
