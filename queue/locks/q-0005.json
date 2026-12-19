@@ -1,0 +1,12 @@
+{
+  "agent_id": "codex-turning-19",
+  "attempt": 1,
+  "claimed_at": "2026-12-19T18:22:03Z",
+  "expires_at": "2026-12-19T22:22:03Z",
+  "heartbeat_at": "2026-12-19T18:22:03Z",
+  "hypothesis_id": "label-thinning-gain",
+  "lease_seconds": 14400,
+  "queue_id": "q-0005",
+  "run_path": null,
+  "state": "claimed"
+}

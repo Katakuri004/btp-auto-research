@@ -2,7 +2,7 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**9 queue items** · 5 waiting · 0 in progress · 4 completed · 0 need help
+**9 queue items** · 4 waiting · 1 in progress · 4 completed · 0 need help
 
 **16 of 31 hypotheses have results** across 25 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-19 23:51 IST (UTC+05:30). **Next at that update** [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json).
+**Last queue update** 2026-12-19 23:52 IST (UTC+05:30). **Next at that update** [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
+| [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | 🟡 Claimed | codex-turning-19 | Updated 2026-12-19 23:52<br>Lease ends 2026-12-20 03:52 |
 | [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
@@ -91,10 +91,10 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | integration-agent | 0 | 0 | 0 | 18 | 0 |
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
 | codex-intake | 9 | 0 | 0 | 0 | 0 |
+| codex-turning-19 | 0 | 1 | 1 | 1 | 0 |
 | codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
-| codex-turning-19 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | grid-reviewer | 0 | 0 | 0 | 0 | 1 |
