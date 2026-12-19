@@ -1,0 +1,38 @@
+{
+  "hypothesis_id": "thermal-history-equivalence",
+  "run_id": "2026-12-19-01-pause",
+  "origin": "prospective",
+  "mode": "analytic",
+  "data_access": "none",
+  "proposed_by": "codex-turning-19",
+  "input_provenance": "Constructed schedules. Time unit T is total production contact duration. Per comparison keep the same diameter idealization, surface speed, feed per revolution, depth, removal rate, constant on-power P, heat capacity C, on-conductance G, and start at ambient. Contact fractions a then 1−a versus 1−a then a, with the same intervening idle g and final delay d to the first probe. Integrated input PT, total time T(1+g+d), distance and nominal output match. Assume no ramps or extra unlogged heating. No lathe measurements.",
+  "command": "py -3.12 experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/history.py experiments/thermal-history-equivalence/runs/2026-12-19-01-pause",
+  "baseline": "At 5754cab3ef47058d72ef3f5185c16f401d1bd1ed the turning pilot tracks exposure and delay. Ask whether these summaries alone distinguish two histories. Keep the physical same-speed dwell experiment separate.",
+  "comparator": "Compare initial states at first observation after an early vs late internal interruption. Full factorial a in [1/8,1/4,3/8], g in [1/8,1/2,1,2], d in [0,1/8,1/2,2,4], idle conductance ratio k in [1/2,1,2], r = C/(GT) = 2^j for integer j from −6 to 6. Use the middle separation a=1/4, moderate interruption g=1/2 and short nonzero delay d=1/8 as the sole primary family to test recency with time to recover. Other schedules diagnose sensitivity, never rescue a failed primary screen.",
+  "independent_unit": "One matched modelled history pair per parameter cell. 2340 deterministic comparisons, 39 primary. Zero physical inserts. Shared parameters and constructed cases carry no statistical replication.",
+  "metric": "D = early minus late temperature at first observation, divided by the constant-cut steady temperature rise P/G. Primary score R is the largest across adjacent grid pairs (r,2r) of the minimum D over both times and all three k. Also record the largest primary D. Descriptive only, mean difference during a common probe of length T/4 with identical forcing and G. No inference about vibration, local temperatures or wear error.",
+  "positive_if": "All checks pass and R minus 1e−8 is at least 0.05. This requires persistence over a factor-of-two time step and a fourfold idle conductance range. Recommend retaining interruption times and testing history balance. Report the qualifying discrete parameters only.",
+  "negative_if": "All checks pass and the largest of all 2340 D plus 1e−8 is at most 0.01. Then drop pause position as a separate control within this grid. Otherwise inconclusive when the positive condition also fails. A one-hundredth versus a twentieth of the steady scale separates a small contribution from one worth keeping in a low-cost timestamp log. These are screening choices, not physical thermal or wear margins.",
+  "validity_checks": "Confirm all grid keys and equal total contact, idle, final wait and on-power integral. Temperatures within [0,1]. Check D nonnegative, swapping sign, identical schedules, g=0, idle cooling k=0, initial state 0.75 cancellation, attenuation with final delay and common probe. Compare segment recurrence, factored difference and repeated 36/55-digit calculations to 1e−27 internally. Store 15 decimals. Independent reviewer must recompute all CSV states, differences, probe averages, controls and ranking by numerical integration or equivalent independent quadrature within 1e−8 absolute. Mark invalid for failed controls, missing cases or mismatches. No physical validation implied.",
+  "method_basis": "One lumped balance in x=t/T with y=(temperature−ambient)/(P/G). During contact dy/dx=(1−y)/r and during idle dy/dx=−ky/r. The factored difference is exp(−kd/r)(1−exp(−kg/r))(exp(−a/r)−exp(−(1−a)/r)). Finite thermal storage motivates checking timing separately from total energy. C24 and C28 motivate transients. C48 concerns paired order and does not establish heat as its cause. The textbook map points to Çengel chapter 4. The single state is a deliberately limited counterexample, not a fitted tool model.",
+  "literature": [
+    "C24",
+    "C28",
+    "C48"
+  ],
+  "resources": {
+    "software": "Python 3.12 standard library with Decimal, Git and repository CLI.",
+    "access": "No private data, lab access, external services at run time or licences.",
+    "compute": "One CPU process, under one minute expected for primary calculation and under 2 MB output. No GPU. Separate check may take longer.",
+    "implementation": "90-line history.py frozen before execution. Reviewer to author a separate integration check."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "86705a6278e6ada0ee9e96a02fc11666e52c4353",
+    "paths": [
+      "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/history.py"
+    ]
+  }
+}

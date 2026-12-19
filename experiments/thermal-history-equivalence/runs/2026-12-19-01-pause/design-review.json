@@ -1,0 +1,24 @@
+{
+  "reviewer": "pause-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "f69d0e8ff165d8ae8394647db070b2eb4e82411daa9a3f8b0d659bb8be768b1b",
+  "method": "Checked the canonical plan fingerprint and matched history.py to Git blob a177519dfba83953c400af11166e42cb9cb8ba13 at 86705a6278e6ada0ee9e96a02fc11666e52c4353. Compared the pilot, source cards, prior order check and pinned calculation. Independently derived the state difference symbolically. No model execution or result inspection.",
+  "evidence": [
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/plan.json",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/history.py",
+    "experiments/thermal-history-equivalence/hypothesis.json",
+    "docs/pilot-protocol.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/liu2024temperature.md",
+    "knowledge/cards/kesriklioglu2018interface.md",
+    "experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md",
+    "knowledge/reviews/book-chapter-thermal.md"
+  ],
+  "checks": {
+    "problem": "Equal accumulated contact and equal terminal wait may suffice if relaxation is fast during the final cut or dwell, or slow throughout. Sweeping the time scale, idle conductance and final delay while moving only the internal interruption tests those limits. C24 and C28 motivate transients. C48 describes a separate order effect and supplies no thermal calibration.",
+    "method": "Treat P as the constant heat rate entering the modelled state, equivalent to the pilot's cutting power times its heat fraction. Swapping the two on-periods preserves integrated input PT, nominal removal, elapsed time and terminal wait. The shared initial term decays by exp(−[1+k(g+d)]/r) in both histories and cancels. Subtracting the two accumulated inputs yields the stated factored expression. Identical schedules, zero gap and zero idle cooling test cancellation. Identical subsequent forcing attenuates the difference. There are 3×4×5×3×13 paired parameter cells with no exclusions or statistical replication.",
+    "criteria": "The 39 primary contrasts give 12 adjacent r pairs. The code takes the worst of six values per pair before maximizing, including all three k values. Require R minus 1e−8 to reach 0.05 for advancement. Check the maximum over the entire grid from history.csv plus 1e−8 against 0.01 for rejection. The printed primary maximum alone cannot establish rejection. Other valid outcomes remain inconclusive. Require numerical reproduction of both states, probe means, controls and ranking before promoting any finding. Both cutoffs describe how to prioritize recording timestamps. Neither defines a physical effect size.",
+    "resources": "The pinned standard-library Python script, CPU and small output tables are sufficient for this bounded screen. Independent numerical integration is feasible. No private data, machine work or thermal sensor calibration is needed. Limit any inference to the model and discrete grid."
+  }
+}
