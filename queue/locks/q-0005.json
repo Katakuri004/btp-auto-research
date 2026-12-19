@@ -2,11 +2,11 @@
   "agent_id": "codex-turning-19",
   "attempt": 1,
   "claimed_at": "2026-12-19T18:22:03Z",
-  "expires_at": "2026-12-19T22:29:13Z",
-  "heartbeat_at": "2026-12-19T18:29:13Z",
+  "expires_at": "2026-12-19T22:32:34Z",
+  "heartbeat_at": "2026-12-19T18:32:34Z",
   "hypothesis_id": "label-thinning-gain",
   "lease_seconds": 14400,
   "queue_id": "q-0005",
   "run_path": "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask",
-  "state": "executed"
+  "state": "reviewed"
 }
