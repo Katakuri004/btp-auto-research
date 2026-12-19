@@ -1,0 +1,9 @@
+{
+  "action": "complete",
+  "agent_id": "codex-turning-19",
+  "at": "2026-12-19T18:21:48Z",
+  "outcome": "positive",
+  "queue_id": "q-0004",
+  "review_status": "approved",
+  "run_path": "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause"
+}

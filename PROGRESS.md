@@ -2,21 +2,20 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**9 queue items** · 5 waiting · 1 in progress · 3 completed · 0 need help
+**9 queue items** · 5 waiting · 0 in progress · 4 completed · 0 need help
 
-**15 of 31 hypotheses have results** across 24 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**16 of 31 hypotheses have results** across 25 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
 ## Shared queue
 
-**Last queue update** 2026-12-19 23:50 IST (UTC+05:30). **Next at that update** [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json).
+**Last queue update** 2026-12-19 23:51 IST (UTC+05:30). **Next at that update** [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🟡 Reviewed | codex-turning-19 | Updated 2026-12-19 23:50<br>Lease ends 2026-12-20 03:50 |
 | [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
@@ -25,17 +24,19 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
 | [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md)<br>positive | codex-grid-1 | 2026-12-14 15:04<br>Held 15m 21s |
+| [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md)<br>positive | codex-turning-19 | 2026-12-19 23:51<br>Held 11m 38s |
 
 ## Results by hypothesis
 
-**11 positive** · **8 negative** · **5 inconclusive**
+**12 positive** · **8 negative** · **5 inconclusive**
 
-**21 of 24 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**22 of 25 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
+| [Can matched cutting time and stock removal leave unequal thermal states at inspection?](experiments/thermal-history-equivalence/hypothesis.json)<br>[2026-12-19 · analytic · pause](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [pause-reviewer](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result-review.json) | [2m 4s](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result.json) |
 | [Can staggered inspection points detect narrow wear bands at the same reading cost?](experiments/wear-grid-offset/hypothesis.json)<br>[2026-12-14 · synthetic · sampling](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) | 🟢 Positive · advance | codex-grid-1 | [grid-reviewer](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result-review.json) | [6m 53s](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result.json) |
 | [Can a low average prediction error conceal a missed wear warning between inspections?](experiments/wear-alert-blind-interval/hypothesis.json)<br>[2026-12-14 · synthetic · paired-delay](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md) | 🟢 Positive · advance | codex-interval-1 | [delay-reviewer](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/result-review.json) | [2m 4s](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/result.json) |
 | [Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe?](experiments/order-mode-crossing/hypothesis.json)<br>[2026-12-14 · analytic · diameter-sweep](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md) | 🔴 Negative · drop | codex-modal-1 | [modal-reviewer](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/result-review.json) | [2m 16s](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/result.json) |
@@ -93,12 +94,13 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
+| codex-turning-19 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
-| codex-turning-19 | 0 | 1 | 0 | 0 | 0 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | grid-reviewer | 0 | 0 | 0 | 0 | 1 |
 | mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |
 | modal-reviewer | 0 | 0 | 0 | 0 | 1 |
+| pause-reviewer | 0 | 0 | 0 | 0 | 1 |
 | Unrecorded | 0 | 0 | 0 | 3 | 0 |
 
 The first three columns count queue items. The last two count attempts. These are recorded agent IDs. A shared ID can represent several sessions.
@@ -112,7 +114,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-12 | 0 | 13 | 10 |
 | 2026-12-13 | 0 | 2 | 12 |
 | 2026-12-14 | 4 | 3 | 15 |
-| 2026-12-19 | 5 | 0 | 15 |
+| 2026-12-19 | 5 | 1 | 16 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 
