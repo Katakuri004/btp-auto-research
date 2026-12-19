@@ -1,0 +1,39 @@
+{
+  "hypothesis_id": "label-thinning-gain",
+  "run_id": "2026-12-19-01-label-mask",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-turning-19",
+  "input_provenance": "Illustrative complete turning histories, not observations or fitted inserts. Nine tools indexed by speed s and tool offset j in {-1,0,1}², eight equally spaced elapsed contact times t=i/8 with i=1..8. Set z=(1+0.15s+0.05j)[(1−f)t+ft^p], VB=0.02+0.18z mm. Here f denotes curvature fraction only. (p,f)=(1,0),(4,0.5),(4,1),(8,0.5),(8,1). Use paired signal proxies A=(1+βs)z+e and B=z+e in separate regressions with exactly the same e to isolate response slope. β=−0.35,−0.2,0,0.2,0.35. e is zero (seed 0) or 0.04 or 0.12 times random.Random(seed).uniform(−1,1) drawn once per visit in ascending (s,j,i), seeds 101,202,303,404. Reset per combination for matched comparisons. The proxies simulate a sensor response to latent wear and never use the training mask or reconstructed label. No measurement noise in the optical target.",
+  "command": "py -3.12 experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/thinning.py experiments/label-thinning-gain/runs/2026-12-19-01-label-mask",
+  "baseline": "At 9468da97b62fdb488411e1c410aee3f8bacf3160 the eight-visit scenario in docs/turning-campaign.md uses all 48 training labels. Fit separate A and B ridges on t, assigned speed s and corresponding signal. Fit an exposure ridge on t,s and a pooled training median. For ridge, standardize inputs by fitting-row mean and population SD only. Minimize mean square loss plus 0.01 times sum of squared coefficients, intercept unpenalized. No tuning, clipping, model selection or changes to held-out targets.",
+  "comparator": "Hold out all low-speed tools and then all high-speed tools in separate fits. Within each training insert retain 1,2,4,6,8 (even) or 1,3,5,7,8 (odd). For each pattern fit the retained-only subset (30 training rows) and the restored 48 rows using straight-line interpolation of the three hidden labels from immediately adjacent retained readings in each insert, offline. Use all times and sensors as generated for every row retained. Never create a test measurement via interpolation. Compare with dense training on the identical 24 test rows. The linear profile isolates row removal and the zero-β control forces A=B.",
+  "independent_unit": "One synthetic trajectory per insert. Per fold six training and three held inserts, eight readings apiece. Matched scenario grid with reuse and shared seeded perturbations. Zero physical inserts and no sampling or population inference.",
+  "metric": "G in mm is the equally weighted mean of the three per-insert differences MAE(A)−MAE(B). Compute signed change from dense G for each of four variants. The illustrative binary decision is G ≥ 0.005 mm per speed, separate from the full adoption gates. Count raw crossings, guarded crossings and maximum absolute change by arm on 360 curved cases each. Show a paired example selected by largest absolute interpolation change among guarded flips, else largest absolute interpolation change. Resolve ties in CSV order. Report whether both masks flip on the same case, and what happens without interpolation. Check per-insert signs, exposure and median errors, both shifts and noiseless subset. Report 18/48 training labels removed per fold.",
+  "positive_if": "At least one curved-profile interpolation case switches the 0.005 mm decision relative to dense training and changes gain by at least 0.003 mm, with both gains at least 0.0005 mm from the decision boundary. Add 1e−10 mm to each guard. This is an existence test at two specified biases per sign, not a prevalence claim. A stronger than linear distortion follows only if all exact-linear controls pass. Preserve both masks in the physical study. The 5 µm example matches the earlier C46 illustration, and the 3 µm shift and half-micron guard reject trivial ties. None is a machine threshold.",
+  "negative_if": "Drop the reversal hypothesis on this grid only if no interpolated arm crosses the example decision and every absolute interpolation change is ≤0.001 mm minus 1e−10 mm, a fifth of the example margin. A larger change without a guarded reversal is inconclusive. Retained-only results diagnose sample composition and cannot by themselves trigger a positive result.",
+  "validity_checks": "No excluded rows. Require 2250 unique scenario/arm rows = 5 profiles × 9 disturbance settings × 5 response slopes × 2 held speeds × 5 fits, with 90 linear and 360 curved scenarios before arms. Per insert equal visit counts in each arm, identical test membership, correct bracketing, no inserted test label. Convex interpolated training labels cannot fall below dense targets beyond 1e−10. Every linear interpolated fit must reproduce dense metrics within 1e−10 mm, all zero-β gains vanish and per-insert gain average equals A minus B. Independent reviewer must reconstruct every metric including per-insert gains and crossings via a distinct solver or equivalent direct computation within 1e−9 mm, verify robust cases and rule out any role of rounding in the verdict. Use full precision for decisions. Invalidate on leakage or failed checks.",
+  "method_basis": "C14 motivates interpolation, C103–104 distinguish online and retrospective inspection gaps, C46 shows fixed-prediction sensitivity. Here a convex wear trajectory may cause late labels to be overestimated by a chord. Training bias can affect A and B differently when one signal changes slope with setting. Linear and no-shift controls test this rival. No assertion that the illustrative trajectories or response law describe an actual lathe.",
+  "literature": [
+    "C14",
+    "C46",
+    "C103",
+    "C104"
+  ],
+  "resources": {
+    "software": "CPython 3.12, standard library and Git.",
+    "access": "No machine time, private input, GPU, lab permissions or paid software required.",
+    "compute": "Single CPU, seconds to a minute expected for the executor. One scores table under 2 MB. Separate independent check may take longer.",
+    "implementation": "Pinned 142-line thinning.py. Reviewer can use a separate solver. No model fitting before preflight."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "678d3eaaa70b23bf9fe501c6339f53b4bf63deb7",
+    "paths": [
+      "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/thinning.py"
+    ]
+  }
+}
