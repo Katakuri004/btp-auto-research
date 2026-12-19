@@ -1,5 +1,5 @@
 {
-  "cursor": 0,
+  "cursor": 4,
   "dispatch_mode": "ring",
   "items": [
     {
@@ -57,14 +57,14 @@
       "topic": "M18"
     },
     {
-      "attempts": 1,
+      "attempts": 2,
       "created_at": "2026-12-13T20:06:06Z",
       "created_by": "codex-intake",
       "hypothesis_id": "thermal-history-equivalence",
       "id": "q-0004",
       "priority": 4,
       "proposal_version": 1,
-      "state": "queued",
+      "state": "claimed",
       "title": "Can matched cutting time and stock removal leave unequal thermal states at inspection?",
       "topic": "M07"
     },
