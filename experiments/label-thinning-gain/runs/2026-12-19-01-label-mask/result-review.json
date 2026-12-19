@@ -1,0 +1,26 @@
+{
+  "reviewer": "mask-review",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "3f9974f095b1d236872a5b83be01c20d27d2abbd53fb6e78cc478e30e0ceb7f1",
+  "result_commit": "e5d74f907af589fb762360a303ad7f74c56c1817",
+  "method": "Ran the separate standard-library independent_check.py without importing the executor. Regenerated insert histories and disturbances by key, constructed masks from retained anchors and evaluated all models and original test visits. Used Givens QR on unscaled features with an explicit intercept. A diagonal pseudo-observation of 0.1 times each centered column norm gives the standardized mean-loss ridge penalty in raw coordinates. Recomputed score changes and flags before rounding, checked the rounded CSV and audited report tables, the largest guarded example, mask dots and figure bars.",
+  "next_action": "Retain full optical acquisition. In a retrospective pilot analysis compare both offsets with retained-only and interpolated training targets on the same unseen, measured inserts. Check absolute error, individual gains and both speeds against an independently justified margin. Isolating the contribution of the penultimate visit requires a separate contrast.",
+  "evidence": [
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/plan.json",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/design-review.json",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/thinning.py",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/scores.csv",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/result.json",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/independent_check.py"
+  ],
+  "checks": {
+    "provenance": "Checked direct ancestry from the pinned 678d3ea code through reviewed design d330a20 to provisional e5d74f9, with unchanged code blob e4e6bcffe915af358b706b479e2d9ecfda4cd8dc. Both canonical fingerprints match their records. The results were absent at design approval. The working evidence matched the committed files, including the 383080-byte CSV. Runtime is executor-reported.",
+    "reproduction": "All 450 scenario/speed combinations and five arms, including all three insert gains, agreed within 5.00e−13 mm for all 2250 CSV rows. All raw and guarded decisions matched on full-precision and stored gains. The smallest distance to a classification boundary was 1.82e−7 mm. All nine aggregate metrics agreed within 2.63e−10, including the rounded largest guarded shift. Verified full training and test separation, identical 24 held visits, within-insert bracketing, convex chord direction, the 90 linear controls, zero-slope-shift controls and per-insert averaging. No exclusions.",
+    "criteria": "The two interpolation schedules gave 27 and 7 raw margin crossings in 360 curved cases apiece, with six shared. Four even and zero odd cases cleared both guards, enough for the frozen existence criterion. All four were low-speed holdouts at beta +0.20 and power 8, including one noiseless case. In that largest guarded example G fell from 10.273 to 4.358 µm, an absolute change of 5.915660262 µm. All three inserts crossed the illustrative 5 µm margin and retained-only training still cleared it. B still had lower MAE in each of the four guarded cases. The sole sign change lay entirely below the margin. Retained-only crossings do not decide this rubric.",
+    "limitations": "No physical trajectories, calibrated sensor law or recommended threshold. The synthetic B response is favorable by construction. Shared inputs and reused folds prevent interpreting counts as probabilities. The two offsets change several labels together. These results justify testing sensitivity to training labels and cannot establish that visit seven alone caused the change or that skipping physical inspections is acceptable."
+  }
+}
