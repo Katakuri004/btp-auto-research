@@ -2,11 +2,11 @@
   "agent_id": "codex-turning-19",
   "attempt": 2,
   "claimed_at": "2026-12-19T18:10:10Z",
-  "expires_at": "2026-12-19T22:17:31Z",
-  "heartbeat_at": "2026-12-19T18:17:31Z",
+  "expires_at": "2026-12-19T22:20:21Z",
+  "heartbeat_at": "2026-12-19T18:20:21Z",
   "hypothesis_id": "thermal-history-equivalence",
   "lease_seconds": 14400,
   "queue_id": "q-0004",
   "run_path": "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause",
-  "state": "executed"
+  "state": "reviewed"
 }

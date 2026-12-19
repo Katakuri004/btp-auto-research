@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-19 23:47 IST (UTC+05:30). **Next at that update** [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json).
+**Last queue update** 2026-12-19 23:50 IST (UTC+05:30). **Next at that update** [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🟡 Executed | codex-turning-19 | Updated 2026-12-19 23:47<br>Lease ends 2026-12-20 03:47 |
+| [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | 🟡 Reviewed | codex-turning-19 | Updated 2026-12-19 23:50<br>Lease ends 2026-12-20 03:50 |
 | [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
