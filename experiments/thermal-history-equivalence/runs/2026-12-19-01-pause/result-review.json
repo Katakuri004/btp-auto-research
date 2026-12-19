@@ -1,0 +1,27 @@
+{
+  "reviewer": "pause-reviewer",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "d760e9dcafaadb18632653d5672ab910548e4308c8621870c4be2b3ccb37871f",
+  "result_commit": "d203d3d7e001d2ce7fc429560feab2335b9837d7",
+  "method": "Ran independent_check.py in CPython 3.12.10, without importing history.py or its recurrence. Starting at the probe, integrate earlier heat input against exp(−age), where age accumulates at rates 1/r in contact and k/r during idle. Composite Simpson quadrature with maximum age steps 1/256 and 1/512 supplies each contribution. Common probe input cancels, leaving a second quadrature over probe age for its average attenuation. Rebuilt all grid keys, rankings and metrics from these integrals.",
+  "next_action": "Retain segment boundaries, coolant state and the last uninterrupted cutting duration. In an approved same-speed pilot compare matched histories and repeated early and late windows. Treat an unresolved thermal contribution as a limit on interpretation.",
+  "evidence": [
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/plan.json",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/design-review.json",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/history.py",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/history.csv",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/primary.csv",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result.json",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/independent_check.py"
+  ],
+  "checks": {
+    "provenance": "Verified both canonical fingerprints and direct ancestry from 5754cab through 86705a6 and c3a9055 to d203d3d. The executable blob a177519dfba83953c400af11166e42cb9cb8ba13 remained unchanged. The approved design snapshot contained no results. The working artifacts matched the provisional commit. The two CSV blobs total 214,827 bytes. Original elapsed time was reported by the executor.",
+    "reproduction": "Both meshes passed all grid and control checks. Against the 2,340 stored rows the largest absolute discrepancies for early, late, difference and probe mean were respectively 8.15e−14, 8.13e−14, 4.88e−14 and 7.69e−14 or smaller. Refinement changed values by at most 1.22e−12. All 39 primary contrasts, their 13 minimum means, all five metrics, seven display rows and 13 plotted bars agreed within the 1e−8 tolerance or display rounding. Zero-gap and zero-idle-cooling cancellation, identical inputs, reversed sign, a shared 0.75 start, state bounds and attenuation passed. No cell was excluded.",
+    "criteria": "Two of 12 adjacent pairs cleared the guarded 0.05 criterion at all three k values, (1/4, 1/2) and (1/2, 1). The former had the largest lower envelope, 0.114876354799124, and a minimum probe average of 0.072615705591816. The primary maximum was 0.201072728455716. The full-grid maximum of 0.604823875727438 at (a,g,d,k,r) = (1/8,2,0,2,1/2) rules out the all-grid 0.01 rejection criterion. The largest contrast at 4T wait for the primary split and gap was 0.009173433099123. This supports preserving timestamps within the scope of the screen.",
+    "limitations": "Numerical agreement checks a one-state heat balance on a fixed finite grid. The timing effect weakens for short and long relaxation times. The guard concerns computational agreement only. No physical inserts, measured temperature, model calibration, wear prediction or recommended machine delay follow from this calculation."
+  }
+}

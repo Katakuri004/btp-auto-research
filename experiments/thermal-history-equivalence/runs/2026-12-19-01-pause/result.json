@@ -1,0 +1,64 @@
+{
+  "plan_sha256": "f69d0e8ff165d8ae8394647db070b2eb4e82411daa9a3f8b0d659bb8be768b1b",
+  "design_commit": "c3a9055c80f9e4cac0f360c28904307c1682987d",
+  "executor": "codex-turning-19",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "At time ratios 1/4 and 1/2 the smallest normalized pre-probe gap across both ratios and three idle conductance choices was 0.11487635. In the same six cases the smallest common-probe mean gap was 0.07261571. At final wait 4T the largest initial gap for the same primary pause geometry over all 39 time and conductance cases was 0.00917343.",
+  "limitations": "A deterministic one-state heat balance on a finite grid. No inserts, observations or estimated material constants. These are fractions of predicted steady temperature rise. No prediction of temperature in degrees, signal amplitude, wear, dwell setting or benefit of B.",
+  "next_action": "Retain every segment boundary and coolant state. Match recent cutting history in the same-speed pilot and compare early and late windows with same-speed repeat variation after approval. Do not assign a settling time from this calculation.",
+  "resources_used": {
+    "software": "CPython 3.12.10, standard library only.",
+    "access": "Synthetic schedules on local CPU. No laboratory, external services, private data or licensed software used for the test.",
+    "compute": "6.237 s internal elapsed time including table writes. 214827 bytes of CSV on the original host, memory unmeasured, no GPU.",
+    "implementation": "Pinned history.py unchanged. Arithmetic checks at 36 and 55 digits. The post-run figure uses the column minima in primary.csv."
+  },
+  "artifacts": [
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/history.csv",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/primary.csv",
+    "experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg"
+  ],
+  "claims": [
+    "C24",
+    "C28",
+    "C48"
+  ],
+  "metrics": [
+    {
+      "name": "Best adjacent-pair lower envelope",
+      "value": 0.114876354799115,
+      "unit": "fraction of steady rise"
+    },
+    {
+      "name": "Largest primary D",
+      "value": 0.2010727284557,
+      "unit": "fraction of steady rise"
+    },
+    {
+      "name": "Largest full-grid D",
+      "value": 0.604823875727389,
+      "unit": "fraction of steady rise"
+    },
+    {
+      "name": "Smallest mean over the winning pair",
+      "value": 0.072615705591804,
+      "unit": "fraction of steady rise"
+    },
+    {
+      "name": "Largest D with primary pause geometry at dwell 4T",
+      "value": 0.009173433099122,
+      "unit": "fraction of steady rise"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
