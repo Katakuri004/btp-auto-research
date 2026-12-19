@@ -1,0 +1,23 @@
+{
+  "reviewer": "mask-review",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "fbe8d2b9575470bb1810752da3d07d7495a9c029728307b7fbcd86afb7916304",
+  "method": "Verified the plan fingerprint with the repository CLI, checked base 9468da9 ancestry and matched the working thinning.py to Git blob e4e6bcffe915af358b706b479e2d9ecfda4cd8dc at 678d3eaaa70b23bf9fe501c6339f53b4bf63deb7. Traced the folds, masks, regression objective, scores and decision code against the plan and campaign. No fitting or result inspection.",
+  "evidence": [
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/plan.json",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/thinning.py",
+    "experiments/label-thinning-gain/hypothesis.json",
+    "docs/turning-campaign.md",
+    "docs/study-gates.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/debarrena2023brnn.md",
+    "knowledge/cards/wan2026interval.md"
+  ],
+  "checks": {
+    "problem": "The question is whether reconstructed training widths can move a fixed gain decision on untouched inserts. A rival is changing the weights of early and late visits by dropping training rows. Comparing dense with interpolated fits holds the covariates and row weights fixed. Retained-only arms separately expose sample composition. C14 and C103–104 motivate the gap design. C46 supplies an illustrative margin only.",
+    "method": "The split reserves all three inserts at one extreme, leaving six in training. For each mask the three hidden visits per training insert are bracketed by immediate neighbors on an equal time grid. Interpolation stays within one training trajectory. Convex chords overestimate interior values, while a line is reconstructed exactly. Retained arms use 30 rows, dense and reconstructed arms 48. Each fit standardizes on its own training rows and divides the centered Gram matrix and right side by row count, preserving the mean-loss penalty. All arms score the same 24 original labels with equal insert weights. Shared disturbances isolate slope sensitivity and make beta zero a null. In the noiseless case B is an affine encoding of the true target by construction. This is a stress test of label sensitivity, with no empirical ranking of real sensors.",
+    "criteria": "The 450 matched scenarios comprise 90 linear controls and 360 curved cells before the five arms. Require all checks including identical linear reconstruction, zero-shift null and independent per-insert reproduction. Positive requires a curved interpolated gain crossing 0.005 mm, clearing both distance guards and the 0.003 mm change guard. A crossing concerns the margin, and need not reverse the sign of the gain. Negative requires zero raw interpolation crossings and every interpolation shift within the guarded 0.001 mm band. All other valid patterns remain inconclusive, including a raw crossing without a guarded crossing. Retained-only arms cannot decide the outcome. No population prevalence, operating limits or evidence for physically skipping inspections follows.",
+    "resources": "Standard-library CPython and a small CPU fit for each arm are adequate. An independent augmented least-squares or direct coefficient solver can reproduce all 2,250 rows and threshold classifications from the fixed seeds. No private signal, new instrument, hardware approval or additional software required."
+  }
+}

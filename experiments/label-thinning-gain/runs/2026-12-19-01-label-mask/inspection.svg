@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 455" role="img" aria-labelledby="title desc">
+<title id="title">Same number of labels, different decision</title>
+<desc id="desc">Five bars report the improvement from B in the largest guarded interpolation change. Only the mask without visit seven falls below five micrometres after interpolation. No lathe data.</desc>
+<rect x="0" width="960" height="455" fill="#f4f8fa" rx="16"/>
+<g font-family="Arial, sans-serif" fill="#142f3d">
+<text x="30" y="38" font-size="23" font-weight="bold">Which inspection can change the decision?</text>
+<text x="30" y="66" font-size="15">Constructed low-speed example with rapid late wear. The same 24 test widths are scored in all five rows.</text>
+<g font-size="15" font-weight="bold">
+<text x="30" y="107">Training labels</text><text x="219" y="107">Visits retained</text><text x="468" y="107">Reduction in mean absolute error with B (µm)</text>
+</g>
+<path d="M618 141V372" stroke="#b04416" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="618" y="133" fill="#9a3a12" text-anchor="middle" font-size="14">5 µm margin</text>
+<g font-size="14" text-anchor="middle"><text x="224" y="135">1</text><text x="250" y="135">2</text><text x="276" y="135">3</text><text x="302" y="135">4</text><text x="328" y="135">5</text><text x="354" y="135">6</text><text x="380" y="135">7</text><text x="406" y="135">8</text></g>
+<text x="30" y="167" font-size="16">All measured</text>
+<circle cx="224" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/><circle cx="250" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/><circle cx="276" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/><circle cx="302" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/><circle cx="328" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/><circle cx="354" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/><circle cx="380" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/><circle cx="406" cy="162" r="6" stroke="#294b63" stroke-width="2" fill="#294b63"/>
+<rect x="468" y="152" height="20" width="308.2034" fill="#294b63" rx="3"/>
+<text x="785.203" y="167" font-weight="bold" font-size="16" fill="#294b63">10.27</text>
+<text x="30" y="213" font-size="16">Fit on five</text>
+<circle cx="224" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="250" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="276" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="302" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="328" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="354" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="380" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="406" cy="208" r="6" stroke="#086965" stroke-width="2" fill="#086965"/>
+<rect x="468" y="198" height="20" width="333.7332" fill="#086965" rx="3"/>
+<text x="810.733" y="213" font-weight="bold" font-size="16" fill="#086965">11.12</text>
+<text x="30" y="259" font-size="16">Fill gaps linearly</text>
+<circle cx="224" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#a84015"/><circle cx="250" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#a84015"/><circle cx="276" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#f4f8fa"/><circle cx="302" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#a84015"/><circle cx="328" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#f4f8fa"/><circle cx="354" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#a84015"/><circle cx="380" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#f4f8fa"/><circle cx="406" cy="254" r="6" stroke="#a84015" stroke-width="2" fill="#a84015"/>
+<rect x="468" y="244" height="20" width="130.7336" fill="#a84015" rx="3"/>
+<text x="634" y="259" font-weight="bold" font-size="16" fill="#a84015">4.36</text>
+<text x="30" y="305" font-size="16">Fit on five</text>
+<circle cx="224" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="250" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="276" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="302" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="328" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="354" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="380" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="406" cy="300" r="6" stroke="#086965" stroke-width="2" fill="#086965"/>
+<rect x="468" y="290" height="20" width="380.6240" fill="#086965" rx="3"/>
+<text x="857.624" y="305" font-weight="bold" font-size="16" fill="#086965">12.69</text>
+<text x="30" y="351" font-size="16">Fill gaps linearly</text>
+<circle cx="224" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="250" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="276" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="302" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="328" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="354" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#f4f8fa"/><circle cx="380" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#086965"/><circle cx="406" cy="346" r="6" stroke="#086965" stroke-width="2" fill="#086965"/>
+<rect x="468" y="336" height="20" width="239.9238" fill="#086965" rx="3"/>
+<text x="716.924" y="351" font-weight="bold" font-size="16" fill="#086965">8.00</text>
+<path d="M30 184H927 M30 277H927 M30 376H927" stroke="#bfd1dc"/>
+<path d="M618 141V372" stroke="#b04416" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="30" y="402" font-size="15">Filled dots mark measured training widths. Open dots mark widths withheld from the model.</text>
+<text x="30" y="428" font-size="15">Largest guarded change in the synthetic grid. Positive bars favour B. The margin is illustrative.</text>
+</g></svg>

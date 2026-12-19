@@ -1,0 +1,84 @@
+{
+  "plan_sha256": "fbe8d2b9575470bb1810752da3d07d7495a9c029728307b7fbcd86afb7916304",
+  "design_commit": "d330a20eb0bdc990d56c32b50f0cb854a2a75624",
+  "executor": "codex-turning-19",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "Four of 360 curved scenarios crossed the guarded 5 µm example decision after interpolating visits 3, 5 and 7. None crossed with both guards after interpolating visits 2, 4 and 6. All four occurred at the low-speed holdout, power 8 and response slope shift +0.20. B retained lower error in all four. These are constructed comparisons.",
+  "limitations": "No actual lathe or optical profiles. Synthetic sensor proxies share disturbance and B is affine in true width without noise. Fixed ridge recipe, equally spaced visits and strong late curvature. Cases share cohorts and perturbations. Counts do not estimate prevalence or sensor value. Few supported conditions and one illustrative threshold.",
+  "next_action": "Measure all planned visits. Hide alternate training readings retrospectively, with and without the penultimate reading. Compare retained-only and interpolated fits on the same held-out measured widths. Wait for approved inserts, complete profiles, repeatability and a justified margin before recommending any reduction.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library, Git.",
+    "access": "Synthetic histories on CPU only. No machine, private data, GPU, licence or network during the calculation.",
+    "compute": "4.650 s elapsed in the script. scores.csv 383080 bytes on the original host. Memory not measured.",
+    "implementation": "142-line frozen program, no changes. Post-run tabulation by stored scenario keys and arm. SVG uses the preselected largest guarded example."
+  },
+  "artifacts": [
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/scores.csv",
+    "experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg"
+  ],
+  "claims": [
+    "C14",
+    "C46",
+    "C103",
+    "C104"
+  ],
+  "metrics": [
+    {
+      "name": "Curved cases per schedule",
+      "value": 360,
+      "unit": "cases"
+    },
+    {
+      "name": "Even interpolation raw crossings",
+      "value": 27,
+      "unit": "cases"
+    },
+    {
+      "name": "Odd interpolation raw crossings",
+      "value": 7,
+      "unit": "cases"
+    },
+    {
+      "name": "Even interpolation guarded crossings",
+      "value": 4,
+      "unit": "cases"
+    },
+    {
+      "name": "Odd interpolation guarded crossings",
+      "value": 0,
+      "unit": "cases"
+    },
+    {
+      "name": "Both schedules guarded",
+      "value": 0,
+      "unit": "cases"
+    },
+    {
+      "name": "Training widths withheld",
+      "value": 0.375,
+      "unit": "fraction"
+    },
+    {
+      "name": "Largest guarded absolute change",
+      "value": 0.00591566,
+      "unit": "mm"
+    },
+    {
+      "name": "Largest absolute even interpolation change",
+      "value": 0.006993253493134,
+      "unit": "mm"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
