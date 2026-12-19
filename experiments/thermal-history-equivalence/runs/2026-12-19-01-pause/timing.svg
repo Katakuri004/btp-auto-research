@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="t desc">
+<title id="t">How an earlier pause affects the state at the probe</title>
+<desc id="desc">Two schedules have the same total contact, pause and final wait. The bars show the smallest temperature difference across three idle cooling rates in a one-state model. The largest adjacent pair has a minimum difference of 11.49 percent of steady rise.</desc>
+<rect width="920" height="500" rx="16" fill="#f4f8fa"/>
+<g font-family="Arial, sans-serif" fill="#142f3d">
+<text x="34" y="40" font-size="24" font-weight="bold">Same time in cut, different pause timing</text>
+<text x="34" y="66" font-size="15">T is total cutting time. Both histories end with the same wait before the first probe.</text>
+<g font-size="15" text-anchor="middle">
+<text x="34" y="111" text-anchor="start" font-weight="bold">Early pause</text>
+<rect x="186" y="90" width="98" height="31" rx="3" fill="#086965"/><text x="235" y="111" fill="#fff">Cut ¼ T</text>
+<rect x="286" y="90" width="198" height="31" rx="3" fill="#dce6ea"/><text x="385" y="111" fill="#142f3d">Pause ½ T</text>
+<rect x="486" y="90" width="298" height="31" rx="3" fill="#086965"/><text x="635" y="111" fill="#fff">Cut ¾ T</text>
+<rect x="786" y="90" width="48" height="31" rx="3" fill="#f3d7b8"/><text x="810" y="111" fill="#142f3d">⅛ T</text>
+<text x="34" y="152" text-anchor="start" font-weight="bold">Late pause</text>
+<rect x="186" y="131" width="298" height="31" rx="3" fill="#086965"/><text x="335" y="152" fill="#fff">Cut ¾ T</text>
+<rect x="486" y="131" width="198" height="31" rx="3" fill="#dce6ea"/><text x="585" y="152" fill="#142f3d">Pause ½ T</text>
+<rect x="686" y="131" width="98" height="31" rx="3" fill="#086965"/><text x="735" y="152" fill="#fff">Cut ¼ T</text>
+<rect x="786" y="131" width="48" height="31" rx="3" fill="#f3d7b8"/><text x="810" y="152" fill="#142f3d">⅛ T</text>
+<path d="M837 84v84" stroke="#b24b1e" stroke-width="2"/><text x="869" y="131" font-weight="bold">Probe</text></g>
+<text x="34" y="203" font-size="18" font-weight="bold">Early minus late at the probe, as a percentage of steady temperature rise</text>
+<text x="34" y="226" font-size="14">Lowest of the three idle cooling cases at each time scale. Orange marks the 5% screening level.</text>
+<line x1="86" x2="888" y1="394" y2="394" stroke="#a8bfc8" stroke-dasharray="none"/><text x="72" y="399" text-anchor="end" font-size="14">0%</text>
+<line x1="86" x2="888" y1="344" y2="344" stroke="#b24b1e" stroke-dasharray="6 4"/><text x="72" y="349" text-anchor="end" font-size="14">5%</text>
+<line x1="86" x2="888" y1="294" y2="294" stroke="#a8bfc8" stroke-dasharray="none"/><text x="72" y="299" text-anchor="end" font-size="14">10%</text>
+<line x1="86" x2="888" y1="244" y2="244" stroke="#a8bfc8" stroke-dasharray="none"/><text x="72" y="249" text-anchor="end" font-size="14">15%</text>
+<rect x="104" y="394.0000" width="32" height="0.0000" fill="#84a6b5" rx="2"/><text x="120" y="415" text-anchor="middle" font-size="14">1/64</text>
+<rect x="165" y="393.9999" width="32" height="0.0001" fill="#84a6b5" rx="2"/><text x="181" y="415" text-anchor="middle" font-size="14">1/32</text>
+<rect x="226" y="393.6646" width="32" height="0.3354" fill="#84a6b5" rx="2"/><text x="242" y="415" text-anchor="middle" font-size="14">1/16</text>
+<rect x="287" y="376.0259" width="32" height="17.9741" fill="#84a6b5" rx="2"/><text x="303" y="415" text-anchor="middle" font-size="14">1/8</text>
+<text x="303" y="369.025855416347" font-weight="bold" text-anchor="middle" font-size="14">1.80%</text>
+<rect x="348" y="279.1236" width="32" height="114.8764" fill="#086965" rx="2"/><text x="364" y="415" text-anchor="middle" font-size="14">1/4</text>
+<text x="364" y="272.123645200885" font-weight="bold" text-anchor="middle" font-size="14">11.49%</text>
+<rect x="409" y="260.8697" width="32" height="133.1303" fill="#086965" rx="2"/><text x="425" y="415" text-anchor="middle" font-size="14">1/2</text>
+<text x="425" y="253.869745776834" font-weight="bold" text-anchor="middle" font-size="14">13.31%</text>
+<rect x="470" y="330.3238" width="32" height="63.6762" fill="#086965" rx="2"/><text x="486" y="415" text-anchor="middle" font-size="14">1</text>
+<text x="486" y="323.323753288387" font-weight="bold" text-anchor="middle" font-size="14">6.37%</text>
+<rect x="531" y="371.7682" width="32" height="22.2318" fill="#84a6b5" rx="2"/><text x="547" y="415" text-anchor="middle" font-size="14">2</text>
+<text x="547" y="364.768212262726" font-weight="bold" text-anchor="middle" font-size="14">2.22%</text>
+<rect x="592" y="387.4159" width="32" height="6.5841" fill="#84a6b5" rx="2"/><text x="608" y="415" text-anchor="middle" font-size="14">4</text>
+<rect x="653" y="392.2073" width="32" height="1.7927" fill="#84a6b5" rx="2"/><text x="669" y="415" text-anchor="middle" font-size="14">8</text>
+<rect x="714" y="393.5322" width="32" height="0.4678" fill="#84a6b5" rx="2"/><text x="730" y="415" text-anchor="middle" font-size="14">16</text>
+<rect x="775" y="393.8805" width="32" height="0.1195" fill="#84a6b5" rx="2"/><text x="791" y="415" text-anchor="middle" font-size="14">32</text>
+<rect x="836" y="393.9698" width="32" height="0.0302" fill="#84a6b5" rx="2"/><text x="852" y="415" text-anchor="middle" font-size="14">64</text>
+<text x="480" y="443" text-anchor="middle" font-size="15">Thermal time constant divided by T</text>
+<text x="34" y="477" font-size="15" fill="#3d5a68">Illustrative model only. Actual tool temperature, vibration and wear were not measured.</text>
+</g></svg>
