@@ -430,3 +430,39 @@ Fifteen records returned, fourteen distinct DOIs. Marani appeared twice. Rao and
 - Leave milling parameters, equipment prices and private files outside the project. Hold additional physical histories, instrument purchases and a calibrated interval claim pending independent review and resource checks.
 
 The [Brescia record](https://iris.unibs.it/handle/11379/639345?mode=complete) supplied the abstract for C121–122. Its linked file returned HTTP 403. The authors' finding that nonlinear effects were small weighs against spending inserts on a sequence test without a resolvable prediction. Obtain both Abeni papers and compare schedules and insert IDs before treating them as independent. Across both search steps we added fourteen distinct records and promoted an existing Abeni record.
+
+## 19 December 2026 · M07 internal interruptions
+
+Exploratory. Could moving an internal pause change the first observation when the last delay and cumulative exposure match? Sought interrupted and transient cutting comparators, including work that might make the calculation redundant. No date or language filter. Displayed ranked web results count duplicates and repeated pages. Only selected titles were screened.
+
+| Exact web query | Displayed |
+|---|---:|
+| `turning tool temperature interrupted cutting "same" cutting time varying non-cutting time pause location history transient` | 18 |
+| `"interrupted turning" tool temperature non-cutting time duration cooling ratio cutting fluid Liu time history` | 14 |
+| `analytical transient tool temperature turning intermittent cutting arbitrary heat flux step response temperature pause dwell insert cooling "cutting" history` | 17 |
+| `cutting tool "thermal history" "turning" heat transient dwell same elapsed time history interruption thermocouple tool chip interface` | 11 |
+| `site:uj.ac.za "Cutting tool temperatures in contour turning" Stephenson transient analysis` | 2 |
+
+Crossref title searches returned one record per selected title after retrying two rate-limited requests. See [SOURCES](SOURCES.md) for the five exact thermal titles and the additional citation lead. The [Stephenson team](cards/stephenson1997contour.md) studied changing conditions and transient conduction. They and C24 and C28 motivate timing controls. They do not provide parameters for the paired probe. The other thermal titles remain pending. In particular retrieve Kountanya and Chakraverti before making any novelty assertion.
+
+OpenAlex citation search used `filter=cited_by:W,title.search:interrupted turning` for references and `filter=cites:W,title.search:interrupted turning` for citations, sorted by cited_by_count descending, one row per direction. Work IDs W3114814413, W2001045073, W4404416723, W4247449446, W1992359007 and W2520069408 identify the Küntoğlu review, Stephenson, Liu, Kesriklioglu, Kountanya and Cui respectively. One backward match from the review (Ventura, excluded at title), zero for all other requests. The title filter misses other terms. Six new records total, one included, four pending, one excluded.
+
+**M07 disposition.** See the [matched histories](../experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md). The physical [delay test](../experiments/same-speed-thermal-carryover/hypothesis.json) remains on hold. Keep the [heat transfer chapter](reviews/book-chapter-thermal.md) as a source of model assumptions only.
+
+## 19 December 2026 · M06 training labels and observation speed
+
+Exploratory. Looked for paired observation speeds and training-only sparsity with full measured test widths at held-out production speeds. Displayed ranked web matches include duplicates. No date limit. Selected direct comparators for screening, including a threat to the interpretation of speed changes.
+
+| Exact web query | Displayed |
+|---|---:|
+| `"turning" "tool wear" "interpolated" labels wear measurements sparse training different cutting conditions vibration` | 14 |
+| `flank wear turning sparse inspections measured labels versus interpolated tool wear training data validation unseen condition estimation site:mdpi.com OR site:preprints.org OR site:sciencedirect.com` | 13 |
+| `turning tool wear "training labels" measurement intervals flank wear interpolation measured cross conditions wear data density few shot` | 8 |
+| `"turning" "flank wear" "reference speed" matched test cuts prediction interpolated sparse wear training labels` | 10 |
+| `site:mspace.lib.umanitoba.ca "Predicting Flank Wear in Finish Turning" Kaye` | 6 |
+
+Crossref returned one record for each of three new DOI lookups recorded in [SOURCES](SOURCES.md) under Llanos, Segreto and Nguyen. Kaye's thesis was accessible from the university repository. Four new records, one included, two pending, one excluded. The milling augmentation paper is a method lead only.
+
+OpenAlex reference and citation queries used `filter=cited_by:W,title.search:sparse inspections` and `filter=cites:W,title.search:sparse inspections`, descending cited_by_count and one row per query. W3114814413, W4318685223, W7236795505, W7240097461, W3094199780 and W7127615056 identify the Küntoğlu review, Fernández De Barrena, Pusma Jurado, Wan preprint, Segreto and Nguyen. The review had one citing match, Pusma Jurado, already included. All other directions returned zero. The title restriction leaves novelty unresolved.
+
+C14 and C103–104 cover interpolation and hidden inspections. [Pusma Jurado](cards/pusmajurado2026fewshot.md) is a prior sparse turning comparison. [Kaye](cards/kaye1993spindle.md) estimates wear from fluctuations around nominal speed, a potential source of information in measured RPM. We ask whether changing training targets changes the chosen probe setting on the same held-out inserts. [Registered comparison](../experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md).

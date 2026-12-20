@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{accent}MECHANICAL ENGINEERING \enspace / \enspace BACHELOR'S PROJECT}
 \fancyhead[R]{\small Supervisor review}
-\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 19 December 2026}
+\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 20 December 2026}
 \fancyfoot[R]{\small\thepage}
 \hypersetup{pdftitle={CNC turning: Does a reference-speed cut improve flank-wear estimation?}}
 \newcommand{\VB}{\ensuremath{V_{\!B}}}
@@ -52,13 +52,15 @@ Randomize AB or BA. Reimage selected pilot pairs after both cuts \\
 \end{tabularx}
 
 \gaphead{What the study can contribute}
-Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair. We also test whether fewer training inspections change the decision (p.~6).
+Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair. We also test whether reading fewer training images changes that decision (p.~6).
 
 \gaphead{Hypotheses and decision}
 \textbf{H1.} The common-speed observation reduces mean absolute error (MAE) by a useful margin over both A and a time-and-settings model. It must also beat the training median. Test the gain at each held-out speed. \textbf{H2.} Switching probe speed keeps time, stock use and wear change within agreed limits. A claim about adding a probe to ordinary production also requires a synchronized passive comparator and the full cost of interruption. Freeze thresholds with the supervisor before the main runs.
 
 \gaphead{What the design can establish}
-A paired win applies to the tested sequence. Compare the first cuts from randomized visits to check whether one speed alters the conditions seen by the next cut. A claim about a full single-probe policy requires independently assigned insert histories.
+A paired win applies to the tested sequence. Compare the first cuts from randomized visits to check whether one speed alters the conditions seen by the next cut. A full single-probe policy requires independently assigned insert histories.
+
+\textbf{Why keep every inspection stop?} We can hide training readings after a run without changing how the tool cooled. Removing an actual stop changes the cutting history. The study separates the value of a wear reading from the effect of stopping to collect it.
 
 \clearpage
 \section*{\color{accent}1 \quad Experiment and pilot}
@@ -76,7 +78,7 @@ Checkpoint visits & Plan 6--10 usable checkpoints per edge from pilot exposure. 
 
 \gaphead{Pilot checks before freezing the protocol}
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Confirm stable cutting and log actual RPM, production-stop to first probe time, inter-probe delay and coolant state. On pilot repeats, inspect early versus late steady windows and compare against a speed-matched no-cut trace and same-speed pairs.
+\item Confirm stable cutting. Record actual and commanded RPM separately. Log contact boundaries, coolant, the last uninterrupted cut, final wait and inter-probe delay. Compare early and late steady windows with no-cut traces and same-speed repeats.
 \item Image the same flank zone immediately before the pair, then after selected pilot pairs. Fix and record the delay. Keep the insert seated where possible. Test no-cut reimaging separately. Record the profile, maximum, chips, notch and suspected deposits \citep{daicu2022methodology,kummel2013turning}.
 \item Calibrate the optical scale and check repeatability at several wear stages. Freeze the wear-change bound, minimum common wear range, stable settings and stop criteria with the supervisor.
 
@@ -137,7 +139,7 @@ Deliver a calibrated image index, paired predictions and a cost--error table. No
 \textbf{Influence} & \textbf{Pilot check} & \textbf{Consequence}\\
 \midrule
 Exposure & Match local diameter, feed, depth and steady revolutions. Log actual RPM. & Equal removal can leave unequal recording time. Compare common-duration windows.\\
-Heat and order & Log dwell and coolant. Compare early and late steady segments at one speed. & If the response drifts, standardize timing and limit the claim to the tested sequence.\\
+Heat and order & Match recent contact and dwell. At equal total time an earlier pause changed the \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/thermal-history-equivalence/runs/2026-12-19-01-pause}{modelled thermal state}. & Keep all segment times. Check early and late steady windows at the same speed before attributing a gain to B.\\
 Dynamics & Check no-cut spectra and land position. Flag unstable segments. & Report usable coverage by speed, order and wear stage alongside error.\\
 Wear geometry & Compare blind rereads and fresh images after repositioning. & A hidden boundary or unresolved wear change limits the paired claim.\\
 \bottomrule
@@ -234,22 +236,22 @@ Use calibrated repeats and bracketed pilot images to justify the real bounds. Re
 \clearpage
 \section*{\color{accent}5 \quad What could change the decision?}
 
-\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{First priority.} Measure every planned visit. Then ask how many training inspections the team could have skipped without changing the decision about B. No extra cutting is required for this comparison. The five linked tests below await review and execution.}}
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Keep every test width measured.} At eight visits, retaining five readings per training insert hides 18 of 48 labels (37.5\%). The same 24 test widths remain visible to the scorer. Collect all images and compare both schedules offline.}}
 
 \gaphead{\qtest{0005}{label-thinning-gain} \quad How many optical readings are enough?}
-Interpolation and simulated inspection gaps have precedents \citep{debarrena2023brnn,wan2026interval}. Our question is whether missing rapid wear growth during \emph{training} changes the preferred observation speed on new inserts.
+Previous work used interpolation and simulated inspection gaps \citep{debarrena2023brnn,wan2026interval}. Split by insert first. Refit each model and baseline, keeping insert weights fixed.
 
 \begin{tabularx}{\linewidth}{@{}p{32mm}Y@{}}
 \toprule
 \textbf{Training set} & \textbf{Within each training insert, using elapsed cutting time}\\
 \midrule
 Dense & Fit A and B with every valid measured width.\\
-Sparse & Keep endpoints and alternate interior readings. Repeat with the other offset. Fit only on retained visits.\\
+Sparse & Fit only on visits 1, 2, 4, 6, 8 or on 1, 3, 5, 7, 8.\\
 Reconstructed & Use those same anchors to interpolate interior widths offline. Refit both models with the same settings.\\
 \bottomrule
 \end{tabularx}
 
-\textbf{Example.} At eight visits, either sparse schedule uses five readings per insert. Across six training inserts that saves 18 of 48 readings (37.5\%) in a retrospective exercise. All 24 test readings stay measured. Split inserts before masking, refit each baseline and keep insert weights fixed. At each speed report the change in $\Delta_i$ and in both MAEs. Keep dense inspection if the decision changes or error rises beyond the agreed tolerance.
+\textbf{What could go wrong?} In a \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/label-thinning-gain/runs/2026-12-19-01-label-mask}{synthetic test}, B's gain crossed an example 5~$\mu$m threshold in 27 of 360 curved cases after filling gaps in the first schedule and in 7 with the second. Requiring a change of at least 3~$\mu$m and at least 0.5~$\mu$m clearance on each side left four cases for the first schedule and none for the second. All four were low-speed holdouts with rapid late wear. In the largest qualifying change B's advantage fell from 10.27 to 4.36~$\mu$m. Report both errors even where B remains better.
 
 \gaphead{\qtest{0006}{sensor-common-visits} \quad Would another sensor earn its cost?}
 If available, record spindle current and dynamometer force on the \emph{same cuts} as vibration. Compare vibration, vibration plus current, and force at each probe speed with the same exposure inputs, fitting rules and eligible visits. Optical mean $\VB$ remains the target. Compare how much each sensor changes the A/B gain. Report missing late visits, setup time and cost. Keep the primary vibration analysis on all eligible pairs. A sensor comparison on maximum width \citep{schibsdat2026sensorvergleich} leaves this question open.
@@ -283,7 +285,7 @@ At 6--10 visits per main insert, each visit needs two matched lands and one pre-
 1A \enspace Prepare & Draw the lands and support, inventory channels and trace a dummy visit from image to prediction. & Confirm stock layout, a common clock, safe operating limits and access with the lab.\\
 1B \enspace Pilot & Time complete cycles. Check blind repeats, reference diameter, wear change, order and usable data. & Approve hours, stock and error limits. Freeze the split, features, exclusions and stop rule after review.\\
 2A \enspace Collect & Interleave speed cohorts. Preserve original signals, images, failed visits and reasons. & Reconcile the visit index and signal quality before revealing test errors. Keep the pilot separate.\\
-2B \enspace Evaluate & Report six gains, both speed means, cost and sensitivity to training inspections. & Independently reproduce the tables. Limit conclusions to the observed inserts and tested conditions.\\
+2B \enspace Evaluate & Report six gains, both speed means, cost and both inspection schedules. & Reproduce the tables independently. Report offline reading time separately from lathe time.\\
 \bottomrule
 \end{tabularx}
 

@@ -1,6 +1,6 @@
 # CNC turning campaign worksheet
 
-**Supervisor draft · 19 December 2026** · [Proposal, pp. 6–7](research-proposal.pdf) · [Pilot](pilot-protocol.md) · [Approval sheet](measurement-decision.md) · [Live queue](../PROGRESS.md#shared-queue)
+**Supervisor draft · 20 December 2026** · [Proposal, pp. 6–7](research-proposal.pdf) · [Pilot](pilot-protocol.md) · [Approval sheet](measurement-decision.md) · [Live queue](../PROGRESS.md#shared-queue)
 
 **Decision to make.** When a short observation cut is already planned, does switching from production speed A to reference speed B reduce error in pre-pair mean flank width enough to justify its cost? Keep the same insert seated, match the two lands, balance AB and BA and measure both against one optical reading. The team must approve the apparatus, useful gain and budget before the main experiment.
 
@@ -16,13 +16,21 @@ These are planning cases. Reserve one fresh edge on each of nine independent ins
 
 **Run the inspection comparison first.** For an insert with eight measured visits, keep visits 1, 2, 4, 6 and 8 or visits 1, 3, 5, 7 and 8. Each schedule uses five of eight readings. Within a six-insert training fold that would use 30 of 48 labels and withhold 18 (37.5%). The 24 test labels stay measured and unchanged. This illustrates a potential reduction in reading effort. Collect all planned images in this study.
 
+## Fewer readings and fewer stops are separate decisions
+
+1. **Keep the machine sequence unchanged.** Capture all scheduled images and retain the complete pre-pair width profile. For each training fold, compare the two five-reading schedules above. Time the offline annotation work. Compare fits using only the retained measurements with fits using interpolated training widths. Full test widths stay measured.
+2. **Check late wear explicitly.** In [q-0005](../experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md), filling visits 3, 5 and 7 changed the guarded 5 µm example decision in four of 360 curved cases. Filling 2, 4 and 6 did so in none. The four were concentrated at one held speed and one signal response. The schedules differ at several visits. These calculations cannot identify a unique best inspection time.
+3. **Count machine savings only after a separate trial.** Omitting an image during analysis leaves the original pause intact. Omitting the physical stop changes recent exposure. [q-0004](../experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) gives a modelled counterexample to matching on cumulative time and final wait alone. If the team later wants to remove stops, first compare an image visit with an equal-duration pause without imaging and with uninterrupted production on separate, approved histories. Match output and use common terminal inspections. Defer until independent inserts and a time budget are available.
+
+[The two schedules and their predictions](../experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) · [Matched histories](../experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg)
+
 ## Which ideas from the alternative transfer?
 
 The team-supplied *Tool life and tool wear in CNC machining* proposed an end-milling campaign. Its gap IDs below trace the design ideas only. All tests here concern longitudinal turning or a statistical method. The [evidence log](../knowledge/search-log.md#19-december-2026--turning-proposal-extensions) records the sources, limits and selection decisions. No proposed effect size or purchase price carries over.
 
 | Source idea | Turning version and cheapest check | What would change the plan? |
 |---|---|---|
-| GAP-03 · Sparse labels | [q-0005](../experiments/label-thinning-gain/hypothesis.json) compares all training measurements, retained measurements alone and offline interpolation within each training insert. Test linear and accelerating synthetic wear before refitting on real observations. | At each speed, report changes in paired gain and absolute errors. Preserve full inspection if either offset changes the decision or exceeds the approved tolerance. |
+| GAP-03 · Sparse labels | [q-0005](../experiments/label-thinning-gain/hypothesis.json) compares all training measurements, retained measurements alone and offline interpolation within each training insert. The [synthetic screen](../experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md) supports retaining both masks for a real-data audit. | At each speed, report changes in paired gain and absolute errors. Preserve full inspection if either offset changes the decision or exceeds the approved tolerance. |
 | GAP-09 · Sensor value | [q-0006](../experiments/sensor-common-visits/hypothesis.json) first checks bias from missing hard visits. If equipment is available, compare vibration, vibration plus spindle current, and dynamometer force on synchronized cuts. | Retain a channel only with adequate coverage and useful error improvement for the added time and cost. Missing optional signals never exclude a pair from the primary analysis. |
 | GAP-18 · Production history | [q-0007](../experiments/speed-block-order/hypothesis.json) reverses high and low speed blocks at fixed feed, depth, starting width and exposure at each speed. Compare terminal optical width before any further probe. Additive and proportional rates should give identical endpoints. | Seek separate randomized insert histories only for a physically supported effect that exceeds measurement uncertainty. Check Abeni’s [Wear](../knowledge/cards/abeni2025cumulative.md) and [Procedia CIRP](../knowledge/cards/abeni2025variable.md) reports for overlap first. Never change the fixed production cohorts to run this test. |
 | GAP-14 · Force-driven wear | [q-0008](../experiments/flank-load-identifiability/hypothesis.json) changes the chip and flank contributions at the same net force. Hold geometry, sliding distance and hardness fixed and test the known-load limit. | If multiple widths fit one trace, treat force as an empirical predictor. Physical inference requires a defensible contact load and independently checked wear geometry. |

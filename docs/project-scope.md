@@ -1,6 +1,6 @@
 # Bachelor’s project scope
 
-**Revised 19 December 2026 for supervisor approval.** The [LaTeX proposal](research-proposal.tex) and [compiled PDF](research-proposal.pdf) are the current design. The team records an approved research question in [the research brief](research-brief.md).
+**Revised 20 December 2026 for supervisor approval.** The [LaTeX proposal](research-proposal.tex) and [compiled PDF](research-proposal.pdf) are the current design. The team records an approved research question in [the research brief](research-brief.md).
 
 The [pilot worksheet](pilot-protocol.md) specifies kinematic matching, thermal and vibration controls, optical repeatability checks and the data fields for testing them.
 
@@ -12,7 +12,7 @@ Propose one material lot, one insert grade and geometry, one coolant regime, one
 
 ## What the same trial can answer
 
-The [campaign worksheet](turning-campaign.md) adds an inspection-cost question. Keep every test measurement and ask whether fitting on fewer measured training widths changes the choice of observation speed. If synchronized current or force is available, compare channels on identical visits and report missing records separately. These analyses cannot replace the primary outcome.
+The [campaign worksheet](turning-campaign.md#fewer-readings-and-fewer-stops-are-separate-decisions) separates the time spent reading images from stopping the lathe. A reduction in manual reading can be tested offline. Removing a stop changes the heat history and needs its own comparison. Keep every test measurement and ask whether fitting on fewer measured training widths changes the choice of observation speed. If synchronized current or force is available, compare channels on identical visits and report missing records separately. These analyses cannot replace the primary outcome.
 
 The [mechanical and statistical tests](turning-campaign.md#which-ideas-from-the-alternative-transfer) investigate production order, which force drives a wear model and how many independent calibration inserts an interval needs. They start with calculations. Additional speed histories and calibration stock need separate justification and approval.
 

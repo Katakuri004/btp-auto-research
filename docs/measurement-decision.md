@@ -1,6 +1,6 @@
 # What would justify switching the observation speed?
 
-**Decision sheet for supervisor review · 19 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–7](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md) · [Campaign budget](turning-campaign.md#time-stock-and-cost-worksheet)
+**Decision sheet for supervisor review · 20 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–7](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md) · [Campaign budget](turning-campaign.md#time-stock-and-cost-worksheet)
 
 ## Anchor the measurement before looking at prediction errors
 
@@ -13,6 +13,10 @@
 The public [outline](../experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md) and [reference-transfer](../experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md) checks both failed on CT017. A matched scale bar or plausible registration cannot certify the local boundary. The [turning metrology study](../knowledge/cards/xiang2026optical.md) measured repositioning for maximum local width. Our mean-width measurement requires its own checks.
 
 **If maximum width matters**, test [point spacing and both zone ends](pilot-protocol.md#can-the-grid-see-a-local-maximum) on retired edges. Keep the fixed primary mean and separate repeat readings. At equal reading count a wider spread can miss less wear while giving a higher apparent peak on a flat control. Check both against registered reference profiles.
+
+## Are the histories comparable?
+
+Log interruptions as well as total cutting time. Before scoring, compare the [last uninterrupted contact and final wait](pilot-protocol.md#match-the-recent-cutting-history) between orders and speed cohorts. If timing is confounded with speed, report which comparisons remain supported. The [model check](../experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) provides no calibrated temperature or safe delay.
 
 ## Does a later warning matter?
 

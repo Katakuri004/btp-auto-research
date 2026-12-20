@@ -11,7 +11,7 @@
 
 This project tests whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex), [pilot worksheet](docs/pilot-protocol.md) and [supervisor decision sheet](docs/measurement-decision.md). The team approves the scientific scope and physical trials.
 
-**Planning the lathe study?** Use the [campaign worksheet](docs/turning-campaign.md) to estimate time, stock and cost. [Five proposed tests](docs/turning-campaign.md#which-ideas-from-the-alternative-transfer) cover inspection frequency, sensor availability, speed history, force and uncertainty. The first can reuse the planned measurements by hiding some training readings while keeping every test width measured.
+**Planning the lathe study?** Use the [campaign worksheet](docs/turning-campaign.md) to estimate time, stock and cost. Two independently checked calculations explain why we plan to **keep every inspection stop and vary which images get measured for training**. See [how pause timing matters in a model](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) and [how missing readings can change a decision](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md). Physical testing awaits approval.
 
 ## Work in parallel
 

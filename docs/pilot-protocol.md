@@ -40,6 +40,14 @@ Use the [matched-output and power checks](../knowledge/reviews/output-and-energy
 
 Use existing read-only spindle telemetry only if permitted and defined. Check units, rate, smoothing, matched-RPM idle readings, thermal state and alignment first. Specify a separate held-insert comparison against exposure and vibration before evaluating incremental benefit. The one-setting inverse check does not validate a power-based wear label.
 
+## Match the recent cutting history
+
+The [thermal timing check](../experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) moved a single pause while holding total contact time, absorbed heat, removal, idle time and the final wait fixed. In a one-state model the difference at the first probe persisted across several cooling rates. The [illustration](../experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg) also shows why a very fast or very slow state may give little difference. These are reasons to preserve timestamps. They cannot calibrate a dwell, predict wear or show that heat caused a vibration change.
+
+**During acquisition**, store a start, stop, contact flag and coolant state for every production and diagnostic segment on the same clock as the sensor. Keep interruptions, including imaging and feed holds. For each first probe, derive the final wait since production stopped, the duration of the last uninterrupted production cut and the gap before that cut. Distinguish an uninterrupted history from a missing timestamp. Keep earlier segments for multi-pause histories.
+
+**Before opening errors**, compare recent histories by speed, order and wear stage. On same-speed repeats compare early and late windows within comparable histories. If too few comparable visits remain, report that limitation and retain the full primary comparison. Do not fit a time constant using held-out errors. A measured holder temperature and an inferred temperature at the cutting edge describe different quantities.
+
 ## Pilot sequence and decision gates
 
 | Check | Minimal pilot action | Decision |
@@ -76,6 +84,8 @@ For a requested maximum spacing Δf in Hz, the faster eligible speed needs at le
 Use the [campaign rules](turning-campaign.md#rules-for-the-two-comparisons-using-the-same-cuts) if a channel comparison is feasible. Record channel ID, clock offset, bandwidth, units, calibration, valid window, missing reason, setup time and cost. Keep eligibility flags per channel. Hold the optical target and base inputs fixed. Leave the primary paired sample unchanged if an optional trace fails.
 
 Collect each planned optical profile. The sparse-label test hides selected training measurements offline. Store masks, fold, source anchor IDs and interpolated widths in derived records. Preserve every original reading and exclusion.
+
+**Keep three speed fields distinct.** Record the requested cutting speed, the RPM implied by the actual diameter and the independently observed RPM trace. Where available, store controller target RPM separately. [Kaye's finish-turning work](../knowledge/cards/kaye1993spindle.md) used small measured changes as a signal. If the pilot can resolve speed variation, compare steady loaded RPM with a matched no-cut trace and record controller filtering. A change in the observed signal may carry information about load. Keep it separate from the assigned A/B setting and compare models with and without that input before drawing any interpretation.
 
 ## Local record structure
 
