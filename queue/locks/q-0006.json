@@ -1,0 +1,12 @@
+{
+  "agent_id": "codex-turning-19",
+  "attempt": 1,
+  "claimed_at": "2026-12-20T19:38:11Z",
+  "expires_at": "2026-12-20T23:38:11Z",
+  "heartbeat_at": "2026-12-20T19:38:11Z",
+  "hypothesis_id": "sensor-common-visits",
+  "lease_seconds": 14400,
+  "queue_id": "q-0006",
+  "run_path": null,
+  "state": "claimed"
+}
