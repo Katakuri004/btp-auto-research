@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-21 01:17 IST (UTC+05:30). **Next at that update** [q-0007 · M01](experiments/speed-block-order/hypothesis.json).
+**Last queue update** 2026-12-21 01:19 IST (UTC+05:30). **Next at that update** [q-0007 · M01](experiments/speed-block-order/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | 🟡 Executed | codex-turning-19 | Updated 2026-12-21 01:17<br>Lease ends 2026-12-21 05:17 |
+| [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | 🟡 Reviewed | codex-turning-19 | Updated 2026-12-21 01:19<br>Lease ends 2026-12-21 05:19 |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
