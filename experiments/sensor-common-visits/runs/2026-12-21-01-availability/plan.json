@@ -1,0 +1,40 @@
+{
+  "hypothesis_id": "sensor-common-visits",
+  "run_id": "2026-12-21-01-availability",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-turning-19",
+  "input_provenance": "Constructed forecasts only. Represent the two extreme held-speed cohorts s=0 (low) and 1 (high) of the eight-visit case at 52f81a136118009245a48f80b39d4b20f2f8042d. Each has three inserts j=-1,0,1 and visits i=0..7 (CSV 1..8). Middle speed unused, no training. VB=50+20i+3s+j µm. Last two visits are the high-wear stage. Vibration-only predictions V=VB+e with absolute error e=12+2s+j−2·1{probe B}+g in µm. Use g=(r+s+j)i for rise r=2,4,6,8. With d=6+s+j, use g=0, d(7−i), d min(i,7−i), or 4d·1{i≥6} for flat, fall6, hump, jump. These scales vary by design. They are not estimated wear, error or failure patterns. Keep complete predictions frozen before masking.",
+  "command": "py -3.12 experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.py experiments/sensor-common-visits/runs/2026-12-21-01-availability",
+  "baseline": "docs/turning-campaign.md at 52f81a136118009245a48f80b39d4b20f2f8042d preserves all eligible vibration predictions. The optional forecast O copies V in the null. Under two separate controls reduce e by 6 µm at every visit (constant), or remove e entirely at the final two visits only (late_only). These are prescribed losses to test the arithmetic. No real sensor uses target values.",
+  "comparator": "Mask O only. For k=1,2,3 remove the last k (selective), first k (reverse) or each equiprobable k-subset of eight visits independently per insert. Enumerate exactly, replacing a seeded estimate. Use matched masks across probes and channels for comparisons. Also keep all visits, lose j=1 only in full, or lose all inserts in full. Preserve the 24 paired V visits per speed and the insert denominator even if O is absent. For an illustrative asymmetric comparison on rise6/copy only, take A complete and B missing visits 7 and 8. Compare resulting A−B MAE against A and B on their intersection, using A last2 and B last2 for the latter. No causal claim.",
+  "independent_unit": "One synthetic insert history. Three per held speed, two observations A and B against each of eight shared targets. Reuse the six histories across all profiles and controls. No physical inserts, no random samples or inference on a machine.",
+  "metric": "Within insert, use MAE in mm. Naive gain N=V_all−O_seen, paired gain P=V_seen−O_seen, selection D=N−P. Complete gain C compares all eight forecasts before loss. Fallback F scores O where available and V elsewhere against V_all. For uniform masks compute exact expectations per insert. Average three inserts equally per speed, no pooling between speeds or probes. If any insert lacks all O, blank its affected metrics and those speed means, retaining complete and fallback. Show observed or expected coverage by stage (18 early, 6 late per speed), count lost inserts. Derive fractions from counts. In copy, tabulate exact mask counts giving N≥0.005 mm over binom(8,k)^3 independent triples per speed and probe. These are discrete frequencies under the assigned loss law only. Compare D_last−E[D_uniform] by profile and k. Report signs for every insert and sensitivity to removing one insert in qualifying cases. Derive the dependence on the difference between omitted and observed mean V errors. Highlight rise6, k=2 for all three channels regardless of outcome.",
+  "positive_if": "Under duplicate forecasts, for k=2 require two adjacent rising profiles (r=2,4,6,8 in order) where D_last−E[D_uniform] is at least 0.005 mm at BOTH speeds and probes, and each individual contrast is strictly positive. Allow 1e−10 mm at equality for rounding. Confirm the group inequalities exactly using integer or rational arithmetic in review. This tests a material bias in multiple constructed cases only. The illustrative margin follows C46 and the previous label comparison. No new machine acceptance limit. If met advance availability reporting and separate common-visit and fallback comparisons for the pilot.",
+  "negative_if": "Drop material inflation on this primary grid only if every rising profile at k=2 has D_last−E[D_uniform] ≤0.001 mm in both speeds and probes, allowing 1e−10 mm at equality. Anything between these rules is inconclusive. The 1 µm reference is one fifth of the illustrative margin. Secondary masks, asymmetric probes, non-rising shapes and informative controls cannot rescue the primary criterion.",
+  "validity_checks": "Require 2304 visit rows, 1152 speed rows and 96 uniform tail rows with unique full keys. For every nonempty insert, require D=V_all−V_seen and F=(n_seen/8)P. Duplicate P and F must be zero wherever defined. Constant P must be 0.006 mm with coverage. With last2 the late-only channel has P=F=0. Under uniform masking E[D]=0 and E[P]=C. Flat loss gives zero selection. First versus last omissions must reverse sign on rising profiles, falling errors reverse the last-visit effect. With no optional records for a tool F=0 there but P is undefined, with no optional records across a speed the speed fallback is zero. Empty late stages have no conditional error. No deletion of an insert to restore a missing mean. Require exact counts, stages, blank cells and decision inequalities in an independent calculation, all mm scores within 1e−9 mm and expected counts within 1e−9. Failure invalidates directional use. No labels are imputed and no training is performed.",
+  "method_basis": "C16 and C19 concern other sensing comparisons, C20 gives a reason to doubt the extra channel helps and C103 documents loss of runs. None establishes selective loss or the present error scales. Pairing removes arithmetic selection between model scores on observed visits, but still cannot recover unavailable late performance. A gain present on every visit and a real gain concentrated in omitted visits distinguish this from loss alone. Assess workload value via a frozen vibration fallback. This test addresses scoring, not fitting after sensor failure or physical benefit.",
+  "literature": [
+    "C16",
+    "C19",
+    "C20",
+    "C46",
+    "C103"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library and Git.",
+    "access": "Entirely synthetic. No lathe, storage of sensor data, external feeds or licences required.",
+    "compute": "Single CPU, expected under a minute, three small text tables under 2 MB total. No GPU. Independent enumeration may be slower.",
+    "implementation": "Pinned 150-line availability.py. Independent reviewer should recompute via distinct logic including exact tails and decision checks."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "37fb994dd2ced48c5879b2936bd33ba3132febe8",
+    "paths": [
+      "experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.py"
+    ]
+  }
+}

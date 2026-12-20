@@ -1,0 +1,28 @@
+{
+  "reviewer": "availability-review",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "226c8e7d09667d7bd905db2787ce6931562257c470e9815c565c4e335803c4b9",
+  "result_commit": "a6ff9e66c0002e7073c42dae5a6eab0729971f2e",
+  "method": "Ran independent_check.py under CPython 3.12 without importing or executing the original scorer. Generated each target and complete loss vector from the design. Used rational inclusion weights to compute exact means at fixed retained count. Reconstructed selection from omitted versus observed errors, fallback from the retained share of paired gain and null tails by directly traversing all Cartesian triples of omitted sets. Compared the outputs with the committed CSVs by full keys. Checked report tables, asymmetric probe estimates, SVG cells and the 12 result metrics.",
+  "next_action": "Keep the full vibration comparison. At pilot, log exclusions by insert, stage and probe, and check whether a failed optional trace can be identified before a decision. Compare channel sets on matched training and scoring visits across both probes. Show fallback over the complete eligible history separately. Defer claims about missing late performance or equipment value until measured evidence supports them.",
+  "evidence": [
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/plan.json",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/design-review.json",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.py",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/result.json",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/visits.csv",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/scores.csv",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/uniform.csv",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/independent_check.py"
+  ],
+  "checks": {
+    "provenance": "Confirmed direct ancestry from 52f81a1 through pinned code 37fb994, approved design feb1d0d and provisional results a6ff9e6. Verified both CLI fingerprints, unchanged plan, review and code blobs and absence of results at design. Working artifacts matched the result commit. The three CSVs total 455,847 bytes in Git. Runtime is executor-reported.",
+    "reproduction": "All 2,304 visit rows, 1,152 speed rows and 96 exact tail rows matched. The maximum discrepancy in mm was below 4.30 × 10⁻¹³. Counts, stages and missing cells were exact, including 192 rows without a matched speed mean. The direct tail check traversed 6,338,560 triples across the grid, with repetitions across profiles and probes. At rise6 with two uniform losses, 24 of 21,952 triples at low speed and 125 of 21,952 at high speed hit 5 µm. Duplicate paired and fallback gains vanished. The constant control retained 6 µm paired and 4.5 µm fallback with two losses. The late-only and duplicate controls coincided on the first six visits despite a 12.75 µm complete gain for late-only at low-speed A. Flat, reverse, whole-insert loss, asymmetric A/B and remaining controls agreed.",
+    "criteria": "Under last-two loss the excess selection for rising settings 2, 4, 6, 8 was respectively 2, 4, 6, 8 µm at low speed and 3, 5, 7, 9 µm at high speed, for each probe. Every individual primary contrast was positive. Only adjacent settings 6 and 8 reached the 5 µm benchmark at both speeds and probes. The exact lowest qualifying mean after omitting one insert was 5.5 µm. The negative and inconclusive rules do not apply. Advance the proposed scoring safeguards at the synthetic evidence level only.",
+    "limitations": "Errors, the high-wear stage and all missingness patterns are assigned. The six insert histories are reused with no model training. Uniform tail frequencies assume independent equiprobable mask choices across inserts. Empty late stages identify no late paired error and real missing predictions cannot be reconstructed here. No measured failure frequency, sensor accuracy, mechanical gain or purchase decision follows."
+  }
+}
