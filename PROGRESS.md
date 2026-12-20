@@ -2,21 +2,20 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**9 queue items** · 3 waiting · 1 in progress · 5 completed · 0 need help
+**9 queue items** · 3 waiting · 0 in progress · 6 completed · 0 need help
 
-**17 of 31 hypotheses have results** across 26 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**18 of 31 hypotheses have results** across 27 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
 ## Shared queue
 
-**Last queue update** 2026-12-21 01:19 IST (UTC+05:30). **Next at that update** [q-0007 · M01](experiments/speed-block-order/hypothesis.json).
+**Last queue update** 2026-12-21 01:21 IST (UTC+05:30). **Next at that update** [q-0007 · M01](experiments/speed-block-order/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | 🟡 Reviewed | codex-turning-19 | Updated 2026-12-21 01:19<br>Lease ends 2026-12-21 05:19 |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
@@ -25,17 +24,19 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [q-0003 · M18](experiments/wear-grid-offset/hypothesis.json)<br>Can staggered inspection points detect narrow wear bands at the same reading cost? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md)<br>positive | codex-grid-1 | 2026-12-14 15:04<br>Held 15m 21s |
 | [q-0004 · M07](experiments/thermal-history-equivalence/hypothesis.json)<br>Can matched cutting time and stock removal leave unequal thermal states at inspection? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md)<br>positive | codex-turning-19 | 2026-12-19 23:51<br>Held 11m 38s |
 | [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md)<br>positive | codex-turning-19 | 2026-12-20 00:04<br>Held 11m 57s |
+| [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md)<br>positive | codex-turning-19 | 2026-12-21 01:21<br>Held 13m 18s |
 
 ## Results by hypothesis
 
-**13 positive** · **8 negative** · **5 inconclusive**
+**14 positive** · **8 negative** · **5 inconclusive**
 
-**23 of 26 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**24 of 27 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
+| [Can lost high-wear records make an added sensor look better than vibration alone?](experiments/sensor-common-visits/hypothesis.json)<br>[2026-12-21 · synthetic · availability](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [availability-review](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result-review.json) | [3m 46s](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result.json) |
 | [Can matched cutting time and stock removal leave unequal thermal states at inspection?](experiments/thermal-history-equivalence/hypothesis.json)<br>[2026-12-19 · analytic · pause](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [pause-reviewer](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result-review.json) | [2m 4s](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result.json) |
 | [Can fewer training inspections reverse the advantage of a common observation speed in turning?](experiments/label-thinning-gain/hypothesis.json)<br>[2026-12-19 · synthetic · label-mask](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [mask-review](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/result-review.json) | [2m 18s](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/result.json) |
 | [Can staggered inspection points detect narrow wear bands at the same reading cost?](experiments/wear-grid-offset/hypothesis.json)<br>[2026-12-14 · synthetic · sampling](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) | 🟢 Positive · advance | codex-grid-1 | [grid-reviewer](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result-review.json) | [6m 53s](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result.json) |
@@ -92,11 +93,12 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | integration-agent | 0 | 0 | 0 | 18 | 0 |
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
 | codex-intake | 9 | 0 | 0 | 0 | 0 |
-| codex-turning-19 | 0 | 1 | 2 | 2 | 0 |
+| codex-turning-19 | 0 | 0 | 3 | 3 | 0 |
 | codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
+| availability-review | 0 | 0 | 0 | 0 | 1 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | grid-reviewer | 0 | 0 | 0 | 0 | 1 |
 | mask-review | 0 | 0 | 0 | 0 | 1 |
@@ -117,6 +119,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-13 | 0 | 2 | 12 |
 | 2026-12-14 | 4 | 3 | 15 |
 | 2026-12-19 | 5 | 2 | 17 |
+| 2026-12-21 | 0 | 1 | 18 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 

@@ -1,0 +1,9 @@
+{
+  "action": "complete",
+  "agent_id": "codex-turning-19",
+  "at": "2026-12-20T19:51:29Z",
+  "outcome": "positive",
+  "queue_id": "q-0006",
+  "review_status": "approved",
+  "run_path": "experiments/sensor-common-visits/runs/2026-12-21-01-availability"
+}
