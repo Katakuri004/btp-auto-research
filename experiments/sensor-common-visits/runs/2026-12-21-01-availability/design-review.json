@@ -1,0 +1,23 @@
+{
+  "reviewer": "availability-review",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "f5749fa6764b31be1f6df7c4f3c6130d62e5b46961ec8af1c149ce1f15b09b16",
+  "method": "Verified the CLI fingerprint and ancestry of 52f81a1. Checked the hypothesis and campaign against that base and availability.py against blob 63a27af33950754e933d0066a1782d5aff1ec987 at 37fb994dd2ced48c5879b2936bd33ba3132febe8. Traced score definitions, mask generation, missing cells, integer scaling and output keys by static inspection. No experiment or result calculation performed.",
+  "evidence": [
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/plan.json",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.py",
+    "experiments/sensor-common-visits/hypothesis.json",
+    "docs/turning-campaign.md",
+    "docs/pilot-protocol.md",
+    "docs/study-gates.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/wan2026interval.md"
+  ],
+  "checks": {
+    "problem": "A genuine benefit might coincide with selective recording, particularly if only difficult visits benefit. The duplicate channel isolates sample selection. Constant improvement and late-only improvement distinguish a persistent benefit from one hidden by missing coverage. C16, C19, C20 and C103 motivate comparison and attrition reporting. They establish neither the dropout mechanism nor an error scale. This screen can change the reporting rules for an optional channel only.",
+    "method": "The two speed groups each have three synthetic insert histories. Visit indices and probe labels stay aligned. Reused probes, profiles and masks cannot be counted as independent inserts. The forecasts are constructed from assigned errors and nonnegative corrections with no fitting. The same targets and vibration history remain available for every mask. The code enumerates retained complements uniformly within each insert. Its integer convolution counts weighted combinations across inserts, preserving repeated scores. It gives equal weight to inserts. Missing an entire insert leaves affected group scores blank while the vibration fallback retains the full denominator. Check the unobserved complete comparison only as a synthetic control. Matched-visit gains identify benefit on observed visits alone. In the asymmetric example, both probes must use the same intersection for the paired result.",
+    "criteria": "Only the duplicate channel under two lost visits enters the primary rubric. Require a common adjacent pair of rising profiles meeting the 0.005 mm contrast at every speed and probe with strictly positive insert contrasts. The negative rule requires every primary cell at or below 0.001 mm. Other valid cases are inconclusive. Check equality in exact arithmetic, every per-insert sign, leave-one-insert sensitivity, the controls, coverage and all three tables independently. Empty stages carry no conditional estimate. Any failed validity test supersedes a direction. C46 motivates an illustrative margin only. Rising errors and the probe offset are imposed, so the result can demonstrate a scoring risk without establishing its frequency, sensor value or a machine limit.",
+    "resources": "The finite eight-visit masks, three inserts per speed and standard-library implementation allow direct independent enumeration on a CPU. Counts, blank fields and threshold comparisons can be verified exactly with integers or rational numbers. Git and CPython 3.12 suffice without new equipment, private records or licensed software."
+  }
+}
