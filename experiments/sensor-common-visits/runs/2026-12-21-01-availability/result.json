@@ -1,0 +1,102 @@
+{
+  "plan_sha256": "f5749fa6764b31be1f6df7c4f3c6130d62e5b46961ec8af1c149ce1f15b09b16",
+  "design_commit": "feb1d0d9aaf1bb528bff97d240efac8083828e55",
+  "executor": "codex-turning-19",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "Losing the last two of eight visits gave duplicate forecasts 6 and 7 µm of apparent improvement at the low and high speeds in rise6, then 8 and 9 µm in rise8 relative to uniform loss. Paired gain was zero. In the low-speed A example the copy and a late-only control with 12.75 µm complete-data gain were indistinguishable on the retained visits.",
+  "limitations": "All six histories, errors and omissions are assigned. Exact enumeration describes the mask law, not a lathe. Scoring only. No training, shifts from fitting, loss of optical target or vibration and no measured sensor reliability. Gains on common rows alone cannot identify missing late performance.",
+  "next_action": "Preserve the full vibration analysis. Freeze common training and test rows for the optional comparison, including both probes. Record paired gains, live fallback gains, late-stage coverage, reasons for loss and cost by insert and speed. Defer hardware claims until the pilot supplies timing, coverage and useful-gain limits.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library, Git.",
+    "access": "Synthetic records only. No machine, licences, private inputs, network or GPU required for the calculation.",
+    "compute": "0.587 s elapsed including Python startup, one CPU process, 455847 bytes of tables before Git conversion. Memory UNKNOWN.",
+    "implementation": "Unchanged 150-line availability.py. Post-run arithmetic on the registered CSVs. Visual example uses the predefined low-speed rise6 copy at probe A."
+  },
+  "artifacts": [
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/visits.csv",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/scores.csv",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/uniform.csv",
+    "experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg"
+  ],
+  "claims": [
+    "C16",
+    "C19",
+    "C20",
+    "C46",
+    "C103"
+  ],
+  "metrics": [
+    {
+      "name": "Constructed inserts",
+      "value": 6,
+      "unit": "inserts"
+    },
+    {
+      "name": "Speed summaries",
+      "value": 1152,
+      "unit": "rows"
+    },
+    {
+      "name": "Lost late visits at each speed under last2",
+      "value": 6,
+      "unit": "visits"
+    },
+    {
+      "name": "Minimum qualifying speed contrast",
+      "value": 0.006,
+      "unit": "mm"
+    },
+    {
+      "name": "Smallest qualifying leave-one-out contrast",
+      "value": 0.0055,
+      "unit": "mm"
+    },
+    {
+      "name": "Maximum absolute paired copy gain where scored",
+      "value": 0,
+      "unit": "mm"
+    },
+    {
+      "name": "Independent uniform mask triples for two losses each",
+      "value": 21952,
+      "unit": "triples"
+    },
+    {
+      "name": "rise6 low uniform copy hits at 5 µm",
+      "value": 24,
+      "unit": "triples"
+    },
+    {
+      "name": "rise6 high uniform copy hits at 5 µm",
+      "value": 125,
+      "unit": "triples"
+    },
+    {
+      "name": "rise6 low A constant gain with fallback last2",
+      "value": 0.0045,
+      "unit": "mm"
+    },
+    {
+      "name": "rise6 low A complete late-only gain",
+      "value": 0.01275,
+      "unit": "mm"
+    },
+    {
+      "name": "Speed rows with undefined paired gain",
+      "value": 192,
+      "unit": "rows"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
