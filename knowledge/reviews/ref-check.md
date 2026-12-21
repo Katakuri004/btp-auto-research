@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-19)
+# Bibliography metadata check (2026-12-21)
 
-Checked 50 entries. MISMATCH 1, NOT FOUND 1, OK 48
+Checked 51 entries. MISMATCH 1, NOT FOUND 1, OK 49
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -56,3 +56,4 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | angelopoulos2021conformal | OK | - | 10.48550/arxiv.2107.07511 | DataCite |
 | abeni2025variable | OK | - | 10.1016/j.procir.2025.02.078 | Crossref |
 | stephenson1997contour | OK | - | 10.1115/1.2831179 | Crossref |
+| alazmi2023fusion | OK | - | 10.1007/s00170-023-11113-w | Crossref |

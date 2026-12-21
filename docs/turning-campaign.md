@@ -1,6 +1,6 @@
 # CNC turning campaign worksheet
 
-**Supervisor draft · 20 December 2026** · [Proposal, pp. 6–7](research-proposal.pdf) · [Pilot](pilot-protocol.md) · [Approval sheet](measurement-decision.md) · [Live queue](../PROGRESS.md#shared-queue)
+**Supervisor draft · 21 December 2026** · [Proposal, pp. 6–7](research-proposal.pdf) · [Pilot](pilot-protocol.md) · [Approval sheet](measurement-decision.md) · [Live queue](../PROGRESS.md#shared-queue)
 
 **Decision to make.** When a short observation cut is already planned, does switching from production speed A to reference speed B reduce error in pre-pair mean flank width enough to justify its cost? Keep the same insert seated, match the two lands, balance AB and BA and measure both against one optical reading. The team must approve the apparatus, useful gain and budget before the main experiment.
 
@@ -31,7 +31,7 @@ The team-supplied *Tool life and tool wear in CNC machining* proposed an end-mil
 | Source idea | Turning version and cheapest check | What would change the plan? |
 |---|---|---|
 | GAP-03 · Sparse labels | [q-0005](../experiments/label-thinning-gain/hypothesis.json) compares all training measurements, retained measurements alone and offline interpolation within each training insert. The [synthetic screen](../experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md) supports retaining both masks for a real-data audit. | At each speed, report changes in paired gain and absolute errors. Preserve full inspection if either offset changes the decision or exceeds the approved tolerance. |
-| GAP-09 · Sensor value | [q-0006](../experiments/sensor-common-visits/hypothesis.json) first checks bias from missing hard visits. If equipment is available, compare vibration, vibration plus spindle current, and dynamometer force on synchronized cuts. | Retain a channel only with adequate coverage and useful error improvement for the added time and cost. Missing optional signals never exclude a pair from the primary analysis. |
+| GAP-09 · Sensor value | [q-0006](../experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) showed how unequal visit coverage can bias a simulated sensor comparison. If equipment is available, compare vibration, vibration plus spindle current, and dynamometer force on synchronized cuts. | Retain a channel only with adequate coverage and useful error improvement for the added time and cost. Missing optional signals never exclude a pair from the primary analysis. |
 | GAP-18 · Production history | [q-0007](../experiments/speed-block-order/hypothesis.json) reverses high and low speed blocks at fixed feed, depth, starting width and exposure at each speed. Compare terminal optical width before any further probe. Additive and proportional rates should give identical endpoints. | Seek separate randomized insert histories only for a physically supported effect that exceeds measurement uncertainty. Check Abeni’s [Wear](../knowledge/cards/abeni2025cumulative.md) and [Procedia CIRP](../knowledge/cards/abeni2025variable.md) reports for overlap first. Never change the fixed production cohorts to run this test. |
 | GAP-14 · Force-driven wear | [q-0008](../experiments/flank-load-identifiability/hypothesis.json) changes the chip and flank contributions at the same net force. Hold geometry, sliding distance and hardness fixed and test the known-load limit. | If multiple widths fit one trace, treat force as an empirical predictor. Physical inference requires a defensible contact load and independently checked wear geometry. |
 | GAP-06 · Uncertainty | [q-0009](../experiments/insert-interval-coverage/hypothesis.json) simulates separate calibration and test inserts, one worst-visit score per calibration insert, and a shift to a new speed. | Report width, unbounded cases and coverage of complete histories separately. The [ordinary 90% split rank](../knowledge/cards/angelopoulos2021conformal.md) needs at least nine calibration inserts in addition to fitting and testing. Keep individual errors and optical bounds in the present study. |
@@ -50,6 +50,30 @@ The existing [thermal test](../experiments/thermal-history-equivalence/hypothesi
 2. For each arm, refit A, B and the exposure and median baselines under those same rules. Save one prediction per eligible visit and method. For each insert calculate MAE(A) − MAE(B) in mm. Report the change from the dense-label gain, each MAE, the range across masks and the decision at each speed. Compare retained-only with reconstructed training to isolate the effect of interpolation. Label savings do not imply that skipping a physical interruption would leave wear unchanged.
 3. Check time alignment, units, idle trace, bandwidth, clipping and calibration of optional channels before comparison. Record the cost of the instrument and any mounting change. Compare each channel set using matching training and evaluation visits, feature rules and exposure inputs. Report common-set counts and exclusions by speed, order and wear stage. An empty stratum is unscorable. A dynamometer measures force. The wear reference is the pre-pair image.
 4. Compare each optional arm with the full eligible vibration analysis. Report how much of a change comes from restricting the sample. An equal forecast on identical rows must score equally. Predeclare the useful gain, acceptable absolute-error increase, coverage floor and cost ceiling before inspecting test errors.
+
+### How to judge an extra sensor
+
+Suppose a current trace is missing near the end of an insert's life. The vibration model must still predict those difficult visits. A current-assisted model that skips them faces an easier test if errors rise with wear.
+
+![Example of a misleading sensor comparison](../experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg)
+
+[In the synthetic test](../experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md), keeping 18 of 24 visits preserved every early reading but lost all six late ones. A copy of the vibration model and a model that helped only at high wear gave identical predictions on the retained visits. The actual value of such a sensor at high wear would be **unknown** from those observations.
+
+**Freeze three comparisons before scoring.** For each held speed, form the set of eligible vibration pairs with a usable pre-pair width. Mark the subset where the extra signal passes the timing and quality checks for both A and B. Use that same subset for all four predictions when asking if the sensor changes the advantage of B. Within each fold, distinguish the production vibration fit trained on all eligible training visits from the vibration fit trained on exactly the optional model's training rows.
+
+| Question | Prediction and scoring rule |
+|---|---|
+| Does the signal add information? | Compare the two models fitted on identical training rows. Score both on identical held-out pairs with the extra signal. |
+| Did losing visits change the difficulty? | Score the frozen production vibration fit on all eligible pairs and again on that same subset. Report the difference. On the subset, also compare the two vibration fits to isolate the effect of reduced training data. |
+| Is the sensor worth its cost in use? | For each probe, take the optional prediction when the signal passes a rule available at decision time. Otherwise use the production vibration prediction. Compare this policy with vibration over **all** eligible visits. If failure is only detectable afterwards, mark the policy infeasible. |
+
+**Fill once per insert, speed, probe and channel.** Summarize A and B on the joint subset separately from the single-probe fallback. Set the late-stage definition from the pilot before scoring. A missing or unusable optical target is a separate loss common to every method.
+
+| Planned | Valid VB and vibration pairs | Both optional probes valid | Late retained / eligible | Failure reason and detection time | Matched gain (mm) | All-visit fallback gain (mm) | Extra min and INR |
+|---:|---:|---:|---:|---|---:|---:|---:|
+| | | | | | | | |
+
+Calculate errors within insert and weight inserts equally at each speed. If a whole insert disappears, leave the planned matched speed estimate blank and report the lost insert. A stage with no observations has no error estimate. Preserve the primary vibration result and defer any claim for a stage without the agreed coverage. The [review of earlier sensor work](../knowledge/cards/alazmi2023fusion.md) also explains why feature selection must stay inside the training inserts.
 
 ## Time, stock and cost worksheet
 

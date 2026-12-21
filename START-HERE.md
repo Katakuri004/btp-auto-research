@@ -7,11 +7,11 @@ This is a mechanical engineering bachelor’s project. We keep paper summaries, 
 [Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](PROGRESS.md) · [Read the handoff](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
 
 > [!IMPORTANT]
-> **Where we are on 20 December 2026**
+> **Where we are on 21 December 2026**
 >
 > **Several people can now work at once.** [See available work](PROGRESS.md#shared-queue), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
 >
-> Two calculations changed the pilot plan. [Pause timing](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg) can matter even if the tool spends the same total time cutting. [Which images we measure](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) can change whether a model clears an example error target. The [campaign worksheet](docs/turning-campaign.md) keeps both questions separate. The team still needs to approve and run the lathe trial.
+> Three checks shaped the pilot. [Moving a pause](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg) changed a modelled temperature. [Reading different images](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) changed whether the speed switch met an example target. [Missing the hardest cuts](experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg) made an identical sensor prediction look better. The [worksheet](docs/turning-campaign.md) explains how to check all three on the lathe once approved.
 
 ## Start with your agent
 
@@ -261,7 +261,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [wear-grid-offset](experiments/wear-grid-offset/) | Can ten readings miss a narrow wear band? | [Spacing test](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) · [Example](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/sampling.svg) |
 | [thermal-history-equivalence](experiments/thermal-history-equivalence/) | Can equal cutting time leave different temperatures? | [Model and limits](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) · [Timing diagram](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg) |
 | [label-thinning-gain](experiments/label-thinning-gain/hypothesis.json) | Can fewer training readings change whether a speed switch is worthwhile? | [Schedule test](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md) · [Five fits](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) |
-| [sensor-common-visits](experiments/sensor-common-visits/hypothesis.json) | Do missing visits make a sensor look better? | [q-0006](PROGRESS.md#shared-queue) |
+| [sensor-common-visits](experiments/sensor-common-visits/hypothesis.json) | Do missing visits make a sensor look better? | [Same-visit comparison](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) · [Example](experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg) |
 | [speed-block-order](experiments/speed-block-order/hypothesis.json) | Does reversing production speeds change final wear at equal output? | [q-0007](PROGRESS.md#shared-queue) |
 | [flank-load-identifiability](experiments/flank-load-identifiability/hypothesis.json) | Can one measured force imply different wear predictions? | [q-0008](PROGRESS.md#shared-queue) |
 | [insert-interval-coverage](experiments/insert-interval-coverage/hypothesis.json) | Will a range calibrated on whole inserts work at a new speed? | [q-0009](PROGRESS.md#shared-queue) |
@@ -326,6 +326,7 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [abeni2025variable.md](knowledge/cards/abeni2025variable.md) | How earlier turning work combined wear curves across speeds. |
 | [stephenson1997contour.md](knowledge/cards/stephenson1997contour.md) | How tool temperature changes during a turning cut. |
 | [kaye1993spindle.md](knowledge/cards/kaye1993spindle.md) | Why the commanded speed and measured rotation both matter. |
+| [alazmi2023fusion.md](knowledge/cards/alazmi2023fusion.md) | How to compare sensors and why the test tools must be separate. |
 | [abeni2025cumulative.md](knowledge/cards/abeni2025cumulative.md) | What turning studies already tested when cutting speed changes. |
 | [stahl2014archard.md](knowledge/cards/stahl2014archard.md) | Which part of the cutting force can enter a wear model. |
 | [angelopoulos2021conformal.md](knowledge/cards/angelopoulos2021conformal.md) | How many independent inserts an uncertainty check needs. |

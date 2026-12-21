@@ -466,3 +466,34 @@ Crossref returned one record for each of three new DOI lookups recorded in [SOUR
 OpenAlex reference and citation queries used `filter=cited_by:W,title.search:sparse inspections` and `filter=cites:W,title.search:sparse inspections`, descending cited_by_count and one row per query. W3114814413, W4318685223, W7236795505, W7240097461, W3094199780 and W7127615056 identify the Küntoğlu review, Fernández De Barrena, Pusma Jurado, Wan preprint, Segreto and Nguyen. The review had one citing match, Pusma Jurado, already included. All other directions returned zero. The title restriction leaves novelty unresolved.
 
 C14 and C103–104 cover interpolation and hidden inspections. [Pusma Jurado](cards/pusmajurado2026fewshot.md) is a prior sparse turning comparison. [Kaye](cards/kaye1993spindle.md) estimates wear from fluctuations around nominal speed, a potential source of information in measured RPM. We ask whether changing training targets changes the chosen probe setting on the same held-out inserts. [Registered comparison](../experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md).
+
+## 21 December 2026 · M12 optional channels on the same turning visits
+
+Exploratory search for evidence against a selection effect, prior tests of the same paired speed comparison and a measured gain when one sensor is lost. Prioritize turning with matched targets, sensor exclusions by stage and insert-disjoint evaluation. Web ranking without year or document filters. The counts include repeated results and discovery leads. Only records selected for direct screening enter [SOURCES](SOURCES.md). No systematic coverage estimate.
+
+| Exact web query | Displayed |
+|---|---:|
+| `"turning" "tool wear" "missing" "sensors" vibration force spindle current missing modalities tool condition monitoring regression` | 16 |
+| `"turning" tool condition monitoring sensor fusion data loss "missing data" wear measurement vibration power cuts` | 14 |
+| `"tool wear" "turning" sensor failure dropout multi-sensor fusion missing signals fatigue dynamometer wear VB force prediction` | 18 |
+| `"flank wear" "turning" spindle current accelerometer force synchronous dataset high wear discarded runs exclusion paired comparison` | 16 |
+
+Review, Salame, Han, Küntoğlu 2021 (Measurement), Vicomtech and Llanos matches were already logged. Crossref confirmed three new records by DOI, one each. Included [Al-Azmi](cards/alazmi2023fusion.md) from the open publisher text, §§3.1, 4.1 and 4.3, including the training and evaluation overlap. Paul 2012 remains pending because publisher text could not be inspected here. Excluded the 2026 force and acceleration study after its abstract identified dry milling. No venue ranking inferred.
+
+OpenAlex used `filter=cited_by:W,title.search:missing data` for references and `filter=cites:W,title.search:missing data` for citations, sorted by cited_by_count descending, one result requested per direction. The Küntoğlu review W3114814413, Al-Azmi W4322207938, Paul W2133492729, Küntoğlu W3092273550, Salame W4391425568, Han W4409171588 and Schibsdat W7162402488 each returned zero matches in both directions. This narrow title filter misses exclusions disclosed only in methods.
+
+C16 and C19 use different endpoints. C20 cautions that extra inputs can lose to a settings baseline. C103 establishes that entire runs can be missing. C131–132 document prior sensor selection and a split limitation. No source here establishes late failure in our apparatus. The [registered comparison](../experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) isolates availability with fixed forecasts. Seek per-insert exclusion records, the Paul paper and the full Schibsdat comparison before claiming novelty.
+
+## 21 December 2026 · Variable-speed literature leads at pause
+
+Exploratory web search before the pause. Ranked results include duplicates. No date limit. Only the two existing Abeni records were revisited. No new study or queue assignment.
+
+| Exact query | Displayed |
+|---|---:|
+| `"A Predictive Method for Cumulative Tool Wear in Variable Cutting Speed Turning Operations" filetype:pdf` | 14 |
+| `"A novel procedure to predict cumulative tool wear in turning" Abeni filetype:pdf` | 9 |
+| `"turning" tool wear "sequence" low high cutting speed order effect cumulative damage speed change flank wear linear rule` | 18 |
+| `"flank wear" "cumulative" different cutting speeds "order" sequence turning tool life reversed variable cutting conditions cumulative wear path dependence` | 18 |
+| `turning "tool wear" "sequence effect" cutting speed high low cumulative wear tool-life Taylor Miner law turning process` | 6 |
+
+The [Procedia CIRP publisher text](https://www.sciencedirect.com/science/article/pii/S2212827125001684) now exposes the methods and Tables 1, 3 and 4. Revisit these before q-0007. Check speed units against Table 1, the flank station used for modelling, and whether the same exposure is simply reversed. Compare with the [Wear abstract and snippets](https://www.sciencedirect.com/science/article/abs/pii/S0043164824003727). Independence remains UNKNOWN. Leave earlier abstract claims at their recorded evidence level pending extraction and verification.

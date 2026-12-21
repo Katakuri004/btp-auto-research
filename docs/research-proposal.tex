@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{accent}MECHANICAL ENGINEERING \enspace / \enspace BACHELOR'S PROJECT}
 \fancyhead[R]{\small Supervisor review}
-\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 20 December 2026}
+\fancyfoot[L]{\small\color{ink}CNC turning \enspace|\enspace 21 December 2026}
 \fancyfoot[R]{\small\thepage}
 \hypersetup{pdftitle={CNC turning: Does a reference-speed cut improve flank-wear estimation?}}
 \newcommand{\VB}{\ensuremath{V_{\!B}}}
@@ -254,7 +254,7 @@ Reconstructed & Use those same anchors to interpolate interior widths offline. R
 \textbf{What could go wrong?} In a \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/label-thinning-gain/runs/2026-12-19-01-label-mask}{synthetic test}, B's gain crossed an example 5~$\mu$m threshold in 27 of 360 curved cases after filling gaps in the first schedule and in 7 with the second. Requiring a change of at least 3~$\mu$m and at least 0.5~$\mu$m clearance on each side left four cases for the first schedule and none for the second. All four were low-speed holdouts with rapid late wear. In the largest qualifying change B's advantage fell from 10.27 to 4.36~$\mu$m. Report both errors even where B remains better.
 
 \gaphead{\qtest{0006}{sensor-common-visits} \quad Would another sensor earn its cost?}
-If available, record spindle current and dynamometer force on the \emph{same cuts} as vibration. Compare vibration, vibration plus current, and force at each probe speed with the same exposure inputs, fitting rules and eligible visits. Optical mean $\VB$ remains the target. Compare how much each sensor changes the A/B gain. Report missing late visits, setup time and cost. Keep the primary vibration analysis on all eligible pairs. A sensor comparison on maximum width \citep{schibsdat2026sensorvergleich} leaves this question open.
+A comparison on maximum width \citep{schibsdat2026sensorvergleich} leaves mean $\VB$ open. In our \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/sensor-common-visits/runs/2026-12-21-01-availability}{synthetic example}, a copy of vibration predictions appeared 6~$\mu$m better after losing the last two of eight visits. On the same visits the gain was zero. If available, compare vibration, vibration plus current, and force on identical training and test visits across A and B. Report late coverage and cost. Also score all visits using vibration when the extra channel fails. Keep the primary analysis intact.
 
 \gaphead{Two mechanical tests before spending more stock}
 \textbf{\qtest{0007}{speed-block-order} \enspace Does production order matter?} Earlier studies combined speed histories, with one reporting small nonlinear effects \citep{abeni2025cumulative,abeni2025variable}. Reverse two modelled speed blocks at equal travel per speed and compare terminal $\VB$ at equal removal. An additive law predicts zero difference. Test $dW/ds=a_j+b_jW$, where $W$ is flank width, $s$ is travel and $j$ indexes speed. Consider separate inserts only for a credible contrast above measurement uncertainty.

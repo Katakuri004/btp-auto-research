@@ -13,6 +13,8 @@ This project tests whether a short cut at a common reference speed improves flan
 
 **Planning the lathe study?** Use the [campaign worksheet](docs/turning-campaign.md) to estimate time, stock and cost. Two independently checked calculations explain why we plan to **keep every inspection stop and vary which images get measured for training**. See [how pause timing matters in a model](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) and [how missing readings can change a decision](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md). Physical testing awaits approval.
 
+**Do we need another sensor?** In a [simulated comparison](experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg), an identical prediction looked 6 µm better after skipping the last two visits. Use the [same-visit worksheet](docs/turning-campaign.md#how-to-judge-an-extra-sensor) before recommending equipment.
+
 ## Work in parallel
 
 **[Design and submit hypotheses](docs/hypothesis-design.md) · [Claim a test](docs/parallel-queue-guide.md) · [See the shared ring](queue/QUEUE.json)**
