@@ -1,0 +1,110 @@
+{
+  "plan_sha256": "fb456aaee229f31ce1993e05419f60d3d453f45c94682945010bd90fe1f6f8f4",
+  "design_commit": "792c98e6725fc1de01d185118aba58cbdb080a97",
+  "executor": "codex-cool-22",
+  "outcome": "negative",
+  "decision": "drop",
+  "ready": false,
+  "summary": "The cooling signature passed both shifted wait patterns in 48/48 simulated campaigns. In 40 of the same campaigns a nonthermal settling signal passed both patterns with identical lagged proxy readings. This exceeds the paired rejection threshold of 24. Average held-insert MAE gains from timing under cooling were 0.00465544 and 0.00408268 mm. No campaign met the guarded gain requirement on both patterns.",
+  "limitations": "Synthetic, fixed-speed, two-window screen. Noise, coupling, reset, times, optical tolerance and gain margins are constructed. The proxy senses a state driven by the same waits in both scenarios. The test rejects causal use of this screen within these cases. It cannot rule out cooling, establish a real timing benefit or prescribe a dwell. Held patterns also change insert cohorts.",
+  "next_action": "Drop the proposed thermal correction based on this screen. Standardize and log pauses, retain timing sensitivity as an empirical diagnostic and seek a separately approved test that varies thermal state independently of settling at matched waits with calibrated, synchronized measurements.",
+  "resources_used": {
+    "software": "CPython 3.12.10, NumPy 2.5.2 and Git. No new packages.",
+    "access": "Only the constructed inputs in cooling.py. No machine or private data.",
+    "compute": "One local CPU process, 0.551 s including writes to two CSVs, 735129 bytes total. Peak memory unmeasured. No GPU.",
+    "implementation": "Unchanged 161-line cooling.py after preflight. Paired counts use the intersection of seed IDs. The post-run descriptive figure uses means and extrema from campaign.csv."
+  },
+  "artifacts": [
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/insert.csv",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/campaign.csv",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/contrast.svg"
+  ],
+  "claims": [
+    "C125",
+    "C126",
+    "C145",
+    "C147"
+  ],
+  "metrics": [
+    {
+      "name": "Cooling signatures at both shifts",
+      "value": 48,
+      "unit": "campaigns"
+    },
+    {
+      "name": "Settling signatures at both shifts",
+      "value": 40,
+      "unit": "campaigns"
+    },
+    {
+      "name": "Cooling and settling signatures at both shifts in the same campaigns",
+      "value": 40,
+      "unit": "campaigns"
+    },
+    {
+      "name": "Cooling signatures and useful gains at both shifts",
+      "value": 0,
+      "unit": "campaigns"
+    },
+    {
+      "name": "Cooling useful gains at shorter waits",
+      "value": 1,
+      "unit": "campaigns"
+    },
+    {
+      "name": "Cooling useful gains at longer waits",
+      "value": 0,
+      "unit": "campaigns"
+    },
+    {
+      "name": "cooling mean early minus late wait contrast at shorter waits",
+      "value": 0.0802749512934277,
+      "unit": "log RMS ratio"
+    },
+    {
+      "name": "cooling mean MAE gain at shorter waits",
+      "value": 0.004655440970494329,
+      "unit": "mm"
+    },
+    {
+      "name": "cooling mean early minus late wait contrast at longer waits",
+      "value": 0.0507983871064889,
+      "unit": "log RMS ratio"
+    },
+    {
+      "name": "cooling mean MAE gain at longer waits",
+      "value": 0.0040826843273780765,
+      "unit": "mm"
+    },
+    {
+      "name": "settling mean early minus late wait contrast at shorter waits",
+      "value": 0.05881797272528836,
+      "unit": "log RMS ratio"
+    },
+    {
+      "name": "settling mean MAE gain at shorter waits",
+      "value": 0.004925022448845171,
+      "unit": "mm"
+    },
+    {
+      "name": "settling mean early minus late wait contrast at longer waits",
+      "value": 0.037225847129350946,
+      "unit": "log RMS ratio"
+    },
+    {
+      "name": "settling mean MAE gain at longer waits",
+      "value": 0.00406785207464361,
+      "unit": "mm"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
