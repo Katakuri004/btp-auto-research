@@ -1,0 +1,24 @@
+{
+  "reviewer": "quality-22",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "0f170e5ee3e9b323a22b9f073530421e74d6fcd6c40caaea17e9b7b743731e98",
+  "method": "Checked the CLI fingerprint, registration, baseline memo, evidence ledger, four source cards and pinned modal.py at 4d2cf2b, whose parent is 9f227c2. Derived the inversion and stability conditions independently and inspected the arrays, slope weights and control definitions. No simulation or scoring was run.",
+  "evidence": [
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/plan.json",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/modal.py",
+    "experiments/damping-speed-contrast/hypothesis.json",
+    "knowledge/reviews/paired-mechanics.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/tyler2016coupled.md",
+    "knowledge/cards/he2026decoupling.md",
+    "knowledge/cards/nouioua2026modal.md",
+    "knowledge/cards/kim2019operational.md"
+  ],
+  "checks": {
+    "problem": "A changing excitation spectrum can exactly compensate a changed damping. A second mode or a shift in the mount can also give a convincing apparent wear slope. The unrestricted forcing construction, calibrated bounds, wear nulls, fixed diameter and equal speeds distinguish these rivals. C139–140 motivate the delay and calibration checks. The abstract evidence on operating conditions, stability and damping rank supplies no numerical calibration. The target is the B minus A damping contrast within a constructed visit.",
+    "method": "With exp(iωt) the delay contributes +g sin(ωτ)/ω to the imaginary part of Z/ω. Even the smallest admissible d exceeds g/ω across the band, so the positive root is unique. A negative upper radicand gives an upper estimate below 30 N s/m and an empty intersection. Across the allowed delay range the change in Z/ω is at most g r τ_read by the chord bound. Independent trace extrema with signed OLS weights give the slope extrema. The quadratic ms²+ds+k+g is stable. Its reciprocal tends to zero at infinity and the planned lower bound on the imaginary-axis magnitude exceeds g for every permitted d. Maximum modulus and |exp(−sτ)|≤1 on the right half-plane then exclude unstable roots. The independent second oscillator has positive mass, stiffness and damping.",
+    "criteria": "The five visits yield one slope per insert. Keep the four unequal-speed perturbation cells separate and score all five histories per cell. Check both error margins, every sign, the guarded outer bounds, primary clips and all specified nulls. An adverse feasible witness supports failure. An adverse outer bound alone leaves sign unresolved. Respect the 1e−8 buffer, with validity failures taking priority. Check all four tables including empty intervals, exact-input controls and zero-tolerance brackets independently. The force reversal and the mount and second-mode stresses qualify interpretation. These deterministic scenarios do not estimate physical false positive rates or uncertainty across real inserts.",
+    "resources": "The small arrays use 33 frequencies for two probes on five visits per history. The proposed NumPy CPU calculation and separate scalar verification fit the available local setup. No machine access, external measurements, new dependencies or private records are required."
+  }
+}
