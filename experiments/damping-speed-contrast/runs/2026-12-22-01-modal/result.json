@@ -1,0 +1,46 @@
+{
+  "plan_sha256": "0f170e5ee3e9b323a22b9f073530421e74d6fcd6c40caaea17e9b7b743731e98",
+  "design_commit": "92cf3f13148d7ebe6f7b73577952f9e97706c3d8",
+  "executor": "codex-mode-22",
+  "outcome": "invalid",
+  "decision": "retest",
+  "ready": false,
+  "summary": "The first frozen execution stopped at modal.py line 137 with AssertionError before any CSV was emitted. The inner-set check incorrectly demanded true damping containment on all sensitivity grids. No directional decision.",
+  "limitations": "The traceback did not capture the failing trace or tolerance. Static inspection shows a defective assertion for the wider delay sensitivity. Its three sampled delays can omit the true value. Other failures remain possible until retest.",
+  "next_action": "Freeze a new attempt with the same model, estimators, data, tolerances and rubric. Check true damping inside every applicable outer interval and inside the primary feasible set, without imposing that last condition on the wider delay grid.",
+  "resources_used": {
+    "software": "CPython 3.12.10, NumPy 2.5.2, Git.",
+    "access": "Local synthetic calculation only. No measurements, equipment or private records.",
+    "compute": "One aborted CPU invocation. Runtime and peak memory UNKNOWN because the shell stopped before printing elapsed time. No tables written.",
+    "implementation": "Pinned 166-line modal.py unchanged. No new dependencies. Preserved the sanitized traceback with reproduction command."
+  },
+  "artifacts": [
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/failure.txt"
+  ],
+  "claims": [
+    "C139",
+    "C140",
+    "C141",
+    "C153",
+    "C154",
+    "C155",
+    "C156"
+  ],
+  "metrics": [
+    {
+      "name": "Completed CSV tables",
+      "value": 0,
+      "unit": "tables"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
