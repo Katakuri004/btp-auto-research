@@ -1,0 +1,126 @@
+{
+  "plan_sha256": "e0926941e618064fcca67ffdc0acf8680b979a4f4f6ddd1b2833f63e990f982f",
+  "design_commit": "362be6518f4bbf194803975e0fc1dfafb73ec3c0",
+  "executor": "codex-turning-19",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "The affine law clears the synthetic 5 µm criterion for 13 shape pairs at adjacent lengths. Physical follow-up fails both transfer and sign gates. In public constant-speed maximum-width records, the hybrid lowered MAE vs additive at 130 m/min but raised it at 300 m/min. All supported near-fit signed ranges spanned zero.",
+  "limitations": "No measured reversals. Constructed parameters use a different endpoint and setup from the public workbook. Four reused parent tools, known-speed forecasts anchored by one measured VBmax per held tool. No mean-width, vibration or unseen-speed inference. Thermal and mounting effects absent. No probability or lab threshold inferred.",
+  "next_action": "Keep the additive control, measure the response to observation speed at matched wear and record timing. Reject the current case for dedicated reversal stock. Revisit only with common support, repeatable mean widths and independent reversed histories.",
+  "resources_used": {
+    "software": "CPython 3.12.10, NumPy 2.5.2, Git.",
+    "access": "Pinned public ExtraDrey workbook via existing local cache. No raw files shared. No new equipment, GPU or private records.",
+    "compute": "CPU run including Python startup 0.800 s, four CSVs 276510 bytes before Git conversion. Memory unmeasured.",
+    "implementation": "Frozen 170-line flow.py and pinned reader. Summaries grouped by fold and distance after correcting a grouping order in post-processing. Original CSVs and analysis rules unchanged. SVG uses speed means."
+  },
+  "artifacts": [
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/screen.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/fits.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/held.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/reversals.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg"
+  ],
+  "claims": [
+    "C12",
+    "C48",
+    "C91",
+    "C92",
+    "C115",
+    "C116",
+    "C121",
+    "C122"
+  ],
+  "metrics": [
+    {
+      "name": "Analytical pairs",
+      "value": 1764,
+      "unit": "pairs"
+    },
+    {
+      "name": "Primary pairs",
+      "value": 490,
+      "unit": "pairs"
+    },
+    {
+      "name": "Primary gaps exceeding 5 µm",
+      "value": 78,
+      "unit": "pairs"
+    },
+    {
+      "name": "Adjacent qualifying shape pairs",
+      "value": 13,
+      "unit": "pairs"
+    },
+    {
+      "name": "Largest primary contrast magnitude",
+      "value": 0.01522341792504973,
+      "unit": "mm"
+    },
+    {
+      "name": "Public parents",
+      "value": 4,
+      "unit": "tools"
+    },
+    {
+      "name": "Later unique public targets",
+      "value": 66,
+      "unit": "widths"
+    },
+    {
+      "name": "Additive MAE 130",
+      "value": 0.02500138,
+      "unit": "mm"
+    },
+    {
+      "name": "Hybrid MAE 130",
+      "value": 0.01934121,
+      "unit": "mm"
+    },
+    {
+      "name": "Additive MAE 300",
+      "value": 0.01924456,
+      "unit": "mm"
+    },
+    {
+      "name": "Hybrid MAE 300",
+      "value": 0.02250646,
+      "unit": "mm"
+    },
+    {
+      "name": "Kernel decreases in repeated folds",
+      "value": 38,
+      "unit": "steps"
+    },
+    {
+      "name": "Hybrid decreases in repeated folds",
+      "value": 0,
+      "unit": "steps"
+    },
+    {
+      "name": "Near-fit reversals",
+      "value": 300,
+      "unit": "cases"
+    },
+    {
+      "name": "Supported near-fit reversals",
+      "value": 249,
+      "unit": "cases"
+    },
+    {
+      "name": "Supported equal-shape near fits",
+      "value": 35,
+      "unit": "cases"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}

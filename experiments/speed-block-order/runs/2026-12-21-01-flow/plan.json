@@ -1,0 +1,44 @@
+{
+  "hypothesis_id": "speed-block-order",
+  "run_id": "2026-12-21-01-flow",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "codex-turning-19",
+  "input_provenance": "Primary analytic experiment with a secondary, real-data model challenge. No prior run. Abeni Procedia CIRP 133 (2025) pp. 456–458, DOI 10.1016/j.procir.2025.02.078, Tables 1 and 3, Eq.1 supplies scale only. Z2 b2=0.0036 and 0.0073 mm/min divided by 300 and 400 m/min and multiplied by 1000 give 0.012 and 0.01825 mm/km. Use m/min per Table 1 and Fig.5 context despite the Table 3 header. The paper models VBB, not our mean. These are reference rates only. No shape calibrated. Table 4 orderings end at a wear threshold and differ in block durations. The related Wear abstract reports four cycles. Keep overlap UNKNOWN. Secondary ExtraDrey v1.0 DOI 10.15480/882.17237, public workbook e57d3e95-a8f7-4794-a306-94ca4af93fcf, SHA-256 6c44272f394817e4ded071127828b020cb9dbff54a6628c3801c1f60ae9feebb. Reuse C91–92 cohort. Prior outcomes and supports known. No true reversal in this secondary panel. No raw data shared.",
+  "command": "py -3.12 experiments/speed-block-order/runs/2026-12-21-01-flow/flow.py data/public/extradrey-v1/workbook.xlsx experiments/speed-block-order/runs/2026-12-21-01-flow",
+  "baseline": "At 9c9711481f6872089c6db9f1a8f91a3aaa755f75 use the fixed-speed production design. Scalar W in mm, dW/dx=r[1+g(W/0.15−1)]=a+bW, x in km, r in mm/km. Equivalently divide a,b by 1000 per metre. Integrate analytically. Compare low then high with the reverse from W=0.10,0.15 under identical final readout, no thermal state or extra delays. gL and gH independently in [0,−0.5,−0.25,0.25,0.5,0.75,1] in listed order. Low rate 0.012, high 0.01825 or 0.012. Each block travels 0.5,1,1.5,2,2.5 km (equal length) plus (0,1),(1,0),(1,2),(2,1). Same time at each speed and nominal removal across orders. Volume at mean diameter =1000 f ap (x+y) cm³ for f=0.1 mm/rev and ap=1 mm. No machine instructions. Enforce both endpoints ≤0.30 mm only for analytical interpretation.",
+  "comparator": "Real transfer challenge uses C45, SE004/C2839, CNMG160608-MM5, f=0.25, ap=1.6. Train on one CT011_4 or CT012_1 (130) and one CT014_4 or CT015_1 (300), test on the other two, all four crossed folds. Each trajectory starts at its own first measured VBmax. Predict all later measures open loop, no future calibration. Use elapsed nominal km from the first R value, equal to Q differences. For each g estimate r≥0 by anchored least squares in z=integral from W0 to W of 1/[1+g(u/0.15−1)] du against x. Choose free g separately at each speed by training MSE in original mm excluding anchor. Also fit shared g by minimizing the sum of speed MSEs (rates differ) and additive g=0. Ties by listed order. Compare persistence, kernel ridge on increments and kernel ridge on residuals of the free flow. Kernel K(x,y)=k(x−y)−k(x)−k(y)+1, k(d)=exp(−0.5(d/0.5)^2) in km. Ridge adds 0.1 I. No validation tuning or clipping. Kernel residuals trained on in-sample fitting histories only. No kernel extrapolation into switched predictions. Count downward steps from anchor and predictions outside (0,0.35] mm.",
+  "independent_unit": "Analytic paired paths are deterministic. Public panel has four distinct parent IDs, 70 measured widths including four initial anchors. Each parent tested twice against training partners, not eight independent tools. This estimates calibrated within-speed transfer only. No sampling confidence, no physical order evidence, no sensor tests.",
+  "metric": "Primary signed delta=LH−HL terminal mm with numerical tolerance 1e−12 mm and illustrative terminal difference bands 2,5,10,20 µm plus 1e−6 µm guard. Count qualified cases on primary equal-length, reference-rate grid and report the smallest equal length exceeding each band, signs and nulls. Secondary MAE by held parent, average repeated predictions' MAEs per parent then average parents equally by speed. Also report last error, support and physical violations. Test matched exposure reversal with learned flows over 10,50,100 m each from maximum of training minima. Supported only if strict training overlap and both terminal predictions ≤minimum of training maxima. Mark unsupported explicitly. Set of plausible shapes per speed = training RMSE within 0.005 mm of free best (+1e−12). Compare all combinations, no screening on test scores. Report count supported, signed range and whether near fits permit zero or disagree at each length. No claim outside joint support.",
+  "positive_if": "Analytic positive only if at least one fixed non-proportional shape pair with unequal reference rates exceeds the 5 µm band plus guard at both starting widths for two adjacent equal lengths inside the range. Require identical sign. Advance the model diagnostic only. The 5 µm band echoes prior sensitivity examples, not a calibrated capability. A separate physical follow-up needs additional evidence. Require for shortlist that free flow beats additive and shared by ≥0.005 mm for each parent after averaging over partners, and for at least one common length in all four training folds every near combination has support and the same sign with |delta|>0.005 mm plus guard. Also require external repeatability and randomized independent reversal data before a physical inference. Flag any predictive method as worth a new transfer test only if it beats persistence on every parent by ≥0.005 mm without downward steps or out-of-band predictions. Descriptive secondary comparisons cannot determine primary outcome.",
+  "negative_if": "Negative on this grid if no in-range primary case exceeds the 5 µm band plus guard. Otherwise inconclusive if positive rule fails. Preserve weak or contradictory transfer results. They cannot establish absence of wear memory. Defer a physical reversal if either supplementary gate fails. Report all controls regardless of direction.",
+  "validity_checks": "Require 1764 analytical pairs (882 per rate), 56 fits, 48 held scores, 588 learned reversals, unique keys. Exact identity delta=(aL bH−aH bL) phiL phiH with phi=(exp(bx)−1)/b and limit x. Additive, identical, proportional shapes and a zero block must give zero within 1e−12 mm. Confirm signed contrasts and volume/time identity both orders. Public workbook hash, 687 distinct IDs, intervals of 30 s, 21,36,6,7 valid widths in µm converted to mm, disjoint training and test parents. No raw records released. Independent reviewer to integrate the analytical grid numerically, refit independently, check every table cell including flags, identities, tolerances, support and rubric. Solver agreement within 1e−8 mm or 1e−8 in the recorded numeric unit, all categorical decisions exact. Flag meaningful ties or near-boundary differences. A failed check invalidates direction. Missing public workbook blocks this run.",
+  "method_basis": "State-dependent rates can commute when they have the same width dependence up to scale. An order-sensitive model must earn its extra shape freedom. The public secondary check asks whether noisy observations identify that freedom or permit indistinguishable histories. Prior Z2 rates motivate a unit scale only. Gaps, tooling and target differences prevent using either source as calibration for our apparatus. C48 concerns probe order, distinct from production order. C91–92 and the C12 public workbook check concern maximum width only.",
+  "literature": [
+    "C12",
+    "C48",
+    "C91",
+    "C92",
+    "C115",
+    "C116",
+    "C121",
+    "C122"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10, NumPy 2.5.2, Git and existing workbook reader.",
+    "access": "Verified public workbook only, already local. No machine trial or private data. No paid simulator.",
+    "compute": "CPU seconds to a minute, memory expected under 300 MB, tables below 2 MB. No GPU needed.",
+    "implementation": "170-line pinned flow.py plus pinned workbook parser. Independent reviewer may implement a separate solver and workbook extraction."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "2d547928247895ebaf8db46422c8b3f6127771bf",
+    "paths": [
+      "experiments/speed-block-order/runs/2026-12-21-01-flow/flow.py",
+      "knowledge/reviews/extradrey_coverage.py"
+    ]
+  }
+}

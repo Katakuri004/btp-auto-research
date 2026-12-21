@@ -1,0 +1,31 @@
+{
+  "reviewer": "flow-review",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "50602dcf6d6b71c7d31ec8bef516fff345f54807e6bf3aedee424e20f0795a86",
+  "result_commit": "b8c37448545fe0ce688cdecdc936832efdf58db5",
+  "method": "Ran py -3.12 experiments/speed-block-order/runs/2026-12-21-01-flow/independent_check.py from the repository root. The independent standard-library implementation reads the checksummed workbook XML directly and integrates both path orders in metres using fourth-order Runge–Kutta. It fits the monotone coordinate using a difference of logs, computes forecasts by integration and solves both kernel systems by Cholesky substitution. Compared every field of the four CSVs by full key, recomputed all 16 result metrics, and checked the report, SVG labels and bar lengths. The first check included the footer as a bar label. Restricted the selector to the chart and reran successfully. No executor code imported or executed.",
+  "next_action": "Keep the additive comparator and defer dedicated reversal stock. Obtain independent width repeatability and observations on both speeds in a sufficiently wide common wear range before considering separate randomized production histories. A model that improves a known-speed conditional forecast still needs a trial targeting mean width and independent inserts at held speeds.",
+  "evidence": [
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/plan.json",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/design-review.json",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/flow.py",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/result.json",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/screen.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/fits.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/held.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/reversals.csv",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/independent_check.py",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/cards/schibsdat2026extradrey.md"
+  ],
+  "checks": {
+    "provenance": "Confirmed the direct chain 9c97114 to 2d54792 to approved design 362be65 to provisional b8c3744. The design adds only the plan and its review. The result adds only the report, result record and five artifacts. Verified both CLI fingerprints, matching worktree snapshots and the public workbook hash. The workbook has 687 unique keys. Confirmed 21, 36, 6 and 7 widths in the selected constant-speed histories. No data copied to the shared record.",
+    "reproduction": "All 1,764 analytical pairs matched within 6.61 × 10⁻¹⁵ in the recorded units, including matched volume and time. Additive, identical, proportional and zero-block laws commute within 10⁻¹² mm. All 56 fits, 48 forecast summaries and 588 modelled reversals matched within 4.99 × 10⁻¹², with identical counts, selections and support flags. Averaging partners before parents gave hybrid versus additive MAE of 19.34 versus 25.00 µm at 130 m/min and 22.51 versus 19.24 µm at 300 m/min. Both parents at each speed showed the respective direction. The kernel alone had 38 downward steps. No model exceeded the width bounds.",
+    "criteria": "Advance the analytical diagnostic only. Of 490 primary contrasts, 78 crossed the guarded 5 µm level, 40 positive and 38 negative. Thirteen fixed shape pairs passed at both starts and adjacent equal lengths with consistent sign. The negative and inconclusive rules do not apply. Additive, shared, separate and hybrid forecasts cleared the persistence and trend test, but a separate shape failed to improve on additive and shared by 5 µm per parent. Of 300 near fits, 249 had joint support including 35 with equal shape. All nonempty signed ranges span both signs with magnitude below 1 µm. Two folds have no support at 100 m. Both reversal shortlist conditions fail.",
+    "limitations": "The affine path contrast uses assumed shapes and a different flank station for scale. Starting widths impose admissibility checks and do not replicate the contrast. Four public parent tools with repeated evaluations provide 66 unique post-anchor VBmax targets at known speeds. The first reading is available to all methods. The conditional forecasts neither measure order effects nor test an unseen speed. The near-fit envelopes quantify model sensitivity on this grid, not sampling uncertainty. Width-range overlap does not guarantee dense measurements throughout it. No local metrology, thermal response or physical benefit follows."
+  }
+}
