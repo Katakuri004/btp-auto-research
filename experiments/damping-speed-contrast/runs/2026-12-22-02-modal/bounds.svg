@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 446" width="1000" height="446" role="img" aria-labelledby="title desc">
+<title id="title">Can a positive damping slope be distinguished from a negative one?</title>
+<desc id="desc">For simulated insert 5 at 270 m/min, the fitted slope has a positive feasible minimum at 1% force power tolerance. A negative minimum is feasible at 2% and 5%. Broad bounds cover all permitted delays. Points show attained endpoints, with no assertion that intermediate slopes are attainable.</desc>
+<rect width="1000" height="446" fill="#fbfcfe"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#19364a">
+<text x="32" y="40" font-size="25" font-weight="700">How much force uncertainty can change the sign?</text>
+<text x="32" y="70" font-size="17">Synthetic insert 5   ·   A at 270 m/min   ·   B at 180 m/min   ·   Minus case   ·   Delay within ±0.01%</text>
+<g font-size="15">
+<path d="M36 105H80" stroke="#9bb4c8" stroke-width="10" stroke-linecap="round"/>
+<text x="92" y="110">Outer bound over all delays</text>
+<circle cx="329" cy="105" r="6.5" fill="#006c65"/>
+<text x="343" y="110">Feasible endpoint</text>
+<path d="M509 96V114" stroke="#b34817" stroke-width="2.5" stroke-dasharray="5 3"/>
+<text x="521" y="110">True slope +13.33</text>
+<text x="32" y="151" font-weight="600">Power tolerance</text>
+</g>
+<g font-size="15" text-anchor="middle">
+<path d="M170.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="170.0000" y="366">-40</text>
+<path d="M250.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="250.0000" y="366">-30</text>
+<path d="M330.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="330.0000" y="366">-20</text>
+<path d="M410.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="410.0000" y="366">-10</text>
+<path d="M490.0000 162V344" stroke="#19364a" stroke-width="2"/><text x="490.0000" y="366">0</text>
+<path d="M570.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="570.0000" y="366">10</text>
+<path d="M650.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="650.0000" y="366">20</text>
+<path d="M730.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="730.0000" y="366">30</text>
+<path d="M810.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="810.0000" y="366">40</text>
+<path d="M890.0000 162V344" stroke="#deebf1" stroke-width="1"/><text x="890.0000" y="366">50</text>
+<path d="M596.6667 162V344" stroke="#b34817" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="75" y="193" font-size="19" font-weight="600">±1%</text>
+<path d="M484.2483 187H631.2646" stroke="#9bb4c8" stroke-width="12" stroke-linecap="butt"/>
+<circle cx="522.8430" cy="187" r="7.5" fill="#006c65" stroke="white" stroke-width="2"/>
+<text x="522.8430" y="173" font-size="16" font-weight="600" fill="#00594f" stroke="#fbfcfe" stroke-width="4" paint-order="stroke">4.11</text>
+<circle cx="605.0111" cy="187" r="7.5" fill="#006c65" stroke="white" stroke-width="2"/>
+<text x="605.0111" y="173" font-size="16" font-weight="600" fill="#00594f" stroke="#fbfcfe" stroke-width="4" paint-order="stroke">14.38</text>
+<text x="75" y="257" font-size="19" font-weight="600">±2%</text>
+<path d="M413.9142 251H698.3865" stroke="#9bb4c8" stroke-width="12" stroke-linecap="butt"/>
+<circle cx="467.5766" cy="251" r="7.5" fill="#006c65" stroke="white" stroke-width="2"/>
+<text x="467.5766" y="237" font-size="16" font-weight="600" fill="#00594f" stroke="#fbfcfe" stroke-width="4" paint-order="stroke">-2.80</text>
+<circle cx="669.2223" cy="251" r="7.5" fill="#006c65" stroke="white" stroke-width="2"/>
+<text x="669.2223" y="237" font-size="16" font-weight="600" fill="#00594f" stroke="#fbfcfe" stroke-width="4" paint-order="stroke">22.40</text>
+<text x="75" y="321" font-size="19" font-weight="600">±5%</text>
+<path d="M232.9403 315H872.8526" stroke="#9bb4c8" stroke-width="12" stroke-linecap="butt"/>
+<circle cx="298.8254" cy="315" r="7.5" fill="#006c65" stroke="white" stroke-width="2"/>
+<text x="298.8254" y="301" font-size="16" font-weight="600" fill="#00594f" stroke="#fbfcfe" stroke-width="4" paint-order="stroke">-23.90</text>
+<circle cx="822.3480" cy="315" r="7.5" fill="#006c65" stroke="white" stroke-width="2"/>
+<text x="822.3480" y="301" font-size="16" font-weight="600" fill="#00594f" stroke="#fbfcfe" stroke-width="4" paint-order="stroke">41.54</text>
+<text x="530" y="397" font-size="17" font-weight="600">Slope of B minus A damping against VB, N·s/(m·mm)</text>
+<text x="500" y="428" font-size="15">Dots use three candidate delays per trace. Gaps between attainable slopes may exist.</text>
+</g>
+</g>
+</svg>
