@@ -1,0 +1,27 @@
+{
+  "reviewer": "quality-22",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "9d4ac9bcc983a26b74c5d98b839bc019ec46da4a6d0174c81696e2ebe3c328db",
+  "method": "Read the preserved failure at 94d5fcd and compared both plans and the entire source diff from 4d2cf2b to bd9cc27. Verified the updated plan fingerprint with the CLI. Rechecked the revised bounds assertions against the actual delay-generating relation. No run or scoring during review.",
+  "evidence": [
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/plan.json",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/modal.py",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/failure.txt",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/plan.json",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/modal.py",
+    "experiments/damping-speed-contrast/hypothesis.json",
+    "knowledge/reviews/paired-mechanics.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/tyler2016coupled.md",
+    "knowledge/cards/he2026decoupling.md",
+    "knowledge/cards/nouioua2026modal.md",
+    "knowledge/cards/kim2019operational.md"
+  ],
+  "checks": {
+    "problem": "A shift in forcing, mount or modal content can imitate a change in the B minus A damping contrast. The unrestricted forcing construction and the zero-interaction, fixed-diameter, equal-speed, second-mode and mounting controls retain those alternatives. The source cards and C139–141 and C153–156 motivate these comparisons. They supply no calibration for this synthetic grid.",
+    "method": "The prior traceback locates the assertion but leaves the failed case unknown. I missed its excess coverage requirement in the first review. Since n_read/n = 1 + δ, the true delay is τ_read(1 + δ), where δ is zero or ±0.0001. Every such delay occurs on the r = 0.0001 grid. The r = 0.001 grid omits both nonzero offsets. Its outer bound must retain true damping for single-mode data, while its three sampled witnesses may miss it. The new guard checks exactly this distinction and includes diagnostics. The solver and generator are unchanged. The positive imaginary branch follows from d ≥ 30 > g/ω, the delay perturbation of Z/ω is at most g r τ_read and signed slope weights preserve the extremal bounds. The stable quadratic has reciprocal tending to zero at infinity and imaginary-axis magnitude bounded below by 30 sqrt((k+g)/m − (100/(2m))²) > g. Maximum modulus excludes a destabilizing delay root in this model.",
+    "criteria": "Original thresholds, guard, scoring and grids are preserved. Keep one slope per synthetic insert, five inserts per speed with repeated visits. Check all four perturbed unequal-speed cells, all specified false detections, clipping, oracle recovery, fixed-diameter slopes, critical brackets and all 1,365 rows. Require the primary outer intervals on the expected side of zero for approval. A contrary feasible witness can establish a sign failure. An outer interval alone crossing zero cannot. Keep the wide-delay stress, second mode and mount diagnostic. An unmet validity check invalidates a directional decision.",
+    "resources": "The revision adds four net lines confined to checks in modal.py. The same 33 bins and nine cases fit the original local NumPy and CPU budget. Independent checking can use a separate scalar solver. No new data, machine use or dependencies."
+  }
+}

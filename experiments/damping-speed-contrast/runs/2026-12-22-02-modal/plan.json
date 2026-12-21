@@ -1,0 +1,42 @@
+{
+  "hypothesis_id": "damping-speed-contrast",
+  "run_id": "2026-12-22-02-modal",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-mode-22",
+  "input_provenance": "Deterministic constructed spectra. No physical observations, random sampling or calibrated levels. Based on the sign convention in knowledge/reviews/paired-mechanics.md at 9f227c217371f76191fe34a761fcb86623e5a26b. The single coordinate is a hypothesis inspired by C139–140. C141 motivates separating wear and condition. C153–156 are abstract evidence for modal comparisons and stability targets, with no transferred parameters. Retest after 2026-12-22-01-modal, which stopped before emitting any tables at an overstrict witness guard. Preserve the generator, inversion, scoring, controls, thresholds and sensitivity grid.",
+  "command": "py -3.12 experiments/damping-speed-contrast/runs/2026-12-22-02-modal/modal.py experiments/damping-speed-contrast/runs/2026-12-22-02-modal",
+  "baseline": "With exp(iωt), positive projected gain g=Kb, Z=k−mω²+iωd+g(1−exp(−iωτ)), Y=ω⁴S/|Z|². Y acceleration power per Hz, S force power per Hz. m=1 kg, k=m(2π500)^2 N/m, K=60 MPa, b=.001 m, g=60000 N/m. V=Vc/60 m/s. A Vc=120,180,270 m/min by cohort and B=180. Nominal n=60V/(πD) rev/min, τ=60/n s. W=simulated mean VB=.05,.10,.15,.20,.25 mm fixed exogenously. u=(W−.15)/.1. j=0..4, D=80+2j−u mm converted to m and c=48+2j N s/m. Match geometry and W exactly within each visit. d=c+b/V(12000+120000 W) N s/m, bracket in N/m and W coefficient per mm. Target direct B−A difference of d before any unmodelled drift. No normalization by speed spacing. Exact spectra at 496..504 Hz in .25 Hz steps, one-sided local band. No finite-record scatter, lines, quantization, cross-channel information or sensor noise.",
+  "comparator": "With n_read and flat nominal S=1 N²/Hz, compute a=Re Z/ω and q=g sin(ωτ_read)/ω. Per bin p=sqrt(max(0,ω²/Y−a²)). Apparent estimate median p, corrected median(p−q), each over 33 bins. Both know the real regenerative stiffness. This isolates the imaginary correction. Count clipped bins. Exact oracle removes S and uses true delay. Cases known (S=1, exact RPM), fixed (known with u omitted from D), plus/minus (sign s=+1/−1, S=1+s h .005[u+(f−500)/4], n_read/n=1+s h .0001, h=+1 A and −1 B). Null, null_plus, null_minus set 120000 to zero in corresponding cases. Additional wear-null stresses use exact RPM and flat input. Mode2 adds independent stable acceleration power .25ω⁴/|m[(2π506)²−ω²]+i45ω|². Mount adds 2u N s/m to d_B. Neither stress changes the wear-null target.",
+  "independent_unit": "Fifteen synthetic histories indexed by (A speed,j), five per speed. Reuse these same histories in all nine cases. Five paired visits per insert. Fixed grid with shared assumptions, no independent physical tools or sampling interval. No training or fitted pilot constants. Score every pair and every insert. One slope per insert by OLS with intercept on W in mm and weights [−4,−2,0,2,4] per mm. Use equal weight per insert, separately for each speed and case.",
+  "metric": "Signed B−A error in N s/m by visit and absolute slope error in N s/(m mm) by insert, sign recovery and false detection. For each case bound d independently per trace in [30,100] N s/m using all bins with S in [1−e,1+e] free per bin. Invert both magnitude endpoints by the positive imaginary branch, intersect d across bins. For relative delay uncertainty r, take inner extrema over feasible delays τ_read times 1−r,1,1+r separately per trace. For an outer bound covering every intervening delay, widen the |Z|/ω interval at nominal delay by g r τ_read on both sides, truncating below zero, by triangle inequality. Form extrema by signed linear weights of the slope in each trace separately. Inner endpoints are witnesses, gaps may exist. Empty outer set rejects this model, empty inner alone is unresolved. Primary (e,r)=(.01,.0001), sensitivities (.02,.0001),(.05,.0001),(.01,.001). With known flat inputs as data at exact RPM also bisect e over [0,.99] 42 times for first zero-compatible slope on each non-equal history. This allows free d per trace. Separately reverse the wear coefficient using 48000−120000 W, holding c fixed. For this structured rival construct S′=|Z′|²/|Z|² and report exact spectral agreement and force ranges.",
+  "positive_if": "Rubric positive within the primary simulated envelope only. In each of four non-equal (speed, plus/minus) cells require corrected mean absolute slope error ≤3 and ≤50% of apparent mean absolute slope error, every corrected point slope with expected sign and every outer interval strictly on that side of zero. Require no primary clips or false detections. False means any corrected magnitude ≥20/3 in plus/minus at equal speed or null, null_plus, null_minus at any speed. All slope thresholds in N s/(m mm). Three is under one quarter of the smaller true absolute slope, 20/3 is half that slope. These are design stress margins, not estimated measurement limits. A positive advances conditional calibration checks only.",
+  "negative_if": "With validity checks passed, drop the primary correction claim if any of those four cells has corrected mean absolute slope error ≥20/3 or ≥75% of apparent (with apparent >1e−8), any wrong or zero corrected sign, any primary feasible endpoint of wrong or zero sign, or any defined false detection. Use a 1e−8 buffer around comparisons including zero (in slope units, applied to differences). A pass or failure must lie beyond that buffer, boundaries otherwise inconclusive. Any remaining unresolved case is inconclusive. Larger tolerances, mode2 and mount are diagnostic only. No result here authorizes a physical damping interpretation without independent excitation, RPM, mode and within-pair drift checks.",
+  "validity_checks": "Require 675 unique visit rows, 135 slope rows, 540 bound rows and 15 alternative rows. Require exact-input oracle d recovery and positive branch, exact fixed-diameter apparent slopes, rpm inversion, units, opposite quarter-cycle signs, finite positive spectra and alternative agreement within 1e−12 relative. Verify unrestricted spectra with opposite slopes at both unequal speeds. Except for the extra mode, require true d in every outer interval and every sampled inner envelope with r=.0001. The wider r=.001 grid can omit the actual delay, so log its sampled feasibility without requiring inner containment. Require every feasible set of sampled extrema enclosed by the outer bound, and valid critical brackets. Sufficient stability for every delay from |ms²+ds+k+g|>g on the closed right half-plane. Verify imaginary-axis minimum d sqrt((k+g)/m−(d/(2m))²)>g over [30,100], stable quadratic and maximum modulus for its inverse. Independent review should recompute all rows and classifications or check each against a separate solver, 1e−8 absolute in tabulated units with equal flags and counts. Missing or failed validity checks invalidate direction. Report model failures under stress without attrition.",
+  "method_basis": "Regeneration can mimic a wear slope when diameter changes with visit at fixed Vc. Fixed diameter controls this source. Direct inversion of the magnitude permits analytical feasible bounds and an equal-output construction. The d ranges assume calibrated mass, stiffness, projection and scale. They make no assumption about common mount drift or shared force shapes. Nominal slope is a deterministic contrast association, not causality or a predictive VB error. Closest reviewed sources concern turning stability, wear ranking and condition transfer.",
+  "literature": [
+    "C139",
+    "C140",
+    "C141",
+    "C153",
+    "C154",
+    "C155",
+    "C156"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10, NumPy 2.5.2 and Git.",
+    "access": "Local isolated full clone and simulation only. No private or public measurements, external software licence, hardware or machine trial required.",
+    "compute": "CPU seconds to a minute, expected <200 MB memory, <2 MB tables. No GPU.",
+    "implementation": "170-line pinned modal.py, no new packages. Independent reviewer may implement a separate calculation."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "bd9cc27f94a06ce572e7721089fd257f23e72442",
+    "paths": [
+      "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/modal.py"
+    ]
+  }
+}
