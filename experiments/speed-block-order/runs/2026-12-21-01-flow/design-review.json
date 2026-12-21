@@ -1,0 +1,24 @@
+{
+  "reviewer": "flow-review",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "e0926941e618064fcca67ffdc0acf8680b979a4f4f6ddd1b2833f63e990f982f",
+  "method": "Independently expanded both affine compositions, checked units, limits, model identifiability, fold logic and the two decision gates by inspection only. Confirmed the CLI fingerprint, ancestry from 9c97114 to 2d54792, both pinned blobs and the public workbook SHA-256. Checked the Abeni Procedia CIRP publisher full text (10.1016/j.procir.2025.02.078, Tables 1, 3, 4 and Eq. 1) and the Wear abstract (10.1016/j.wear.2024.205607). No run or score computation.",
+  "evidence": [
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/plan.json",
+    "experiments/speed-block-order/runs/2026-12-21-01-flow/flow.py",
+    "experiments/speed-block-order/hypothesis.json",
+    "knowledge/reviews/extradrey_coverage.py",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/abeni2025variable.md",
+    "knowledge/cards/abeni2025cumulative.md",
+    "knowledge/cards/schibsdat2026extradrey.md",
+    "docs/study-gates.md"
+  ],
+  "checks": {
+    "problem": "A common state dependence with speed-dependent scale can explain faster wear and still produce no order contrast. Shared shape, additive growth and identical laws test that rival. The Procedia study uses station VBB. Table 4 changes order and dwell and runs the last block to a threshold. The Wear abstract reports four cycles. Neither establishes an identical-exposure terminal mean-width reversal from the evidence inspected. Tool variation, thermal transients and different final speeds are still physical rivals.",
+    "method": "Z2 slopes use mm/min. Table 1 and the paragraph introducing Table 3 support m/min despite the Table 3 header. Dividing by speed and converting distance gives an illustrative scale only. In the affine model, subtracting the two maps cancels the starting-width term, leaving rL rH (gH−gL) phiL phiH / 0.15. Both factors are positive for positive lengths. Equal rates at the reference width alone do not imply equal laws. Start widths check the admissible range, not independent replication. Matched time and ideal volume follow from fixed travel at each speed with fixed feed and depth. No heat state is inferred. The public test fits in a monotone wear coordinate over the allowed range and scores after one calibration width per tool. No later test width informs fitting. The anchored kernel and the free-flow residual use training rows only. The four crossed folds reuse four parents, including repeated predictions, and measure within-speed VBmax transfer. They cannot identify a physical switch response.",
+    "criteria": "Use the unequal-rate, equal-length cases for the primary decision. Require one fixed shape pair of the same sign exceeding the guarded 5 µm threshold at both starts for adjacent admissible lengths. A complete absence of crossings is negative, otherwise inconclusive if the positive rule fails. Verify the zero-block, shared-shape and additive nulls and all table fields independently before interpreting direction. Keep the 5 µm bands illustrative. Assess parent-equal improvement, physical violations, and all near fits across all training folds separately. The overlap check is a necessary width-range screen only. A span of extrema does not show observed coverage throughout that span. Lack of common support or sensitivity to shape rules out promotion to a physical reversal. Even a passing model needs independent randomized histories, metrology and thermal controls.",
+    "resources": "The cached public workbook matches the specified digest. The small shape grid, fixed kernel hyperparameters and four histories permit independent numerical integration and refitting on CPU. Git, CPython and NumPy suffice. No private inputs, machine settings for execution or paid simulation."
+  }
+}
