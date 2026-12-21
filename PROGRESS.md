@@ -2,7 +2,7 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**12 queue items** · 4 waiting · 1 in progress · 7 completed · 0 need help
+**12 queue items** · 3 waiting · 2 in progress · 7 completed · 0 need help
 
 **19 of 34 hypotheses have results** across 28 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
@@ -10,14 +10,14 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-21 22:42 IST (UTC+05:30). **Next at that update** [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json).
+**Last queue update** 2026-12-21 22:45 IST (UTC+05:30). **Next at that update** [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🟡 Claimed | codex-turning-19 | Updated 2026-12-21 22:42<br>Lease ends 2026-12-22 02:42 |
-| [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
+| [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🟡 Claimed | codex-interval-1 | Updated 2026-12-21 22:45<br>Lease ends 2026-12-22 02:45 |
 | [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json)<br>Can paired speed observations in training improve one production trace on a held turning speed? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Unassigned | — |
 | [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Unassigned | — |
 | [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json)<br>Can two observation windows separate a reversible pause response from permanent wear in turning? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Unassigned | — |
@@ -98,8 +98,8 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
 | codex-intake | 12 | 0 | 0 | 0 | 0 |
 | codex-turning-19 | 0 | 1 | 4 | 4 | 0 |
+| codex-interval-1 | 0 | 1 | 1 | 1 | 0 |
 | codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
-| codex-interval-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
 | availability-review | 0 | 0 | 0 | 0 | 1 |
