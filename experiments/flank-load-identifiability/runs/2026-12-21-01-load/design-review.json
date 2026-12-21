@@ -1,0 +1,26 @@
+{
+  "reviewer": "mechanics-review",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "99b6453a214434d4f5f433a171d595418b1ca3e209ba1bd75ae7ded87406d31a",
+  "method": "Checked the CLI fingerprint, the parent 7673ac0 and pinned revision 7fd1fb7. The working loads.py matches Git blob d5e21bf323cd0796669e129dea8dcc08d66bf809. Read the registration, proposal safeguards, ledger and four cards. Independently derived the bounds and checked the code by inspection. No experiment or score calculation.",
+  "evidence": [
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/plan.json",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/loads.py",
+    "experiments/flank-load-identifiability/hypothesis.json",
+    "docs/pilot-protocol.md",
+    "docs/turning-campaign.md",
+    "docs/study-gates.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/stahl2014archard.md",
+    "knowledge/cards/koren1991flank.md",
+    "knowledge/cards/zhou2003monitoring.md",
+    "knowledge/cards/pashmforoush2024turning.md"
+  ],
+  "checks": {
+    "problem": "An independently calibrated chip-force law could remove the ambiguity. The known fraction and exact chip subtraction allow that rival to succeed. The primary challenge grants a known first-quarter fraction and varies subsequent fractions while preserving each observed force, geometry and exposure. C117 and C118 concern normal force and assumed contact geometry. C17, C57 and C142 motivate force models or observations. None supplies the proposed coefficients, drift bounds or a calibration for this machine.",
+    "method": "The triangular loss per unit edge length is half the slope times squared width. Normal load times travel in N mm divided by hardness in N/mm² gives mm³. The dose is affine and nondecreasing in the drift parameter, so its endpoints give sharp bounds after the monotone square root. Even a uniform 120 N total at fraction 0.40 and the maximum distance and start keeps squared width below 0.09 mm². Any shared point estimate must miss at least one endpoint by at least half the span. The width midpoint attains that bound. In the separate constant-fraction exercise, the attainable ratio interval has centre 1+g0(1−r) and half-width dg(1−r)+dh r. Intersection with the observed interval gives both linear inequalities in the code. The conclusion depends on continuous rectangular uncertainty and an exact A. The second response cannot establish identifiability under drift.",
+    "criteria": "The 140 single histories include 16 primary cases with positive travel and drift amplitude 0.10. Require a common pair of adjacent distances at which both starts and both traces exceed 5 µm plus the guard in half-span. All 16 below 5 µm minus the guard gives a negative result. Other valid patterns are inconclusive. Verify coverage and force balance, known-load and zero-distance controls, all 1,080 secondary intervals, sign symmetry, uncertainty nesting and the guarded sensitivity counts independently. A validity failure takes precedence. The thresholds illustrate a decision with zero measured inserts. Grid counts are neither frequencies in use nor independent replications.",
+    "resources": "The finite grids fit a small standard-library CPU calculation. A separate rational accumulation and interval check can verify both tables without importing the executor. Git and CPython 3.12 suffice. No private inputs, apparatus or additional software."
+  }
+}
