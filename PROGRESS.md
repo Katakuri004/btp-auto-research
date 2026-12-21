@@ -10,13 +10,13 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-21 17:25 IST (UTC+05:30). **Next at that update** [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json).
+**Last queue update** 2026-12-21 17:31 IST (UTC+05:30). **Next at that update** [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🟡 Claimed | codex-turning-19 | Updated 2026-12-21 17:25<br>Lease ends 2026-12-21 21:25 |
+| [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | 🟡 Design ready | codex-turning-19 | Updated 2026-12-21 17:31<br>Lease ends 2026-12-21 21:31 |
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Unassigned | — |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
