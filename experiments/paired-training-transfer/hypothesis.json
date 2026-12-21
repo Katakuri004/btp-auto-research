@@ -1,0 +1,28 @@
+{
+  "baseline": "knowledge/reviews/paired-mechanics.md",
+  "closest_work": "C141 separates wear and conditions, C142 inverts a force model and C143 tests a new feed. C139 motivates a speed interaction. C150 and C151 concern four calibrated fixed-speed histories without pairs. The held paired-mechanics-residual item needs real traces. This simulation isolates pair identity at equal row count.",
+  "control": "Generate grouped synthetic trajectories with both orders, an equal-speed group and one extreme withheld each way. Fit the same regularized response with and without paired loss. Also shuffle B residual partners within training speed and wear-stage strata, leaving each row and its own label intact. Include exposure, A alone, zero wear interaction, curved response and offset shifts. Perturb withheld B and widths after scoring to check invariance.",
+  "evidence": [
+    "C139",
+    "C141",
+    "C142",
+    "C143",
+    "C150",
+    "C151"
+  ],
+  "falsifier": "Drop a pairing advantage if gains fail the frozen margin or uncertainty rule at either held speed, or if matched shuffles explain them. Any test prediction changed by an unavailable B value or held label invalidates the implementation.",
+  "id": "paired-training-transfer",
+  "mechanism": "Subtracting two same-edge responses during fitting can suppress a shared visit offset while retaining a speed-dependent wear term. The resulting response model must still infer pre-pair mean VB from history and A alone.",
+  "metric": "Paired difference in mean absolute error in mm per held insert on common A visits. Average inserts within each speed. Report first-position A, uncertainty over independent simulated campaigns, regret versus unpaired and shuffled fits and a zero-interaction false gain rate.",
+  "mode": "synthetic",
+  "next_action": "Freeze the trajectory generator, misspecification grid, deployment clock, fold membership, training-only scales, loss weights, equal tuning budget, pairing permutation and practical gain with uncertainty before independent design review.",
+  "novelty_test": "Seek a turning study that uses the same worn edge at two speeds in training and tests one signal at a new production speed without calibration or target records. Check its identical-row and false-pair controls. Treat simulation as a design diagnostic only.",
+  "prediction": "With a repeatable wear-by-speed term and moderately shared disturbance, a loss on matched residual differences improves single-trace predictions over both unpaired training and scrambled pair identities at each held extreme. A large unseen mount offset may eliminate that gain.",
+  "priority": 10,
+  "proposal_change": "Retain H3 only as a secondary comparison where pair identity matters. If the single observation cannot recover the gain, keep the primary A versus B design without claiming one-trace transfer.",
+  "ready": true,
+  "resources": "Small seeded Python and NumPy simulations on CPU, grouped ridge fits and independent linear solves. No experimental files, GPU, paid service or lathe.",
+  "rival": "Seeing more traces, regularization, exposure alone or access to B through a preprocessing step may mimic a pairing benefit. Reversing the contrast direction outside training can expose model curvature.",
+  "title": "Can paired speed observations in training improve one production trace on a held turning speed?",
+  "topic": "M13"
+}

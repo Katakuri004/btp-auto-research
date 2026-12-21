@@ -1,0 +1,26 @@
+{
+  "baseline": "knowledge/reviews/paired-mechanics.md",
+  "closest_work": "C125 and C126 address thermal state for known histories only. C145 reports temperature oscillations under modulation. C147 requires calibration. The physical same-speed-thermal-carryover item awaits lab access. Here the unknown is separability from vibration and timing with imperfect proxies.",
+  "control": "Simulate balanced matched same-speed waits at fixed wear with a segment heat balance. Use early and late windows, a no-decay null, shifted clocks, shuffled waits, a pure settling mechanism, an independent proxy with lag and a slow wear-only drift. Compare identical single-trace width fits with and without timing. Hold out full inserts and changed pause patterns.",
+  "evidence": [
+    "C125",
+    "C126",
+    "C145",
+    "C147"
+  ],
+  "falsifier": "Drop a timing correction if gains do not survive held inserts and changed waits, or if a prespecified nuisance-only control reproduces the signature. Indistinguishable mechanisms preclude thermal attribution even with lower prediction error.",
+  "id": "pause-wear-separation",
+  "mechanism": "A cooling state relaxes after re-engagement. Slow flank growth persists. Contrasting early and late stable windows after different waits at the same observation speed may distinguish the two contributions to one signal.",
+  "metric": "Difference of long-minus-short wait effects between windows in log RMS relative to a fixed reference, false attribution under nuisance controls and change in held-insert mean absolute error in mm with uncertainty by independent campaign.",
+  "mode": "synthetic",
+  "next_action": "Freeze window availability, wait randomization, optical tolerance, proxy lag, nuisance models, limits on decay times, held-insert shifts and a useful error margin for independent review.",
+  "novelty_test": "Look for matched waits and early versus late response on an unchanged turning edge with optical bracketing and timing controls. Restrict the simulation claim to recovery of an imposed reversible component without interpreting uncalibrated timestamps as temperature.",
+  "prediction": "With an observable decay within the available windows, randomized wait contrasts weaken from early to late. A fitted timing correction should reduce held-insert width error versus a time-blind fit when pause patterns shift.",
+  "priority": 12,
+  "proposal_change": "Preserve two observation windows only when they distinguish timing from wear. Otherwise standardize timing, report wait sensitivity and withhold temperature claims pending an independently calibrated channel.",
+  "ready": true,
+  "resources": "Seeded Python and NumPy simulations on CPU with analytic segment relaxation, regression and a separate integration check. No physical waits, thermocouple, private records or additional machine time.",
+  "rival": "Deposit changes, settling after entry, a reseating offset, long time constants or a shifted clock can imitate a reversible response or make it indistinguishable from wear.",
+  "title": "Can two observation windows separate a reversible pause response from permanent wear in turning?",
+  "topic": "M07"
+}

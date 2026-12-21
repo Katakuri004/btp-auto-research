@@ -1,0 +1,25 @@
+{
+  "baseline": "knowledge/reviews/paired-mechanics.md",
+  "closest_work": "C139 and C140 describe regenerative force, damping and setup dependence. C141 motivates separating condition effects. The order-mode-crossing and diameter-order-budget tests screen frequencies. Neither asks whether a fitted damping contrast is unique.",
+  "control": "Generate stable single-mode spectra with known loss, independent wear, paired speeds and measured RPM. Test known forcing and known delay, no wear interaction, equal speed, uncertain RPM, locally colored forcing and a second mode. Construct two different dampings with identical output power by adjusting input power. Fit contrasts directly without dividing by a vanishing speed difference.",
+  "evidence": [
+    "C139",
+    "C140",
+    "C141"
+  ],
+  "falsifier": "Abandon a modal explanation if the admissible forcing or delay range reverses the slope or the correction fails the prespecified bias improvement in the bounded primary setting. A failed exact-input recovery or unequal equivalent spectra invalidates the test.",
+  "id": "damping-speed-contrast",
+  "mechanism": "Regenerative delay contributes an apparent damping term K b sin(omega tau) / omega. A wear-dependent process term scales with chip width divided by speed. Unknown excitation and structural modes also change acceleration spectra.",
+  "metric": "Contrast error in N s/m per simulated matched visit, slope error per mm of VB across independent synthetic inserts, sign recovery, null false detection and range of compatible slopes under each forcing constraint.",
+  "mode": "synthetic",
+  "next_action": "Specify the stability criterion, dynamic stiffness sign and units, spectral resolution, excitation bounds, nulls, independent unit, tolerances and compatible-set calculation in the proposed design.",
+  "novelty_test": "Check turning identification studies for measured force, modal calibration, vibration-only assumptions and validation on new edges. Limit any result to the imposed bounds on forcing, mode, geometry and delay.",
+  "prediction": "For an isolated mode with constrained excitation and rotation, delay correction should reduce bias in the wear dependence of the B minus A damping contrast. Unrestricted input spectra admit equivalent outputs at distinct damping values.",
+  "priority": 11,
+  "proposal_change": "Require calibrated excitation and response checks before naming a physical damping feature in H3. If ambiguity remains, compare a preselected empirical vibration feature with exposure and retain the same paired protocol.",
+  "ready": true,
+  "resources": "Python with NumPy on CPU for complex transfer functions, bounded parameter grids and a separate frequency-response check. No stationary tests, equipment, force records or private measurements needed.",
+  "rival": "Nearby modes, an RPM error, mount drift, or a sloped force spectrum may create or hide the same contrast with wear dependence set to zero.",
+  "title": "Can a delay correction distinguish wear-dependent damping from excitation in turning vibration?",
+  "topic": "M03"
+}

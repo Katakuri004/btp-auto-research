@@ -1,0 +1,8 @@
+{
+  "action": "generate",
+  "agent_id": "codex-intake",
+  "at": "2026-12-21T15:21:40Z",
+  "hypothesis_id": "paired-training-transfer",
+  "queue_id": "q-0010",
+  "title": "Can paired speed observations in training improve one production trace on a held turning speed?"
+}
