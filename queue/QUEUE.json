@@ -136,7 +136,7 @@
       "id": "q-0008",
       "priority": 8,
       "proposal_version": 1,
-      "state": "claimed",
+      "state": "queued",
       "title": "Can one turning force trace support two different Archard flank-wear predictions?",
       "topic": "M05"
     },
@@ -148,7 +148,7 @@
       "id": "q-0009",
       "priority": 9,
       "proposal_version": 1,
-      "state": "claimed",
+      "state": "queued",
       "title": "How does a change of turning speed affect prediction bands calibrated on whole inserts?",
       "topic": "M13"
     },
@@ -160,7 +160,7 @@
       "id": "q-0010",
       "priority": 10,
       "proposal_version": 1,
-      "state": "claimed",
+      "state": "queued",
       "title": "Can paired speed observations in training improve one production trace on a held turning speed?",
       "topic": "M13"
     },
