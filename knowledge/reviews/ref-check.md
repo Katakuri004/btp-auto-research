@@ -1,6 +1,6 @@
 # Bibliography metadata check (2026-12-21)
 
-Checked 59 entries. MISMATCH 1, NOT FOUND 1, OK 57
+Checked 61 entries. MISMATCH 1, NOT FOUND 1, OK 59
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -65,3 +65,5 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | albertelli2014modulation | OK | - | 10.1007/s00170-014-5736-4 | Crossref |
 | jemielniak1985sequence | OK | - | 10.1016/s0007-8506(07)61736-3 | Crossref |
 | lapshin2021thermal | OK | - | 10.3390/ma14216492 | Crossref |
+| nouioua2026modal | OK | - | 10.1109/tii.2026.3722552 | Crossref |
+| kim2019operational | OK | - | 10.1016/j.ymssp.2019.04.057 | Crossref |

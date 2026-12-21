@@ -584,3 +584,40 @@ OpenAlex used `filter=cited_by:W,title.search:spindle speed variation` for refer
 | Abeni Procedia CIRP | W4409170143 | 0 | 0 |
 
 The three displayed leads concern milling stability or chatter suppression and did not enter full screening. The narrow wording misses other descriptions of variable speed. C145–147 distinguish a measured oscillation, a crater result and a calibrated thermal model. None quantifies the proposed same-edge mean-VB contrast. Seek the complete Jemielniak paper before making any claim about identical reversals and optical flank measurements.
+
+## 21 December 2026 · Is an operational damping measurement already a turning wear test?
+
+Exploratory web searches, any date, no document-type filter. The numbers are displayed ranked records before deduplication. The first four searches challenged pairing and access to a signal during training only. The remaining nine checked the closest modal studies, their abstracts and bibliographic ambiguities. We selected primary work on turning dynamics and continuous wear for detailed screening. Search counts include irrelevant and duplicate records. They do not constitute a systematic review.
+
+| Query | Displayed |
+|---|---:|
+| `"tool wear" "privileged information" turning monitoring training signals learning vibration LUPI` | 7 |
+| `"tool wear" distillation multi sensor single sensor training inference wear turning milling 2026 teacher student missing modality` | 15 |
+| `"turning" "tool wear" "paired" flank wear vibration two speeds contrastive training comparison test cut cutting conditions` | 16 |
+| `"tool wear" "process damping" identify turning vibration cutting speed wear flank stability experimental` | 18 |
+| `"Machining stability in turning operation when cutting with a progressively worn tool insert" results stability damping doi` | 9 |
+| `"Chatter stability of a slender cutting tool in turning with tool wear effect" Chiou DOI 1998` | 18 |
+| `"damping" "tool wear" signal "turning" wear estimation modal parameter operational modal analysis stable turning wear progression damping ratio lathe 2025` | 16 |
+| `"A cutting damping index for real-time monitoring of tool wear in turning" 10.1080 site:tandfonline.com OR site:kaist.ac.kr OR site:doi.org OR site:scopus.com` | 0 |
+| `"Estimation of vibration stability in turning using operational modal analysis" DOI experimental PDF` | 16 |
+| `"Cross-Edge-Validated Tool Condition Monitoring" turning wear full paper PDF DOI frequency shift Nouioua` | 6 |
+| `"A cutting damping index" tool wear turning Jang Choi "stainless" flank wear stable 1995 estimation` | 10 |
+| `"10.1109/TII.2026.3722552" Pavan Kumar name vibration IEEE tracking` | 2 |
+| `"10.1080/00207549508930156" tool cutting damping monitoring wear real time stainless steel 1995` | 2 |
+
+The first pass returned duplicates of the Frontiers vibration study, Cai, Gong and Tyler, as well as classification, milling and fusion leads. No comparison of identical turning rows with and without true pair identities was established in this pass. The full university abstract for [Nouioua](cards/nouioua2026modal.md) and the publisher abstract for [Kim and Ahmadi](cards/kim2019operational.md) were visible through indexed pages. Direct retrieval failed. See C153–156. The closest modal wear work already compares edges and explicitly considers interference by another peak. Kim and Ahmadi motivate stability as an alternative explanation. Verify both full methods before a stronger statement.
+
+Crossref and OpenAlex DOI lookups each supplied one record for Nouioua, Kim, Fofana and Chiou (1998). Crossref first returned 429 for Fofana and the retry succeeded. One Crossref title lookup with `rows=1` for `A cutting damping index for real-time monitoring of tool wear in turning` returned 10.1080/00207549508930156. OpenAlex returned one record for that DOI. Its 1995 journal record conflicts with a secondary 1994 listing, so Jang and Choi remain pending. The fifth author of Nouioua is formatted differently by Crossref and the institution. We provisionally retain the institutional citation and request the final byline. OpenAlex listed no open copy for these five articles. Fofana and Chiou remain pending on stability and wear. Four new records and one existing lead upgraded. The registry matched both new bibliography entries.
+
+OpenAlex backward and forward round. Filter `cited_by:W,title.search:tool wear` for references, `cites:W,title.search:tool wear` for citations. Sort by cited_by_count descending and display one hit per direction. These are index counts before truncation.
+
+| Seed | ID | References | Citations |
+|---|---|---:|---:|
+| Küntoğlu review | W3114814413 | 71 | 96 |
+| Nouioua | W7204239923 | 0 | 0 |
+| Kim | W2946736682 | 0 | 0 |
+| Fofana | W2054399507 | 5 | 7 |
+| Chiou (1998) | W2094452770 | 2 | 17 |
+| Tyler (2016) | W2348539672 | 2 | 0 |
+
+The seven displayed title leads included the existing Rao (1986) record and Chiou (1998). The other five were discovery leads only, covering a review, milling, grooved chips, sensor optimization and face-turning chatter. No additional full text was evaluated from this narrow round. A zero under a title filter is not a count of all citations.

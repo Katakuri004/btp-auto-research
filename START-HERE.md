@@ -267,6 +267,9 @@ Three early tests predate the two review files. Use the full process for new tes
 | [speed-block-order](experiments/speed-block-order/hypothesis.json) | Does reversing production speeds change final wear at equal output? | [Wear law and held inserts](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md) · [Error chart](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) |
 | [flank-load-identifiability](experiments/flank-load-identifiability/hypothesis.json) | Can one measured force imply different wear predictions? | [q-0008](PROGRESS.md#shared-queue) |
 | [insert-interval-coverage](experiments/insert-interval-coverage/hypothesis.json) | Will a range calibrated on whole inserts work at a new speed? | [q-0009](PROGRESS.md#shared-queue) |
+| [paired-training-transfer](experiments/paired-training-transfer/hypothesis.json) | Does pairing two training traces improve one estimate on a new tool? | [q-0010](PROGRESS.md#shared-queue) |
+| [damping-speed-contrast](experiments/damping-speed-contrast/hypothesis.json) | Can we distinguish changing damping from changing forces? | [q-0011](PROGRESS.md#shared-queue) |
+| [pause-wear-separation](experiments/pause-wear-separation/hypothesis.json) | Can early and late vibration separate a pause effect from permanent wear? | [q-0012](PROGRESS.md#shared-queue) |
 | [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
 | [diameter-order-budget](experiments/diameter-order-budget/) | How closely should diameters match? | [Diameter limits](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) |
 | [extradrey-cross-speed-coverage](experiments/extradrey-cross-speed-coverage/) | Are there enough comparable tools at each speed? | [Speed coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) |
@@ -331,6 +334,8 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [kaye1993spindle.md](knowledge/cards/kaye1993spindle.md) | Why the commanded speed and measured rotation both matter. |
 | [alazmi2023fusion.md](knowledge/cards/alazmi2023fusion.md) | How to compare sensors and why the test tools must be separate. |
 | [tyler2016coupled.md](knowledge/cards/tyler2016coupled.md) | How speed affects damping and why mounting can affect the estimate. |
+| [nouioua2026modal.md](knowledge/cards/nouioua2026modal.md) | How a nearby vibration peak affected wear tracking on two turning edges. |
+| [kim2019operational.md](knowledge/cards/kim2019operational.md) | Why a vibration change can signal proximity to chatter. |
 | [he2026decoupling.md](knowledge/cards/he2026decoupling.md) | How earlier work separates wear from operating conditions. |
 | [pashmforoush2024turning.md](knowledge/cards/pashmforoush2024turning.md) | How a force model can supply training data for wear estimation. |
 | [stemmer2025informed.md](knowledge/cards/stemmer2025informed.md) | What a cutting force equation added when predicting wear at another feed. |

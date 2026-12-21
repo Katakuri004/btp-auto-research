@@ -1,6 +1,6 @@
 # Novelty assessment for the bachelor’s project
 
-**21 December 2026.** The [paired training design](paired-mechanics.md) asks whether the identity of two observations on one edge improves a single production-speed estimate at a held speed. The key controls use identical training rows with pairing removed or scrambled. See C137–152 and the five reviewer questions. A useful effect, a damping interpretation and publication priority each need separate evidence.
+**21 December 2026.** The [paired training design](paired-mechanics.md) asks whether the identity of two observations on one edge improves a single production-speed estimate at a held speed. The key controls use identical training rows with pairing removed or scrambled. [Nouioua and colleagues](../cards/nouioua2026modal.md) already compare damping and frequency across two turning edges. The squared contrast can reproduce generalized least squares weighting. Test the value of the controlled change in observation speed against matched conventional methods. See C137–156 and the five reviewer questions. A useful effect, a damping interpretation and publication priority each need separate evidence.
 
 **Earlier revision.** The [paired-cut research record](proposal-research.md) supersedes the initial control design below. Kisel et al.'s turning test cut and Koren et al.'s changing-condition force experiments narrow the contribution to the cost and accuracy of two matched, order-balanced observations at the same optical wear checkpoint (C17–C18).
 

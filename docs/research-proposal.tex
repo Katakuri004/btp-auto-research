@@ -313,7 +313,7 @@ Separate shapes + kernel residual & 19.34 & 22.51 & 0\\
 \noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Secondary hypothesis H3.} Train on paired observations to learn how speed changes vibration at a given wear state. At evaluation, give the model only the production-speed trace A. A separate comparison tests whether taking B is worth its cost.}}
 
 \gaphead{A mechanical explanation to challenge}
-Prior work has separated operating conditions from wear in learned features and estimated wear by inverting a force model \citep{he2026decoupling,pashmforoush2024turning}. Here a controlled speed change on one edge supplies the training contrast. For one isolated mode, consider this reduction of a regenerative cutting model \citep{tyler2016coupled}:
+Prior work separates operating conditions from wear and inverts force models \citep{he2026decoupling,pashmforoush2024turning}. A turning study already tracks damping and frequency on two edges, with an axis-dependent result \citep{nouioua2026modal}. Here we test the value of \textbf{which observations are paired} during training. For one isolated mode, reduce the regenerative model \citep{tyler2016coupled} to
 \[
  D_p(\omega)=k-m\omega^2+K b(1-e^{-\mathrm{i}\omega\tau_p})
    +\mathrm{i}\omega \big[c_j+(b/V_p)\,C(W_j)\big].
@@ -337,10 +337,10 @@ Use the paired residual as an extra training loss. For a test insert, let $W^-$ 
  \left\{\frac{(W-W^-)^2}{s_W^2}
  +\frac{[d_A-\hat d_A(W)]^2}{s_d^2}\right\}.
 \]
-Learn both error scales from held training inserts. Learn the initial width from training data. The public benchmark on p.~7 used a measured initial width and therefore addresses a different task.
+Estimate scales on inner held-out inserts. Learn the initial width from training data. Unlike the benchmark on p.~7, H3 has no measured starting width. If the response slope is zero, the estimate reduces to the exposure prediction within range.
 
 \gaphead{What would falsify H3?}
-Exclude all test widths and trace B from the A estimate. Compare against identical unpaired training, shuffled partners, $\theta_1=0$, and the primary A model. Require a useful gain at both held speeds and check first-position results. Each fold extrapolates the direction of the speed change. A stand-alone A policy needs separate histories.
+Hide B and test widths. Compare with unpaired training on the same rows, shuffled partners, $\theta_1=0$ and the primary A model. Require useful gain at both held speeds and check A-first visits. Each fold extrapolates the direction of the speed change. A stand-alone policy needs separate histories. \href{https://github.com/Katakuri004/btp-auto-research/blob/main/knowledge/reviews/paired-mechanics.md}{Derivation and tests q-0010 to q-0012}.
 
 \clearpage
 \section*{\color{accent}8 \quad Delivery plan and resource limits}
@@ -382,7 +382,7 @@ Use non-overlapping times. Price machine hours at the lab rate, then add quoted 
 
 \clearpage
 \fontsize{8.6}{9.5}\selectfont
-\setlength{\bibsep}{0.8pt}
+\setlength{\bibsep}{0.35pt}
 \bibliographystyle{abbrvnat}
 \bibliography{../refs/library}
 \end{document}
