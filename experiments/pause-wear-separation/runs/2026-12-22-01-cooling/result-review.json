@@ -1,0 +1,26 @@
+{
+  "reviewer": "codex-turning-19",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "d430d31cad9ed26f5a1d812d19f0905781c8a73cb031230416f9a0c7a74447b1",
+  "result_commit": "c884fa7395546478855229848dc1051c40dbf265",
+  "method": "Checked the committed files, plan and result fingerprints. Reproduced all 48 matched seeds using independent_check.py without importing the executor. Reconstructed the PCG64 draws, used Gauss–Legendre quadrature for the lag convolution and window responses, and solved the normal equations in an equivalent exponential basis. Compared every score, flag, joint condition and the reported means.",
+  "next_action": "Drop causal thermal attribution from this timing screen alone. Retain empirical wait checks and a fixed acquisition schedule. A causal follow-up would need measurements and interventions distinguishing heat from mechanical settling independently of wait duration.",
+  "evidence": [
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/plan.json",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/design-review.json",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/cooling.py",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/insert.csv",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/campaign.csv",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/contrast.svg",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/result.json"
+  ],
+  "checks": {
+    "provenance": "The fixed script 90acc2e, preflight 792c98e and provisional result c884fa7 occur in order. Eight training inserts and two groups of four untouched inserts per campaign, with reused draws across controls. Results cover all planned seeds and windows. No physical input.",
+    "reproduction": "Maximum absolute discrepancy below 3.59e-15 across 3456 insert and 864 campaign rows. All decision flags agree. The first reviewer script required balanced recorded labels even after deliberate shuffling. Restricted exact balance to physical assignments and kept the one-long-one-short check on all labels. Both shift invariance and all 14 metrics agreed with the reconstruction.",
+    "criteria": "Cooling passed the screen on both shifts for 48 of 48 campaigns, settling for 40 of those same 48. This clears the frozen 24 matched-campaign rejection condition. Mean cooling gains of 0.00465544 and 0.00408268 mm produced one and zero guarded gains respectively. No campaign passed at both shifts. No poor-gain rejection was required. Negative for the combined screen.",
+    "limitations": "An instrument can record a shared wait-driven state while another mechanism drives vibration. This counterexample defeats the proposed screen within its constructed settings. The simulated settling equation, shifts, proxy and allowed error cannot calibrate a machine or rule out temperature sensitivity. The two shifted groups use different inserts."
+  }
+}
