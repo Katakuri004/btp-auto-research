@@ -2,11 +2,11 @@
   "agent_id": "codex-mode-22",
   "attempt": 1,
   "claimed_at": "2026-12-21T21:51:53Z",
-  "expires_at": "2026-12-22T01:58:24Z",
-  "heartbeat_at": "2026-12-21T21:58:24Z",
+  "expires_at": "2026-12-22T02:04:00Z",
+  "heartbeat_at": "2026-12-21T22:04:00Z",
   "hypothesis_id": "damping-speed-contrast",
   "lease_seconds": 14400,
   "queue_id": "q-0011",
-  "run_path": "experiments/damping-speed-contrast/runs/2026-12-22-01-modal",
+  "run_path": "experiments/damping-speed-contrast/runs/2026-12-22-02-modal",
   "state": "designed"
 }
