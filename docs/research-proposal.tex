@@ -52,7 +52,7 @@ Randomize AB or BA. Reimage selected pilot pairs after both cuts \\
 \end{tabularx}
 
 \gaphead{What the study can contribute}
-Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair. We also test whether reading fewer training images changes that decision (p.~6).
+Koren et al.\ tested changes in depth of cut, and Moriwaki et al.\ used additional feed-varied cutting cycles to derive a force-based wear index \citep{koren1991flank,moriwaki2004cycles}. Kisel et al.\ proposed a turning test cut that uses chip thickness to estimate wear intensity \citep{kisel2025testcut}. Salame et al.\ compared sharp and worn tools at different feeds, and a Swiss-type turning study examined tool-disjoint vibration regression \citep{salame2024identification,pusmajurado2026fewshot}. The proposed contribution is a \textbf{matched, order-balanced comparison of observation speeds} for continuous $\VB$ across unseen production speeds, with measured costs, a diameter check and a bound on possible wear during the pair. We also test whether the pair can teach a model to work with A alone (pp.~7--8).
 
 \gaphead{Hypotheses and decision}
 \textbf{H1.} The common-speed observation reduces mean absolute error (MAE) by a useful margin over both A and a time-and-settings model. It must also beat the training median. Test the gain at each held-out speed. \textbf{H2.} Switching probe speed keeps time, stock use and wear change within agreed limits. A claim about adding a probe to ordinary production also requires a synchronized passive comparator and the full cost of interruption. Freeze thresholds with the supervisor before the main runs.
@@ -254,10 +254,10 @@ Reconstructed & Use those same anchors to interpolate interior widths offline. R
 \textbf{What could go wrong?} In a \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/label-thinning-gain/runs/2026-12-19-01-label-mask}{synthetic test}, B's gain crossed an example 5~$\mu$m threshold in 27 of 360 curved cases after filling gaps in the first schedule and in 7 with the second. Requiring a change of at least 3~$\mu$m and at least 0.5~$\mu$m clearance on each side left four cases for the first schedule and none for the second. All four were low-speed holdouts with rapid late wear. In the largest qualifying change B's advantage fell from 10.27 to 4.36~$\mu$m. Report both errors even where B remains better.
 
 \gaphead{\qtest{0006}{sensor-common-visits} \quad Would another sensor earn its cost?}
-A comparison on maximum width \citep{schibsdat2026sensorvergleich} leaves mean $\VB$ open. In our \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/sensor-common-visits/runs/2026-12-21-01-availability}{synthetic example}, a copy of vibration predictions appeared 6~$\mu$m better after losing the last two of eight visits. On the same visits the gain was zero. If available, compare vibration, vibration plus current, and force on identical training and test visits across A and B. Report late coverage and cost. Also score all visits using vibration when the extra channel fails. Keep the primary analysis intact.
+Existing sensor rankings concern maximum width \citep{schibsdat2026sensorvergleich}. In our \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/sensor-common-visits/runs/2026-12-21-01-availability}{synthetic example}, a copy of vibration predictions appeared 6~$\mu$m better after losing the last two of eight visits. On the same visits the gain was zero. If available, compare vibration, vibration plus current, and force on identical training and test visits across A and B. Report late coverage and cost. Also score all visits using vibration when the extra channel fails. Keep the primary analysis intact.
 
 \gaphead{Two mechanical tests before spending more stock}
-\textbf{\qtest{0007}{speed-block-order} \enspace Does production order matter?} Earlier studies combined speed histories, with one reporting small nonlinear effects \citep{abeni2025cumulative,abeni2025variable}. Reverse two modelled speed blocks at equal travel per speed and compare terminal $\VB$ at equal removal. An additive law predicts zero difference. Test $dW/ds=a_j+b_jW$, where $W$ is flank width, $s$ is travel and $j$ indexes speed. Consider separate inserts only for a credible contrast above measurement uncertainty.
+\textbf{\qtest{0007}{speed-block-order} \enspace Does production order matter?} Prior tests combined speeds with different block durations \citep{abeni2025cumulative,abeni2025variable}. In our calculation 78 of 490 constructed comparisons exceeded an illustrative 5~$\mu$m gap. Public constant-speed histories did not identify which order would give more wear (p.~7). Keep one production speed per main insert.
 
 \textbf{\qtest{0008}{flank-load-identifiability} \enspace Which force drives wear?} In the \href{https://portal.research.lu.se/en/publications/tool-life-and-wear-modelling-in-metal-cutting-part-2-based-on-com/}{Archard--Colding model}, the relevant load acts normal to the flank.\footnote{J.-E. St{\aa}hl et al., \emph{Tool Life and Wear Modelling in Metal Cutting, Part 2}, 6th Swedish Production Symposium, 2014, \href{https://lucris.lub.lu.se/ws/files/61815218/SPS14_Tool_Life_and_Wear_Part_2.pdf}{Fig.~2 and Eqs.~1--4}.} Partition one measured force component between chip and flank. If the same trace permits different wear widths, use force as a predictor and defer physical calibration.
 
@@ -265,7 +265,85 @@ A comparison on maximum width \citep{schibsdat2026sensorvergleich} leaves mean $
 For ordinary split conformal prediction, use one worst-visit error per calibration insert. Rank $\lceil0.9(n+1)\rceil$ requires at least nine such inserts for a finite score \citep{angelopoulos2021conformal}. Each fold leaves six inserts for fitting and calibration combined. Even six scores would require rank seven. A new speed can also shift errors. Simulate larger cohorts and report individual errors for this study. No coverage guarantee is proposed.
 
 \clearpage
-\section*{\color{accent}6 \quad Delivery plan and resource limits}
+\section*{\color{accent}6 \quad When does the order of cuts matter?}
+
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{One edge, two processes.} Cutting changes the edge over time. Speed also changes how the edge excites the machine at the instant of measurement. We model these processes separately and test whether distinguishing them improves an estimate from one vibration trace.}}
+
+\gaphead{Learn a wear law with a testable restriction}
+Let $W$ be the underlying width in mm and $x$ nominal cutting travel in km. For a block at speed $j$, start with an affine rate $F_j(W)=a_j+b_j W$, where $a_j$ is in mm/km and $b_j$ in km$^{-1}$. Require nonnegative growth within the fitted range. Optical readings can fluctuate. The exact update is
+\[
+ W_{\rm out}=W_{\rm in}+F_j(W_{\rm in})\phi_j(x),\qquad
+ \phi_j(x)=\frac{\exp(b_jx)-1}{b_j},\quad \phi_j(x)=x\ \text{if } b_j=0 .
+\]
+For equal starting width and identical travel $x_L,x_H$ at each speed, subtracting the two predictions gives
+\[
+ \underbrace{W_{LH}-W_{HL}}_{\text{effect of reversing the blocks}}=
+ (a_L b_H-a_H b_L)\,\phi_L(x_L)\phi_H(x_H).
+\]
+If the two rates differ only by a multiplier, the gap vanishes even when wear accelerates. Initial width cancels in this model. A common exposure total alone cannot establish equal wear under more general laws.
+
+\gaphead{What happened on actual turning histories?}
+We used four public ExtraDrey inserts with the same recorded setup and batch \citep{schibsdat2026extradrey}. Each fit used one tool at each speed. Starting with the first measured width on each other tool, predict all later widths from travel. Average within insert first. These are \textbf{known-speed forecasts of maximum width}, a separate task from the proposed mean-width test.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{MAE ($\mu$m)} & Predicted\\
+Model & 130 m/min & 300 m/min & decreases\\
+\midrule
+Keep first reading & 62.53 & 70.22 & 0\\
+Additive wear & 25.00 & \textbf{19.24} & 0\\
+Shared shape / separate rates & 25.43 & 19.36 & 0\\
+Separate shapes & 26.56 & 19.91 & 0\\
+Gaussian kernel & \textbf{14.91} & 25.14 & 38\\
+Separate shapes + kernel residual & 19.34 & 22.51 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small \href{https://github.com/Katakuri004/btp-auto-research/tree/main/experiments/speed-block-order/runs/2026-12-21-01-flow}{Registered calculation and independent check}. Four crossed folds reuse 66 later readings. Decreases count repeated forecasts. Two test tools per speed limit generalization.\par}
+
+\textbf{Why check the sign?} Keep every fitted law within 5~$\mu$m of the best training RMSE at each speed. At 50~m per speed, 99 of 100 combinations stayed inside the common measured width range. Each training fold admitted positive and negative gaps. These are model predictions. No insert in this comparison ran a reversed schedule.
+
+\textbf{Decision.} The hybrid improved on additive wear at only one speed. For every supported comparison, similarly fitting wear laws allowed either order to win. Keep additive wear as the first comparator. Do not spend main inserts on production reversals.
+
+\clearpage
+\section*{\color{accent}7 \quad Can two training cuts improve one prediction?}
+
+\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Secondary hypothesis H3.} Train on paired observations to learn how speed changes vibration at a given wear state. At evaluation, give the model only the production-speed trace A. A separate comparison tests whether taking B is worth its cost.}}
+
+\gaphead{A mechanical explanation to challenge}
+Prior work has separated operating conditions from wear in learned features and estimated wear by inverting a force model \citep{he2026decoupling,pashmforoush2024turning}. Here a controlled speed change on one edge supplies the training contrast. For one isolated mode, consider this reduction of a regenerative cutting model \citep{tyler2016coupled}:
+\[
+ D_p(\omega)=k-m\omega^2+K b(1-e^{-\mathrm{i}\omega\tau_p})
+   +\mathrm{i}\omega \big[c_j+(b/V_p)\,C(W_j)\big].
+\]
+For probe $p$, $\tau_p=60/n_p$ s for measured rpm $n_p$, $V_p$ is surface speed in m/s and $b$ effective chip width in m. The projected cutting coefficient $K$ is in N/m$^2$. Here $b$ denotes width, distinct from the rate slope on p.~7. Modal mass $m$, stiffness $k$ and structural damping $c_j$ require pilot checks. The dependence of process damping $C$ on wear is a hypothesis.
+
+\textbf{Identifiability check.} Acceleration alone cannot separate arbitrary changes in forcing from damping. Check stationary response, equal-speed repeats, stable forcing and a single isolated mode. Drop the damping interpretation if these checks fail. A prespecified log RMS feature remains an empirical comparator.
+
+\gaphead{Use the pair in training}
+Let $d_p$ be estimated damping after correcting for the regenerative term, and $x_p=b/V_p$. Fit a low-dimensional relation on training inserts with measured $W_j$:
+\[
+ d_B-d_A \simeq (x_B-x_A)(\theta_0+\theta_1 W_j)
+       +\gamma(h_B-h_A)+\delta o_j .
+\]
+A shared mount contribution cancels only if it stays constant. $o_j$ codes AB versus BA. $h$ is a pilot-fixed timing proxy. Use separate same-speed repeats at two approved waits to check reversible drift \citep{albertelli2014modulation}. Equal-speed visits are controls. Never divide by their speed difference.
+
+\gaphead{One measurement at prediction time}
+Use the paired residual as an extra training loss. For a test insert, let $W^-$ be the width predicted from earlier exposure, and $\hat d_A(W)$ the trained A response including the expected mount and timing effects. Estimate
+\[
+ \hat W=\underset{W\ {\rm in\ range}}{\operatorname{arg\,min}}
+ \left\{\frac{(W-W^-)^2}{s_W^2}
+ +\frac{[d_A-\hat d_A(W)]^2}{s_d^2}\right\}.
+\]
+Learn both error scales from held training inserts. Learn the initial width from training data. The public benchmark on p.~7 used a measured initial width and therefore addresses a different task.
+
+\gaphead{What would falsify H3?}
+Exclude all test widths and trace B from the A estimate. Compare against identical unpaired training, shuffled partners, $\theta_1=0$, and the primary A model. Require a useful gain at both held speeds and check first-position results. Each fold extrapolates the direction of the speed change. A stand-alone A policy needs separate histories.
+
+\clearpage
+\section*{\color{accent}8 \quad Delivery plan and resource limits}
 
 \noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering
 \begin{tabularx}{.96\linewidth}{@{}Y c Y c Y@{}}
@@ -303,8 +381,8 @@ Use non-overlapping times. Price machine hours at the lab rate, then add quoted 
 \textbf{Supervisor decision.} Confirm the lathe booking, allowed settings, stock, edge supply and optical resolution on the \href{https://github.com/Katakuri004/btp-auto-research/blob/main/docs/turning-campaign.md}{campaign worksheet}. Hours and INR remain open until the pilot and quotes. Drop optional channels first. If the core design cannot fit, review an optical repeatability study before using main inserts.
 
 \clearpage
-\fontsize{9.1}{10.4}\selectfont
-\setlength{\bibsep}{1.3pt}
+\fontsize{8.6}{9.5}\selectfont
+\setlength{\bibsep}{0.8pt}
 \bibliographystyle{abbrvnat}
 \bibliography{../refs/library}
 \end{document}

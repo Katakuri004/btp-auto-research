@@ -4,6 +4,8 @@
 
 The [pilot worksheet](pilot-protocol.md) specifies kinematic matching, thermal and vibration controls, optical repeatability checks and the data fields for testing them.
 
+The [secondary learning question](../knowledge/reviews/paired-mechanics.md) uses the planned paired training cuts to test one production-speed trace at prediction time. It leaves the primary comparison and insert allocation unchanged. Modal interpretation and physical work depend on pilot checks and approval.
+
 ## Recommended study
 
 **For a planned diagnostic cut, does a common observation speed improve flank-wear estimation enough to justify the switch from production speed?** The wear target is mean VB (mm) measured with calibrated optics. At each visit, make two otherwise matched short cuts on the same worn insert, one at production speed and one at the common reference speed. Randomize AB and BA once each per adjacent two-visit block on each edge. Use a pre-pair optical label from [all fixed stations](pilot-protocol.md#read-a-fixed-zone-under-blind-ids). Preserve partial profiles and reasons for exclusion. The [supervisor decision sheet](measurement-decision.md) separates this paired comparison, a first-position check and the cost of adding an extra cut to passive monitoring. Match the reference diameter across visits where feasible and verify actual rotation. The [geometry check](pilot-protocol.md#check-the-geometry-across-visits-before-allocating-stock) connects the stock layout to the intended vibration features. Run the same-speed pair on inserts accumulating wear at the middle speed to assess ordinary repeat and order differences.

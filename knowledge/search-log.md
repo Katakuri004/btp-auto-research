@@ -497,3 +497,90 @@ Exploratory web search before the pause. Ranked results include duplicates. No d
 | `turning "tool wear" "sequence effect" cutting speed high low cumulative wear tool-life Taylor Miner law turning process` | 6 |
 
 The [Procedia CIRP publisher text](https://www.sciencedirect.com/science/article/pii/S2212827125001684) now exposes the methods and Tables 1, 3 and 4. Revisit these before q-0007. Check speed units against Table 1, the flank station used for modelling, and whether the same exposure is simply reversed. Compare with the [Wear abstract and snippets](https://www.sciencedirect.com/science/article/abs/pii/S0043164824003727). Independence remains UNKNOWN. Leave earlier abstract claims at their recorded evidence level pending extraction and verification.
+
+## 21 December 2026 · Mechanical wear laws, speed probes and ML
+
+Exploratory, unrestricted dates. Look for work refuting the need for an active probe or demonstrating the same paired training comparison on independent turning inserts. Screened selected primary comparators only. Counts are displayed ranked results with duplicates. [Earlier Abeni queries](#21-december-2026--variable-speed-literature-leads-at-pause) yielded usable [Procedia text](cards/abeni2025variable.md), especially Tables 1, 3 and 4. The Wear paper remains at abstract level.
+
+| Exact web query | Displayed |
+|---|---:|
+| `"turning" "tool wear" "path dependent" variable speed sequence model wear evolution differential equation changing cutting speeds tool life nonlinear` | 11 |
+| `"turning" "cumulative tool wear" inverse sequence high low cutting speed flank wear order effect variable speed cutting tool life linear damage` | 17 |
+| `"tool wear" turning "neural ordinary differential" time varying conditions physics informed degradation model state transition path wear measurements` | 9 |
+| `CNC turning tool wear order of cutting conditions flow map commutator neural differential equations cumulative variable speed machining transferable damage accumulation worn tool physics 2026` | 18 |
+
+Che 2025 remains pending. Three agent searches below are part of the same exploratory round. Across the round 16 new records entered the [ledger](SOURCES.md), eight included, six pending, two excluded. Crossref exact DOI requests for Che and the five dynamics records returned one each. The new [mechanical and statistical check](../experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md) separates constant-speed forecasting from a prediction about switched histories. No evidence here establishes a first-in-field claim.
+
+### Dynamics and active probing
+
+| Exact web query | Displayed |
+|---|---:|
+| `"Cross-Edge-Validated" tool wear turning Nouioua natural frequency damping ratio dataset` | 7 |
+| `"turning" "process damping" "flank wear" parameter estimation vibration monitoring cutting speed tool lathe wear wear land` | 16 |
+| `"turning" "tool wear" acceleration "frequency response function" force estimation inverse filtering virtual dynamometer` | 16 |
+| `"Tool wear induced multimode" precision turning NAK80 Zhang mechanism tool flank wear measurement` | 6 |
+| `turning tool wear condition "cutting speed" diagnostic test cut active excitation varying speed flank contact dynamics under variable parameters` | 18 |
+| `"process damping" "wear" turning "coefficient" Schmitz Tyler tool wear low speed vibrations process damping coefficient pdf` | 18 |
+| `"turning" "process damping" "tool wear" identification spindle speed variable wear cutting damping velocity PDF Tyler lathe cutting coefficients` | 18 |
+| `"process damping" "flank wear" "turning" process damping coefficient linear model PDF speed dynamic force wear rate Schmitz identification` | 17 |
+| `turning "wear" "damping ratio" "tool wear" cutting speed "cutting" flank wear operational damping 2025 2026 direct determination inverse speed turning tool` | 17 |
+| `"Stability analysis of finite amplitude chatter in turning considering tool wear and process damping effects" nonlinear experimental test flank force machining` | 12 |
+
+[Tyler 2016](cards/tyler2016coupled.md) is a turning model for stability. Keep Nouioua and Zhang as existing leads. Cai and Gong need closer examination. Exclude the Tyler 2013 milling wear case. OpenAlex `filter=cited_by:W,title.search:process damping` (references) and `filter=cites:W,title.search:process damping` (citations), sort cited_by_count descending, per_page=1. Reference/citation hits were Küntoğlu review W3114814413 0/0, Tyler W2348539672 7/5, Nouioua W7204239923 0/0, Gong W2040138658 0/1, Zhang W4399993059 0/0 and Cai W4408341968 10/0. Four leading discovery results were outside the present extraction. Title filters miss methods described only in the body.
+
+## 21 December 2026 · Separating the wear history from the sensing conditions
+
+Exploratory search for prior tests of speed changes on one edge and models separating the signal from accumulated wear. Give priority to turning with held conditions and measured wear. Keep milling only for transferable methods. The first five queries explored the field. The next five sought source texts. Counts include duplicates and repeat retrievals. No engine-level date filters. Four records selected for the comparative screen.
+
+| Exact web query | Displayed |
+|---|---:|
+| `"turning" "tool wear" "physics-informed" turning dynamics vibration lathe wear equations prediction 2025 2026` | 14 |
+| `"tool wear" "turning" "state-space" tool wear state observation equation speed condition particle filter 2024 2025 2026 lathe` | 14 |
+| `"turning" "tool wear" disentanglement operating conditions invariant representations domain generalization speed counterfactual 2026` | 14 |
+| `"turning" "flank wear" "test cuts" variable speed reference monitoring tool wear prediction modelling 2024 2025 2026` | 14 |
+| `"tool wear" "turning" "physics-guided" few-shot flank wear hybrid learning mechanistic 2025 2026` | 12 |
+| `"Physics-informed tool wear prediction in turning process: A thermo-mechanical wear-included force model" DOI pdf site:edu OR site:ac.uk OR site:sciencedirect.com OR site:edu.au OR site:pureportal.coventry.ac.uk OR site:researchportal.bath.ac.uk OR site:orbit.dtu.dk` | 15 |
+| `"failure-consistent degradation state-space modeling of tool wear evolution" milling turning dataset DOI filetype:pdf` | 18 |
+| `"A mechanism-informed hybrid analytical and data-driven framework for physically consistent tool wear rate prediction" turning DOI pdf` | 12 |
+| `"physics-informed tool wear prediction in turning process" thermal force model 10.1016 turning 2024 PDF` | 17 |
+| `"Well-informed neural network" "turning processes" DOI flank wear land pdf` | 18 |
+
+Crossref and OpenAlex each returned one record per DOI. Four new records were included, all at abstract level. [He](cards/he2026decoupling.md) models wear and condition features separately in turning and milling. [Pashmforoush](cards/pashmforoush2024turning.md) uses a force model to train an inverse turning model. [Stemmer](cards/stemmer2025informed.md) holds out feed in turning. [Umar](cards/umar2026degradation.md) models cumulative damage in milling. C141–144 use abstract text only. The publisher previews and university abstract were accessible. The Stemmer publisher abstract appeared in search results but the linked article did not open here. The He preprint was inaccessible. Obtain all four full articles and check for target-condition access, tool overlap and matched speed changes before comparing performance.
+
+OpenAlex used `filter=cited_by:W,title.search:reference cut` for references and `filter=cites:W,title.search:reference cut` for citations, sorted by cited_by_count descending, three results requested per direction. Küntoğlu review W3114814413, He W7172491429, Pashmforoush W4402857439, Umar W7135102414, Stemmer W4409190674 and Pusma Jurado W7236795505 returned zero matches in each direction. The title filter misses interventions described only in methods.
+
+The contribution to test is whether real pairs from one edge improve prediction at a held production speed beyond a model trained without pairing and one using shuffled pairs. None of these abstracts resolves that comparison. Novelty priority remains UNKNOWN.
+
+## 21 December 2026 · Thermal response, tool coatings and speed order
+
+Exploratory web search for turning studies that challenge an order effect in mean flank width or already estimate wear from temperature and vibration. No formal date or publication-type filters. Counts include duplicate ranked results and discovery leads. Only selected records were screened. No claim of systematic coverage.
+
+| Exact web query | Displayed |
+|---|---:|
+| `"tool wear" "sequence" "cumulative" cutting speed history damage law flank wear turning TiN steel tool life high low prior cumulative wear` | 16 |
+| `"turning" "temperature" "spindle speed variation" "tool wear" variable speed thermal cycles cutting speed coatings wear mechanism` | 18 |
+| `"turning" "tool wear" "temperature" thermal monitoring temperature transients machine learning cutting speed varying flank wear prediction 2025 2026 temperature fluctuations` | 19 |
+| `"turning" "tool wear" "cooling time" interrupted cut influence on wear re-cut transients speed change cutting force flank wear difference` | 17 |
+| `turning "tool wear" thermal history "variable cutting" cutting conditions LSTM physics-informed temperature forces 2024 2025 2026 continuous speed change` | 16 |
+| `"A model of non-linear cumulative damage" Pálmai cutting speeds sequence flank wear turning low high` | 14 |
+| `"An economic and reliable tool-life estimation procedure for turning" "sequence" cutting speed order changing conditions insert coating` | 7 |
+| `"An Experimental Investigation of the Effects of Spindle Speed Variation on Tool Wear in Turning" coating crack SEM temperature Albertelli site:polimi.it OR site:sciencedirect.com OR site:link.springer.com` | 13 |
+| `"A novel approach for indirect temperature evaluation of turning tools" Kalman temperature turning cutting pdf tools cooling` | 3 |
+| `"Turning Tool Wear Estimation Based on the Calculated Parameter Values" cutting vibration thermal time constant site:pmc.ncbi.nlm.nih.gov OR site:mdpi.com` | 8 |
+
+The [Abeni conference paper](https://www.sciencedirect.com/science/article/pii/S2212827125001684) supplied backward leads through references 8, 9, 11 and 12. Albertelli 2022 was already logged. The three new included sources are [Albertelli 2014](cards/albertelli2014modulation.md), [Jemielniak 1985](cards/jemielniak1985sequence.md) and [Lapshin 2021](cards/lapshin2021thermal.md). Pálmai, de Paula Ferreira and Volke remain pending. The de Paula Ferreira abstract was available in indexed publisher text. Direct access failed. Ojha and Dixit were excluded from this narrow comparison because the abstract addresses extrapolated tool life. Seven new records in [SOURCES](SOURCES.md).
+
+Crossref `query.title` used the titles in SOURCES with `rows=1` for Albertelli 2014, Lapshin, Pálmai and de Paula Ferreira. The Ojha and Dixit query used `An economic and reliable tool-life estimation procedure for turning` and Jemielniak used `Difficulties in tool-life predicting when turning with variable cutting parameters`. One match per request, six title requests total. Direct Crossref DOI requests for the three included articles and Volke returned one record each.
+
+OpenAlex used `filter=cited_by:W,title.search:spindle speed variation` for references and `filter=cites:W,title.search:spindle speed variation` for citations, sorted by cited_by_count descending with one row per direction. Match counts before truncation are listed below.
+
+| Seed | OpenAlex ID | References | Citations |
+|---|---|---:|---:|
+| Küntoğlu review | W3114814413 | 0 | 0 |
+| Albertelli 2014 | W2078038977 | 5 | 1 |
+| Pálmai | W1972288557 | 0 | 0 |
+| Jemielniak | W1968348871 | 0 | 0 |
+| Lapshin | W3209820352 | 1 | 0 |
+| Abeni Procedia CIRP | W4409170143 | 0 | 0 |
+
+The three displayed leads concern milling stability or chatter suppression and did not enter full screening. The narrow wording misses other descriptions of variable speed. C145–147 distinguish a measured oscillation, a crater result and a calibrated thermal model. None quantifies the proposed same-edge mean-VB contrast. Seek the complete Jemielniak paper before making any claim about identical reversals and optical flank measurements.

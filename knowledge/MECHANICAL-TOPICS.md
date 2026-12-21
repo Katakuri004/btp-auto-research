@@ -4,6 +4,8 @@ Use this map to turn a BTech subject into a question the team can test. A row is
 
 Use [hypothesis design](../docs/hypothesis-design.md) and `python scripts/research.py queue ideas` to find entry points. Run `python scripts/research.py coverage` for registered hypotheses by lane, then use the [research workflow](../docs/research-workflow.md) to plan and record an attempt.
 
+The [paired training study](reviews/paired-mechanics.md) links cutting rates (M01), dynamics (M03), thermal drift (M07) and held-insert validation (M13) to one test. Separate the value of training on a pair from the value of taking an extra measurement on a new tool.
+
 ## Common comparison
 
 The current proposal compares two geometrically matched cuts on the same insert and visit. **A** uses the production speed. **B** uses a common reference speed. The order is balanced and a same-speed repeat estimates ordinary run-to-run and order variation. The target is optically measured mean flank wear, VB (mm). Read the [scope](../docs/project-scope.md) and [pilot worksheet](../docs/pilot-protocol.md) before proposing alterations.

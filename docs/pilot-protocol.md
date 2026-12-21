@@ -79,6 +79,12 @@ For a requested maximum spacing Δf in Hz, the faster eligible speed needs at le
 - Keep the production exposure and all diagnostic exposure in separate histories. Compare a median and time-and-settings baseline using information available at the checkpoint. A secondary cumulative cutting-distance baseline uses the measured D/n history and counts past probes explicitly. With fixed f and ap, volume and cutting distance may be nearly redundant; avoid splitting credit over collinear features. Fit and standardize using the training inserts only.
 - Evaluate the reference and matched production branches on identical valid pairs at each held-out production speed. Report near-threshold/high-wear signed error if the pilot establishes that range. Use the paired edge-level estimate and check for order, timing, diameter and morphology imbalance. Avoid attributing an entire speed effect to a single wear mechanism without material evidence.
 
+### Can training on two observations improve a single estimate?
+
+For the [secondary question H3](../knowledge/reviews/paired-mechanics.md), use the existing A and B visits. Preserve one pair ID and signed order, actual rotation, diameter, overhang, chip width estimate, contact times and identical stable windows. Use pre-pair optical width as the target. Include equal-speed repeats, idle recordings and an independently checked stationary response where approved. Use separate pilot edges to check changes after a pause. Record instrument lag and coolant state. Without an independent thermal proxy, describe timing sensitivity only.
+
+Before the main study, freeze a frequency band and uncertainty limits for the candidate mode, forcing spectrum and delay correction. If plausible changes reverse the damping contrast, keep the preselected vibration feature and drop the physical interpretation. Hide B, held optical widths and future events from the A estimator. Keep a separate blinded table for scoring. Report the A-first subgroup and the cost of obtaining paired training examples. This analysis cannot establish the benefit of eliminating B for an entire tool life.
+
 ### Optional measurements on the same visits
 
 Use the [campaign rules](turning-campaign.md#rules-for-the-two-comparisons-using-the-same-cuts) if a channel comparison is feasible. Record channel ID, clock offset, bandwidth, units, calibration, valid window, missing reason, setup time and cost. Keep eligibility flags per channel. Hold the optical target and base inputs fixed. Leave the primary paired sample unchanged if an optional trace fails.

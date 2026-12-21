@@ -1,6 +1,6 @@
 # Bibliography metadata check (2026-12-21)
 
-Checked 51 entries. MISMATCH 1, NOT FOUND 1, OK 49
+Checked 59 entries. MISMATCH 1, NOT FOUND 1, OK 57
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -57,3 +57,11 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | abeni2025variable | OK | - | 10.1016/j.procir.2025.02.078 | Crossref |
 | stephenson1997contour | OK | - | 10.1115/1.2831179 | Crossref |
 | alazmi2023fusion | OK | - | 10.1007/s00170-023-11113-w | Crossref |
+| tyler2016coupled | OK | - | 10.1016/j.precisioneng.2016.03.017 | Crossref |
+| he2026decoupling | OK | - | 10.1016/j.ymssp.2026.114783 | Crossref |
+| pashmforoush2024turning | OK | - | 10.1016/j.jmsy.2024.09.008 | Crossref |
+| stemmer2025informed | OK | - | 10.1016/j.procir.2025.02.016 | Crossref |
+| umar2026degradation | OK | - | 10.1016/j.engfailanal.2026.110751 | Crossref |
+| albertelli2014modulation | OK | - | 10.1007/s00170-014-5736-4 | Crossref |
+| jemielniak1985sequence | OK | - | 10.1016/s0007-8506(07)61736-3 | Crossref |
+| lapshin2021thermal | OK | - | 10.3390/ma14216492 | Crossref |

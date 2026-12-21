@@ -1,6 +1,6 @@
 # What would justify switching the observation speed?
 
-**Decision sheet for supervisor review · 21 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–7](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md) · [Campaign budget](turning-campaign.md#time-stock-and-cost-worksheet)
+**Decision sheet for supervisor review · 21 December 2026.** A is a matched extra cut at production speed. B is an extra cut at a common speed. Both estimate the same **pre-pair mean flank width** in a fixed zone. The study can support a conclusion about those paired observations even if a standalone policy remains unresolved. [Proposal, pp. 1–9](research-proposal.pdf) · [Pilot worksheet](pilot-protocol.md) · [Campaign budget](turning-campaign.md#time-stock-and-cost-worksheet)
 
 ## Anchor the measurement before looking at prediction errors
 
@@ -34,6 +34,7 @@ Keep paired mean error primary. If a study level is meaningful, agree on a commo
 |---|---|---|
 | Which observation is better when both are taken? | Paired gain over A and exposure, with order, wear margin, stability and coverage checked at each speed | Conditional on paired histories, tested hardware and fitted models |
 | Which works better first? | Preassigned first-position contrast, credible complete coverage and consistent exposure histories | First observation of a visit after prior paired history |
+| Can paired training improve an A estimate? | [H3](../knowledge/reviews/paired-mechanics.md) must beat unpaired and shuffled training on identical A inputs at both held speeds. Compare with exposure alone and A trained alone. Check A-first visits separately. | Paired training and paired history only. Without a validated modal response the test is empirical. |
 | Should a shop adopt one policy for an insert's life? | Independently allocated trajectories using only that policy and its full burden | A separate follow-up requiring resources and approval |
 | Does adding B beat passive monitoring? | Matched production signal with equivalent stable coverage and a decision-time label, including interruption and return costs | A speed switch between two extra passes cannot price the full addition |
 
@@ -60,6 +61,7 @@ Use one unit throughout. With fixed predictions a and b and plausible wear inter
 | Time, stock and wear caps for speed switch and for added sensing | Seconds, mm³ and mm respectively | UNKNOWN |
 | Optional sparse training arm | Maximum acceptable increase in MAE in mm at either speed and minimum worthwhile reading time saved | UNKNOWN |
 | Optional sensor arm | [Minimum paired coverage](turning-campaign.md#how-to-judge-an-extra-sensor) by insert, speed and wear stage, useful gain with vibration fallback (mm), time to detect a missing signal, setup time and cost (INR) | UNKNOWN |
+| Paired training (secondary) | Minimum A-only prediction gain (mm), repeat spread (N·s/m or log RMS), bounds for excitation, modal isolation and actual RPM, acceptable wait sensitivity and training burden | UNKNOWN |
 
 The proposed adoption rule requires the agreed gains over A and the exposure model, an improvement over the training median and compliance with resource limits at both speeds. Report the [time and distance checks](pilot-protocol.md#freeze-sensor-free-controls-before-scoring) separately. Report inconclusive evidence when a plausible label envelope crosses a useful margin. Keep the controlled study even if standalone deployment remains an open question. The team owns the final gates and physical authorization.
 

@@ -11,6 +11,8 @@ This is a mechanical engineering bachelor’s project. We keep paper summaries, 
 >
 > **Several people can now work at once.** [See available work](PROGRESS.md#shared-queue), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
 >
+> **Latest question.** Can we learn from two cuts on the same insert, then estimate wear using one signal? The [public turning check](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) found a gain at one speed and a loss at another. Pages 7–8 of the proposal explain the new test. It still needs measured pairs.
+>
 > Three checks shaped the pilot. [Moving a pause](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg) changed a modelled temperature. [Reading different images](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) changed whether the speed switch met an example target. [Missing the hardest cuts](experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg) made an identical sensor prediction look better. The [worksheet](docs/turning-campaign.md) explains how to check all three on the lathe once approved.
 
 ## Start with your agent
@@ -184,7 +186,7 @@ Start with the question you have. Expand a section below for individual files.
 
 | File | Use it to… |
 |---|---|
-| [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the eight-page proposal or edit its source. |
+| [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the ten-page proposal or edit its source. |
 | [project-scope.md](docs/project-scope.md) | Understand the current idea and alternatives. |
 | [research-brief.md](docs/research-brief.md) | Find the team’s approved question and boundaries once filled in. The team owns this file. |
 | [domain-primer.md](docs/domain-primer.md) | Learn the basics of wear. Check original sources before citing. |
@@ -262,7 +264,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [thermal-history-equivalence](experiments/thermal-history-equivalence/) | Can equal cutting time leave different temperatures? | [Model and limits](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) · [Timing diagram](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg) |
 | [label-thinning-gain](experiments/label-thinning-gain/hypothesis.json) | Can fewer training readings change whether a speed switch is worthwhile? | [Schedule test](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md) · [Five fits](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) |
 | [sensor-common-visits](experiments/sensor-common-visits/hypothesis.json) | Do missing visits make a sensor look better? | [Same-visit comparison](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) · [Example](experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg) |
-| [speed-block-order](experiments/speed-block-order/hypothesis.json) | Does reversing production speeds change final wear at equal output? | [q-0007](PROGRESS.md#shared-queue) |
+| [speed-block-order](experiments/speed-block-order/hypothesis.json) | Does reversing production speeds change final wear at equal output? | [Wear law and held inserts](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md) · [Error chart](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) |
 | [flank-load-identifiability](experiments/flank-load-identifiability/hypothesis.json) | Can one measured force imply different wear predictions? | [q-0008](PROGRESS.md#shared-queue) |
 | [insert-interval-coverage](experiments/insert-interval-coverage/hypothesis.json) | Will a range calibrated on whole inserts work at a new speed? | [q-0009](PROGRESS.md#shared-queue) |
 | [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
@@ -296,6 +298,7 @@ Three early tests predate the two review files. Use the full process for new tes
 | [evidence-matrix.md](knowledge/reviews/evidence-matrix.md) | How the first 22 sources shaped the study. |
 | [proposal-research.md](knowledge/reviews/proposal-research.md) | How the proposal developed. |
 | [novelty.md](knowledge/reviews/novelty.md) | What may be new and which questions a jury could ask. |
+| [paired-mechanics.md](knowledge/reviews/paired-mechanics.md) | Why training on two cuts might improve one estimate, and five ways to challenge it. |
 | [diagnostic-prior-art.md](knowledge/reviews/diagnostic-prior-art.md) | Earlier uses of special cuts to check wear. |
 | [mechanics-options.md](knowledge/reviews/mechanics-options.md) | Which mechanical changes might improve the study. |
 | [thermal-wear-theory.md](knowledge/reviews/thermal-wear-theory.md) | How heat left by an earlier cut can matter. |
@@ -327,6 +330,14 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [stephenson1997contour.md](knowledge/cards/stephenson1997contour.md) | How tool temperature changes during a turning cut. |
 | [kaye1993spindle.md](knowledge/cards/kaye1993spindle.md) | Why the commanded speed and measured rotation both matter. |
 | [alazmi2023fusion.md](knowledge/cards/alazmi2023fusion.md) | How to compare sensors and why the test tools must be separate. |
+| [tyler2016coupled.md](knowledge/cards/tyler2016coupled.md) | How speed affects damping and why mounting can affect the estimate. |
+| [he2026decoupling.md](knowledge/cards/he2026decoupling.md) | How earlier work separates wear from operating conditions. |
+| [pashmforoush2024turning.md](knowledge/cards/pashmforoush2024turning.md) | How a force model can supply training data for wear estimation. |
+| [stemmer2025informed.md](knowledge/cards/stemmer2025informed.md) | What a cutting force equation added when predicting wear at another feed. |
+| [umar2026degradation.md](knowledge/cards/umar2026degradation.md) | How a milling study models cumulative damage separately from sensor readings. |
+| [albertelli2014modulation.md](knowledge/cards/albertelli2014modulation.md) | How speed modulation can change a temperature trace and damage a coating. |
+| [jemielniak1985sequence.md](knowledge/cards/jemielniak1985sequence.md) | Why a speed-order result for a crater cannot establish a flank-width effect. |
+| [lapshin2021thermal.md](knowledge/cards/lapshin2021thermal.md) | Where a temperature and vibration model needs independent calibration. |
 | [abeni2025cumulative.md](knowledge/cards/abeni2025cumulative.md) | What turning studies already tested when cutting speed changes. |
 | [stahl2014archard.md](knowledge/cards/stahl2014archard.md) | Which part of the cutting force can enter a wear model. |
 | [angelopoulos2021conformal.md](knowledge/cards/angelopoulos2021conformal.md) | How many independent inserts an uncertainty check needs. |
