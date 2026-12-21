@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Same 100 N reaction, different flank loads</title>
+  <desc id="desc">A synthetic example. A constant 100 N projection and an initial 25 N flank load allow normal loads ending at 15 or 35 N. At a 0.05 mm start the terminal widths are 125.83 and 150 micrometres.</desc>
+  <rect width="960" height="430" fill="#f5f9fa"/>
+  <g font-family="Arial,sans-serif" fill="#133247">
+    <text x="36" y="42" font-size="15" font-weight="bold" letter-spacing="2" fill="#076761">CNC TURNING   /   MODEL EXAMPLE</text>
+    <text x="36" y="84" font-size="30" font-weight="bold">One reading can hide two different loads</text>
+    <text x="36" y="116" font-size="17">Both histories start at 0.05 mm wear. The sensor reads 100 N throughout.</text>
+    <text x="36" y="160" font-size="15" font-weight="bold">Flank normal load (N)</text>
+    <text x="570" y="160" font-size="15" font-weight="bold">Predicted width after 1 km (µm)</text>
+    <g stroke="#d3dee4"><path d="M82 199H482 M82 250H482 M82 301H482 M82 338H482"/></g>
+    <g fill="#45616e" font-size="15" text-anchor="end"><text x="67" y="204">35</text><text x="67" y="255">25</text><text x="67" y="306">15</text></g>
+    <g fill="#45616e" font-size="15" text-anchor="middle"><text x="132" y="360">1</text><text x="232" y="360">2</text><text x="332" y="360">3</text><text x="432" y="360">4</text><text x="282" y="397">Successive 250 m sections</text></g>
+    <g stroke-width="5" fill="none"><path stroke="#17384c" d="M82 250H182"/><path stroke="#00766c" d="M182 250V233H282V216H382V199H482"/><path stroke="#ae4615" stroke-dasharray="10 4" d="M182 250V267H282V284H382V301H482"/></g>
+    <g font-size="22" font-weight="bold"><text x="570" y="209" fill="#00766c">150.00</text><text x="570" y="310" fill="#ae4615">125.83</text></g>
+    <path d="M678 201H695V302H678" stroke="#45616e" stroke-width="2" fill="none"/>
+    <text x="718" y="249" font-size="25" font-weight="bold">24.17 µm</text><text x="718" y="275" fill="#45616e" font-size="16">between endpoints</text>
+    <text x="570" y="365" font-size="16">Even the midpoint misses at least one</text>
+    <text x="570" y="389" font-size="16">possible width by 12.08 µm.</text>
+  </g>
+</svg>

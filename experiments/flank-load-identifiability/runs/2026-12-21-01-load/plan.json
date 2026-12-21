@@ -1,0 +1,40 @@
+{
+  "hypothesis_id": "flank-load-identifiability",
+  "run_id": "2026-12-21-01-load",
+  "origin": "prospective",
+  "mode": "analytic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-turning-19",
+  "input_provenance": "Constructed examples only. At 7673ac092608c2ed0d0f1f364134db2515f18a11 the primary proposal compares vibration and uses force as an optional channel. C117–118 motivate the normal-load and geometry distinction. C17, C57 and C142 motivate independent calibration as a credible rival. No apparatus, prior MAE, wear coefficient, signal, force fraction or setting calibrated from these studies. Numerical examples selected to stress the measurement decision in mm. Do not prescribe machine settings.",
+  "command": "py -3.12 experiments/flank-load-identifiability/runs/2026-12-21-01-load/loads.py experiments/flank-load-identifiability/runs/2026-12-21-01-load",
+  "baseline": "One measured component A is the sum of two nonnegative collinear contributions in N. Assume unit projection of flank normal load, no friction projection or other sources. Use 4 equal-travel quarters, total trace flat (100,100,100,100) or step (80,100,120,100), distances 0,250,500,1000,2000 m and starting uniform land widths 0.05 and 0.15 mm. Wear volume increment dV=K N ds/H for N=rA and ds in mm. Dimensionless K=1e-6, H=15000 N/mm². Uniform triangular loss with 2 mm edge length and slope 0.10 gives V=C W² with C=0.10 mm. W_end²=W_start²+K integral(N ds)/(HC). Hold all these quantities and the entire A record fixed across compared histories, including first load split in drift cases. No dynamics or plastic recovery.",
+  "comparator": "Primary drift set has quarter j=0..3 flank fraction r=0.25+a*j/3 with a in [-0.10,+0.10]. At the start r is known exactly. Secondary drift amplitudes 0.025,0.05,0.15. Also compare unknown constant r in [0.10,0.40], known constant 0.25 and exact subtraction of chip=0.75 A. For every scenario report low and high accumulated normal load times travel, incremental volume, width and minimax error from allowable endpoints. A midpoint attains half the span and triangle inequality gives the lower bound for any point prediction seeing only the shared observations.",
+  "independent_unit": "One deterministic synthetic insert history per choice of trace, distance, start and assumption. Endpoints, controls, and parameter variations reuse inputs. There are zero independent measured inserts. Report deterministic ranges rather than confidence or empirical error rates.",
+  "metric": "Span and half-span (radius) in µm for terminal width in mm. Illustrative absolute prediction budget 5 µm, plus 1e-6 µm guard. Also report sensitivity counts at 2 and 10 µm using that guard. Apply to 16 primary positive-distance drift cases only. Secondary at 1000 m flat history only, constant r. Add a hypothetical instantaneous nondamaging second response B/A=1+g(1-r)+h*r. Observe 1+0.75*g0 with absolute ratio error bound e. A is known exactly. Test g0=0,±0.02,±0.05,±0.10,±0.20, |g-g0|≤dg in 0,0.005,0.01,0.02 and |h|≤dh in 0,0.01,0.05. e in 0,0.002,0.005,0.01,0.02. Solve feasible r in [0.10,0.40] by interval intersection. Report minimum tested positive g0 giving radius below 5 µm minus guard at BOTH starts at e=0.005 by dg and dh, or none. Also compare g0=0,0.10,0.20 with known responses and with dg=dh=0.01. No claim that changing speed produces these responses or identifies a time-varying split.",
+  "positive_if": "Primary evidence of ambiguity if radius exceeds 5 µm plus guard for both traces and both starts at two adjacent positive distances for amplitude 0.10. Advance only the need to constrain normal load or use force empirically. Secondary paired calibration cannot promote a physical result. The tolerance is deliberately illustrative, consistent with q-0007 example bands, not a metrology or adoption threshold.",
+  "negative_if": "Negative only if all 16 primary radii fall below 5 µm minus guard. Otherwise inconclusive if positive rule fails. No primary finding establishes a property of the lathe or of general multicomponent force inversion. Invalid if any control, coverage or numerical check fails.",
+  "validity_checks": "Require 140 unique single rows and 1080 paired. All force sums balance and all components nonnegative, W in [start,0.30] mm. Zero travel returns start. Exact chip subtraction and known constant split give identical singletons. Segment dose and conversion reconstructed within 1e-12 relative or absolute internally. At g0=0 full constant-split range, exact noiseless distinct responses collapse to 0.25 and sign reversal of g0 preserves intervals. Each set contains the nominal 0.25. Larger nuisance bounds cannot narrow a set. Independent implementation to sum subsegments, reconstruct endpoints and check all rows, signals, selected thresholds and report. Require absolute error ≤1e-8 in recorded units or relative error ≤1e-11 on large fields, categorical exact. Report ties or numerical ambiguity.",
+  "method_basis": "The same total force can be produced by different positive chip and flank loads. An initial split may fail to constrain later loads. A second equation can help only if its sensitivities differ sufficiently and are known. Paired feasibility reduces to |g0(r−0.25)|≤e+dg(1−r)+dh*r, with independent, continuous rectangular bounds. This tests calibration of a constant fraction independently of the primary time-varying example. No sharp insert is assumed at nonzero starting wear.",
+  "literature": [
+    "C17",
+    "C57",
+    "C117",
+    "C118",
+    "C142"
+  ],
+  "resources": {
+    "software": "Python 3.12.10 standard library and Git.",
+    "access": "No lab access, private data, calibration, simulator or license required.",
+    "compute": "Seconds on CPU, memory expected below 100 MB and output under 1 MB, no GPU.",
+    "implementation": "126 lines of pinned loads.py for both tables. Allow a post-run explanatory SVG from registered values and separate reviewer code."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "7fd1fb79ee50e55a174800d126d61beea482b7e3",
+    "paths": [
+      "experiments/flank-load-identifiability/runs/2026-12-21-01-load/loads.py"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "plan_sha256": "99b6453a214434d4f5f433a171d595418b1ca3e209ba1bd75ae7ded87406d31a",
+  "design_commit": "b373723856ce9f9b54a5b945303ef697fb5f39d7",
+  "executor": "codex-turning-19",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "All four starting-width/profile combinations exceed the 5 µm radius budget at both 1 and 2 km for the constructed drift. A second response under constant partition cannot meet this budget at both starts on the frozen grid with 0.005 ratio error.",
+  "limitations": "Deterministic scalar model with unit normal projection and assumed load shares, hardness, coefficient and wedge geometry. Secondary analysis holds the share constant. No observed inserts, noise calibration or physical mapping from speed to response.",
+  "next_action": "Keep force as an empirical comparator. Require independent calibration and bounds on flank load and geometry before interpreting a physical coefficient. Validate predictions on common held visits.",
+  "resources_used": {
+    "software": "CPython 3.12.10 and standard library on CPU.",
+    "access": "Constructed cases only. No machine, private records, licenses or additional hardware.",
+    "compute": "0.278 seconds including startup, 143627 CSV bytes. Memory unmeasured. No GPU.",
+    "implementation": "126 lines of pinned loads.py, separate report graphic based on the tables. No methodological change on lease recovery."
+  },
+  "artifacts": [
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/histories.csv",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/response.csv",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/partition.svg"
+  ],
+  "claims": [
+    "C17",
+    "C57",
+    "C117",
+    "C118",
+    "C142"
+  ],
+  "metrics": [
+    {
+      "name": "Single history rows",
+      "value": 140,
+      "unit": "rows"
+    },
+    {
+      "name": "Calibration rows",
+      "value": 1080,
+      "unit": "rows"
+    },
+    {
+      "name": "Primary positive lengths",
+      "value": 16,
+      "unit": "cases"
+    },
+    {
+      "name": "Radius above 2 um",
+      "value": 16,
+      "unit": "cases"
+    },
+    {
+      "name": "Radius above 5 um",
+      "value": 13,
+      "unit": "cases"
+    },
+    {
+      "name": "Radius above 10 um",
+      "value": 6,
+      "unit": "cases"
+    },
+    {
+      "name": "Lengths passing all four combinations",
+      "value": 2,
+      "unit": "lengths"
+    },
+    {
+      "name": "Flat 1 km start 0.05 drift 0.10 radius",
+      "value": 12.08471303941,
+      "unit": "um"
+    },
+    {
+      "name": "Exact response g0 0.20 e 0.005 start 0.05 radius",
+      "value": 6.025000872088,
+      "unit": "um"
+    },
+    {
+      "name": "Both sensitivities uncertain by 0.01 g0 0.20 e 0.005 start 0.05 radius",
+      "value": 18.21625520455,
+      "unit": "um"
+    },
+    {
+      "name": "Uncertainty settings with any positive g0 passing both starts at e 0.005",
+      "value": 0,
+      "unit": "settings"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}

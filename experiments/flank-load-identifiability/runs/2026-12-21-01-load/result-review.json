@@ -1,0 +1,29 @@
+{
+  "reviewer": "quality-22",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "4647b5781c7ce41d7cf224c99aa1ec1f612b164e4db5a9fdb2d7809c511deec0",
+  "result_commit": "bba8592807cbb43d276564ca3a071935f9be0c3a",
+  "method": "Ran py -3.12 experiments/flank-load-identifiability/runs/2026-12-21-01-load/independent_check.py with no imports from the executor. Reconstructed loads by chip subtraction and added exact rational loss volumes over 28 strips per history. Used 48-digit decimal arithmetic for the square roots. For the second response, enumerated intersections of all four sensitivity corners with the two observation limits and tested their attainable ranges. Checked full keys and every field of both tables, all result metrics, report entries and the diagram. The first SVG selector omitted the short common segment. Corrected that reviewer-only selector and reran successfully.",
+  "next_action": "Keep force as an empirical comparator on shared held-out visits. Before interpreting a wear coefficient, obtain independently checked bounds for the normal projection, chip contribution and land geometry as wear progresses. Calibrate the response and measurement error of any proposed second channel separately.",
+  "evidence": [
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/plan.json",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/design-review.json",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/loads.py",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/result.json",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/REPORT.md",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/histories.csv",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/response.csv",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/partition.svg",
+    "experiments/flank-load-identifiability/runs/2026-12-21-01-load/independent_check.py",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/stahl2014archard.md"
+  ],
+  "checks": {
+    "provenance": "Checked both CLI fingerprints, the registration and supporting claims. Verified that the merge c2c0fa6 joined the pinned source 7fd1fb7 to the renewed assignment 452d91b without changing loads.py. The design b373723 adds only the plan and its approval. Its direct child bba8592 adds only the report, result and three artifacts. Both tables total 143,627 bytes. All quantitative inputs are constructed. The cited turning work motivates the load and geometry question without supplying these values.",
+    "reproduction": "All 140 histories and 1,080 response rows matched uniquely, with no missing cases or flag disagreements. Maximum relative discrepancy for the large N mm fields was below 3 × 10⁻¹⁵. All other absolute discrepancies were below 2.6 × 10⁻¹³ in their tabulated units. Force balance, positive components, width bounds, zero travel and both known-load controls passed. Every compatible set contained 0.25, widened or stayed unchanged under added uncertainty and was invariant to reversal of g₀. Zero contrast retained the full share range. Exact nonzero noiseless contrasts gave singletons. Recomputed all eleven metrics and checked both report tables and the illustrated step levels, widths and span.",
+    "criteria": "The guarded counts above 2, 5 and 10 µm were 16, 13 and 6 among 16 primary cases. Both profiles and both starts exceeded 5 µm at adjacent 1,000 and 2,000 m. The positive rubric holds with no guard ties. Neither the negative nor the inconclusive rule applies. The 1 km flat example from 0.05 mm admits a 24.17 µm span and 12.08 µm radius. At ratio error 0.005, none of 12 uncertainty combinations had a tested positive sensitivity clearing the budget at both starts. At g₀ = 0.20 the smaller start alone still had radius 6.03 µm with exact sensitivities and 18.22 µm with both tolerances at 0.01.",
+    "limitations": "These are worst-case errors for point estimates over stipulated histories. All cases reuse constructed inputs with zero measured inserts. Independent calculation checks arithmetic on those same inputs. It cannot validate actual drift, physical hardness or geometry, or estimate a population error rate. The second channel exercise assumes one constant fraction, exact A and rectangular response uncertainty. It supplies no calibration for a speed change, no historical split under drift and no limit on a model using richer observations."
+  }
+}
