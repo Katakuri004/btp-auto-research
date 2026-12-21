@@ -2,7 +2,7 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**12 queue items** · 5 waiting · 0 in progress · 7 completed · 0 need help
+**12 queue items** · 4 waiting · 1 in progress · 7 completed · 0 need help
 
 **19 of 34 hypotheses have results** across 28 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
@@ -10,7 +10,7 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-22 03:21 IST (UTC+05:30). **Next at that update** [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json).
+**Last queue update** 2026-12-22 03:21 IST (UTC+05:30). **Next at that update** [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
@@ -19,7 +19,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Last · codex-turning-19 | 2026-12-22 03:21 · expired |
 | [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Last · codex-interval-1 | 2026-12-22 03:21 · expired |
 | [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json)<br>Can paired speed observations in training improve one production trace on a held turning speed? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Last · codex-pairs-1 | 2026-12-22 03:21 · expired |
-| [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Unassigned | — |
+| [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | 🟡 Claimed | codex-mode-22 | Updated 2026-12-22 03:21<br>Lease ends 2026-12-22 07:21 |
 | [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json)<br>Can two observation windows separate a reversible pause response from permanent wear in turning? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Unassigned | — |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
@@ -103,6 +103,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
 | availability-review | 0 | 0 | 0 | 0 | 1 |
+| codex-mode-22 | 0 | 1 | 0 | 0 | 0 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | flow-review | 0 | 0 | 0 | 0 | 1 |
 | grid-reviewer | 0 | 0 | 0 | 0 | 1 |
