@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 424" width="1040" height="424" role="img" aria-labelledby="title desc">
+  <title id="title">Two mechanisms yield a weakening wait response</title>
+  <desc id="desc">Simulated long minus short wait contrast in log RMS. For both wait patterns, the early effect exceeds the late effect under cooling and under settling. Forty of the same forty-eight campaigns pass the test under both mechanisms.</desc>
+  <rect width="1040" height="424" fill="#fafbf9"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#152c3e">
+    <text x="32" y="43" font-size="26" font-weight="700">A weaker late response also appears with settling</text>
+    <text x="32" y="74" font-size="17">Long minus short wait effect on log RMS. Markers show means and lines span 48 simulated campaigns.</text>
+    <circle cx="42" cy="106" r="6" fill="#006b70"/>
+    <text x="59" y="112" font-size="17" font-weight="600" fill="#006b70">Cooling</text>
+    <rect x="166" y="100" width="12" height="12" fill="#a74713"/>
+    <text x="188" y="112" font-size="17" font-weight="600" fill="#a74713">Settling only</text>
+    <g font-size="16">
+      <text x="32" y="155" font-size="19" font-weight="600">Shorter waits   ·   0.125 T and 0.75 T</text>
+      <path d="M95.00 175v147" stroke="#ccd4d8"/>
+      <text x="95.00" y="345" fill="#385061" text-anchor="middle">0.00</text>
+      <path d="M179.60 175v147" stroke="#ccd4d8"/>
+      <text x="179.60" y="345" fill="#385061" text-anchor="middle">0.03</text>
+      <path d="M264.20 175v147" stroke="#ccd4d8"/>
+      <text x="264.20" y="345" fill="#385061" text-anchor="middle">0.06</text>
+      <path d="M348.80 175v147" stroke="#ccd4d8"/>
+      <text x="348.80" y="345" fill="#385061" text-anchor="middle">0.09</text>
+      <path d="M433.40 175v147" stroke="#ccd4d8"/>
+      <text x="433.40" y="345" fill="#385061" text-anchor="middle">0.12</text>
+      <text x="32" y="213">Early</text>
+      <path d="M378.62 195H450.19" stroke="#006b70" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="412.36" cy="195" r="6" fill="#006b70"/>
+      <text x="462.19" y="200" fill="#006b70" font-size="15">0.113</text>
+      <path d="M316.37 219H387.93" stroke="#a74713" stroke-width="3" stroke-linecap="round"/>
+      <rect x="344.61" y="213.5" width="11" height="11" fill="#a74713"/>
+      <text x="399.93" y="224" fill="#a74713" font-size="15">0.090</text>
+      <text x="32" y="291">Late</text>
+      <path d="M149.44 273H220.87" stroke="#006b70" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="185.99" cy="273" r="6" fill="#006b70"/>
+      <text x="232.87" y="278" fill="#006b70" font-size="15">0.032</text>
+      <path d="M147.69 297H219.12" stroke="#a74713" stroke-width="3" stroke-linecap="round"/>
+      <rect x="178.74" y="291.5" width="11" height="11" fill="#a74713"/>
+      <text x="231.12" y="302" fill="#a74713" font-size="15">0.032</text>
+    </g>
+    <g font-size="16">
+      <text x="542" y="155" font-size="19" font-weight="600">Longer waits   ·   0.5 T and 2 T</text>
+      <path d="M605.00 175v147" stroke="#ccd4d8"/>
+      <text x="605.00" y="345" fill="#385061" text-anchor="middle">0.00</text>
+      <path d="M689.60 175v147" stroke="#ccd4d8"/>
+      <text x="689.60" y="345" fill="#385061" text-anchor="middle">0.03</text>
+      <path d="M774.20 175v147" stroke="#ccd4d8"/>
+      <text x="774.20" y="345" fill="#385061" text-anchor="middle">0.06</text>
+      <path d="M858.80 175v147" stroke="#ccd4d8"/>
+      <text x="858.80" y="345" fill="#385061" text-anchor="middle">0.09</text>
+      <path d="M943.40 175v147" stroke="#ccd4d8"/>
+      <text x="943.40" y="345" fill="#385061" text-anchor="middle">0.12</text>
+      <text x="542" y="213">Early</text>
+      <path d="M758.18 195H839.98" stroke="#006b70" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="805.40" cy="195" r="6" fill="#006b70"/>
+      <text x="851.98" y="200" fill="#006b70" font-size="15">0.071</text>
+      <path d="M718.68 219H800.48" stroke="#a74713" stroke-width="3" stroke-linecap="round"/>
+      <rect x="760.40" y="213.5" width="11" height="11" fill="#a74713"/>
+      <text x="812.48" y="224" fill="#a74713" font-size="15">0.057</text>
+      <text x="542" y="291">Late</text>
+      <path d="M633.09 273H692.15" stroke="#006b70" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="662.15" cy="273" r="6" fill="#006b70"/>
+      <text x="704.15" y="278" fill="#006b70" font-size="15">0.020</text>
+      <path d="M631.87 297H690.93" stroke="#a74713" stroke-width="3" stroke-linecap="round"/>
+      <rect x="655.42" y="291.5" width="11" height="11" fill="#a74713"/>
+      <text x="702.93" y="302" fill="#a74713" font-size="15">0.020</text>
+    </g>
+    <path d="M32 366H1008" stroke="#ccd4d8"/>
+    <text x="32" y="400" font-size="18" font-weight="600">Passed both wait patterns</text>
+    <text x="299" y="400" font-size="18" font-weight="600" fill="#006b70">48 of 48 with cooling</text>
+    <text x="546" y="400" font-size="18" font-weight="600" fill="#a74713">40 of the same 48 with settling alone</text>
+  </g>
+</svg>

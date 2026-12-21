@@ -1,0 +1,39 @@
+{
+  "hypothesis_id": "pause-wear-separation",
+  "run_id": "2026-12-22-01-cooling",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-cool-22",
+  "input_provenance": "Constructed constant-speed turning histories. All numbers are illustrative. One common duration T, waits and decay constants in T, no settings in seconds. Each matched pair starts each probe from the same hot equilibrium and fixed geometry. Two available windows [0.10,0.30] and [0.70,0.90] after re-entry. No rejected events. PCG64 seeds 22001 through 22048. Each insert has six stages j=0..5 with VB = 0.05 + U(0.008) + j*(0.035 + U(0.003)) mm. U(b) denotes an independent uniform draw on [-b,b], with one intercept and slope per insert. Wear stays fixed within a pair except the drift control. Independent pre and post optical errors U(0.001) mm. Use one pre-pair target twice for training or scoring. Require bracket differences at most 0.003 mm.",
+  "command": "py -3.12 experiments/pause-wear-separation/runs/2026-12-22-01-cooling/cooling.py experiments/pause-wear-separation/runs/2026-12-22-01-cooling",
+  "baseline": "At b3e2f2beba651b2430610f04a1faec58de68d10c the paired-mechanics design requires a reversible wait effect and a separate proxy before interpreting a timing response. C125 and C126 cover known histories only. Ask whether a two-window screen can safely motivate a thermal correction to one trace. Compare ordinary least squares on intercept and both window features to the identical fit with one extra column 1-exp(-recorded wait/0.5). Fixed basis, no search, no proxy, held labels, mate or order as predictors.",
+  "comparator": "Train each case on inserts 0–7, waits (0.25,1). Test shorter waits (0.125,0.75) on 8–11 and longer (0.5,2) on 12–15. Per insert randomly choose three long-first and three short-first pairs. Keep the same widths, draws and order across cases. Primary cooling tau=0.5. Rival settling has zero thermal contribution to vibration and instead a contact response w/(w+0.35) times exp(-x/0.6), with w the wait and x elapsed after entry. Also test no_decay (retain entry deficit), wear_only (zero response, linear growth 0.001 mm across two probes), idle (mount and noise only), shift (all recorded waits +0.25), shuffle (independently choose three pairs per insert and swap their recorded waits), fast and slow cooling (tau=0.03,5). The independent proxy tracks the imposed heat balance even when vibration is uncoupled. Idle is a negative vibration channel paired with the same proxy for a conservative test, not a simulated heating model for an idle machine.",
+  "independent_unit": "One independently generated campaign with its own 8 training and 8 held inserts. Each fit uses 96 rows. Each shifted pattern has 48 held traces from four complete inserts. Cases and patterns within each of 48 campaigns are paired. Summarize per insert, then equally within campaign and pattern. Report means and full observed campaign ranges, paired campaign counts and both wait shifts separately. Counts measure stability on this finite simulation, not confidence limits or physical replication.",
+  "metric": "E and L are mean long-minus-short early and late log RMS ratios to a fixed reference. P is the normalized proxy difference. Screen for a reversible response when D=E-L satisfies D-0.004 >= 0.025, |L|+0.002 <= 0.6*(E-0.002), and P >= 0.10. A 0.001 mm growth at slope 2/mm can change a contrast by 0.002 or a difference by 0.004. Require material decay beyond that allowance and a proxy signal above the worst 0.04 noise contrast. Gain G = blind minus timed MAE against the measured pre-pair width in mm. At fixed fits, perturbing any test label by 0.001 mm changes G by at most 0.002 mm. Useful means G-0.002 >= 0.005 and poor means G+0.002 <= 0.001. The illustrative useful margin exceeds the bracket tolerance. No bound on retraining error is implied.",
+  "positive_if": "Valid and at least 44/48 campaigns pass both the signature and useful gain under cooling at BOTH held patterns, with at most 4/48 signatures in each pattern of each negative control (settling, no_decay, wear_only, idle and shuffle). This roughly 90% consistency screen could support further controlled testing only. Shift is a clock sensitivity check and fast and slow are boundaries, never rescue conditions.",
+  "negative_if": "Valid and either (i) at least 24/48 of the same campaigns pass the signature on both held patterns under BOTH cooling and a single negative control, or (ii) at least 44/48 cooling campaigns have poor gain in one fixed held pattern. A rival that tracks the proposed signal in at least half the campaigns on both shifts defeats attribution even if timing predicts well. Drop the thermal interpretation and its proposed correction as a joint recommendation. Report empirical gains separately. Other valid outcomes are inconclusive and require new information.",
+  "validity_checks": "Check one short and long per pair, balanced order, monotone widths in (0,0.25) mm, brackets, bounded ideal responses and proxy, full-rank fits, finite scores and all 3456 held insert and 864 campaign rows. A constant positive offset in every recorded wait preserves ranks and transforms the timing column affinely. Require cooling and shift scores to agree within 1e-10. Independent review to check the balance and lag by integration or equivalent quadrature, independently reconstruct held calculations within 1e-8 absolute and verify all counts. Missing cases, leakage, failed checks or unresolved mismatches invalidate the decision.",
+  "method_basis": "Normalized heat deficit h starts at 0. During wait dh/dx=(1-h)/tau then dh/dx=-h/tau in cut. An independent channel obeys dp/dx=(h-p)/0.2, starting at 0, read at x=0.4 after re-entry plus U(0.02). Baseline log RMS = 2*VB(mm) + insert offset U(0.012) + 0.30*window mean response + independent U(0.035). Use exact exponential averages. The mean response is h in cooling. Settling follows a different saturation and relaxation law. C145 and C147 motivate separating transients from calibrated measurement. Neither supplies these constructed parameters. No temperature, wear, speed or machine recommendation follows.",
+  "literature": [
+    "C125",
+    "C126",
+    "C145",
+    "C147"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10, NumPy 2.5.2, Git and repository CLI.",
+    "access": "Generated scenarios only. No machine, private data, external services or additional licences.",
+    "compute": "One local CPU process. Estimate under one minute, 256 MB memory and 2 MB disk. No GPU.",
+    "implementation": "161 lines in the pinned cooling.py. Independent reviewer to verify arithmetic and decisions separately."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "90acc2e2f427dddce27ce5af9cb0dd8cbbe096c6",
+    "paths": [
+      "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/cooling.py"
+    ]
+  }
+}

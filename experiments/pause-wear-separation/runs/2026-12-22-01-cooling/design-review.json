@@ -1,0 +1,22 @@
+{
+  "reviewer": "codex-turning-19",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "fb456aaee229f31ce1993e05419f60d3d453f45c94682945010bd90fe1f6f8f4",
+  "method": "Read the plan, registration and pinned script. Derived the within-window average and lag response from the two differential equations and inspected the grouped fitting and decision logic. Compared the known-history precedent and the thermal evidence to the proposed causal claim. No execution of the proposed simulation or scoring.",
+  "evidence": [
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/plan.json",
+    "experiments/pause-wear-separation/runs/2026-12-22-01-cooling/cooling.py",
+    "experiments/pause-wear-separation/hypothesis.json",
+    "knowledge/reviews/paired-mechanics.md",
+    "knowledge/CLAIMS.md",
+    "knowledge/cards/albertelli2014modulation.md",
+    "knowledge/cards/lapshin2021thermal.md"
+  ],
+  "checks": {
+    "problem": "A cooling proxy can respond to a wait while settling independently changes the vibration. The rival has a distinct saturation law and no thermal coupling to vibration. The screen can fail even if timing is helpful to prediction. The proposal distinguishes this failure from a lack of predictive improvement.",
+    "method": "The instrument follows the convolution of an exponential kernel with the heat deficit. The analytical response is continuous across entry and the selected time constants avoid a zero denominator. A uniform shift gives a rescaled timing column plus a constant. Intercept and unpenalized regression preserve this column space. Split membership is by insert. The same pre-pair reading occurs twice within each stage, hence campaign-level comparison after equal weighting by insert. A shifted pattern and an insert group change together. Compare within a group, not causally across the two groups.",
+    "criteria": "The optical perturbation bound follows from two absolute errors at fixed fits. The log feature allowance covers the specified 0.001 mm drift only. The 44 joint successes and at most four rival passes cannot coincide with a 24-case joint ambiguity or 44 poor gains. Matched campaign IDs must be intersected explicitly. Evaluate each held wait pattern, rank, nulls and assignment balance, all 3456 insert rows, 864 summaries and timing invariance. These tests can reject this interpretation within constructed settings, without ruling out physical cooling.",
+    "resources": "Pinned NumPy implementation and standard Git validation, simulated observations only. A separate numerical integration and normal-equation solver are feasible on CPU within a small disk budget. No lathe, external records or GPU."
+  }
+}
