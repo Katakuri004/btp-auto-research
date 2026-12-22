@@ -2,11 +2,11 @@
   "agent_id": "codex-pairs-1",
   "attempt": 2,
   "claimed_at": "2026-12-22T15:15:09Z",
-  "expires_at": "2026-12-22T19:25:01Z",
-  "heartbeat_at": "2026-12-22T15:25:01Z",
+  "expires_at": "2026-12-22T19:27:44Z",
+  "heartbeat_at": "2026-12-22T15:27:44Z",
   "hypothesis_id": "paired-training-transfer",
   "lease_seconds": 14400,
   "queue_id": "q-0010",
   "run_path": "experiments/paired-training-transfer/runs/2026-12-22-01-contrast",
-  "state": "executed"
+  "state": "reviewed"
 }
