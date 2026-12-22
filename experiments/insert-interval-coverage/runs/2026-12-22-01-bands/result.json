@@ -1,0 +1,90 @@
+{
+  "plan_sha256": "55503d9414ce3f4ba12722f6ff0a508af1767f988da6f68fe4860677c61b6796",
+  "design_commit": "e1078e1dcc92dac86819d0a1ffd19c4722b5eedd",
+  "executor": "codex-interval-1",
+  "outcome": "positive",
+  "decision": "advance",
+  "ready": false,
+  "summary": "In six primary comparisons, a synthetic ±5% shift in wear per unit travel cost 19.82–19.98 percentage points of simultaneous coverage. The smallest 99% family lower bound exceeded 18.13 points. With six or eight independent calibration scores the registered 90% rank is unbounded.",
+  "limitations": "Fixed exposure-only forecast, imposed wear-rate shifts and bounded additive errors. No empirical relationship between turning speed and wear rate. Results measure marginal coverage over repeated calibration sets and complete new inserts.",
+  "next_action": "Keep individual held-insert errors and optical uncertainty in the nine-insert design. Require separate calibration stock, acceptable width and whole-insert checks at each intended speed before a predictive-band study.",
+  "resources_used": {
+    "software": "CPython 3.12.10 standard library and Git.",
+    "access": "Only synthetic local calculations. No machine, data, licenses or other services.",
+    "compute": "One CPU process for 13.134 s including startup. CSV tables total 5850 bytes. Memory unmeasured, no GPU.",
+    "implementation": "115 lines of pinned bands.py. A separate summary SVG displays the CSV results. No changes to the approved calculation."
+  },
+  "artifacts": [
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/coverage.csv",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/pooled.csv",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/bands.svg"
+  ],
+  "claims": [
+    "C22",
+    "C60",
+    "C119",
+    "C120"
+  ],
+  "metrics": [
+    {
+      "name": "Campaigns",
+      "value": 65536,
+      "unit": "repeats"
+    },
+    {
+      "name": "Whole-insert cells",
+      "value": 42,
+      "unit": "cells"
+    },
+    {
+      "name": "Primary cells",
+      "value": 6,
+      "unit": "cells"
+    },
+    {
+      "name": "Unbounded whole-insert cells",
+      "value": 14,
+      "unit": "cells"
+    },
+    {
+      "name": "Primary minimum paired loss",
+      "value": 19.82421875,
+      "unit": "percentage points"
+    },
+    {
+      "name": "Primary maximum paired loss",
+      "value": 19.98138427734375,
+      "unit": "percentage points"
+    },
+    {
+      "name": "Minimum primary simultaneous lower bound",
+      "value": 18.13268577170286,
+      "unit": "percentage points"
+    },
+    {
+      "name": "Mean full width at nine inserts",
+      "value": 0.036940082993870284,
+      "unit": "mm"
+    },
+    {
+      "name": "Pooled visits covered",
+      "value": 89.6017074584961,
+      "unit": "percent"
+    },
+    {
+      "name": "Pooled complete inserts covered",
+      "value": 70.64361572265625,
+      "unit": "percent"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
