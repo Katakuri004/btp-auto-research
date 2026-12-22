@@ -20,3 +20,7 @@
 ## Assessment
 
 Closest turning comparator for first-part normalization and for the difficulty of unseen-tool vibration regression. The candidate study uses an additional common-setting pass and tests its value against vibration acquired during ordinary cuts and against elapsed cutting time.
+
+## What did the uncertainty bands cover?
+
+Rechecked the [open article](https://www.mdpi.com/2075-1702/14/11/1378) on 22 December 2026. In §3.5 the authors distinguish residuals at repeated inspections from independent tool histories. They report empirical marginal coverage by forecast horizon (one, two to three and four or more inspections ahead). See also Fig. 8 and [C163–164](../CLAIMS.md). Finite bands covered 90–95% empirically and were 76–130 µm wide (abstract). These are forecasts of VBmax after early inspections. [Our interval test](../../experiments/insert-interval-coverage/runs/2026-12-22-01-bands/REPORT.md) instead asks whether every scheduled width for a new insert lies in the band. A per-inspection percentage cannot answer that question.

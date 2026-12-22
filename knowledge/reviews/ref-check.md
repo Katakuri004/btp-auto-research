@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-21)
+# Bibliography metadata check (2026-12-22)
 
-Checked 61 entries. MISMATCH 1, NOT FOUND 1, OK 59
+Checked 64 entries. MISMATCH 1, NOT FOUND 1, OK 62
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -67,3 +67,6 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | lapshin2021thermal | OK | - | 10.3390/ma14216492 | Crossref |
 | nouioua2026modal | OK | - | 10.1109/tii.2026.3722552 | Crossref |
 | kim2019operational | OK | - | 10.1016/j.ymssp.2019.04.057 | Crossref |
+| ee2001decomposition | OK | - | 10.1016/s0043-1648(01)00837-7 | Crossref |
+| sikdar2002area | OK | - | 10.1016/s0924-0136(02)00453-3 | Crossref |
+| choudhury2000ratio | OK | - | 10.1016/s0890-6955(99)00088-7 | Crossref |

@@ -7,11 +7,13 @@ This is a mechanical engineering bachelor’s project. We keep paper summaries, 
 [Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](PROGRESS.md) · [Read the handoff](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
 
 > [!IMPORTANT]
-> **Where we are on 21 December 2026**
+> **Where we are on 22 December 2026**
 >
 > **Several people can now work at once.** [See available work](PROGRESS.md#shared-queue), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
 >
-> **Latest question.** Can we learn from two cuts on the same insert, then estimate wear using one signal? The [public turning check](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) found a gain at one speed and a loss at another. Pages 7–8 of the proposal explain the new test. It still needs measured pairs.
+> **What did the tests show?** A model trained on [two signals](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md) learned the simulated relationship between speed and wear more accurately. This made little difference when the model got only one signal on a new insert. We still need the lathe experiment to learn whether a common speed helps. See page 9 of the proposal.
+>
+> **The next comparison** asks whether switching speeds would beat measuring twice at one speed. See [the explanation](knowledge/reviews/paired-mechanics.md#when-do-two-speeds-beat-a-repeat) and the [live assignments](PROGRESS.md#shared-queue).
 >
 > Three checks shaped the pilot. [Moving a pause](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/timing.svg) changed a modelled temperature. [Reading different images](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) changed whether the speed switch met an example target. [Missing the hardest cuts](experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg) made an identical sensor prediction look better. The [worksheet](docs/turning-campaign.md) explains how to check all three on the lathe once approved.
 
@@ -186,7 +188,7 @@ Start with the question you have. Expand a section below for individual files.
 
 | File | Use it to… |
 |---|---|
-| [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the ten-page proposal or edit its source. |
+| [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the eleven-page proposal or edit its source. |
 | [project-scope.md](docs/project-scope.md) | Understand the current idea and alternatives. |
 | [research-brief.md](docs/research-brief.md) | Find the team’s approved question and boundaries once filled in. The team owns this file. |
 | [domain-primer.md](docs/domain-primer.md) | Learn the basics of wear. Check original sources before citing. |
@@ -265,11 +267,11 @@ Three early tests predate the two review files. Use the full process for new tes
 | [label-thinning-gain](experiments/label-thinning-gain/hypothesis.json) | Can fewer training readings change whether a speed switch is worthwhile? | [Schedule test](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md) · [Five fits](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/inspection.svg) |
 | [sensor-common-visits](experiments/sensor-common-visits/hypothesis.json) | Do missing visits make a sensor look better? | [Same-visit comparison](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) · [Example](experiments/sensor-common-visits/runs/2026-12-21-01-availability/availability.svg) |
 | [speed-block-order](experiments/speed-block-order/hypothesis.json) | Does reversing production speeds change final wear at equal output? | [Wear law and held inserts](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md) · [Error chart](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) |
-| [flank-load-identifiability](experiments/flank-load-identifiability/hypothesis.json) | Can one measured force imply different wear predictions? | [q-0008](PROGRESS.md#shared-queue) |
-| [insert-interval-coverage](experiments/insert-interval-coverage/hypothesis.json) | Will a range calibrated on whole inserts work at a new speed? | [q-0009](PROGRESS.md#shared-queue) |
-| [paired-training-transfer](experiments/paired-training-transfer/hypothesis.json) | Does pairing two training traces improve one estimate on a new tool? | [q-0010](PROGRESS.md#shared-queue) |
-| [damping-speed-contrast](experiments/damping-speed-contrast/hypothesis.json) | Can we distinguish changing damping from changing forces? | [q-0011](PROGRESS.md#shared-queue) |
-| [pause-wear-separation](experiments/pause-wear-separation/hypothesis.json) | Can early and late vibration separate a pause effect from permanent wear? | [q-0012](PROGRESS.md#shared-queue) |
+| [flank-load-identifiability](experiments/flank-load-identifiability/hypothesis.json) | Can one measured force imply different wear predictions? | [Force ambiguity](experiments/flank-load-identifiability/runs/2026-12-21-01-load/REPORT.md) · [Chart](experiments/flank-load-identifiability/runs/2026-12-21-01-load/partition.svg) |
+| [insert-interval-coverage](experiments/insert-interval-coverage/hypothesis.json) | Will a range calibrated on whole inserts work at a new speed? | [Coverage experiment](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/REPORT.md) · [Chart](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/bands.svg) |
+| [paired-training-transfer](experiments/paired-training-transfer/hypothesis.json) | Does pairing two training traces improve one estimate on a new tool? | [Training comparison](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md) · [Chart](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/gain.svg) |
+| [damping-speed-contrast](experiments/damping-speed-contrast/hypothesis.json) | Can we distinguish changing damping from changing forces? | [Failed check](experiments/damping-speed-contrast/runs/2026-12-22-01-modal/REPORT.md) · [Corrected test](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md) · [Chart](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/bounds.svg) |
+| [pause-wear-separation](experiments/pause-wear-separation/hypothesis.json) | Can early and late vibration separate a pause effect from permanent wear? | [Timing controls](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md) · [Chart](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/contrast.svg) |
 | [deposit-boundary](experiments/deposit-boundary/) | Can metal stuck to an edge bias a wear reading that looks clear? | Waiting for independently measured edges |
 | [diameter-order-budget](experiments/diameter-order-budget/) | How closely should diameters match? | [Diameter limits](experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md) |
 | [extradrey-cross-speed-coverage](experiments/extradrey-cross-speed-coverage/) | Are there enough comparable tools at each speed? | [Speed coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) |
@@ -336,6 +338,9 @@ Each filename is also the source key used in [SOURCES.md](knowledge/SOURCES.md).
 | [tyler2016coupled.md](knowledge/cards/tyler2016coupled.md) | How speed affects damping and why mounting can affect the estimate. |
 | [nouioua2026modal.md](knowledge/cards/nouioua2026modal.md) | How a nearby vibration peak affected wear tracking on two turning edges. |
 | [kim2019operational.md](knowledge/cards/kim2019operational.md) | Why a vibration change can signal proximity to chatter. |
+| [ee2001decomposition.md](knowledge/cards/ee2001decomposition.md) | Which extra measurements can help divide a force among different parts of a tool. |
+| [sikdar2002area.md](knowledge/cards/sikdar2002area.md) | How a worn area and three measured forces changed together. |
+| [choudhury2000ratio.md](knowledge/cards/choudhury2000ratio.md) | How two force measurements were used to estimate wear. |
 | [he2026decoupling.md](knowledge/cards/he2026decoupling.md) | How earlier work separates wear from operating conditions. |
 | [pashmforoush2024turning.md](knowledge/cards/pashmforoush2024turning.md) | How a force model can supply training data for wear estimation. |
 | [stemmer2025informed.md](knowledge/cards/stemmer2025informed.md) | What a cutting force equation added when predicting wear at another feed. |

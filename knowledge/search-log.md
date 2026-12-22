@@ -621,3 +621,66 @@ OpenAlex backward and forward round. Filter `cited_by:W,title.search:tool wear` 
 | Tyler (2016) | W2348539672 | 2 | 0 |
 
 The seven displayed title leads included the existing Rao (1986) record and Chiou (1998). The other five were discovery leads only, covering a review, milling, grooved chips, sensor optimization and face-turning chatter. No additional full text was evaluated from this narrow round. A zero under a title filter is not a count of all citations.
+
+## 21–22 December 2026 · Which contact, observation or tool is independent?
+
+Exploratory web search. Dates in IST. Counts are displayed ranked records per query before overlap, truncation or duplicate removal. Only the items selected for screening enter [SOURCES](SOURCES.md). These counts have no systematic-review denominator. No raw signals or private records were shared.
+
+| Date · focus | Query | Displayed |
+|---|---|---:|
+| 21 · load | `turning "flank wear" "flank forces" cutting forces "sharp tool" subtraction flank wear land force separated model experimentally load wear` | 13 |
+| 21 · load | `turning "tool wear" dynamometer separating chip formation forces wear forces flank contact split measurement feed force wear prediction turning worn tool` | 23 |
+| 21 · load | `turning force model "wear" "normal force" flank land pressure Archard validation worn insert ploughing force 2025 2026` | 18 |
+| 21 · load | `turning estimation of flank wear "force components" worn tools cutting force variable feed uncut chip thickness separation edge force identified` | 20 |
+| 21 · load | `"force decomposition model for tool-wear" grooved turning inserts cutting forces forces rake wear abstract DOI` | 15 |
+| 21 · load | `"identifying chip formation" plowing "sliding" Nair force transients turning forces separation rake flank face DOI` | 10 |
+| 21 · load | `"force" "flank" "worn tool" separating edge force turning 2026 coefficient prediction mechanistic force model turning tool flank wear 2025` | 18 |
+| 21 · load | `"Wear-dependent specific coefficients" turning ceramic tools feed forces specific coefficients flank contact DOI turning` | 11 |
+| 21 · uncertainty | `"tool wear" "conformal prediction" calibration turning wear inserts coverage interval shift` | 8 |
+| 21 · uncertainty | `"flank wear" "prediction interval" turning cutting speeds tool paths uncertainty calibration held-out` | 7 |
+| 21 · uncertainty | `"tool wear" "uncertainty" "calibration" turning unseen cutting speeds independent tools Kim smartphone` | 8 |
+| 21 · uncertainty | `"prediction bands" "conformal" simultaneous trajectories exchangeability functional response` | 21 |
+| 22 · text and pairing | `"Force decomposition model for tool-wear" "grooved" turning regions ee side flow force Balaji 2001` | 7 |
+| 22 · text and pairing | `"Relationship between tool flank wear area" "Kistler" Sikdar material` | 9 |
+| 22 · text and pairing | `"Tool wear measurement in turning using force ratio" 2000 abstract empirical feed` | 13 |
+| 22 · text and pairing | `"Physics-Informed Few-Shot Flank-Wear Prediction" prediction intervals calibration horizons Pusma` | 7 |
+| 22 · text and pairing | `"turning" "tool wear" paired data training only "cutting speeds" privileged learning single sensor cross condition 2025 2026 matched insert transfer` | 10 |
+| 22 · metadata | `"10.1515/eng-2017-0024" title turning` | 12 |
+| 22 · metadata | `"10.1007/s00170-023-11090-0" tool life titanium title` | 14 |
+| 22 · metadata | `"10.3390/computers12090187" machining tool wear uncertainty` | 13 |
+| 22 · metadata | `"10.1016/j.jmva.2021.104879" simultaneous functional bands` | 14 |
+| 22 · metadata | `"Assessment of tool wear in orthogonal turning using cutting force measurements" Gheith` | 4 |
+| 22 · rivals | `"turning" "paired" "tool wear" "different cutting speeds" contrastive learning vibration benchmark wear sensor 2026 "transfer" training methods` | 5 |
+| 22 · rivals | `"tool wear" distillation "turning" missing modalities single sensor learning privileged information wear vibration estimation paired transfer CNC turning` | 10 |
+| 22 · rivals | `"turning" machining vibration "tool wear" paired speed "process damping" operational modal analysis force monitoring settled thermal transient CNC insert wear early late vibration` | 14 |
+| 22 · repeats and geometry | `turning "flank wear" variable spindle speed two speeds "probe" wear monitoring same tool repeated vibration baseline common cutting speed identification` | 14 |
+| 22 · repeats and geometry | `tool condition monitoring turning "test cuts" different speeds tool wear prediction vibration reference cut "same" flank wear forces repeated conditions` | 14 |
+| 22 · repeats and geometry | `turning "non-uniform" flank wear width tool flank wear volume geometric model average local wear land profile cross sectional area wear volume cutting edge integration` | 15 |
+| 22 · repeats and geometry | `turning "wear volume" "flank wear width" turning clearance angle nonuniform land length flank volume geometric reconstruction turning tool wear land measurement` | 14 |
+| 22 · repeats and geometry | `site:mdpi.com turning "first" vibration tool condition monitoring "baseline" wear differential same insert normalization signal change from fresh tool production turning` | 6 |
+| 22 · challenge | `"turning" "tool wear" "two" different cutting speeds probing "tool condition monitoring" diagnostic cut "tool wear" force vibration JSME Moriwaki reference cutting process` | 13 |
+| 22 · challenge | `"turning" "tool wear" two probe measurements diagnostic cuts "repeat" "reference" cutting conditions machine learning flank wear adaptive reference sensor redundancy` | 10 |
+| 22 · challenge | `"nonuniform" "volume" flank wear land model turned tool angle width integration flank wear volume loss 3D measured profile width Wear turning machining insert, geometry same wear width` | 14 |
+| 22 · challenge | `"flank wear volume" "width" turning geometry prediction quantitative methods cutting tool 3D flank wear volume measurement` | 14 |
+| 22 · process | `"Robustness improvement of tool life estimation assisted by a virtual manufacturing cell" "doi" author CNC` | 3 |
+| 22 · process | `"On-line metal cutting tool condition monitoring" 00084-X Dimla` | 17 |
+| 22 · process | `"A Baseline-Compensated Framework for Tool Condition Monitoring" milling or turning signals end mill` | 11 |
+
+### 22 December · Backward and forward links for the force screen
+
+OpenAlex, one high-citation title per nonempty direction. Filter for references with `cited_by:W…,title.search:flank wear` and citations with `cites:W…,title.search:flank wear`. Sort by `cited_by_count:desc`, page size 1. Counts are filtered matches. The nine returned records included Siddhpura and Stemmer already screened. No extra inclusion from this step. A filtered zero says nothing about total citations.
+
+| Seed | OpenAlex | References | Citations |
+|---|---|---:|---:|
+| Küntoğlu | W3114814413 | 16 | 3 |
+| Ee | W2078913543 | 2 | 0 |
+| Sikdar | W1984222652 | 2 | 4 |
+| Choudhury | W2025084737 | 2 | 11 |
+| López de Lacalle | W2755462253 | 1 | 0 |
+| Pashmforoush | W4402857439 | 1 | 1 |
+
+### Screening decisions
+
+- Added 14 unique records. Three turning abstracts generated new [cards](cards/) and C157–162. Ten entries need further evaluation. Yao was excluded for milling. Updated the existing Kim smartphone lead after reading the abstract. [Pusma Jurado](cards/pusmajurado2026fewshot.md) §3.5 and Fig. 8 clarify the coverage target (C163–164). Pending full texts, publication details for Gheith and the KAMP process in Yoon remain to check. No new venue ranking was verified.
+- Ee uses extra chip kinematics and measured edge force. A regional split with extra measurements remains possible even where one projected force is ambiguous. The Sikdar area and Choudhury ratio results support an empirical comparator. Neither calibrates our normal load.
+- Prior [varied-feed cycles](cards/moriwaki2004cycles.md), [normalized turning features](cards/pusmajurado2026fewshot.md), [geometric wear volume](cards/stahl2014archard.md) and [cross-edge modal features](cards/nouioua2026modal.md) preclude broad first-use claims. The limited search did not verify a comparison of AB, AA and BB with new-speed testing and common cost constraints. Anomaly detection, distinct tool-life targets and milling baselines cannot establish novelty or transfer for mean VB. See [the decision and unresolved comparisons](reviews/paired-mechanics.md#when-do-two-speeds-beat-a-repeat).
