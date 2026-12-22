@@ -1,0 +1,28 @@
+{
+  "reviewer": "codex-bound-22",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "inconclusive",
+  "result_sha256": "2ea261ee3de6db97371dda76144796e7b5f86a3fbb8941097e0e68e871d36d12",
+  "result_commit": "513c537d6b832214acee9200267311717045de21",
+  "method": "Ran py -3.12 experiments/damping-speed-contrast/runs/2026-12-22-02-modal/independent_check.py. This separate standard-library calculation uses factored frequency differences, half angles, scaled acceleration power, scalar norm inequalities and linear regression on visit differences. It reads the committed tables and result only for comparison. I checked the figure against the 270 m/min insert 5 minus rows, inspected the code change from the first attempt and verified both CLI fingerprints.",
+  "next_action": "Keep exposure and a prespecified empirical vibration comparator. Before any damping interpretation, independently constrain excitation, RPM, mode separation and mounting drift. A reviewed calculation could subdivide the continuous delay interval to tighten the one unresolved sign. The slope error target still requires separate evidence.",
+  "evidence": [
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/plan.json",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/design-review.json",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/modal.py",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/visits.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/slopes.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/bounds.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/equivalent.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/bounds.svg",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/result.json"
+  ],
+  "checks": {
+    "provenance": "The revised guard at bd9cc27 changes only the validation assertions and diagnostics. The approved design 2dcf9b4 precedes the unmodified provisional snapshot 513c537. All nine cases reuse 15 synthetic histories, five per speed with five visits each. No exclusions, fitting on measured data or physical calibration.",
+    "reproduction": "Checked all 675 visit rows, 135 slopes, 540 bounds, 15 equivalent spectra rows and all 15 result metrics. Maximum absolute table differences were below 1.62e-11, with matching flags and missing values. The reviewer's initial zero-width bracket check was sensitive to roundoff when intersecting singleton intervals. Starting bisection at a verified infeasible 1e-10 tolerance resolved it. Every computed threshold agreed within 1.79e-13. Verified stable quadratic margin, positive branch, rotation, exact recovery, fixed-diameter slopes, containment and opposite-slope spectra to better than 1e-12 relative.",
+    "criteria": "Every perturbed unequal-speed slope had the required sign and the four corrected mean absolute errors were below half their comparators. All four lay between 3 and 20/3 N s/(m mm), missing the positive criterion and clearing the negative cutoff. No clips, no primary sampled sign reversal and no false detections among 55 controls. At 270 m/min, insert 5 minus had an outer interval spanning zero with positive sampled extrema. The frozen decision is inconclusive.",
+    "limitations": "This verifies arithmetic on the same constructed spectra. The 20 perturbations reuse ten unequal-speed histories. A wider delay grid can lack sampled witnesses even when the continuous envelope contains the true damping. At 2% and 5% force power tolerances, three and 20 perturbed slopes respectively admit a reversal. Secondary mode and mount stresses yielded 7/15 and 15/15 false detections. They do not resolve the primary criterion. No measured wear prediction or damping attribution follows."
+  }
+}
