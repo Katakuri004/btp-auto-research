@@ -1,0 +1,26 @@
+{
+  "reviewer": "codex-turning-19",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "positive",
+  "result_sha256": "fc8f3d02498cd5a60cc1e1b1270e4a86032db1e156b64dc67d0ab33752ae4f02",
+  "result_commit": "9c524d266f3a62492a3d19066500212a23b563df",
+  "method": "Read the plan, source, report, figure, both tables and result. Ran the independent NumPy checker with CPython 3.12 on the same seeded draws. It constructs explicit reference trajectories, uses partition selection, and scores coverage via both band endpoints at each visit. No executor import. This is a recomputation, with no independent machining data.",
+  "next_action": "Report each held insert and its optical sensitivity. Separate calibration stock and a defensible target population would be needed before testing simultaneous bands. Stress the width cost of an independently bounded discrepancy in wear per travel.",
+  "evidence": [
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/plan.json",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/bands.py",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/design-review.json",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/coverage.csv",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/pooled.csv",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/bands.svg",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/REPORT.md",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/result.json"
+  ],
+  "checks": {
+    "provenance": "Checked plan 55503d94 and result fc8f3d02 via the project CLI, pinned code b0a390d, approved design e1078e1 and provisional snapshot 9c524d2. Fixed predictors and 39 plus one generated independent tools per repeat. Smaller calibration samples use prefixes. All comparisons share the same test object within each campaign.",
+    "reproduction": "The vectorized reconstruction agreed on all 42 whole-insert cells and the pooled diagnostic including counts, means, bounds and unbounded cases, plus all ten metrics to 1e-8 in recorded units. Rechecked ranks and the monotonicity of the generated paths. Pooled coverage was 469771 of 524288 visits and 46297 of 65536 inserts. The graphic agrees with these tables.",
+    "criteria": "Each of six primary paired losses had simultaneous 99% lower limit above five percentage points, the smallest 18.132686. The 18-insert conservative case and the pooled comparator cannot determine the verdict. Exact exchangeable rank fractions and matched simulation estimates agree within the stated family tolerance. All 14 rows at six and eight inserts have unbounded bands.",
+    "limitations": "Only a conditional shift warning is supported. The imposed slope shift has no measured connection to a particular Vc. The precision bounds cover simulation error under these draws and assumptions. They cannot quantify uncertainty for a real nine-insert experiment or separate visit dependence from the effect of changing the prediction target."
+  }
+}
