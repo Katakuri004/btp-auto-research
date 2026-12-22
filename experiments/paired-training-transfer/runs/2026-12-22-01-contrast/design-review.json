@@ -1,0 +1,20 @@
+{
+  "reviewer": "codex-turning-19",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "78231fcc97bfece6a8274269275dcf13948103ca616ee7d94c95b70e2a0b23b3",
+  "method": "Inspected plan 6050ee5 and pinned source e3d2deb without execution. Reconstructed fold membership, loss normalization, response slope, unit conversion, error covariance and paired deployment controls. Checked the claim against the single-trace derivation in the H3 note.",
+  "evidence": [
+    "experiments/paired-training-transfer/hypothesis.json",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/plan.json",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/contrast.py",
+    "knowledge/reviews/paired-mechanics.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "An exposure trend, extra rows or partner-independent ridge shrinkage can masquerade as uplift. The same 96 rows with equal model size and penalty, two false rotations, A-only and exposure fits test these rivals. The two rotations preserve visit and speed but may change order balance within a pair. The unpaired comparator remains essential. No production-only operating policy follows from paired histories.",
+    "method": "The B history at 0.004j km is valued at 180 m/min. The A amount is the balance in L. Differentiating the response in width gives (u+vx)/0.10 per mm. At rho 0.8 the sum and difference coordinates have squared weights 0.1 and 0.9 on unnormalised coordinates and the denominator remains 96. The ideal shared error fraction is 20/24. Inner omission uses only development tools. Independent, offset, curved, common and flat tests address identifiability. The corruption test must leave all predictions unchanged.",
+    "criteria": "A held extreme contains three tools with eight visits and four in the A-first check each. Use 192 campaigns for uncertainty, with both speeds and all stresses dependent within a seed. Gains against both false pairing and no pairing must clear 5 µm in each direction. A primary upper limit at or below 2 µm can reject usefulness on this simulation alone. Pointwise Monte Carlo ranges cannot establish real-tool generalization. Report the coefficient and prediction endpoints separately.",
+    "resources": "Array sizes and the 6,912 insert and 2,304 diagnostic rows fit the CPU plan. No special hardware, external measurements, licence, new package or private input is required."
+  }
+}
