@@ -1,0 +1,12 @@
+{
+  "agent_id": "codex-mode-22",
+  "attempt": 2,
+  "claimed_at": "2026-12-22T15:15:19Z",
+  "expires_at": "2026-12-22T19:15:19Z",
+  "heartbeat_at": "2026-12-22T15:15:19Z",
+  "hypothesis_id": "damping-speed-contrast",
+  "lease_seconds": 14400,
+  "queue_id": "q-0011",
+  "run_path": null,
+  "state": "claimed"
+}

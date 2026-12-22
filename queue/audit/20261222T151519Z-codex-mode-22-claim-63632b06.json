@@ -1,0 +1,8 @@
+{
+  "action": "claim",
+  "agent_id": "codex-mode-22",
+  "at": "2026-12-22T15:15:19Z",
+  "attempt": 2,
+  "dispatch_mode": "ring",
+  "queue_id": "q-0011"
+}
