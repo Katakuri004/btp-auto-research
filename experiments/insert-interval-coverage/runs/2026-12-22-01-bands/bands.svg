@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 548" width="1080" height="548" role="img" aria-labelledby="title desc">
+<title id="title">Will the prediction band cover all eight inspections?</title>
+<desc id="desc">Pooled calibration on six synthetic inserts covered 89.6% of visits but 70.6% of complete inserts. Using maximum error per insert on nine calibration inserts gave 90% coverage at the matched rate and about 70% after either five percent change in wear per travel.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#16334b;font-size:17px}.bold{font-weight:700}.small{font-size:15px;fill:#3f586a}.sub{font-size:19px;font-weight:700}.title{font-size:28px;font-weight:700}</style>
+<rect width="1080" height="548" fill="#f4f8fb"/>
+<text x="30" y="45" class="title">Will the prediction band cover all eight inspections?</text>
+<text x="30" y="76">Synthetic turning study · 65,536 campaigns · fixed exposure forecast · one new insert per campaign</text>
+<rect x="30" y="102" width="368" height="366" rx="14" fill="#fff" stroke="#ccdce4"/>
+<rect x="418" y="102" width="632" height="366" rx="14" fill="#fff" stroke="#ccdce4"/>
+<text x="51" y="139" class="sub">What pooling visits can hide</text>
+<text x="51" y="169" class="small">6 calibration inserts × 8 visits, same rate</text>
+<text x="51" y="218">Individual visits</text>
+<text x="375" y="218" text-anchor="end" class="bold">89.6%</text>
+<rect x="51" y="230" width="324" height="22" rx="3" fill="#e4edf2"/>
+<rect x="51" y="230" width="290.3" height="22" rx="3" fill="#28718f"/>
+<text x="51" y="301">Complete inserts</text>
+<text x="375" y="301" text-anchor="end" class="bold">70.6%</text>
+<rect x="51" y="313" width="324" height="22" rx="3" fill="#e4edf2"/>
+<rect x="51" y="313" width="228.9" height="22" rx="3" fill="#b45414"/>
+<path d="M51 362 H375" stroke="#d3dfe4"/>
+<text x="51" y="394" class="bold">With one score per insert,</text>
+<text x="51" y="419">rank 7 exceeds the 6 scores.</text>
+<text x="51" y="444">The 90% band is unbounded.</text>
+<text x="440" y="139" class="sub">Coverage of complete inserts after a rate change</text>
+<text x="440" y="168" class="small">Calibrate on each insert’s worst visit. Change wear per unit travel by ±5%.</text>
+<text x="444" y="210" class="bold">Inserts</text>
+<text x="585" y="210" text-anchor="middle" class="bold">Full width</text>
+<text x="733" y="210" text-anchor="middle" class="bold">Matched</text>
+<text x="851" y="210" text-anchor="middle" class="bold">−5% rate</text>
+<text x="969" y="210" text-anchor="middle" class="bold">+5% rate</text>
+<text x="469" y="246" text-anchor="middle">9</text>
+<text x="585" y="246" text-anchor="middle">36.94 µm</text>
+<rect x="677" y="222" width="112" height="36" rx="4" fill="#d9f1ef"/>
+<text x="733" y="246" text-anchor="middle" class="bold">89.96%</text>
+<rect x="795" y="222" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="851" y="246" text-anchor="middle" class="bold">70.08%</text>
+<rect x="913" y="222" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="969" y="246" text-anchor="middle" class="bold">70.05%</text>
+<text x="469" y="289" text-anchor="middle">18</text>
+<text x="585" y="289" text-anchor="middle">38.66 µm</text>
+<rect x="677" y="265" width="112" height="36" rx="4" fill="#d9f1ef"/>
+<text x="733" y="289" text-anchor="middle" class="bold">94.73%</text>
+<rect x="795" y="265" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="851" y="289" text-anchor="middle" class="bold">73.64%</text>
+<rect x="913" y="265" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="969" y="289" text-anchor="middle" class="bold">73.50%</text>
+<text x="469" y="332" text-anchor="middle">19</text>
+<text x="585" y="332" text-anchor="middle">36.78 µm</text>
+<rect x="677" y="308" width="112" height="36" rx="4" fill="#d9f1ef"/>
+<text x="733" y="332" text-anchor="middle" class="bold">89.91%</text>
+<rect x="795" y="308" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="851" y="332" text-anchor="middle" class="bold">70.09%</text>
+<rect x="913" y="308" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="969" y="332" text-anchor="middle" class="bold">69.98%</text>
+<text x="469" y="375" text-anchor="middle">39</text>
+<text x="585" y="375" text-anchor="middle">36.69 µm</text>
+<rect x="677" y="351" width="112" height="36" rx="4" fill="#d9f1ef"/>
+<text x="733" y="375" text-anchor="middle" class="bold">89.88%</text>
+<rect x="795" y="351" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="851" y="375" text-anchor="middle" class="bold">70.02%</text>
+<rect x="913" y="351" width="112" height="36" rx="4" fill="#fdebdc"/>
+<text x="969" y="375" text-anchor="middle" class="bold">69.90%</text>
+<text x="440" y="419" class="small">At 18 inserts, the rank rounds up to the largest score. At 19,</text>
+<text x="440" y="443" class="small">the rank stays at 18, so one score can exceed the threshold.</text>
+<text x="30" y="503" class="small">Simultaneous 99% simulation margins are ±0.85 percentage points for coverage and ±0.36 µm for mean full width.</text>
+<text x="30" y="527" class="small">Rates and errors are assumed. Measurements on the lathe are needed to relate a speed change to a wear rate.</text>
+</svg>

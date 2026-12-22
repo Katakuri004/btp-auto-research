@@ -1,0 +1,20 @@
+{
+  "reviewer": "codex-turning-19",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "55503d9414ce3f4ba12722f6ff0a508af1767f988da6f68fe4860677c61b6796",
+  "method": "Read the preregistration at bbab012 and source b0a390d before execution. Derived rank thresholds, width and drift bounds, paired loss and the family correction independently. Confirmed that each fit is a fixed predictor and that no held observation contributes to calibration.",
+  "evidence": [
+    "experiments/insert-interval-coverage/hypothesis.json",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/plan.json",
+    "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/bands.py",
+    "docs/study-gates.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "C119–120 apply to exchangeable units. The held unit is a complete eight-visit path. The pooled six-insert diagnostic and conservative 18-insert rank test whether dense sampling or an oversized quantile hides misses. The fixed exposure forecast isolates an omitted rate effect. Neither direction implies an actual change in speed.",
+    "method": "An extra test rank gives k = 7, 9, 9, 18, 18, 36 in the six cells. The first two exceed stock. The finite exchangeable rates are 9/10, 18/19, 18/20 and 36/40. The pooled diagnostic uses rank 45 of 48. Holding the test insert and thresholds fixed makes the loss equal to losses minus rescues per repeat. Even with opposite visit errors and maximum downward drift the width increment is at least 10.5 µm.",
+    "criteria": "Four cohorts times 14 uncertain quantities plus three pooled summaries gives 59. Union bounding 118 tails is valid under independent repeated campaigns even with shared cells. The paired outcome spans two, giving a margin of 1.6915 points. Six lower bounds above five and all 24 upper bounds below two are disjoint. Retain intermediate results as inconclusive. Report unbounded widths explicitly.",
+    "resources": "The 65,536 repeats require 40 short paths each and small accumulators. Standard-library CPU simulation, two compact summary tables and an independent reproduction suffice. No external data, new hardware or access required."
+  }
+}
