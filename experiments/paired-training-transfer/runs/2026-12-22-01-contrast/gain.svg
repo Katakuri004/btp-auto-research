@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="518" viewBox="0 0 1100 518" role="img" aria-labelledby="title desc">
+  <title id="title">The fitted interaction improved more than wear prediction</title>
+  <desc id="desc">Mean absolute error in the imposed interaction coefficient fell about 27 percent using training pairs. Neither speed achieved a 5 micrometre gain in single-trace wear prediction over unpaired or shifted-partner controls. Simulated study only.</desc>
+  <rect width="1100" height="518" fill="#f8faf8"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="30" y="44" font-size="30" font-weight="700" text-anchor="start" fill="#183040">Paired training sharpened the model but missed the wear target</text>
+    <text x="31" y="78" font-size="18" font-weight="400" text-anchor="start" fill="#446070">Simulated turning  ·  192 campaigns  ·  Train on both speeds of observation and predict from A alone</text>
+    <line x1="30" y1="99" x2="1070" y2="99" stroke="#d9e2e4" stroke-width="1" />
+    <line x1="429" y1="117" x2="429" y2="418" stroke="#d9e2e4" stroke-width="1" />
+    <text x="30" y="136" font-size="21" font-weight="700" text-anchor="start" fill="#183040">Interaction coefficient error</text>
+    <text x="31" y="165" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Mean absolute error (N·s/m). Lower is better.</text>
+    <text x="459" y="136" font-size="21" font-weight="700" text-anchor="start" fill="#183040">Reduction in wear error</text>
+    <text x="459" y="165" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Comparator MAE minus paired MAE (µm). Positive favours pairing.</text>
+    <line x1="649" y1="199" x2="649" y2="406" stroke="#dbe2e2" stroke-width="1" />
+    <text x="649" y="427" font-size="15" font-weight="500" text-anchor="middle" fill="#667988">−1</text>
+    <line x1="713" y1="199" x2="713" y2="406" stroke="#4a6774" stroke-width="2" />
+    <text x="713" y="427" font-size="15" font-weight="500" text-anchor="middle" fill="#667988">0</text>
+    <line x1="777" y1="199" x2="777" y2="406" stroke="#dbe2e2" stroke-width="1" />
+    <text x="777" y="427" font-size="15" font-weight="500" text-anchor="middle" fill="#667988">1</text>
+    <line x1="841" y1="199" x2="841" y2="406" stroke="#dbe2e2" stroke-width="1" />
+    <text x="841" y="427" font-size="15" font-weight="500" text-anchor="middle" fill="#667988">2</text>
+    <line x1="905" y1="199" x2="905" y2="406" stroke="#dbe2e2" stroke-width="1" />
+    <text x="905" y="427" font-size="15" font-weight="500" text-anchor="middle" fill="#667988">3</text>
+    <line x1="969" y1="199" x2="969" y2="406" stroke="#dbe2e2" stroke-width="1" />
+    <text x="969" y="427" font-size="15" font-weight="500" text-anchor="middle" fill="#667988">4</text>
+    <line x1="1033" y1="199" x2="1033" y2="406" stroke="#914d10" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="1033" y="427" font-size="15" font-weight="500" text-anchor="middle" fill="#914d10">5</text>
+    <text x="1033" y="192" font-size="14" font-weight="600" text-anchor="middle" fill="#914d10">Target</text>
+    <text x="31" y="214" font-size="17" font-weight="650" text-anchor="start" fill="#183040">120 m/min</text>
+    <text x="459" y="214" font-size="17" font-weight="650" text-anchor="start" fill="#183040">120 m/min</text>
+    <text x="31" y="249" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Unpaired</text>
+    <rect x="120" y="236" width="197" height="16" rx="2" fill="#667988"/>
+    <text x="327" y="249" font-size="16" font-weight="600" text-anchor="start" fill="#183040">2.10</text>
+    <text x="459" y="249" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Unpaired</text>
+    <line x1="733" y1="244" x2="806" y2="244" stroke="#05746e" stroke-width="4" />
+    <line x1="733" y1="237" x2="733" y2="251" stroke="#05746e" stroke-width="2" />
+    <line x1="806" y1="237" x2="806" y2="251" stroke="#05746e" stroke-width="2" />
+    <circle cx="769" cy="244" r="6.5" stroke="#fff" stroke-width="1.5" fill="#05746e"/>
+    <text x="822" y="249" font-size="16" font-weight="700" text-anchor="start" fill="#05746e">+0.88</text>
+    <text x="31" y="280" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Paired</text>
+    <rect x="120" y="267" width="144" height="16" rx="2" fill="#05746e"/>
+    <text x="274" y="280" font-size="16" font-weight="600" text-anchor="start" fill="#183040">1.53</text>
+    <text x="459" y="280" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Shifted partner</text>
+    <line x1="715" y1="275" x2="740" y2="275" stroke="#05746e" stroke-width="4" />
+    <line x1="715" y1="268" x2="715" y2="282" stroke="#05746e" stroke-width="2" />
+    <line x1="740" y1="268" x2="740" y2="282" stroke="#05746e" stroke-width="2" />
+    <circle cx="727" cy="275" r="6.5" stroke="#fff" stroke-width="1.5" fill="#05746e"/>
+    <text x="756" y="280" font-size="16" font-weight="700" text-anchor="start" fill="#05746e">+0.23</text>
+    <text x="31" y="323" font-size="17" font-weight="650" text-anchor="start" fill="#183040">270 m/min</text>
+    <text x="459" y="323" font-size="17" font-weight="650" text-anchor="start" fill="#183040">270 m/min</text>
+    <text x="31" y="358" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Unpaired</text>
+    <rect x="120" y="345" width="209" height="16" rx="2" fill="#667988"/>
+    <text x="339" y="358" font-size="16" font-weight="600" text-anchor="start" fill="#183040">2.22</text>
+    <text x="459" y="358" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Unpaired</text>
+    <line x1="685" y1="353" x2="726" y2="353" stroke="#05746e" stroke-width="4" />
+    <line x1="685" y1="346" x2="685" y2="360" stroke="#05746e" stroke-width="2" />
+    <line x1="726" y1="346" x2="726" y2="360" stroke="#05746e" stroke-width="2" />
+    <circle cx="706" cy="353" r="6.5" stroke="#fff" stroke-width="1.5" fill="#05746e"/>
+    <text x="742" y="358" font-size="16" font-weight="700" text-anchor="start" fill="#05746e">−0.12</text>
+    <text x="31" y="389" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Paired</text>
+    <rect x="120" y="376" width="152" height="16" rx="2" fill="#05746e"/>
+    <text x="282" y="389" font-size="16" font-weight="600" text-anchor="start" fill="#183040">1.62</text>
+    <text x="459" y="389" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Shifted partner</text>
+    <line x1="700" y1="384" x2="733" y2="384" stroke="#05746e" stroke-width="4" />
+    <line x1="700" y1="377" x2="700" y2="391" stroke="#05746e" stroke-width="2" />
+    <line x1="733" y1="377" x2="733" y2="391" stroke="#05746e" stroke-width="2" />
+    <circle cx="716" cy="384" r="6.5" stroke="#fff" stroke-width="1.5" fill="#05746e"/>
+    <text x="749" y="389" font-size="16" font-weight="700" text-anchor="start" fill="#05746e">+0.05</text>
+    <line x1="30" y1="444" x2="1070" y2="444" stroke="#d9e2e4" stroke-width="1" />
+    <text x="31" y="473" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Each campaign holds out three whole inserts per speed. The shifted control averages two false training matches.</text>
+    <text x="31" y="499" font-size="16" font-weight="400" text-anchor="start" fill="#183040">Whiskers span ±3 Monte Carlo standard errors on mean gain. The 5 µm target is illustrative.</text>
+  </g>
+</svg>

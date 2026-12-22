@@ -1,0 +1,138 @@
+{
+  "plan_sha256": "78231fcc97bfece6a8274269275dcf13948103ca616ee7d94c95b70e2a0b23b3",
+  "design_commit": "c26656dad8d9967e335aeed454469b5fa63aa6e9",
+  "executor": "codex-pairs-1",
+  "outcome": "negative",
+  "decision": "drop",
+  "ready": false,
+  "summary": "Across 192 simulated campaigns, pairing reduced mean absolute interaction coefficient error by 26.8% and 27.1% when holding out 120 and 270 m/min. Single-trace width MAE fell 0.879 µm at 120 and rose 0.116 µm at 270 relative to identical rows used independently. Gains over shifted partners were 0.226 and 0.054 µm. All four upper bounds were below the illustrative 2 µm rejection boundary. No primary campaign cleared 5 µm on both comparisons at both speeds.",
+  "limitations": "Assumed response with speed-dependent wear sensitivity and known corrected units, synthetic inserts, fixed ridge and noise, illustrative optical error and margins, no forced wear change within a visit. The partner rotations preserve speed and scheduled stage but can disrupt opposite cut order. Dependence between fits remains. This does not evaluate acquisition of B at prediction time or a production-only policy.",
+  "next_action": "Drop the useful single-trace pairing advantage for this model. Retain the primary A versus B observation study. Before revisiting H3, establish single-trace repeatability, order sensitivity and mount stability at both speeds on separate approved pilots. Use equal-row unpaired and covariance-weighted fits as controls.",
+  "resources_used": {
+    "software": "CPython 3.12.10, NumPy 2.5.2 and Git. No new packages.",
+    "access": "Constructed arrays only. No machine access, private inputs, downloaded datasets or licensed solver.",
+    "compute": "One CPU process. Script reported 1.532 seconds including three CSV writes totaling 3465343 bytes. Peak memory unmeasured. No GPU.",
+    "implementation": "Unchanged 217-line contrast.py after preflight. The descriptive SVG uses grid.csv and fits.csv. Its preview used existing Node.js and Sharp separately."
+  },
+  "artifacts": [
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/insert.csv",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/fits.csv",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/grid.csv",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/gain.svg"
+  ],
+  "claims": [
+    "C139",
+    "C141",
+    "C142",
+    "C143",
+    "C150",
+    "C151"
+  ],
+  "metrics": [
+    {
+      "name": "Paired MAE at 120 m/min",
+      "value": 0.01582533373768022,
+      "unit": "mm"
+    },
+    {
+      "name": "unpaired minus paired mean at 120 m/min",
+      "value": 0.0008794659765071971,
+      "unit": "mm"
+    },
+    {
+      "name": "unpaired minus paired lower at 120 m/min",
+      "value": 0.0003091052813456983,
+      "unit": "mm"
+    },
+    {
+      "name": "unpaired minus paired upper at 120 m/min",
+      "value": 0.001449826671668696,
+      "unit": "mm"
+    },
+    {
+      "name": "rotated minus paired mean at 120 m/min",
+      "value": 0.00022553222142199792,
+      "unit": "mm"
+    },
+    {
+      "name": "rotated minus paired lower at 120 m/min",
+      "value": 0.00003594536426954859,
+      "unit": "mm"
+    },
+    {
+      "name": "rotated minus paired upper at 120 m/min",
+      "value": 0.0004151190785744472,
+      "unit": "mm"
+    },
+    {
+      "name": "Mean absolute interaction error paired at 120 m/min",
+      "value": 1.533814485676504,
+      "unit": "N s/m"
+    },
+    {
+      "name": "Mean absolute interaction error unpaired at 120 m/min",
+      "value": 2.0953463781774926,
+      "unit": "N s/m"
+    },
+    {
+      "name": "Paired MAE at 270 m/min",
+      "value": 0.02689556835199211,
+      "unit": "mm"
+    },
+    {
+      "name": "unpaired minus paired mean at 270 m/min",
+      "value": -0.00011566622016359646,
+      "unit": "mm"
+    },
+    {
+      "name": "unpaired minus paired lower at 270 m/min",
+      "value": -0.0004313875445292288,
+      "unit": "mm"
+    },
+    {
+      "name": "unpaired minus paired upper at 270 m/min",
+      "value": 0.00020005510420203592,
+      "unit": "mm"
+    },
+    {
+      "name": "rotated minus paired mean at 270 m/min",
+      "value": 0.000053644289298051034,
+      "unit": "mm"
+    },
+    {
+      "name": "rotated minus paired lower at 270 m/min",
+      "value": -0.00020637289331635562,
+      "unit": "mm"
+    },
+    {
+      "name": "rotated minus paired upper at 270 m/min",
+      "value": 0.0003136614719124577,
+      "unit": "mm"
+    },
+    {
+      "name": "Mean absolute interaction error paired at 270 m/min",
+      "value": 1.618595585726154,
+      "unit": "N s/m"
+    },
+    {
+      "name": "Mean absolute interaction error unpaired at 270 m/min",
+      "value": 2.2192013163225925,
+      "unit": "N s/m"
+    },
+    {
+      "name": "Campaigns meeting 5 µm on both comparisons at both held speeds in linear case",
+      "value": 0,
+      "unit": "campaigns of 192"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}
