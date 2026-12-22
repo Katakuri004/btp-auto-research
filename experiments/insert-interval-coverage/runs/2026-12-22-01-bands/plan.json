@@ -1,0 +1,39 @@
+{
+  "hypothesis_id": "insert-interval-coverage",
+  "run_id": "2026-12-22-01-bands",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-interval-1",
+  "input_provenance": "Constructed mean VB histories only. No machine measurements or fitted parameters. C119–120 motivate the coverage calculation. C22 and C60 motivate whole inserts and separate speed tests. At 420667d964a5f58577ab843e6bf330d37cceb30d the study leaves six development inserts per outer split before any fitting. Larger independent calibration cohorts are hypothetical. No physical speed, error law or process coefficient is estimated.",
+  "command": "py -3.12 experiments/insert-interval-coverage/runs/2026-12-22-01-bands/bands.py experiments/insert-interval-coverage/runs/2026-12-22-01-bands",
+  "baseline": "Freeze the exposure-only prediction 40 + 25j µm for j=1,...,8 equal-travel checkpoints. Construct reference mean VB in µm as this prediction plus U + E_j. Each insert has one U uniform on [−15,15] and independent E_j uniform on [−6,6]. Use max absolute error over all eight visits per calibration insert. A new insert is covered only if all eight references are within the symmetric band. Rank k=ceil(0.9(n+1)), finite width twice the kth order statistic. If k>n use infinity and report separately. Never pool the unbounded cells with finite ones.",
+  "comparator": "For the same held insert add d*j/8 to the reference width for d in {0, ±5, ±10, ±20} µm, modeling matched speed and two signed changes in wear per travel of 2.5%, 5% and 10%. The speed labels are schematic. No assumption assigns a sign to a real speed. Reuse the calibration scores, predictor, test offset and all jitter. Include n=6,8,9,18,19,39. The n=18 rank is conservative. As a diagnostic only, pool all 48 calibration visits at n=6 under zero shift and report average visit coverage and whole-insert coverage using rank 45 of 48. No model fitting or exclusions.",
+  "independent_unit": "One held insert and 39 independent simulated calibration inserts per repeat. CPython random.Random(2026122209) with 65536 independent Monte Carlo repeats assumed. Each row uses one scaled random() for the offset then eight for the visit errors. Generate the calibration rows first, use their prefixes for smaller n, draw the test row last. Cells share draws. Count each repeat once even for pooled visit fractions. Zero measured inserts.",
+  "metric": "Report exact matched rank probability by enumeration. Store hits, losses, rescues, coverage in %, paired loss (matched minus shifted) in percentage points and mean full width in mm. Simultaneous 99% Monte Carlo bounds by Hoeffding and union bound. For R=65536, epsilon=sqrt(log(2*59/0.01)/(2R)) times each outcome range. Four finite sizes each give 7 joint coverages (100 pp), 6 differences (200 pp), one width (0.042 mm). Three pooled means have ranges 100 pp, 100 pp and 0.042 mm. Zero shifts give identically zero loss. Unbounded cases are deterministic.",
+  "positive_if": "Advance a conditional shift warning only if the lower bound on paired coverage loss exceeds 5 percentage points in all six primary cells, d=±10 µm at each of 9, 19 and 39 calibration inserts. These sizes give exact 90% matched rank coverage. Five points would add half the nominal miss budget. This is a planning sensitivity, not an adoption limit.",
+  "negative_if": "Drop that warning for this grid only if all 24 finite shifted upper bounds are below 2 percentage points, one fifth of the nominal miss budget. Otherwise inconclusive unless positive. Failure of any validity requirement is invalid. The pooled diagnostic cannot change the verdict.",
+  "validity_checks": "Require all 42 whole-insert cells, one pooled row, 24 finite shifted comparisons and six primary cells. Check exact rank counts by leaving each possible test rank out. Each finite matched estimate must be within its simultaneous margin of k/(n+1). Reject a matched threshold tie, nonpositive or >21 µm finite radius, unexpected unbounded case or inconsistent matched and paired counts. Worst-case widths must stay in (0,300) µm with every increment positive. Independent review to check integer counts exactly, numerical summary fields within 1e-8 in recorded units and decision from common inputs.",
+  "method_basis": "The exchangeable objects are trajectory scores. Independent continuous matched scores give uniform test rank. A speed-dependent omitted wear-rate term can break that symmetry even when calibration is plentiful. The 18-insert case and small shifts challenge whether a conservative rank can mask this. Hoeffding uses independent bounded replicate outcomes, allowing correlation among cells. Timing and offset amplitudes are illustrative. No novel coverage theorem or physical transfer claim.",
+  "literature": [
+    "C22",
+    "C60",
+    "C119",
+    "C120"
+  ],
+  "resources": {
+    "software": "CPython 3.12 standard library and Git.",
+    "access": "Synthetic local calculation only. No private files, paid packages, instruments or physical inserts.",
+    "compute": "Single CPU process, expected under two minutes, under 100 MB working memory and under 1 MB output. No GPU.",
+    "implementation": "115 lines of pinned bands.py. Allow separate post-run explanatory SVG from tabulated values and independent reviewer code."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "b0a390d0234041b4354175a8f43a6ceff7b6e577",
+    "paths": [
+      "experiments/insert-interval-coverage/runs/2026-12-22-01-bands/bands.py"
+    ]
+  }
+}
