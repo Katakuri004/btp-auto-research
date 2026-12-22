@@ -2,11 +2,11 @@
   "agent_id": "codex-interval-1",
   "attempt": 2,
   "claimed_at": "2026-12-22T15:14:59Z",
-  "expires_at": "2026-12-22T19:19:37Z",
-  "heartbeat_at": "2026-12-22T15:19:37Z",
+  "expires_at": "2026-12-22T19:22:00Z",
+  "heartbeat_at": "2026-12-22T15:22:00Z",
   "hypothesis_id": "insert-interval-coverage",
   "lease_seconds": 14400,
   "queue_id": "q-0009",
   "run_path": "experiments/insert-interval-coverage/runs/2026-12-22-01-bands",
-  "state": "designed"
+  "state": "executed"
 }
