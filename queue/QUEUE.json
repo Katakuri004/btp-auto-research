@@ -1,5 +1,5 @@
 {
-  "cursor": 0,
+  "cursor": 8,
   "dispatch_mode": "ring",
   "items": [
     {
@@ -129,14 +129,14 @@
       "topic": "M01"
     },
     {
-      "attempts": 2,
+      "attempts": 3,
       "created_at": "2026-12-18T19:01:24Z",
       "created_by": "codex-intake",
       "hypothesis_id": "flank-load-identifiability",
       "id": "q-0008",
       "priority": 8,
       "proposal_version": 1,
-      "state": "queued",
+      "state": "claimed",
       "title": "Can one turning force trace support two different Archard flank-wear predictions?",
       "topic": "M05"
     },

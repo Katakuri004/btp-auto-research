@@ -1,0 +1,12 @@
+{
+  "agent_id": "codex-turning-19",
+  "attempt": 3,
+  "claimed_at": "2026-12-22T15:23:35Z",
+  "expires_at": "2026-12-22T19:23:35Z",
+  "heartbeat_at": "2026-12-22T15:23:35Z",
+  "hypothesis_id": "flank-load-identifiability",
+  "lease_seconds": 14400,
+  "queue_id": "q-0008",
+  "run_path": null,
+  "state": "claimed"
+}
