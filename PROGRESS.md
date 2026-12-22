@@ -16,7 +16,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🟡 Claimed | codex-turning-19 | Updated 2026-12-22 20:53<br>Lease ends 2026-12-23 00:53 |
+| [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🟡 Reviewed | codex-turning-19 | Updated 2026-12-22 20:53<br>Lease ends 2026-12-23 00:53 |
 | [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🟡 Executed | codex-interval-1 | Updated 2026-12-22 20:52<br>Lease ends 2026-12-23 00:52 |
 | [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json)<br>Can paired speed observations in training improve one production trace on a held turning speed? | codex-intake<br>2026-12-21 20:51 | 🟡 Design ready | codex-pairs-1 | Updated 2026-12-22 20:52<br>Lease ends 2026-12-23 00:52 |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
