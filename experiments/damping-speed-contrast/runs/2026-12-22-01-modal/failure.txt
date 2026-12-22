@@ -1,0 +1,14 @@
+Preflight 92cf3f13148d7ebe6f7b73577952f9e97706c3d8
+Repository-relative command
+py -3.12 experiments/damping-speed-contrast/runs/2026-12-22-01-modal/modal.py experiments/damping-speed-contrast/runs/2026-12-22-01-modal
+
+Process exit code 1. Local directory prefix removed from traceback.
+Traceback (most recent call last):
+  File "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/modal.py", line 166, in <module>
+    simulate(Path(sys.argv[1]))
+  File "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/modal.py", line 137, in simulate
+    assert ik and np.all(inn[0] <= d[:, :, 0]+TOL) and np.all(inn[1] >= d[:, :, 0]-TOL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+No CSV files written. This execution was not retried.

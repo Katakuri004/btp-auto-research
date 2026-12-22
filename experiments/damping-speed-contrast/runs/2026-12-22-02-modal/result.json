@@ -1,0 +1,120 @@
+{
+  "plan_sha256": "9d4ac9bcc983a26b74c5d98b839bc019ec46da4a6d0174c81696e2ebe3c328db",
+  "design_commit": "2dcf9b4f9beb93205dc14c322e315ccdf55cb620",
+  "executor": "codex-mode-22",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "ready": false,
+  "summary": "All 20 perturbed unequal-speed point slopes had the correct sign. Mean absolute slope errors of 4.898–5.033 N s/(m mm) missed the target of 3, below the negative cutoff of 20/3. One primary outer interval included zero without a sampled reversal. Opposite signs were feasible for three histories at ±2% force power and all 20 at ±5%. Unrestricted force spectra exactly compensated opposite wear coefficients.",
+  "limitations": "Constructed deterministic spectra with calibrated mass, stiffness and projection. The 20 perturbations reuse ten unequal-speed histories. No sampling intervals or measured inputs. Independent force bounds per bin and free damping per trace can be conservative. Nearby modes and mounting shifts can imitate wear. No VB prediction, process damping calibration or physical transfer estimate.",
+  "next_action": "Keep log RMS and exposure controls. Before attributing damping to wear, independently bound force spectra, validate modal separation and actual RPM, test equal-speed drift and refine continuous delay bounds. Require new reviewed evidence for the error target.",
+  "resources_used": {
+    "software": "CPython 3.12.10, NumPy 2.5.2 and Git.",
+    "access": "Local simulation only. No external measurements, private records or lathe.",
+    "compute": "0.719 s CPU run including startup, 170725 bytes across four tables before Git conversion. Peak memory unmeasured. No GPU.",
+    "implementation": "Pinned 170-line modal.py. Summaries and SVG derived from its tables. A Windows console encoding error in a post-run header was resolved by displaying the same tables with an ASCII label. No new dependency or analysis change."
+  },
+  "artifacts": [
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/visits.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/slopes.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/bounds.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/equivalent.csv",
+    "experiments/damping-speed-contrast/runs/2026-12-22-02-modal/bounds.svg"
+  ],
+  "claims": [
+    "C139",
+    "C140",
+    "C141",
+    "C153",
+    "C154",
+    "C155",
+    "C156"
+  ],
+  "metrics": [
+    {
+      "name": "Synthetic insert histories",
+      "value": 15,
+      "unit": "histories"
+    },
+    {
+      "name": "Paired visits across all cases",
+      "value": 675,
+      "unit": "pairs"
+    },
+    {
+      "name": "Primary perturbed unequal-speed point signs correct",
+      "value": 20,
+      "unit": "slopes"
+    },
+    {
+      "name": "Primary apparent contrast MAE",
+      "value": 8.973501829122375,
+      "unit": "N s/m"
+    },
+    {
+      "name": "Primary corrected contrast MAE",
+      "value": 0.3562690762146225,
+      "unit": "N s/m"
+    },
+    {
+      "name": "Primary apparent slope MAE",
+      "value": 62.117532508795264,
+      "unit": "N s/(m mm)"
+    },
+    {
+      "name": "Primary corrected slope MAE",
+      "value": 4.978588691688982,
+      "unit": "N s/(m mm)"
+    },
+    {
+      "name": "Primary outer intervals crossing zero",
+      "value": 1,
+      "unit": "slopes"
+    },
+    {
+      "name": "Primary feasible reversals",
+      "value": 0,
+      "unit": "slopes"
+    },
+    {
+      "name": "Feasible reversals at 2 percent power",
+      "value": 3,
+      "unit": "slopes"
+    },
+    {
+      "name": "Feasible reversals at 5 percent power",
+      "value": 20,
+      "unit": "slopes"
+    },
+    {
+      "name": "Primary false detections",
+      "value": 0,
+      "unit": "slopes"
+    },
+    {
+      "name": "Second mode false detections",
+      "value": 7,
+      "unit": "slopes"
+    },
+    {
+      "name": "Mount drift false detections",
+      "value": 15,
+      "unit": "slopes"
+    },
+    {
+      "name": "Maximum equivalent spectrum relative deviation",
+      "value": 8.881784197001252e-16,
+      "unit": "ratio"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}

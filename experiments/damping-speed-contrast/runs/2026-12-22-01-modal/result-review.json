@@ -1,0 +1,24 @@
+{
+  "reviewer": "codex-turning-19",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "invalid",
+  "result_sha256": "37419ae2980c1399225c9bdc39a5c14bdc295ebb9026ca9157b3420eeb10b9c1",
+  "result_commit": "94d5fcd835b3bb6d1505783e4c031e94b1ed12fc",
+  "method": "Checked the CLI fingerprint, Git commits and recorded traceback. Independently reproduced the validation failure with the unmodified modal.py via Python runpy.run_path as __main__ using a temporary output folder. On AssertionError inspected the last traceback frame in simulate including key, eps, rho, ik, ok and ext against d.",
+  "next_action": "Retain this invalid record. Use a new independently reviewed attempt with primary witness checks at the intended delay tolerance and continuous outer containment at all tolerances. Keep the physical model and decision thresholds fixed.",
+  "evidence": [
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/plan.json",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/design-review.json",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/modal.py",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/failure.txt",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/REPORT.md",
+    "experiments/damping-speed-contrast/runs/2026-12-22-01-modal/result.json"
+  ],
+  "checks": {
+    "provenance": "The design 92cf3f1 and provisional record 94d5fcd follow the code at 4d2cf2b. The result fingerprint matches. Simulation only. No complete output tables were claimed.",
+    "reproduction": "Reproduced the stop at line 137 with zero tables. The independent replay identified key [120, 1, plus], eps 0.01, rho 0.001, inner feasible false and outer feasible true. The outer bounds contained the imposed damping. The original traceback alone did not establish those parameters.",
+    "criteria": "At this wider tolerance the three delays omit the true perturbed delay. Membership in the outer envelope need not imply membership in the three witness samples. The assertion therefore overreaches the primary-only requirement. No directional finding is admissible.",
+    "limitations": "The replay establishes a software validation failure only. It does not establish that the correction is beneficial, or that the proposed damping is identifiable from any physical signals."
+  }
+}
