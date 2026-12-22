@@ -2,9 +2,9 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**12 queue items** · 2 waiting · 3 in progress · 7 completed · 0 need help
+**12 queue items** · 2 waiting · 2 in progress · 8 completed · 0 need help
 
-**19 of 34 hypotheses have results** across 28 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**20 of 34 hypotheses have results** across 30 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
@@ -19,7 +19,6 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Last · codex-turning-19 | 2026-12-22 20:44 · expired |
 | [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🟡 Executed | codex-interval-1 | Updated 2026-12-22 20:52<br>Lease ends 2026-12-23 00:52 |
 | [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json)<br>Can paired speed observations in training improve one production trace on a held turning speed? | codex-intake<br>2026-12-21 20:51 | 🟡 Claimed | codex-pairs-1 | Updated 2026-12-22 20:45<br>Lease ends 2026-12-23 00:45 |
-| [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | 🟡 Reviewed | codex-mode-22 | Updated 2026-12-22 20:49<br>Lease ends 2026-12-23 00:49 |
 | [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json)<br>Can two observation windows separate a reversible pause response from permanent wear in turning? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Last · codex-cool-22 | 2026-12-22 20:44 · expired |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
@@ -28,17 +27,19 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md)<br>positive | codex-turning-19 | 2026-12-20 00:04<br>Held 11m 57s |
 | [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md)<br>positive | codex-turning-19 | 2026-12-21 01:21<br>Held 13m 18s |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md)<br>positive | codex-turning-19 | 2026-12-21 20:39<br>Held 3h 13m 46s |
+| [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | [✅ Completed](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md)<br>inconclusive | codex-mode-22 | 2026-12-22 20:52<br>Held 6m 52s |
 
 ## Results by hypothesis
 
-**15 positive** · **8 negative** · **5 inconclusive**
+**15 positive** · **8 negative** · **6 inconclusive** · **1 invalid**
 
-**25 of 28 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**27 of 30 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
+| [Can a delay correction distinguish wear-dependent damping from excitation in turning vibration?](experiments/damping-speed-contrast/hypothesis.json) · 2 tests<br>[2026-12-22 · synthetic · modal](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md) | 🟠 Inconclusive · retest | codex-mode-22 | [codex-bound-22](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/result-review.json) | [3m 22s](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/result.json) |
 | [When can reversing two production-speed blocks leave a measurable flank-width difference at equal output?](experiments/speed-block-order/hypothesis.json)<br>[2026-12-21 · public-data · flow](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [flow-review](experiments/speed-block-order/runs/2026-12-21-01-flow/result-review.json) | [3m 46s](experiments/speed-block-order/runs/2026-12-21-01-flow/result.json) |
 | [Can lost high-wear records make an added sensor look better than vibration alone?](experiments/sensor-common-visits/hypothesis.json)<br>[2026-12-21 · synthetic · availability](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [availability-review](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result-review.json) | [3m 46s](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result.json) |
 | [Can matched cutting time and stock removal leave unequal thermal states at inspection?](experiments/thermal-history-equivalence/hypothesis.json)<br>[2026-12-19 · analytic · pause](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [pause-reviewer](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result-review.json) | [2m 4s](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result.json) |
@@ -59,10 +60,11 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [ExtraDrey supports a matched replicated speed transfer](experiments/extradrey-cross-speed-coverage/hypothesis.json)<br>[2026-12-11 · public-data · coverage](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md) | 🔴 Negative · drop | Unrecorded | Historical | [Unrecorded](experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/result.json) |
 | [Mixed-tool validation can reverse model ranking](experiments/tool-group-split-audit/hypothesis.json)<br>[2026-12-10 · public-data · vicomtech](experiments/tool-group-split-audit/runs/2026-12-10-01-vicomtech/REPORT.md) | 🟢 Positive · advance | Unrecorded | Historical | [Unrecorded](experiments/tool-group-split-audit/runs/2026-12-10-01-vicomtech/result.json) |
 
-<details><summary>All 9 earlier attempts</summary>
+<details><summary>All 10 earlier attempts</summary>
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
+| [Can a delay correction distinguish wear-dependent damping from excitation in turning vibration?](experiments/damping-speed-contrast/hypothesis.json)<br>[2026-12-22 · synthetic · modal](experiments/damping-speed-contrast/runs/2026-12-22-01-modal/REPORT.md) | ⚠️ Invalid · retest | codex-mode-22 | [codex-turning-19](experiments/damping-speed-contrast/runs/2026-12-22-01-modal/result-review.json) | [1m 53s](experiments/damping-speed-contrast/runs/2026-12-22-01-modal/result.json) |
 | [Does one nominal cutting speed hold rotational excitation fixed across visits?](experiments/reference-speed-rpm/hypothesis.json)<br>[2026-12-12 · public-data · rotation](experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md) | 🟠 Inconclusive · retest | integration-agent | [benchmark-result-reviewer](experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/result-review.json) | [1m 1s](experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/result.json) |
 | [Wear geometry and the mean flank-width label](experiments/morphology-and-wear-label/hypothesis.json)<br>[2026-12-12 · public-data · pairing](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md) | 🟢 Positive · advance | integration-agent | [benchmark-result-reviewer](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/result-review.json) | [11m 25s](experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/result.json) |
 | [Wear geometry and the mean flank-width label](experiments/morphology-and-wear-label/hypothesis.json)<br>[2026-12-12 · public-data · datum-transfer](experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md) | 🔴 Negative · retest | integration-agent | [benchmark-result-reviewer](experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/result-review.json) | [14h 36m 6s](experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/result.json) |
@@ -97,13 +99,14 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | integration-agent | 0 | 0 | 0 | 18 | 0 |
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
 | codex-intake | 12 | 0 | 0 | 0 | 0 |
-| codex-turning-19 | 0 | 0 | 4 | 4 | 0 |
+| codex-turning-19 | 0 | 0 | 4 | 4 | 1 |
 | codex-interval-1 | 0 | 1 | 1 | 1 | 0 |
+| codex-mode-22 | 0 | 0 | 1 | 2 | 0 |
 | codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
 | codex-modal-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
 | availability-review | 0 | 0 | 0 | 0 | 1 |
-| codex-mode-22 | 0 | 1 | 0 | 0 | 0 |
+| codex-bound-22 | 0 | 0 | 0 | 0 | 1 |
 | codex-pairs-1 | 0 | 1 | 0 | 0 | 0 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | flow-review | 0 | 0 | 0 | 0 | 1 |
@@ -127,6 +130,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-14 | 4 | 3 | 15 |
 | 2026-12-19 | 5 | 2 | 17 |
 | 2026-12-21 | 3 | 2 | 19 |
+| 2026-12-22 | 0 | 2 | 20 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 
