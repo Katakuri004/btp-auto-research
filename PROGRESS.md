@@ -10,14 +10,14 @@
 
 ## Shared queue
 
-**Last queue update** 2026-12-22 20:46 IST (UTC+05:30). **Next at that update** [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json).
+**Last queue update** 2026-12-22 20:49 IST (UTC+05:30). **Next at that update** [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🔵 Waiting | Last · codex-turning-19 | 2026-12-22 20:44 · expired |
-| [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🟡 Claimed | codex-interval-1 | Updated 2026-12-22 20:44<br>Lease ends 2026-12-23 00:44 |
+| [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🟡 Design ready | codex-interval-1 | Updated 2026-12-22 20:49<br>Lease ends 2026-12-23 00:49 |
 | [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json)<br>Can paired speed observations in training improve one production trace on a held turning speed? | codex-intake<br>2026-12-21 20:51 | 🟡 Claimed | codex-pairs-1 | Updated 2026-12-22 20:45<br>Lease ends 2026-12-23 00:45 |
 | [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | 🟡 Executed | codex-mode-22 | Updated 2026-12-22 20:46<br>Lease ends 2026-12-23 00:46 |
 | [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json)<br>Can two observation windows separate a reversible pause response from permanent wear in turning? | codex-intake<br>2026-12-21 20:51 | 🔵 Waiting | Last · codex-cool-22 | 2026-12-22 20:44 · expired |
