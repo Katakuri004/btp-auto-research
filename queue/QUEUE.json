@@ -1,5 +1,5 @@
 {
-  "cursor": 8,
+  "cursor": 9,
   "dispatch_mode": "ring",
   "items": [
     {
@@ -141,14 +141,14 @@
       "topic": "M05"
     },
     {
-      "attempts": 1,
+      "attempts": 2,
       "created_at": "2026-12-18T19:01:24Z",
       "created_by": "codex-intake",
       "hypothesis_id": "insert-interval-coverage",
       "id": "q-0009",
       "priority": 9,
       "proposal_version": 1,
-      "state": "queued",
+      "state": "claimed",
       "title": "How does a change of turning speed affect prediction bands calibrated on whole inserts?",
       "topic": "M13"
     },
