@@ -1,0 +1,27 @@
+{
+  "reviewer": "codex-bound-22",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "negative",
+  "result_sha256": "a01de7b24177ad2c02b4eb70716470587f0f249b41bd63a2b58b64e4a8d9b56c",
+  "result_commit": "c410081bc8c7e4148112fe03202661eaa9965149",
+  "method": "Ran py -3.12 experiments/paired-training-transfer/runs/2026-12-22-01-contrast/independent_check.py with NumPy. I reconstructed the PCG64 draws on flat insert and visit indices, held out whole speed groups, whitened paired residuals by a triangular factor and solved ridge fits with augmented rows and SVD. I estimated omitted-insert scales and used the scalar precision equation for single-trace inference. The verifier imports no simulation code. I compared the report and figure with the verified tables.",
+  "next_action": "Drop the useful pairing advantage for this simulation. Preserve the separate physical A versus B evaluation. Reconsider one-trace transfer only with pilot evidence on repeatability, order, mounting offsets and response curvature. Retain unpaired, false-pair and training-only covariance controls.",
+  "evidence": [
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/plan.json",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/design-review.json",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/contrast.py",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/insert.csv",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/fits.csv",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/grid.csv",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/gain.svg",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/result.json",
+    "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md"
+  ],
+  "checks": {
+    "provenance": "Verified CLI fingerprints and the history from source e3d2deb through plan 6050ee5 and approval c26656d to provisional c410081. No executable changes. The 192 independent nine-insert campaigns each supply two dependent held-speed folds, with draws shared across six cases. Simulated data only.",
+    "reproduction": "All 6,912 insert records, 2,304 fit records, 288 comparison records and 19 metrics verified. Maximum differences were below 1.77e-15 mm in insert errors, 3.89e-13 in fit records and 4.07e-16 mm in summary rows. Rechecked all 48 changed partners per rotation, speed and stage preservation, order balance, positive scales, equivalent covariance coordinates, exact invariance after corrupting held B and labels, and per-insert gains. All three held positions improved at 120 and worsened at 270 m/min on average against unpaired.",
+    "criteria": "All four primary mean gains plus three campaign standard errors were below the 0.002 mm rejection threshold. Upper bounds were 1.450 and 0.415 micrometres at 120 m/min and 0.200 and 0.314 at 270 for unpaired and rotated controls respectively. No seed met both 0.005 mm comparisons at both speeds in any case. The 270 m/min A-first unpaired gain was also negative. Improved interaction coefficients cannot offset the failed prediction criterion.",
+    "limitations": "The checks reproduce the same synthetic campaigns. Pointwise Monte Carlo ranges quantify simulation precision. Rotations can also disrupt order pairing, but the unpaired comparison independently rejects the practical gain. Both folds use prior paired histories and the signal already assumes an ideal response. No physical damping calibration, production-only policy or conclusion about collecting B at deployment follows."
+  }
+}

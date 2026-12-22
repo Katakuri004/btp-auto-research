@@ -1,0 +1,41 @@
+{
+  "hypothesis_id": "paired-training-transfer",
+  "run_id": "2026-12-22-01-contrast",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "codex-pairs-1",
+  "input_provenance": "Illustrative turning only. Generate 192 campaigns using separate NumPy PCG64 seeds 221001 through 221192. Nine independent inserts per campaign, IDs 0–2 at 120, 3–5 at 180, 6–8 at 270 m/min. B is always 180. At pre-pair visit j = 0..7, L = 0.20+0.25j km includes j completed pairs of 0.004 km each at A and B. Let s = Vc/180, E = (L−0.004j)(s−1) km. True mean VB = 0.025+U(0.005)+(0.095+U(0.028))(L+0.45E) mm, with one intercept and rate per insert. U(a) is uniform on [−a,a]. Optical label is true VB plus independent U(0.001) mm. Neglect change within a pair. Randomize AB/BA once each in adjacent two-visit blocks. A position z = −0.5 first or +0.5 second. Matched geometry, no missing visits, no elapsed cooling effect. All parameters are constructed.",
+  "command": "py -3.12 experiments/paired-training-transfer/runs/2026-12-22-01-contrast/contrast.py experiments/paired-training-transfer/runs/2026-12-22-01-contrast",
+  "baseline": "At 555594e74389ad397f91099194550df85b38543f the paired-mechanics note proposes H3 as secondary to the real A versus B comparison. Ask whether useful information in pair identity survives deployment with A alone. Retain the production speed and order, elapsed travel and pre-pair history. No target calibration, future visits, held widths or held B traces as predictors. Emit the estimate after A, then score the pre-pair optical width. BA already includes a B intervention.",
+  "method_basis": "C139 motivates a 1/V dependence at fixed width. Assume an idealized corrected response d in N s/m, x = 180/Vc−1 and w = (true VB−0.15)/0.10. Primary A is 36+12x+1.5z+(8+8x)w plus shared mount U(2) per insert, common visit U(4) and independent U(2) per reading. B has x = 0 and opposite z. No measured damping is implied. Reuse draws for five diagnostic cases. Curved adds 16x²w. Shift adds 4 N s/m on held A only. Independent redraws the B mount and visit. Common keeps 8w and removes 8xw. Flat removes all wear terms. C141–143 and C150–151 motivate controls and separate speed transfer, without providing constants or evidence for pairing.",
+  "comparator": "Fit on 6 tools, hold out IDs 0–2 or IDs 6–8 in turn. OLS prior on (1,L,E), plus separate travel, time and median baselines. Response regressors (1,x,z,w,xw) use optical training labels for w. All ridge fits divide the residual sum by row count and add 0.002 times squared non-intercept coefficients. True pairs use rA²+rB²−2ρrArB, ρ=0.8 frozen near the imposed error correlation 20/24. This equals 0.2(rA²+rB²)+0.8(rB−rA)². Unpaired uses ρ=0 on the same 96 rows. Rotate B rows and their own labels by 1 and 2 within each speed and scheduled wear stage, maintaining each rotation across visits. Use mean MAE of these two false matches and also report each. Compare A-only fits (48 rows), matched loss without xw, and matched covariance fit with ρ = 2ΣrArB/Σ(rA²+rB²) from unpaired training residuals clipped to [0,0.95]. No tuning. Estimate vW and vd by mean squared omitted-insert residuals of prior and A-only fit within training, one insert out at a time. Every response model updates its common prior by βvW(dA−predicted dA at prior)/(vd+β²vW), with β fitted dA slope per mm. Clip final widths to [0,0.35] mm. Do not use paired-difference noise at inference.",
+  "independent_unit": "Independent simulator unit is a nine-insert campaign. Each held insert contributes eight A visits including four A-first observations. Train and score whole tools with equal weight. The two speed fits share inserts, as do scenario contrasts. Never pool them as independent. No physical tools.",
+  "metric": "G = comparator MAE minus matched MAE, mm. Average within insert then equally over three inserts at each held speed. Report means and approximate pointwise Monte Carlo ranges mean ± 3 sample SD/sqrt(192) on campaign gains separately for all and first-position A. The ranges quantify simulation precision only. Also count campaigns meeting both 0.005 mm gains versus unpaired and rotated at both speeds, including false interaction signals under common and flat. Compare mean absolute interaction coefficient error against 8 on the primary case. Report controls separately without rescue.",
+  "positive_if": "Valid and in the primary linear case both unpaired and rotated gains have lower bound at least 0.005 mm at each held speed on all visits. Require both A-first gain means positive at each speed and positive all-visit means against A-only, exposure and median there. Require at most 19/192 apparent successes at both speeds separately for common and flat. The illustrative 5 µm margin exceeds the 2 µm fixed-prediction test-label perturbation bound. This would justify further study only.",
+  "negative_if": "Valid and in the primary case either unpaired or rotated gain has upper bound at most 0.002 mm at either held speed on all visits. This falls within the 2 µm label sensitivity scale at fixed predictions. Drop a useful paired-training claim for this model. Other valid outcomes are inconclusive. Do not tune the margin to the results.",
+  "validity_checks": "Check monotone true VB, labels in (0,0.35) mm, balanced orders, complete disjoint speed cohorts and 48 of 48 training partners changed in each false pairing with speed and stage preserved. Require positive training scales and finite predictions. Check equivalent rotation of residuals into weighted common and difference coordinates to 1e−9 in coefficients. Require exact prediction invariance after adding 1000 to every held label and subtracting 1000 from held B. Require all 6912 insert rows and 2304 fit rows. Any failure invalidates. Independently reconstruct the fits and decision, checking each insert against the held schedule and scored errors to 1e−8 mm.",
+  "literature": [
+    "C139",
+    "C141",
+    "C142",
+    "C143",
+    "C150",
+    "C151"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10, NumPy 2.5.2, Git and repository CLI.",
+    "access": "Synthetic arrays only. No physical inputs, licensed tools, private files or machine time.",
+    "compute": "One local CPU process, estimated under 60 s, 256 MB memory and 6 MB storage. No GPU.",
+    "implementation": "Pinned contrast.py under 250 lines. Independent solver and review after the provisional result."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "e3d2debdee3cba68151c25d947183eee472d9da8",
+    "paths": [
+      "experiments/paired-training-transfer/runs/2026-12-22-01-contrast/contrast.py"
+    ]
+  }
+}
