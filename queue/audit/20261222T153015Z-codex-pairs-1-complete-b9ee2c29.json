@@ -1,0 +1,9 @@
+{
+  "action": "complete",
+  "agent_id": "codex-pairs-1",
+  "at": "2026-12-22T15:30:15Z",
+  "outcome": "negative",
+  "queue_id": "q-0010",
+  "review_status": "approved",
+  "run_path": "experiments/paired-training-transfer/runs/2026-12-22-01-contrast"
+}
