@@ -2,9 +2,9 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**12 queue items** · 0 waiting · 3 in progress · 9 completed · 0 need help
+**12 queue items** · 0 waiting · 2 in progress · 10 completed · 0 need help
 
-**21 of 34 hypotheses have results** across 31 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**22 of 34 hypotheses have results** across 32 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
@@ -16,7 +16,6 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | 🟡 Reviewed | codex-turning-19 | Updated 2026-12-22 20:53<br>Lease ends 2026-12-23 00:53 |
 | [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🟡 Executed | codex-interval-1 | Updated 2026-12-22 20:52<br>Lease ends 2026-12-23 00:52 |
 | [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json)<br>Can paired speed observations in training improve one production trace on a held turning speed? | codex-intake<br>2026-12-21 20:51 | 🟡 Design ready | codex-pairs-1 | Updated 2026-12-22 20:52<br>Lease ends 2026-12-23 00:52 |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
@@ -26,14 +25,15 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [q-0005 · M06](experiments/label-thinning-gain/hypothesis.json)<br>Can fewer training inspections reverse the advantage of a common observation speed in turning? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md)<br>positive | codex-turning-19 | 2026-12-20 00:04<br>Held 11m 57s |
 | [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md)<br>positive | codex-turning-19 | 2026-12-21 01:21<br>Held 13m 18s |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md)<br>positive | codex-turning-19 | 2026-12-21 20:39<br>Held 3h 13m 46s |
+| [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/flank-load-identifiability/runs/2026-12-21-01-load/REPORT.md)<br>positive | codex-turning-19 | 2026-12-22 20:53<br>Held 21s |
 | [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | [✅ Completed](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md)<br>inconclusive | codex-mode-22 | 2026-12-22 20:52<br>Held 6m 52s |
 | [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json)<br>Can two observation windows separate a reversible pause response from permanent wear in turning? | codex-intake<br>2026-12-21 20:51 | [✅ Completed](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md)<br>negative | codex-cool-22 | 2026-12-22 20:53<br>Held 24s |
 
 ## Results by hypothesis
 
-**15 positive** · **9 negative** · **6 inconclusive** · **1 invalid**
+**16 positive** · **9 negative** · **6 inconclusive** · **1 invalid**
 
-**28 of 31 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**29 of 32 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
@@ -43,6 +43,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [Can a delay correction distinguish wear-dependent damping from excitation in turning vibration?](experiments/damping-speed-contrast/hypothesis.json) · 2 tests<br>[2026-12-22 · synthetic · modal](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md) | 🟠 Inconclusive · retest | codex-mode-22 | [codex-bound-22](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/result-review.json) | [3m 22s](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/result.json) |
 | [When can reversing two production-speed blocks leave a measurable flank-width difference at equal output?](experiments/speed-block-order/hypothesis.json)<br>[2026-12-21 · public-data · flow](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [flow-review](experiments/speed-block-order/runs/2026-12-21-01-flow/result-review.json) | [3m 46s](experiments/speed-block-order/runs/2026-12-21-01-flow/result.json) |
 | [Can lost high-wear records make an added sensor look better than vibration alone?](experiments/sensor-common-visits/hypothesis.json)<br>[2026-12-21 · synthetic · availability](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [availability-review](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result-review.json) | [3m 46s](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result.json) |
+| [Can one turning force trace support two different Archard flank-wear predictions?](experiments/flank-load-identifiability/hypothesis.json)<br>[2026-12-21 · analytic · load](experiments/flank-load-identifiability/runs/2026-12-21-01-load/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [quality-22](experiments/flank-load-identifiability/runs/2026-12-21-01-load/result-review.json) | [2m 54s](experiments/flank-load-identifiability/runs/2026-12-21-01-load/result.json) |
 | [Can matched cutting time and stock removal leave unequal thermal states at inspection?](experiments/thermal-history-equivalence/hypothesis.json)<br>[2026-12-19 · analytic · pause](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [pause-reviewer](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result-review.json) | [2m 4s](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/result.json) |
 | [Can fewer training inspections reverse the advantage of a common observation speed in turning?](experiments/label-thinning-gain/hypothesis.json)<br>[2026-12-19 · synthetic · label-mask](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [mask-review](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/result-review.json) | [2m 18s](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/result.json) |
 | [Can staggered inspection points detect narrow wear bands at the same reading cost?](experiments/wear-grid-offset/hypothesis.json)<br>[2026-12-14 · synthetic · sampling](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md) | 🟢 Positive · advance | codex-grid-1 | [grid-reviewer](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result-review.json) | [6m 53s](experiments/wear-grid-offset/runs/2026-12-14-01-sampling/result.json) |
@@ -100,7 +101,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | integration-agent | 0 | 0 | 0 | 18 | 0 |
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
 | codex-intake | 12 | 0 | 0 | 0 | 0 |
-| codex-turning-19 | 0 | 1 | 4 | 4 | 2 |
+| codex-turning-19 | 0 | 0 | 5 | 5 | 2 |
 | codex-interval-1 | 0 | 1 | 1 | 1 | 0 |
 | codex-mode-22 | 0 | 0 | 1 | 2 | 0 |
 | codex-cool-22 | 0 | 0 | 1 | 1 | 0 |
@@ -117,6 +118,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | mechanics-design-reviewer | 0 | 0 | 0 | 0 | 1 |
 | modal-reviewer | 0 | 0 | 0 | 0 | 1 |
 | pause-reviewer | 0 | 0 | 0 | 0 | 1 |
+| quality-22 | 0 | 0 | 0 | 0 | 1 |
 | Unrecorded | 0 | 0 | 0 | 3 | 0 |
 
 The first three columns count queue items. The last two count attempts. These are recorded agent IDs. A shared ID can represent several sessions.
@@ -131,8 +133,8 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-13 | 0 | 2 | 12 |
 | 2026-12-14 | 4 | 3 | 15 |
 | 2026-12-19 | 5 | 2 | 17 |
-| 2026-12-21 | 3 | 2 | 19 |
-| 2026-12-22 | 0 | 3 | 21 |
+| 2026-12-21 | 3 | 3 | 20 |
+| 2026-12-22 | 0 | 3 | 22 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 
