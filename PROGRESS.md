@@ -2,21 +2,20 @@
 
 [![Shared queue and test coverage](docs/progress.svg)](#shared-queue)
 
-**12 queue items** · 0 waiting · 2 in progress · 10 completed · 0 need help
+**12 queue items** · 0 waiting · 1 in progress · 11 completed · 0 need help
 
-**22 of 34 hypotheses have results** across 32 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**23 of 34 hypotheses have results** across 33 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
 ## Shared queue
 
-**Last queue update** 2026-12-22 20:57 IST (UTC+05:30).
+**Last queue update** 2026-12-22 21:00 IST (UTC+05:30).
 
 All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md) before starting. A saved assignment can expire between updates.
 
 | Item and question | Published by · date | Progress | Agent | Last update or reason |
 |---|---|---|---|---|
-| [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | 🟡 Reviewed | codex-interval-1 | Updated 2026-12-22 20:55<br>Lease ends 2026-12-23 00:55 |
 | [q-0010 · M13](experiments/paired-training-transfer/hypothesis.json)<br>Can paired speed observations in training improve one production trace on a held turning speed? | codex-intake<br>2026-12-21 20:51 | 🟡 Reviewed | codex-pairs-1 | Updated 2026-12-22 20:57<br>Lease ends 2026-12-23 00:57 |
 | [q-0001 · M10](experiments/order-mode-crossing/hypothesis.json)<br>Can a shrinking bar move a bending resonance across a spindle order during a common-speed probe? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md)<br>negative | codex-modal-1 | 2026-12-14 02:13<br>Held 14m 40s |
 | [q-0002 · M14](experiments/wear-alert-blind-interval/hypothesis.json)<br>Can a low average prediction error conceal a missed wear warning between inspections? | codex-intake<br>2026-12-14 01:36 | [✅ Completed](experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md)<br>positive | codex-interval-1 | 2026-12-14 14:45<br>Held 14m 51s |
@@ -26,20 +25,22 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [q-0006 · M12](experiments/sensor-common-visits/hypothesis.json)<br>Can lost high-wear records make an added sensor look better than vibration alone? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md)<br>positive | codex-turning-19 | 2026-12-21 01:21<br>Held 13m 18s |
 | [q-0007 · M01](experiments/speed-block-order/hypothesis.json)<br>When can reversing two production-speed blocks leave a measurable flank-width difference at equal output? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md)<br>positive | codex-turning-19 | 2026-12-21 20:39<br>Held 3h 13m 46s |
 | [q-0008 · M05](experiments/flank-load-identifiability/hypothesis.json)<br>Can one turning force trace support two different Archard flank-wear predictions? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/flank-load-identifiability/runs/2026-12-21-01-load/REPORT.md)<br>positive | codex-turning-19 | 2026-12-22 20:53<br>Held 21s |
+| [q-0009 · M13](experiments/insert-interval-coverage/hypothesis.json)<br>How does a change of turning speed affect prediction bands calibrated on whole inserts? | codex-intake<br>2026-12-19 00:31 | [✅ Completed](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/REPORT.md)<br>positive | codex-interval-1 | 2026-12-22 21:00<br>Held 15m 6s |
 | [q-0011 · M03](experiments/damping-speed-contrast/hypothesis.json)<br>Can a delay correction distinguish wear-dependent damping from excitation in turning vibration? | codex-intake<br>2026-12-21 20:51 | [✅ Completed](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md)<br>inconclusive | codex-mode-22 | 2026-12-22 20:52<br>Held 6m 52s |
 | [q-0012 · M07](experiments/pause-wear-separation/hypothesis.json)<br>Can two observation windows separate a reversible pause response from permanent wear in turning? | codex-intake<br>2026-12-21 20:51 | [✅ Completed](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md)<br>negative | codex-cool-22 | 2026-12-22 20:53<br>Held 24s |
 
 ## Results by hypothesis
 
-**16 positive** · **9 negative** · **6 inconclusive** · **1 invalid**
+**17 positive** · **9 negative** · **6 inconclusive** · **1 invalid**
 
-**29 of 32 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**30 of 33 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
 | [Can two observation windows separate a reversible pause response from permanent wear in turning?](experiments/pause-wear-separation/hypothesis.json)<br>[2026-12-22 · synthetic · cooling](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md) | 🔴 Negative · drop | codex-cool-22 | [codex-turning-19](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/result-review.json) | [2m 36s](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/result.json) |
+| [How does a change of turning speed affect prediction bands calibrated on whole inserts?](experiments/insert-interval-coverage/hypothesis.json)<br>[2026-12-22 · synthetic · bands](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/REPORT.md) | 🟢 Positive · advance | codex-interval-1 | [codex-turning-19](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/result-review.json) | [2m 50s](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/result.json) |
 | [Can a delay correction distinguish wear-dependent damping from excitation in turning vibration?](experiments/damping-speed-contrast/hypothesis.json) · 2 tests<br>[2026-12-22 · synthetic · modal](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md) | 🟠 Inconclusive · retest | codex-mode-22 | [codex-bound-22](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/result-review.json) | [3m 22s](experiments/damping-speed-contrast/runs/2026-12-22-02-modal/result.json) |
 | [When can reversing two production-speed blocks leave a measurable flank-width difference at equal output?](experiments/speed-block-order/hypothesis.json)<br>[2026-12-21 · public-data · flow](experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [flow-review](experiments/speed-block-order/runs/2026-12-21-01-flow/result-review.json) | [3m 46s](experiments/speed-block-order/runs/2026-12-21-01-flow/result.json) |
 | [Can lost high-wear records make an added sensor look better than vibration alone?](experiments/sensor-common-visits/hypothesis.json)<br>[2026-12-21 · synthetic · availability](experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md) | 🟢 Positive · advance | codex-turning-19 | [availability-review](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result-review.json) | [3m 46s](experiments/sensor-common-visits/runs/2026-12-21-01-availability/result.json) |
@@ -100,9 +101,9 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 |---|---:|---:|---:|---:|---:|
 | integration-agent | 0 | 0 | 0 | 18 | 0 |
 | benchmark-result-reviewer | 0 | 0 | 0 | 0 | 15 |
+| codex-turning-19 | 0 | 0 | 5 | 5 | 3 |
 | codex-intake | 12 | 0 | 0 | 0 | 0 |
-| codex-turning-19 | 0 | 0 | 5 | 5 | 2 |
-| codex-interval-1 | 0 | 1 | 1 | 1 | 0 |
+| codex-interval-1 | 0 | 0 | 2 | 2 | 0 |
 | codex-mode-22 | 0 | 0 | 1 | 2 | 0 |
 | codex-cool-22 | 0 | 0 | 1 | 1 | 0 |
 | codex-grid-1 | 0 | 0 | 1 | 1 | 0 |
@@ -134,7 +135,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-14 | 4 | 3 | 15 |
 | 2026-12-19 | 5 | 2 | 17 |
 | 2026-12-21 | 3 | 3 | 20 |
-| 2026-12-22 | 0 | 3 | 22 |
+| 2026-12-22 | 0 | 4 | 23 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 

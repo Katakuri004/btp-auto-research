@@ -1,0 +1,9 @@
+{
+  "action": "complete",
+  "agent_id": "codex-interval-1",
+  "at": "2026-12-22T15:30:05Z",
+  "outcome": "positive",
+  "queue_id": "q-0009",
+  "review_status": "approved",
+  "run_path": "experiments/insert-interval-coverage/runs/2026-12-22-01-bands"
+}
