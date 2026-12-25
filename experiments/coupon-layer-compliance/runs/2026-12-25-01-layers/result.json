@@ -1,0 +1,108 @@
+{
+  "plan_sha256": "7513e7223bb0275f760538d846f536b00997e278f659a7b7ec801742bf7e95b1",
+  "design_commit": "0a3d0dd81167b121a5e9485b211dc10526441c1b",
+  "executor": "claude-geometry-25",
+  "outcome": "negative",
+  "decision": "drop",
+  "ready": false,
+  "summary": "Across the 8 primary cells (ap 0.5 mm, near/far contact, P/Q, rigid or 1e6 N m/rad support) the layer-1-to-4 log-compliance span was 0.004 to 0.105 of the designed P/Q contrast, below the 0.25 negative threshold. Static compliance is not materially confounded with visit order for the assumed drawing. Secondary: the P/Q contrast falls from 0.416 (rigid) to 0.063 (1e5 N m/rad); the first bending mode lies at 1,496-5,148 Hz, inside the 5 kHz band in 118 of 120 cases, and the layer-driven mode shift is 0.25-5.9 times the P/Q mode contrast depending on support.",
+  "limitations": "Assumed, unswept land positions. Euler-Bernoulli bar with rigid root translation and an illustrative rotational spring, no tailstock or measured chuck. Uniform camera diameter offset. No wear, force or vibration amplitude modelled. Pre-turned coupons add a land-preparation difference that is not modelled.",
+  "next_action": "Keep the proposal's single-coupon schedule for static compliance only. Before using any vibration band feature, measure root support and the bar's first mode on P and Q at layers 1 and 4 in the pilot. If the mode is in band or the support is soft, adopt two pre-turned coupons per profile with order 3-1-4-2 or move the band.",
+  "resources_used": {
+    "software": "CPython 3.12.1, NumPy 2.4.6, standard library, Git.",
+    "access": "Constructed geometry from the team-supplied proposal PDF. No lab, private data or licence.",
+    "compute": "35.6 s wall on one CPU including startup, 39,481 CSV bytes, memory unmeasured, no GPU.",
+    "implementation": "Pinned layers.py unchanged. No post-run code."
+  },
+  "artifacts": [
+    "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/summary.json",
+    "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/compliance.csv",
+    "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/ratios.csv",
+    "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/camera.csv",
+    "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/modes.csv",
+    "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/mode_ratios.csv",
+    "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/schedules.csv"
+  ],
+  "claims": [
+    "C02",
+    "C21",
+    "C98"
+  ],
+  "metrics": [
+    {
+      "name": "Maximum primary R",
+      "value": 0.10545146545221054,
+      "unit": "ratio"
+    },
+    {
+      "name": "Minimum primary R",
+      "value": 0.00377201154864869,
+      "unit": "ratio"
+    },
+    {
+      "name": "Primary cells at or below 0.25",
+      "value": 8,
+      "unit": "cells"
+    },
+    {
+      "name": "Maximum R at ap 1.0 mm lands",
+      "value": 0.27953645761227985,
+      "unit": "ratio"
+    },
+    {
+      "name": "Maximum R span variant ap 0.5 mm",
+      "value": 0.29666944053279015,
+      "unit": "ratio"
+    },
+    {
+      "name": "P/Q log contrast far contact rigid",
+      "value": 0.41607497452727493,
+      "unit": "ln ratio"
+    },
+    {
+      "name": "P/Q log contrast far contact 1e5 N m/rad",
+      "value": 0.06271689038087835,
+      "unit": "ln ratio"
+    },
+    {
+      "name": "First modes below 5 kHz",
+      "value": 118,
+      "unit": "of 120"
+    },
+    {
+      "name": "Minimum first mode",
+      "value": 1495.7062561114617,
+      "unit": "Hz"
+    },
+    {
+      "name": "Maximum first mode",
+      "value": 5148.169507594132,
+      "unit": "Hz"
+    },
+    {
+      "name": "Two-coupon best layer-visit abs r",
+      "value": 0.0,
+      "unit": "r"
+    },
+    {
+      "name": "Worked example P",
+      "value": 0.011179931759443342,
+      "unit": "um/N"
+    },
+    {
+      "name": "Worked example Q",
+      "value": 0.01637049561744583,
+      "unit": "um/N"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "hypothesis_id": "label-structure-flip",
+  "run_id": "2026-12-25-01-structure",
+  "origin": "prospective",
+  "mode": "synthetic",
+  "data_access": "synthetic",
+  "proposed_by": "claude-campaign-25",
+  "input_provenance": "Constructed world only. Error magnitudes are anchored to repo claims. The 8 um reader offset is C34's 0.008 mm difference between operator means. 1.7 um is the low remount SD endpoint in C45. 12.5 um is the high remount endpoint, as read from xiang2026optical section 4.2 by the campaign metrology review (knowledge/reviews/campaign-2026-12-25/lit-E-metrology.md, not a separate claim row). The linear rise of SD with wear is an assumed shape, motivated by that review's reading that repeatability worsened with cutting length. The 2 um same-reader repeat SD, the deposit bias magnitudes and their sign are assumptions swept here. C65 motivates a deposit hiding the wear boundary but gives no magnitude. Wear-curve shape, speed effect, feature gain and offsets, mounting offset, the 0.30 mm criterion and the ridge penalty are illustrative choices, not fitted machine values. Base revision 232848a plus the registration commit.",
+  "command": "py -3.12 experiments/label-structure-flip/runs/2026-12-25-01-structure/structure.py experiments/label-structure-flip/runs/2026-12-25-01-structure",
+  "baseline": "Clean labels. For each seed, the ranking and the transfer gap of an exposure ridge (t, t^3, speed code) and a feature ridge (adds one sensor proxy) are computed from clean training labels and scored against true VB. The world has 3 speeds coded -1, 0 and 1, 3 inserts per speed and 8 equally spaced visits. True VB is 0.03 + L(1 - e^(-t/0.12)) 0.55 + 0.45 L t^3 mm, with L = 0.40 (1 + 0.10 s) exp(eta) and eta ~ N(0, 0.08). The proxy is (1 + 0.15 s) VB + 0.02 s + an insert mount offset N(0, 0.01) + sigma_x z, with sigma_x 0.01, 0.03 (primary) and 0.06 mm. Folds hold out the whole low speed and the whole high speed.",
+  "comparator": "Each structured arm against its energy-matched iid arm. The iid arm has the same mean of bias^2 + SD^2 over that arm's training rows and, separately, its test rows. Both use the same standard-normal label draws. Structured arms: (1) reader: training labels by reader 1 (offset 0, SD 2 um) and test labels by reader 2 (offset b = 0, 4, 8, 16 um, SD 2 um); (2) hetero: SD = 1.7 + (s1 - 1.7) clip((VB - 0.03)/0.40, 0, 1.25) um with s1 = 6, 12.5, 25 um; (3) deposit: every low-speed label shifted by bd = -4, -8, -16, +4, +8, +16 um, SD 2 um elsewhere; (4) combined: reader offset 8 um on test, hetero s1 12.5 um, and deposit -8 um at low speed.",
+  "independent_unit": "One simulated world (seed). 5000 seeds, paired across arms by common random numbers. Monte Carlo 95% intervals are mean plus or minus 1.96 SD/sqrt(5000) of the per-seed paired difference. They describe simulation error only, not uncertainty in the assumed world or magnitudes.",
+  "metric": "At sigma_x 0.03 mm, three paired differences for each structured arm against its matched iid arm. (a) delta_rank: per seed, the mean over the two folds of the indicator that the observed sign of MAE(exposure) - MAE(feature), scored against the arm's test labels, differs from the clean-truth sign. (b) delta_transfer_um: observed [feature MAE(low fold) - feature MAE(high fold)] minus the clean truth gap, in um. (c) delta_decision: the fraction of held-out inserts whose first visit with label >= 0.30 mm differs from the true first crossing visit, averaged over folds. Secondary: model-based replacement error, per-fold MAE, and all arms at sigma_x 0.01 and 0.06 mm.",
+  "positive_if": "Structure matters beyond equal energy if, for at least one anchor arm (reader_8, hetero_12.5, deposit_-8, combined), at least one of |delta_rank| >= 0.10, |delta_transfer_um| >= 5.0 or |delta_decision| >= 0.10 holds with its 95% Monte Carlo interval excluding zero.",
+  "negative_if": "Structure adds nothing material if, for every anchor arm and every doubled arm (reader_16, hetero_25, deposit_-16), each of the three differences has |mean| below half its threshold and the interval inside plus or minus the threshold. Any other valid pattern is inconclusive, and the report states which arms and metrics fall in which band.",
+  "validity_checks": "Invalid unless all hold: clean-arm observed MAE equals true MAE to 1e-12; the vectorised ridge matches an independent augmented least-squares solution to 1e-10 mm on seed 0; the zero-offset reader arm equals its matched arm to 1e-12; at least 90% of held-out inserts truly cross 0.30 mm within the 8 visits; realised label mean squared error of every structured arm and its matched arm agree within 3% relative per fold and split, averaged over seeds; no NaN; exactly 5000 seeds.",
+  "method_basis": "Matched-energy contrasts with common random numbers isolate the structure of label error from its size. Thresholds: 5 um is the illustrative useful gain used by paired-training-transfer (q-0010, 0.005 mm); docs/measurement-decision.md still lists the agreed useful gain as UNKNOWN, so 5 um is a convention of this repo, not a decision value. 0.10 is a judgement that a ten-point change in a reversal or replacement-error rate would change a reported conclusion. A positive result shows only that such structures would matter in this world if present at these magnitudes; it does not show that they exist in real labels. That needs the S-A measurement study. Ridge and the single proxy are deliberately simple, and richer models may respond differently.",
+  "literature": [
+    "C34",
+    "C45",
+    "C65"
+  ],
+  "resources": {
+    "software": "Python 3.12 with NumPy 2.4 and the standard library, Git.",
+    "access": "No lab, private data, licence or download.",
+    "compute": "About 6 minutes on one CPU core, under 500 MB memory, under 1 MB of output.",
+    "implementation": "Pinned structure.py (about 330 lines). The result reviewer writes a separate check without importing it."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "8a552ddf6773369d85201dccec5c810c421da2d5",
+    "paths": [
+      "experiments/label-structure-flip/runs/2026-12-25-01-structure/structure.py"
+    ]
+  }
+}

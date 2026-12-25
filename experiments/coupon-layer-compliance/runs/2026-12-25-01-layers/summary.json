@@ -1,0 +1,121 @@
+{
+  "checks": {
+    "worked_P_um_per_N": 0.011179931759443342,
+    "worked_Q_um_per_N": 0.01637049561744583,
+    "worked_match": true,
+    "max_numeric_rel_error": 1.5493858412653593e-10,
+    "uniform_mode_fe_hz": 3391.77695280762,
+    "uniform_mode_analytic_hz": 3391.774669044386,
+    "uniform_mode_rel_error": 6.733239843321842e-07,
+    "mesh_rel_change": 6.290978542593002e-06,
+    "two_coupon_zero_orders": [
+      "3-1-4-2"
+    ]
+  },
+  "primary": [
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "1000000.0",
+      "contact": "near",
+      "profile": "P",
+      "pq_log_contrast": 0.25742188751782713,
+      "layer_log_span": 0.0013839972018843127,
+      "ratio": 0.0053763773361675295
+    },
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "1000000.0",
+      "contact": "near",
+      "profile": "Q",
+      "pq_log_contrast": 0.25742188751782713,
+      "layer_log_span": 0.0010700559647780494,
+      "ratio": 0.004156818113238119
+    },
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "1000000.0",
+      "contact": "far",
+      "profile": "P",
+      "pq_log_contrast": 0.26545748705915173,
+      "layer_log_span": 0.02608396517983813,
+      "ratio": 0.09826042380196968
+    },
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "1000000.0",
+      "contact": "far",
+      "profile": "Q",
+      "pq_log_contrast": 0.26545748705915173,
+      "layer_log_span": 0.02006315919101631,
+      "ratio": 0.07557955668639947
+    },
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "inf",
+      "contact": "near",
+      "profile": "P",
+      "pq_log_contrast": 0.4633684053220257,
+      "layer_log_span": 0.002776606228275469,
+      "ratio": 0.005992221731962539
+    },
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "inf",
+      "contact": "near",
+      "profile": "Q",
+      "pq_log_contrast": 0.4633684053220257,
+      "layer_log_span": 0.0017478309761536082,
+      "ratio": 0.00377201154864869
+    },
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "inf",
+      "contact": "far",
+      "profile": "P",
+      "pq_log_contrast": 0.41607497452727493,
+      "layer_log_span": 0.04387571580189231,
+      "ratio": 0.10545146545221054
+    },
+    {
+      "variant": "lands",
+      "radial_depth_mm": 0.5,
+      "ktheta_Nm_per_rad": "inf",
+      "contact": "far",
+      "profile": "Q",
+      "pq_log_contrast": 0.41607497452727493,
+      "layer_log_span": 0.02915686054048372,
+      "ratio": 0.07007597746922989
+    }
+  ],
+  "best_abs_r_by_coupons": {
+    "1": 1.0,
+    "2": 0.0,
+    "4": 0.0
+  },
+  "history_r_sequential": {
+    "inf": 0.2824294800569414,
+    "1000000.0": 0.28144395898795577
+  },
+  "history_r_two_coupon": {
+    "inf": 0.2179129345430002,
+    "1000000.0": 0.2179511170013075
+  },
+  "coupon_cost_inr": {
+    "1": 8100,
+    "2": 16200,
+    "4": 32400
+  },
+  "modes_below_band": 118,
+  "modes_total": 120,
+  "mode_range_hz": [
+    1495.7062561114617,
+    5148.169507594132
+  ]
+}
