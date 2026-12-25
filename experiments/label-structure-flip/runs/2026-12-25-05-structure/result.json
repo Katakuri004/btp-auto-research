@@ -1,0 +1,221 @@
+{
+  "plan_sha256": "2354f13106267a27d4f2ad9b8db31442fb2121f1ebbabae806991759659c13bc",
+  "design_commit": "6b42716fdca0fa6cac6fef6a67a834884fdb254c",
+  "executor": "claude-campaign-25",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "ready": false,
+  "summary": "Valid run (5000 seeds; every validity check passed; energy match within 0.97%; all eight positive-control values within 0.006 of their frozen truth-only predictions, band 0.02). No anchor arm has a harm or milder call against the shape-matched control. Anchors: reader_8 rank +0.018, transfer -0.10 um; deposit_-8 rank +0.038, transfer -0.72 um; hetero_12.5 all six metrics within +/-0.032; combined rank +0.076 [0.068, 0.084], unresolved (above the 0.05 half-threshold, below 0.10), transfer -2.17 um, unsigned decisions within +/-0.007. Doubled arms: reader_16 small on rank (+0.040) and transfer (-0.23 um); deposit_-16 rank +0.087 [0.079, 0.095] and transfer -2.96 um [-3.06, -2.86], both unresolved; hetero_25 decision_trunc +0.053 [0.050, 0.056], unresolved (positive by construction of the oracle window, as pre-stated; +0.042 with a 4.8 um ramp start, reported only). By the frozen rule the outcome is inconclusive, mapping to: no harm claim at literature magnitudes; deposit bias and the aligned combined structure become precision targets of the S-A measurement study. The only structure-specific channel of material size is the condition-linked deposit bias learned as a spurious speed slope, whose transfer sign and size agree with the pre-stated curvature arithmetic. Results against the Gaussian reference are nearly identical to those against the shape control.",
+  "limitations": "Constructed world: one proxy feature, linear ridge models, 3 speeds x 3 inserts x 8 visits, no reader slope, truth speed gain 0.10 not swept (limitation k). Magnitudes are literature-anchored assumptions (C34 operator means on one microscope; C45 VBmax confocal remount series transferred to mean VB by assumption; deposit sizes swept with no turning measurement). The truncated variant is an oracle window. Decision metrics are model-free. Monte Carlo intervals cover simulation error only. Five non-blocking recommendations of design review 05 (wording on positive downgrading, unresolved-anchor mapping copied into the plan, the 0.2% approximation in 'exactly |bd|', relabelled per-fold CSV rows, the speed-gain sweep) were not applied after approval. Secondary configurations are reported only and are not part of the outcome.",
+  "next_action": "Do not claim that structured VB label error changes turning conclusions at literature magnitudes. Plan the S-A3 Phase 1 measurement study with the deposit-induced VB_B bias as the primary target, at a 95% half-width of about 3-4 um so that 8 and 16 um can be told apart (about 40-50 deposit-bearing retired corners plus about 26 etch-only corners, terminal cleaning), and the aligned reader-plus-deposit case as secondary. Re-run the propagation only with measured magnitudes, and sweep the truth speed gain then.",
+  "resources_used": {
+    "software": "CPython 3.12.1, NumPy 2.4.6, standard library, Git.",
+    "access": "Synthetic world only. No lab, private data, licence or download.",
+    "compute": "141.3 s wall on one CPU for the run (excluding startup), 1.40 MB of output (summary.json 691,917 bytes, contrasts.csv 703,391 bytes), memory unmeasured, no GPU.",
+    "implementation": "Pinned structure.py and tools/truth_only_prediction.py unchanged. Post-run extraction of numbers used only read-only JSON parsing."
+  },
+  "artifacts": [
+    "experiments/label-structure-flip/runs/2026-12-25-05-structure/summary.json",
+    "experiments/label-structure-flip/runs/2026-12-25-05-structure/contrasts.csv"
+  ],
+  "claims": [
+    "C34",
+    "C45",
+    "C65",
+    "C72"
+  ],
+  "metrics": [
+    {
+      "name": "reader_8 rank vs shape (config 0)",
+      "value": 0.0178,
+      "lo": 0.01281145245461943,
+      "hi": 0.02278854754538057,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "reader_8 transfer_um vs shape (config 0)",
+      "value": -0.0975225966164087,
+      "lo": -0.1682686867895804,
+      "hi": -0.026776506443237008,
+      "unit": "um",
+      "call": "small"
+    },
+    {
+      "name": "hetero_12.5 rank vs shape (config 0)",
+      "value": 0.0007,
+      "lo": -0.002037196005329965,
+      "hi": 0.003437196005329965,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "hetero_12.5 transfer_um vs shape (config 0)",
+      "value": -0.022537456284857246,
+      "lo": -0.05800430740602801,
+      "hi": 0.012929394836313515,
+      "unit": "um",
+      "call": "small"
+    },
+    {
+      "name": "hetero_12.5 decision vs shape (config 0)",
+      "value": 0.0015333333333333334,
+      "lo": -0.0008311907226524796,
+      "hi": 0.0038978573893191466,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "hetero_12.5 decision_signed vs shape (config 0)",
+      "value": 0.009333333333333332,
+      "lo": 0.006711323332386198,
+      "hi": 0.011955343334280466,
+      "unit": "signed fraction",
+      "call": "small"
+    },
+    {
+      "name": "hetero_12.5 decision_trunc vs shape (config 0)",
+      "value": 0.0317,
+      "lo": 0.029546637647725037,
+      "hi": 0.03385336235227496,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "hetero_12.5 decision_signed_trunc vs shape (config 0)",
+      "value": 0.0047,
+      "lo": 0.0024374814308117053,
+      "hi": 0.006962518569188295,
+      "unit": "signed fraction",
+      "call": "small"
+    },
+    {
+      "name": "deposit_-8 rank vs shape (config 0)",
+      "value": 0.0382,
+      "lo": 0.032893639645176456,
+      "hi": 0.04350636035482354,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "deposit_-8 transfer_um vs shape (config 0)",
+      "value": -0.7224224123000191,
+      "lo": -0.7772559375003284,
+      "hi": -0.6675888870997099,
+      "unit": "um",
+      "call": "small"
+    },
+    {
+      "name": "combined rank vs shape (config 0)",
+      "value": 0.0755,
+      "lo": 0.06746320823186361,
+      "hi": 0.08353679176813639,
+      "unit": "probability",
+      "call": "unresolved"
+    },
+    {
+      "name": "combined transfer_um vs shape (config 0)",
+      "value": -2.1693167019091324,
+      "lo": -2.2778897195186985,
+      "hi": -2.0607436842995663,
+      "unit": "um",
+      "call": "small"
+    },
+    {
+      "name": "combined decision vs shape (config 0)",
+      "value": -0.0062,
+      "lo": -0.012872055033961317,
+      "hi": 0.000472055033961318,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "combined decision_trunc vs shape (config 0)",
+      "value": 0.006266666666666667,
+      "lo": -0.0003726263124210561,
+      "hi": 0.012905959645754389,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "reader_16 rank vs shape (config 0)",
+      "value": 0.0404,
+      "lo": 0.033317866271212436,
+      "hi": 0.04748213372878756,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "reader_16 transfer_um vs shape (config 0)",
+      "value": -0.22507970504889208,
+      "lo": -0.3495091274648027,
+      "hi": -0.10065028263298144,
+      "unit": "um",
+      "call": "small"
+    },
+    {
+      "name": "hetero_25 rank vs shape (config 0)",
+      "value": 0.002,
+      "lo": -0.0019003468129196164,
+      "hi": 0.005900346812919616,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "hetero_25 transfer_um vs shape (config 0)",
+      "value": -0.11568731542024943,
+      "lo": -0.18732604781959555,
+      "hi": -0.044048583020903295,
+      "unit": "um",
+      "call": "small"
+    },
+    {
+      "name": "hetero_25 decision vs shape (config 0)",
+      "value": 0.011133333333333332,
+      "lo": 0.008191087871939392,
+      "hi": 0.014075578794727272,
+      "unit": "probability",
+      "call": "small"
+    },
+    {
+      "name": "hetero_25 decision_signed vs shape (config 0)",
+      "value": 0.025933333333333333,
+      "lo": 0.02209384840069825,
+      "hi": 0.029772818265968413,
+      "unit": "signed fraction",
+      "call": "small"
+    },
+    {
+      "name": "hetero_25 decision_trunc vs shape (config 0)",
+      "value": 0.052933333333333325,
+      "lo": 0.050211199478307406,
+      "hi": 0.055655467188359245,
+      "unit": "probability",
+      "call": "unresolved"
+    },
+    {
+      "name": "hetero_25 decision_signed_trunc vs shape (config 0)",
+      "value": 0.002066666666666666,
+      "lo": -0.0012670955545113702,
+      "hi": 0.005400428887844702,
+      "unit": "signed fraction",
+      "call": "small"
+    },
+    {
+      "name": "deposit_-16 rank vs shape (config 0)",
+      "value": 0.0866,
+      "lo": 0.07863762485533438,
+      "hi": 0.09456237514466562,
+      "unit": "probability",
+      "call": "unresolved"
+    },
+    {
+      "name": "deposit_-16 transfer_um vs shape (config 0)",
+      "value": -2.960930185714417,
+      "lo": -3.0640300585234055,
+      "hi": -2.8578303129054285,
+      "unit": "um",
+      "call": "unresolved"
+    }
+  ]
+}
