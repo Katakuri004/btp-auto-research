@@ -1,4 +1,4 @@
-# Inconclusive: no harm call for structured VB label error at the primary configuration, with near-threshold rank effects from coherent negative test-label offsets
+# Inconclusive: no harm call for structured VB label error at the primary configuration, with near-threshold rank effects from coherent shifts of the held-out residuals
 
 ## Scope and provenance
 
@@ -83,7 +83,7 @@ Primary configuration σx = 0.03 mm. Each value is the structured arm minus its 
 - The structures with unresolved calls become **precision targets** of the S-A measurement study: the condition-linked deposit bias, the aligned reader-plus-deposit combination, and the wear-dependent SD near the criterion.
 
 **What carries the near-threshold effects** (corrected after result review 05):
-- **Rank is moved in both folds by a coherent negative test-label offset.** The reviewer's independent check reports per-fold rank contrasts:
+- **Rank is moved in both folds by a coherent shift of the held-out residuals,** that is, predictions above labels by about the offset. The reviewer's independent check reports per-fold rank contrasts:
 
   | Arm | Fold 0 | Fold 1 |
   |---|---|---|
@@ -91,7 +91,11 @@ Primary configuration σx = 0.03 mm. Each value is the structured arm minus its 
   | combined | +0.084 | +0.067 |
   | deposit_−8 | +0.040 | +0.036 |
 
-  In fold 0 the deposit is, by construction, a negative train-to-test label offset with no learned slope, so the rank channel is not only the learned slope.
+  The shift has two sources:
+  - in fold 0, a negative test-label offset, with no slope learned;
+  - in fold 1, the slope learned from the low-speed deposit.
+
+  The combined arm adds a −8 µm reader offset.
 - **Positive reader offsets are nearly inert for rank and transfer** (+0.018 and −0.10 µm at +8 µm). These were the only reader signs in the design. A reviewer-only probe at −16 µm gave +0.072 [0.063, 0.080], which is a review sensitivity, not a registered result.
 - **Transfer contrasts are negative because the shape controls distort transfer more than the structured arms do.**
 
@@ -121,7 +125,7 @@ Full tables: [summary](summary.json) and [contrasts](contrasts.csv).
 - **This is not evidence that structure has no effect.**
   - The textbook gauge-bias replacement effects are present but were excluded from the rubric.
   - At σx = 0.01 mm the combined anchor's rank contrast clears 0.10.
-- **The near-threshold rank effects come from coherent negative test-label offsets,** that is, test labels that read lower than training labels, whether from deposits or from readers.
+- **The near-threshold rank effects come from a coherent shift of the held-out residuals.** That is a negative test-label offset (test labels reading lower than training labels, from deposits or readers), or a slope learned from condition-linked training-label bias.
 - **The pre-stated learned-slope term appears in fold-1 MAE.** In this world, iid reasoning overstates transfer distortion.
 - **This narrows S-A3's propagation claim.** The open questions are empirical: how large and of what sign the real train-to-test and deposit-induced VB_B offsets are in turning, and whether they depend on cutting speed.
 
