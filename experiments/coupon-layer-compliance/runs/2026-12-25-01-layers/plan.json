@@ -1,0 +1,34 @@
+{
+  "hypothesis_id": "coupon-layer-compliance",
+  "run_id": "2026-12-25-01-layers",
+  "origin": "prospective",
+  "mode": "analytic",
+  "data_access": "synthetic",
+  "proposed_by": "claude-geometry-25",
+  "input_provenance": "Constructed geometry only. Dimensions follow the worked design check on p. 6 of the 22 December 2026 supervisor-review proposal 'Geometry-aware flank wear estimation in CNC turning' (team-supplied PDF, not in the repository): steel E 210,000 N/mm^2, support datum to free end 80 mm, shoulder 0-40 mm at 36 mm (P) or 32 mm (Q), remaining span 30 mm, four matched radial layers, camera targets 0.10 mm diameter and 0.50 mm axial (p. 8), coupon price INR 450 and nine histories (p. 11). The near and far land positions are not dimensioned in the proposal and are assumed here: near 44-58 mm, far 62-76 mm, contacts at their centres 51 and 69 mm, 30 mm clear bands between. Density 7.85e-9 t/mm^3 is a nominal steel value. The rotational root stiffness sweep is illustrative, not a measured chuck property. Base revision 8aed171 plus the registration commit.",
+  "command": "py -3.12 experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/layers.py experiments/coupon-layer-compliance/runs/2026-12-25-01-layers",
+  "baseline": "The proposal's designed geometry contrast: natural-log compliance difference between Q and P at layer 1 at the same contact, with matched land diameters. Its worked example (span variant, contact 80 mm, rigid support) gives 0.01118 and 0.01637 um/N.",
+  "comparator": "Within one profile, the natural-log compliance span from layer 1 to layer 4 at the same contact, where land diameter = 30 - 2 * radial depth * (layer - 1) in mm. Radial depths 0.25, 0.5 (primary) and 1.0 mm. Rotational root stiffness 1e5, 3e5, 1e6, 1e7 N m/rad and rigid; primary rigid and 1e6. Secondary: the span variant in which the whole 40-80 mm region shrinks and contact is at 80 mm. Secondary outputs: first bending mode by Euler-Bernoulli FE (320 Hermite elements, consistent mass) per profile, layer, depth and stiffness; log-compliance change from +/-0.10 mm diameter and +/-0.50 mm contact errors at layer 1 relative to the P/Q contrast; Pearson r of layer with visit for every layer order feasible with 1, 2 or 4 coupons per profile (each coupon holds consecutive layers visited in increasing order, pre-turned to its first layer by a separate tool); pooled log-compliance versus visit r for one history with P and Q alternating; coupon count cost at INR 450.",
+  "independent_unit": "One deterministic geometry per profile, depth, layer, support stiffness and contact. No measured parts, no inserts and no sampling. Report deterministic values, not confidence intervals.",
+  "metric": "Ratio R = (ln C at layer 4 - ln C at layer 1) / (ln C_Q - ln C_P at layer 1), dimensionless, per contact (near, far), per profile, for radial depth 0.5 mm at rigid and 1e6 N m/rad support. Report the minimum over the 8 primary cells (2 contacts x 2 profiles x 2 supports).",
+  "positive_if": "Material layer confound if R >= 1.0 in all 8 primary cells: shrinking four layers moves compliance at least as much as the designed shoulder change. Advance a schedule or covariate change in the proposal.",
+  "negative_if": "Negligible layer confound if R <= 0.25 in all 8 primary cells. Any other valid pattern is inconclusive, and the report states which cells and depths cross which threshold.",
+  "validity_checks": "Invalid unless all hold: worked example reproduces 0.01118 and 0.01637 um/N to five decimals; closed-form compliance agrees with midpoint numerical integration within 1e-6 relative for every lands-variant geometry at rigid support; uniform 30 mm rigid cantilever FE mode within 0.1% of the analytic 1.8751^2 value; halving the element count changes the Q layer-4 mode at 1e6 N m/rad by less than 0.01%; at least one two-coupon order reaches |r| below 1e-12. An independent reviewer reimplementation must reproduce all primary R values within 1e-9 absolute.",
+  "method_basis": "Unit-load static compliance of a stepped cantilever: C(x) = sum over segments clipped to [0, x] of ((x-a)^3 - (x-b)^3) / (3 E I), I = pi D^4 / 64, plus x^2 / k_theta for a rotational root spring. A static compliance does not identify resonance, force or wear. The mode screen uses standard Hermite beam elements. Literature C02, C21 and C98 motivate support and mounting dependence; none supplies these values.",
+  "literature": ["C02", "C21", "C98"],
+  "resources": {
+    "software": "Python 3.12 with NumPy 2.4 and the standard library, Git.",
+    "access": "No lab, private data, licence or FE package. Proposal PDF read locally for dimensions only.",
+    "compute": "Seconds on one CPU core, under 200 MB memory, under 1 MB of CSV output, no GPU.",
+    "implementation": "Pinned layers.py (about 260 lines). Reviewer writes a separate check without importing it."
+  },
+  "criterion": {
+    "type": "rubric"
+  },
+  "execution_snapshot": {
+    "commit": "5c4af393e543c582572aa7d0ac6c99a4e7e153dc",
+    "paths": [
+      "experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/layers.py"
+    ]
+  }
+}
