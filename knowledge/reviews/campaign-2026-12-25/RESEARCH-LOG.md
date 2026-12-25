@@ -375,3 +375,117 @@ Design review 05 approved the design (reviewer design-review-label-25e). Its 5 r
   - part (c), propagation, is conditional on a measured bias of at least about 16 µm or alignment with reader offsets.
 
 result.json and REPORT.md were committed at 91ff578. The independent result review is running.
+
+### Label screen: result review revise (25 Dec, reviewer result-review-label-25)
+
+The reviewer's own code, which does not import structure.py, matched summary.json to 3e-14 on the documented random streams. With fresh streams at 5000 seeds the largest |z| was 1.73 and every call was the same. **The inconclusive outcome stands and nothing needs to be rerun.** The reviewer did find **overclaims in my report**:
+- **R1.** "Does not change a conclusion" was too strong. The correct statement is "inconclusive, no harm call at σx 0.03". The gauge-bias signed effects were excluded from the rubric, but they are present: combined +0.41. At σx 0.01, combined rank [0.112, 0.131] clears 0.10.
+- **R2, a mechanism error of mine.** I attributed the rank effects to the learned slope. In fact about half of them come from fold 0, where no slope is learned. The channel is a **coherent negative test-label offset**, where test labels read lower than training labels. Only positive reader offsets were in the design. The reviewer's reader_−16 probe gave +0.072, a sensitivity check only.
+- **R3.** The transfer contrasts are negative because the **shape controls** distort transfer more. The arms' own distortion is ≤ 0.39 µm, so iid reasoning *overstates* transfer distortion. The learned-slope curvature shows up in the fold-1 MAE contrasts (+4.27, +3.43, +1.40 µm), which match the arithmetic.
+- **R4 to R7.** Wear-dependent SD stays a precision target. Sample sizes are now attributed to their planning source. Two rounding errors were fixed. Limitations were added: offset sign, clean-gap dependence, σx sensitivity, and what the transfer contrast means.
+
+The revised text is committed at 0aa30a6, and a re-review is running.
+
+**Consequence for S-A3:** Phase 1b must measure the **sign** of train-to-test reader offsets, not only the reader SD. The deposit question becomes "do deposits make labels read *lower*?" A negative bias is the direction that matters.
+
+### Peer review of S-A3 (`peer-review-S-A3.md`): REVISE (major), received 25 Dec
+
+**Novelty.** Moderate and defensible **only for item 1**: a measured, same-corner ΔVB_B with an etch control, in turning. The reviewer ran three targeted searches and none pre-empted it. Items 2–4 are weak.
+
+**CRITICAL issues:**
+- **C1.** The §3 gate rested on my pre-correction reading of the screen. The gate quantity has to be the train-to-test offset (a speed contrast plus signed reader offsets), not the pooled mean. "≥16 µm" is sub-threshold and depends on parameters that were not swept.
+- **C2.** The precision was wrong:
+  - ±3 µm was a one-sample figure; for the two-group estimand it is ±4.9 µm.
+  - The R1 falsifier would succeed only 35–60% of the time.
+  - SD 10 µm is unanchored: a realistic value is 15–20 µm, because each ΔVB contains two remounts.
+  - Corners within an insert are pseudoreplicated.
+- **C3.** There was no reading rule for obscured boundaries, no unreadable flag, no verification that removal worked (C70: a residual layer persisted on 316L), and no independent deposit grading.
+
+**IMPORTANT:**
+- **I6.** S-A3 duplicates the existing hold hypothesis `experiments/deposit-boundary` (M05).
+- **I5.** ExtraDrey labels are VB_Max from machine vision, so they cannot carry Phase 2.
+- **I7.** Four citations were misused or under-tagged (Saketi, Deng and others).
+
+**Stop criteria, item by item, per the reviewer:**
+- Not met: Q4 rigor, Q5 verified-evidence use, Q6 review.
+- Partly met: Q1, Q2, Q3.
+
+**My recomputation of C2** (statistical-power skill; clustered two-group design; DEFF = 1 + 2·ICC):
+
+| Scenario | 95% half-width | TOST ±5 power | Power to detect 8 µm |
+|---|---|---|---|
+| 46/26 corners, SD 15/5, ICC 0.3 | 7.1 µm | 0.00 | 0.61 |
+| 99/60 | 4.3 µm | 0.50 | 0.96 |
+| 150/90 | 3.4 µm | 0.79 | 1.00 |
+
+**The reviewer was right.**
+
+**Response: `proposal-S-A3-v2.md`**
+- The claim is narrowed to item 1.
+- The gate is withdrawn until a registered desk sweep sets it numerically.
+- The target is 99 deposit corners from at least 33 inserts, sized for detection; equivalence is a stretch goal.
+- A within-corner second-clean control is added.
+- A pilot rule is added, using the upper 80% limit of the pilot SD.
+- A preregistered reading protocol is added (8 points).
+- The study is framed as M05's next attempt. **The merge or supersede decision belongs to the team or integrator.**
+
+> **Superseded:** the "S-A3 Phase 1 precision" section above (one-sample, SD 10 µm, no clustering) has been superseded by the clustered two-group table in `proposal-S-A3-v2.md` §3, after peer review C2. The earlier text is kept unchanged as history.
+
+### Label screen: result approved (25 Dec)
+
+- The re-review (result-review-label-25) **approved** the result at result commit fa1b258. The conclusion is **inconclusive / retest**, with no harm call at literature magnitudes in the constructed world at σx 0.03 mm.
+- Both earlier reviews are kept as `result-review-0{1,2}-superseded.json`. `research.py check` passes with 36 hypotheses and 40 attempts.
+- Ledger status: `HOLD label-structure-flip (M06) - inconclusive / retest (reviewed)`.
+
+---
+
+## STOP DECISION (25 Dec 2026)
+
+**The campaign stops here. Every remaining step needs a human input or decision.** Each criterion was judged against the bar fixed at the start, before any candidates were generated.
+
+| Criterion | Status | Evidence | What is missing |
+|---|---|---|---|
+| Q1 Novelty | **Partly met, for item 1 only** | Item 1 (paired same-corner ΔVB_B with an etch control, turning) was not located in lit-E, attack-S-A, attack-S-A2 or three peer-review tests. These used Crossref, CORE, Europe PMC, DataCite/Zenodo and WebSearch, plus DEPATISnet patents for S-C and cleaning patents (DE102012106139B4). | A cited-by chase from Latifzada 2013 and Seid Ahmed 2017 was not done, because the OpenAlex and S2 budgets were exhausted. The Loizou 2015 and Tavares 2026 full texts were blocked (403/CAPTCHA). ISO 3685 §8.3 is unread. |
+| Q2 Significance | **Met for item 1** | Both outcomes are informative. A measured deposit bias gates propagation and sets S-C's label floor. A bounded small bias is a citable precision bound. | — |
+| Q3 Feasibility | **Conditional** | No lathe is needed. About 99 deposit corners from ≥33 retired inserts, a microscope, an etchant and about 20 readers. | Human checks: insert access with job data, etchant safety approval, reader consent and supervisor approval. |
+| Q4 Rigor | **Design-level only** | v2 has a clustered precision table, a TOST stretch goal, a pilot rule, a reading protocol and a within-corner etch control. | Not registered. It needs M05 reconciliation, a registered desk sweep to set the gate, and an independent design review. |
+| Q5 Verified evidence | **Partly met** | Every DOI cited in the campaign files was resolved on Crossref/DataCite by the agents. | Peer review I7 found four misused or under-tagged citations, which must be fixed before any manuscript use. No new CLAIMS.md rows were added; the integrator owns the ledger. |
+| Q6 Independent review | **Not met for the final plan** | v1 got major revision. v2 addresses C1–C3 at the design level. | A fresh independent review of v2, after the human preconditions. |
+
+### What the campaign established
+
+1. **Rejected or parked candidates**, with documented reasons:
+   - **K3:** pre-empted (Smakova 2026, Zhang 2026).
+   - **K5:** no data.
+   - **K6:** pre-empted (Park & Ulsoy 1993; Nouioua 2026).
+   - **K7:** paired datasets exist.
+   - **K9:** blocked.
+   - **S-B:** pre-empted by Karandikar per study. A two-speed Taylor fit has zero residual degrees of freedom, only 8 of 45 papers were usable, and 15–20 studies would be needed.
+   - **S-C:** method obvious from the Okuma, Fanuc, Avantec and CN113601264A patents. Only a controlled benchmark of incremental value can be defended.
+2. **A registered, independently reviewed desk screen** (5 design reviews, 2 result reviews). At literature magnitudes, structured label error gives no harm call beyond its size. The near-threshold channel is a coherent shift of the held-out residuals from condition-linked or train-to-test offsets. Gauge-bias decision effects are textbook (JCGM 106).
+3. **One surviving contribution:** the same-corner deposit-induced VB_B bias in turning, with an etch control. Its novelty is moderate, domain-empirical and defensible. It is folded into `experiments/deposit-boundary` (M05).
+
+### Next steps, in order
+
+1. **Human:**
+   - Confirm access to retired turning inserts with recoverable material and Vc, and to the institute microscope.
+   - Get etchant safety approval.
+   - Read ISO 3685:1993 §8.3 and Annex G.
+   - Get supervisor approval and the reader-consent plan.
+2. **Team or integrator:** decide whether S-A3 v2 becomes M05's next attempt or supersedes it, and record the decision in `knowledge/DECISIONS.md`.
+3. **Agent:**
+   - Register the desk gate sweep (negative reader offsets, truth speed gain, σx) through the repo workflow.
+   - Then register M05's attempt from v2 and request an independent design review.
+4. **Agent, when the APIs reset:**
+   - Run a cited-by chase on Latifzada 2013 and Seid Ahmed 2017.
+   - Read Gültekin 2026 and García-Pérez 2023 if they become accessible.
+   - Fix the I7 citation uses.
+5. **Human, optional:** get the Tavares 2026 and Loizou 2015 full texts through the library.
+
+### Tools disclosure
+
+Skills used on this campaign:
+- **ARS:** deep-research in lit-review mode, and synthesis-agent.
+- **K-Dense:** paper-lookup, citation-management, scientific-critical-thinking, hypothesis-generation, experimental-design, statistical-power, uncertainty-and-units and peer-review.
+
+If any of this material reaches a manuscript, the K-Dense skills ask to be cited as: Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents.* arXiv:2609.00065. That reference is taken from the skill text. **Verify it against the arXiv record before use.**
