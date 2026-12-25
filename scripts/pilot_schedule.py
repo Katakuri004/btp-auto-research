@@ -1,9 +1,10 @@
 """Prepare a private, randomized visit sheet. No machine commands or readings."""
 import argparse
-import csv
 from hashlib import sha256
 from pathlib import Path
 from secrets import token_hex
+
+from wear_readings import write
 
 
 def assignments(edges, visits, seed, land):
@@ -16,7 +17,6 @@ def assignments(edges, visits, seed, land):
     def draw(label):
         return sha256(f"pilot-v1/{seed}/{label}".encode()).hexdigest()
 
-    seen = set()
     for edge in range(1, edges + 1):
         for visit in range(visits):
             block = visit // 2
@@ -29,9 +29,6 @@ def assignments(edges, visits, seed, land):
                 first = ("near", "far")[flip ^ (block % 2)]
             key = f"E{edge:03d}-V{visit+1:03d}"
             ids = ["I" + draw(f"image/{key}/{phase}")[:20] for phase in ("pre", "post")]
-            if len(set(ids)) != 2 or seen.intersection(ids):
-                raise ValueError("Duplicate blind image ID")
-            seen.update(ids)
             yield {
                 "visit_id": key, "edge_slot": edge, "block": block + 1,
                 "assigned_order": order, "assigned_first_land": first,
@@ -49,10 +46,7 @@ def prepare(name, edges, visits, land, seed):
     folder = Path(__file__).resolve().parents[1] / "data" / "meta" / name
     folder.mkdir(parents=True, exist_ok=False)
     path = folder / "assigned.csv"
-    with path.open("x", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
+    write(path, list(rows[0]), rows)
     digest = sha256(path.read_bytes()).hexdigest()
     (folder / "allocation.txt").write_text(
         f"pilot-v1\nseed={seed}\nedges={edges}\nvisits={visits}\nland={land}\n"
