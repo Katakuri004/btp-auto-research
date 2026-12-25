@@ -1,0 +1,21 @@
+{
+  "id": "label-structure-flip",
+  "title": "Does structured flank-wear label error change ranking, replacement and transfer conclusions more than iid error of equal energy?",
+  "topic": "M06",
+  "prediction": "At literature-anchored magnitudes, at least one structured label error changes a conclusion beyond the threshold, relative to iid error with the same mean squared label error in each split. The structures are a train-to-test reader offset of 8 um, a remount SD rising from 1.7 to 12.5 um with wear, and a low-speed deposit under-read of 8 um. The conclusions are an exposure-versus-feature model ranking, label-based replacement at VB 0.30 mm, and the apparent low-minus-high transfer gap.",
+  "mechanism": "Textbook errors-in-variables reasoning treats label error as independent and zero mean, so it mainly attenuates and inflates observed error. A reader offset shifts all test residuals together. Wear-dependent SD concentrates error near the replacement criterion. A condition-linked bias is learned as a spurious speed effect when it sits in training data, and is scored as transfer error when it sits in test data.",
+  "baseline": "knowledge/reviews/campaign-2026-12-25/candidates-v2.md",
+  "closest_work": "C34 reports operator differences of 0.068 mm locally and 0.008 mm between operator means. C45 reports remount SDs including 1.7 um. C65 shows adhered material hiding wear topography. label-thinning-gain and paired-label-sensitivity (M06) study thinning and a shared offset for the A/B decision, not structured versus equal-energy iid error. deposit-boundary (M05) is the physical measurement question this screen informs.",
+  "control": "An energy-matched iid arm per structured arm, matched separately in the training and test splits. Common random numbers within each seed. A zero-offset reader arm that must equal its matched arm exactly. Clean labels.",
+  "evidence": ["C34", "C45", "C65"],
+  "falsifier": "If every anchor and doubled-anchor arm stays within half of each threshold (rank 0.05, transfer 2.5 um, decision 0.05) with the 95% Monte Carlo interval inside plus or minus the threshold, structure adds nothing material beyond equal-energy iid error in this world.",
+  "metric": "Paired seed differences between each structured arm and its matched iid arm. The three are: the rank-reversal probability (exposure versus feature ridge against the clean-label ranking); the transfer distortion in um (observed low-minus-high feature MAE minus the clean truth gap); and the label-based replacement-visit error rate at VB 0.30 mm. All at feature noise 0.03 mm.",
+  "mode": "simulation",
+  "next_action": "Freeze the world, arms, thresholds and rubric for independent design review.",
+  "novelty_test": "Not a novelty claim. A desk screen of whether candidate S-A's structured-error premise can matter at literature magnitudes, before any measurement study is planned.",
+  "priority": 14,
+  "proposal_change": "If positive, plan the Phase 1 measurement-system study of S-A to resolve the structures that crossed thresholds, at the precision this screen implies. If negative, drop S-A's propagation claim and keep only a measurement-precision paper or switch to S-B.",
+  "ready": true,
+  "resources": "Python 3.12 with NumPy on CPU. No machine, private data or licence.",
+  "rival": "Matched-energy iid error behaves the same as every structure, so the contribution would be textbook. The constructed world may also be too simple: one feature, linear ridge models, eight visits and no reader slope."
+}
