@@ -489,3 +489,13 @@ Skills used on this campaign:
 - **K-Dense:** paper-lookup, citation-management, scientific-critical-thinking, hypothesis-generation, experimental-design, statistical-power, uncertainty-and-units and peer-review.
 
 If any of this material reaches a manuscript, the K-Dense skills ask to be cited as: Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents.* arXiv:2609.00065. That reference is taken from the skill text. **Verify it against the arXiv record before use.**
+
+### Team decision (25 Dec, the user, in chat)
+
+**Decision: S-A3 v2 becomes M05's next attempt. It does not supersede M05.**
+
+Recorded in:
+- `knowledge/DECISIONS.md`.
+- `experiments/deposit-boundary/hypothesis.json`: `next_action` now points at v2, and `closest_work` and `rival` were added.
+
+M05 stays on hold (`ready: false`) until the human preconditions are met. The practical allowance in mm is still UNKNOWN and must be set before design review.
