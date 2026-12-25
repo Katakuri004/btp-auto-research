@@ -1,4 +1,4 @@
-# At literature magnitudes, structured VB label error does not change a turning conclusion beyond its size, though a condition-linked deposit bias comes close
+# Inconclusive: no harm call for structured VB label error at the primary configuration, with near-threshold rank effects from coherent negative test-label offsets
 
 ## Scope and provenance
 
@@ -73,8 +73,8 @@ Primary configuration σx = 0.03 mm. Each value is the structured arm minus its 
 | **reader_8** (anchor) | +0.018 [0.013, 0.023] | −0.10 [−0.17, −0.03] | — | small |
 | **hetero_12.5** (anchor) | +0.001 | −0.02 | decisions within +0.032 (largest: truncated unsigned +0.032 [0.030, 0.034]) | small |
 | **deposit_−8** (anchor) | +0.038 [0.033, 0.044] | −0.72 [−0.78, −0.67] | — | small |
-| **combined** (anchor) | **+0.076 [0.068, 0.084]** | −2.17 [−2.28, −2.06] | unsigned decision −0.006, truncated +0.006 | **rank unresolved** |
-| reader_16 (doubled) | +0.040 [0.033, 0.048] | −0.23 [−0.35, −0.10] | — | small |
+| **combined** (anchor) | **+0.076 [0.067, 0.084]** | −2.17 [−2.28, −2.06] | unsigned decision −0.006, truncated +0.006 | **rank unresolved** |
+| reader_16 (doubled) | +0.040 [0.033, 0.047] | −0.23 [−0.35, −0.10] | — | small |
 | hetero_25 (doubled) | +0.002 | −0.12 | **truncated unsigned decision +0.053 [0.050, 0.056]**; others ≤ +0.026 | **truncated decision unresolved** |
 | deposit_−16 (doubled) | **+0.087 [0.079, 0.095]** | **−2.96 [−3.06, −2.86]** | — | **both unresolved** |
 
@@ -82,16 +82,34 @@ Primary configuration σx = 0.03 mm. Each value is the structured arm minus its 
 - **No harm claim at literature magnitudes.**
 - The structures with unresolved calls become **precision targets** of the S-A measurement study: the condition-linked deposit bias, the aligned reader-plus-deposit combination, and the wear-dependent SD near the criterion.
 
-**What carries the near-threshold effects.**
-- **The deposit and combined arms move rank and transfer.** In the training fold, the deposit's speed-linked bias is learned as a spurious speed slope.
-- **The sign and size match the pre-stated design arithmetic.** That arithmetic is a curvature term entering transfer negatively, about 1, 4 and 3 µm for deposit_−8, deposit_−16 and combined. Realised: −0.72, −2.96 and −2.17 µm.
-- **A pure reader offset is nearly inert for rank and transfer** (+0.018 and −0.10 µm at 8 µm). Its replacement-decision effect is the textbook gauge-bias arithmetic shown by the positive control.
-- **The hetero_25 truncated contrast is positive by construction of the oracle window,** as the plan states in method_basis (e). With a 4.8 µm ramp start it falls to +0.042, reported only.
+**What carries the near-threshold effects** (corrected after result review 05):
+- **Rank is moved in both folds by a coherent negative test-label offset.** The reviewer's independent check reports per-fold rank contrasts:
+
+  | Arm | Fold 0 | Fold 1 |
+  |---|---|---|
+  | deposit_−16 | +0.087 | +0.086 |
+  | combined | +0.084 | +0.067 |
+  | deposit_−8 | +0.040 | +0.036 |
+
+  In fold 0 the deposit is, by construction, a negative train-to-test label offset with no learned slope, so the rank channel is not only the learned slope.
+- **Positive reader offsets are nearly inert for rank and transfer** (+0.018 and −0.10 µm at +8 µm). These were the only reader signs in the design. A reviewer-only probe at −16 µm gave +0.072 [0.063, 0.080], which is a review sensitivity, not a registered result.
+- **Transfer contrasts are negative because the shape controls distort transfer more than the structured arms do.**
+
+  | Arm | Own transfer distortion vs clean truth | Shape control |
+  |---|---|---|
+  | deposit_−16 | +0.39 µm | +3.35 µm |
+  | combined | +0.12 µm | +2.29 µm |
+  | deposit_−8 | +0.13 µm | +0.86 µm |
+
+  So iid reasoning overstates the transfer distortion in this world.
+- **The fold-1 feature-MAE contrasts agree with the pre-stated learned-slope curvature terms:** +4.27, +3.43 and +1.40 µm, against about 4, 3 and 1 µm, for deposit_−16, combined and deposit_−8.
+- **Replacement decisions:** the textbook gauge-bias effects excluded from the rubric are present and large. Signed contrasts against the shape control are −0.273 (reader_8), −0.504 (reader_16), +0.116 (deposit_−8), +0.234 (deposit_−16) and +0.412 (combined).
+- **The hetero_25 truncated contrast is positive by construction of the oracle window,** as method_basis (e) states. With a 4.8 µm ramp start it falls to +0.042, reported only. It stays a precision target.
 
 **Against the Gaussian reference,** every rubric contrast is within 0.4 µm (transfer) or 0.032 (rates) of its value against the shape control. The extra effect comes from the pattern, not from the marginal shape of the error.
 
 **Secondary configurations (reported only, not part of the outcome):**
-- **Feature SD 0.01 mm:** rank reversal rises above 0.10 for deposit_−16 (+0.141) and combined (+0.121), and is +0.060 for deposit_−8. This fits the curvature term being larger when residuals are small. That reading is an interpretation, not a tested result.
+- **Feature SD 0.01 mm:** rank reversal rises above 0.10 for deposit_−16 (+0.141) and combined (+0.121 [0.112, 0.131], wholly above 0.10, which would have been a harm hit at that configuration), and is +0.060 for deposit_−8. Why it rises was not tested.
 - **Proxy constants g and c removed:** transfer reaches −3.4 µm (deposit_−16) and −2.7 µm (combined). Signs are unchanged.
 - **Clean model gap:** at the primary configuration, the mean |exposure − feature| gap is 8.1 µm, and 41% of seed-folds lie below 5 µm.
 
@@ -99,19 +117,32 @@ Full tables: [summary](summary.json) and [contrasts](contrasts.csv).
 
 ## Decision and next action
 
-- **At the anchored magnitudes, no structure changes a ranking, transfer or replacement conclusion beyond the effect of its error size.** That is the pre-registered harm criterion.
-- **The one channel that approaches materiality is condition-linked bias that the model learns as a spurious speed effect.** It reaches 8–9 points of rank reversal and about 3 µm of transfer, at a 16 µm deposit or with aligned reader and deposit offsets. Rank effects can exceed 10 points when the feature is precise.
-- **This narrows S-A3's propagation claim.** The open question is empirical: how large is the real deposit-induced VB_B bias in turning, and does it depend on cutting speed? If it is ≥ 16 µm or aligned with reader offsets, propagation into published rankings deserves the planned test.
+- **Inconclusive: there is no harm call at the primary configuration (σx = 0.03 mm).** At the anchored magnitudes, no rubric metric of an anchor arm crossed its threshold against the shape-matched control.
+- **This is not evidence that structure has no effect.**
+  - The textbook gauge-bias replacement effects are present but were excluded from the rubric.
+  - At σx = 0.01 mm the combined anchor's rank contrast clears 0.10.
+- **The near-threshold rank effects come from coherent negative test-label offsets,** that is, test labels that read lower than training labels, whether from deposits or from readers.
+- **The pre-stated learned-slope term appears in fold-1 MAE.** In this world, iid reasoning overstates transfer distortion.
+- **This narrows S-A3's propagation claim.** The open questions are empirical: how large and of what sign the real train-to-test and deposit-induced VB_B offsets are in turning, and whether they depend on cutting speed.
 
 **Limits:**
-- **One constructed world:** one feature, linear ridge models, 8 visits and no reader slope. The 0.10 truth speed gain was not swept, and the learned-slope terms depend on it.
+- **One constructed world:** one feature, linear ridge models, 8 visits and no reader slope. The 0.10 truth speed gain was not swept.
+- **Reader offset sign:** only non-negative reader offsets were registered, and the rank effects depend on the sign.
+- **Clean model gap:** rank magnitudes are tied to the constructed clean model gap. Its mean is 8.1 µm, and 41% of seed-folds lie below 5 µm.
+- **Outcome category:** it is sensitive to σx.
+- **Transfer contrasts against the shape control** measure how far iid reasoning mispredicts transfer, not the distortion against the truth.
 - **Magnitudes are assumptions,** not measurements.
 - **Decision metrics are model-free,** and truncation is an oracle window.
 - **Intervals cover simulation error only.**
-- **Five non-blocking recommendations** from design review 05 were not applied after approval. They are listed in [result.json](result.json).
+- **Design review 05's five non-blocking recommendations** were not applied after approval.
 
-**Next action.** Plan S-A3 Phase 1 with the deposit-induced VB_B bias as its primary target:
-- Measure on the same corner, with terminal cleaning and an etch-only control.
-- Aim for a 95% half-width of 3–4 µm, so that 8 and 16 µm can be told apart. That needs about 40–50 deposit-bearing corners plus about 26 etch-only corners.
-- Make the aligned reader-plus-deposit case secondary.
-- Re-run the propagation only with measured magnitudes, and sweep the truth speed gain then.
+**Next action.** Plan the S-A3 measurement study with three precision targets and no harm claim:
+1. The deposit-induced VB_B bias, measured on the same corner with terminal cleaning and an etch-only control.
+2. The aligned reader-plus-deposit case, including the sign of the train-to-test reader offset.
+3. The wear-dependent SD near the criterion.
+
+**Sample sizes** come from the campaign precision planning (`knowledge/reviews/campaign-2026-12-25/RESEARCH-LOG.md`, section "S-A3 Phase 1 precision"), not from this screen:
+- About 40–50 deposit-bearing corners plus about 26 etch-only corners give a 3–4 µm half-width.
+- That calculation assumes an SD of 10 µm for the paired shift.
+
+Any later propagation run should use measured magnitudes, include negative reader offsets, and sweep the truth speed gain and σx.
