@@ -141,7 +141,7 @@ I looked up roberts2017crossvalidation as a known seminal item by DOI.
   - kim2026uda carries issue year 2026 on Crossref but an online date of 2025 on OpenAlex.
   - huynh2026conformal is registered with family name "Huynh", but the paper's own running header cites "Linh HC, Dang NTH", so the name order is UNKNOWN.
   - The Zhang and Raszka Zenodo DOIs resolve to newer version records.
-- The BibTeX was generated in a temporary scratch file: `C:\Users\HP\AppData\Local\Temp\claude\s\602293843539\scratchpad\lit\lit-A.bib`. It was not added to `refs/library.bib`.
+- The BibTeX was generated in a temporary scratch file: a local scratch folder (not in the repo). It was not added to `refs/library.bib`.
 
 ---
 

@@ -32,7 +32,7 @@ The reviewer played a referee for a manufacturing or metrology venue (CIRP JMST,
 - The client was generic (`generic-review-client/1.0`). No proposal text and no personal data went into any query.
 - Each search tested one specific novelty doubt raised in §2.
 
-**Repo state.** No file other than this one was edited, and nothing was committed. The scratch scripts sit in `C:\Users\HP\AppData\Local\Temp\claude\s\602293843539\scratchpad\pr_sa3\`, which is temporary. §5 gives every input needed to reproduce them.
+**Repo state.** No file other than this one was edited, and nothing was committed. The scratch scripts sit in a local scratch folder (not in the repo), which is temporary. §5 gives every input needed to reproduce them.
 
 ---
 

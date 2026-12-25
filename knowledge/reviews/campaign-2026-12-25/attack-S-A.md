@@ -207,7 +207,7 @@ Recommended changes to S-A before preregistration:
   - zhang2018robust: the Crossref first author is Bin Zhang, while CORE lists Katinas first.
   - saidi2026jointoptimisation: the Crossref first author is Riadh Saidi, while CORE lists Yallese first.
 
-  The scratch BibTeX is at `C:\Users\HP\AppData\Local\Temp\claude\s\602293843539\scratchpad\attackSA\attackSA.bib`. It was not added to `refs/library.bib`.
+  The scratch BibTeX is in a local scratch folder (not in the repo). It was not added to `refs/library.bib`.
 - **Not used as evidence (Snip only):**
   - Gültekin's integrity findings and keywords;
   - García-Pérez's accuracy, MCC and rhombic-insert failure;

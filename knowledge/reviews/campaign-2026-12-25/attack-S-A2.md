@@ -236,7 +236,7 @@ Component (ii) carries the clearest unoccupied ground. Component (iv)-transfer i
 - **DOI verification:** all 14 new DOIs resolved on Crossref (13) or DataCite (ExtraDrey). Title, first author and year were checked. All 14 were converted with `citation-management/scripts/doi_to_bibtex.py` (14/14).
   - The Ivester 2002 Crossref title carries a stray `<sup>*</sup>`.
   - The ZWF Crossref title includes a German subtitle not shown above.
-  - Scratch BibTeX: `C:\Users\HP\AppData\Local\Temp\claude\s\602293843539\scratchpad\attackSA2\attackSA2.bib`. It was not added to `refs/library.bib`.
+  - Scratch BibTeX: a local scratch folder (not in the repo). It was not added to `refs/library.bib`.
 - **Records without a DOI:**
   - latifzada2013estimation (DiVA diva2:665068);
   - hoier2019effect (ISBN 978-91-7905-141-9);
