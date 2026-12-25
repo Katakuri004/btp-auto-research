@@ -2,7 +2,7 @@
   "hypothesis_id": "label-structure-flip",
   "run_id": "2026-12-25-01-structure",
   "origin": "prospective",
-  "mode": "simulation",
+  "mode": "synthetic",
   "data_access": "synthetic",
   "proposed_by": "claude-campaign-25",
   "input_provenance": "Constructed world only. Error magnitudes are anchored to repo claims. The 8 um reader offset is C34's 0.008 mm difference between operator means. 1.7 um is the low remount SD endpoint in C45. 12.5 um is the high remount endpoint, as read from xiang2026optical section 4.2 by the campaign metrology review (knowledge/reviews/campaign-2026-12-25/lit-E-metrology.md, not a separate claim row). The linear rise of SD with wear is an assumed shape, motivated by that review's reading that repeatability worsened with cutting length. The 2 um same-reader repeat SD, the deposit bias magnitudes and their sign are assumptions swept here. C65 motivates a deposit hiding the wear boundary but gives no magnitude. Wear-curve shape, speed effect, feature gain and offsets, mounting offset, the 0.30 mm criterion and the ridge penalty are illustrative choices, not fitted machine values. Base revision 232848a plus the registration commit.",

@@ -2,7 +2,7 @@
   "reviewer": "design-review-label-25",
   "mode": "independent-loop",
   "status": "revise",
-  "plan_sha256": "5aaadb35b7d9d96895edf79c62cdf83f8955d9133e1cc666961ccc38a4da4bba",
+  "plan_sha256": "0be9123c941bf4ef919d307a4c70e0e6e3bc2ffe74390799c51fa84639f2606a",
   "method": "Ran the CLI fingerprint on the untracked plan.json (hash above). Confirmed that pinned commit 8a552ddf6773369d85201dccec5c810c421da2d5 adds only experiments/label-structure-flip/hypothesis.json and runs/2026-12-25-01-structure/structure.py, and that git diff 8a552dd -- experiments/label-structure-flip is empty. The run folder holds only plan.json and structure.py. No summary.json or contrasts.csv exists there, and knowledge/LOG.md and knowledge/STATE.md have no entry for this attempt. Read AGENTS.md, docs/independent-validation.md, the example review experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/design-review.json, the registration, the plan, all of structure.py, candidate S-A in knowledge/reviews/campaign-2026-12-25/candidates-v2.md, lit-E-metrology.md, claims C34, C45 and C65, and the cards daicu2022methodology, xiang2026optical and hoier2018topography. Applied the installed skills experimental-design (control logic, confounding, pairing, unit of replication), peer-review (claim-to-evidence mapping and actionable comments) and statistical-power (Monte Carlo precision of the 5000-seed intervals). As an execution test only, ran structure.py with --seeds 3 into a scratch folder outside the repo. It printed outcome 'invalid', and only the validity block of that output was read. To probe suspected design defects, a scratch script imported structure.py and ran seeds 0-2. It compared the labels and mean residuals of the combined arm with hetero_12.5, and the high-speed prediction shift of deposit_-8 against reader_0. Truth-only draws (2000 seeds, no labels or models) gave the hetero SD at VB 0.30 relative to the RMS SD of the test rows, and the VB step at the first crossing. No delta, reversal, transfer or decision-error contrast was computed or read, and structure.py was not run with 5000 seeds. The status is 'revise' rather than 'changes_requested' because scripts/research.py check_design_review accepts only 'approved' or 'revise'. The checks keys include the validator's required problem, method, criteria and resources as well as the requested design, controls, metrics, provenance, code and risks.",
   "evidence": [
     "experiments/label-structure-flip/hypothesis.json",
@@ -42,5 +42,12 @@
     "Report the distribution of the clean exposure-minus-feature gap (for example, the fraction of seed-folds with |gap| below 5 and 10 um) next to the reversal rates.",
     "Add a validity check that no structured arm's labels are identical to another structured arm's within a fold, unless the plan says so.",
     "Note that the hetero SD at the fresh edge (1.7 um) sits below the 2 um same-reader repeat SD used by the other arms."
+  ],
+  "amendments": [
+    {
+      "date": "2026-12-25",
+      "by": "design-review-label-25f",
+      "note": "Plan mode label corrected from 'simulation' (not accepted by scripts/research.py) to 'synthetic' (matching data_access); no other plan change; plan_sha256 updated from 5aaadb35b7d9d96895edf79c62cdf83f8955d9133e1cc666961ccc38a4da4bba to 0be9123c941bf4ef919d307a4c70e0e6e3bc2ffe74390799c51fa84639f2606a. The review's status and judgement are unchanged."
+    }
   ]
 }

@@ -2,7 +2,7 @@
   "reviewer": "design-review-label-25b",
   "mode": "independent-loop",
   "status": "revise",
-  "plan_sha256": "837f011573490afc0b09176d13a4190fd5f5eb84c49c2f570ade4358a5402c65",
+  "plan_sha256": "faa9247acfb65392d55e76c4d0fd0b621712ef116124d56a8ab00f512a8be6d1",
   "method": "Ran the CLI fingerprint on the untracked plan.json, which gave the hash above. Confirmed that pinned commit 1eaa382ce14ed2772a6c6dc861e4d300eb9037eb (parent a4c91b05fe3cad669626faaf40dbc5520f143616) changes only experiments/label-structure-flip/hypothesis.json and runs/2026-12-25-02-structure/structure.py. HEAD is that commit. git diff 1eaa382 -- experiments/label-structure-flip is empty, and the only untracked file under experiments/ is the run-02 plan.json. The run-02 folder holds only plan.json and structure.py, with no summary.json, contrasts.csv, result or report. Read AGENTS.md, docs/independent-validation.md, the attempt-1 review (runs/2026-12-25-01-structure/design-review.json), the updated registration and its diff, the plan, all 410 lines of structure.py, S-A in knowledge/reviews/campaign-2026-12-25/candidates-v2.md (now tracked), CLAIMS rows C34, C45, C65 and C72, and the cards daicu2022methodology, xiang2026optical, hoier2018topography and holst2025segmentation. Diffed the world-defining lines of the two structure.py versions. Truth, mount, feature noise, the label draws, LAMBDA, CRIT and SIGMA_R are unchanged. The proxy is now built per configuration, and configuration 0 reproduces attempt 1. rsign is drawn after zl, so the attempt-1 worlds recur seed for seed. Applied three installed skills. experimental-design covered control logic, what the shape control holds fixed and what it removes, common random numbers and the unit of replication. peer-review covered claim-to-evidence mapping and actionable requests. statistical-power covered Monte Carlo precision of the paired intervals. Made three probes in a scratch folder outside the repo. (1) As an execution test, ran structure.py with --seeds 10. It printed outcome 'invalid' in 0.4 s. Only the validity block was read. calls_vs_shape and harm_hits were empty because the outcome was invalid. The scratch output was then deleted unread. (2) A validity-only probe imported structure.py and called run(500). It kept only the energy and energy_trunc arrays to locate the worst realised energy mismatch, and discarded the MAE and decision arrays unread. (3) Truth-only arithmetic with no labels, arms or models: 4000 truth draws with an independent generator, giving the distance of true VB from 0.30 mm at the visit before and at the first true crossing in the low and high folds. No contrast, delta, decision, rank or transfer value of any arm was computed or read, and structure.py was not run with 5000 seeds. The approximations quoted below come from that truth-only arithmetic with label SD taken to zero. They are not results and must not be used as results. The status is 'revise' because scripts/research.py check_design_review accepts only 'approved' or 'revise'.",
   "evidence": [
     "experiments/label-structure-flip/hypothesis.json",
@@ -41,5 +41,12 @@
     "Record 'milder' calls for the doubled arms in milder_hits, or say in the plan that milder_hits covers anchors only. State the proposal_change for a structure that is 'milder' when another anchor makes the outcome positive.",
     "Report the per-fold signed decision contrasts next to the truth-only prediction, so that a result reviewer can check the positive control without importing structure.py.",
     "Consider a secondary sweep of the 0.10 truth speed gain, since the offset-arm rank and transfer effects run through fold extrapolation bias, which it sets together with the swept proxy constants."
+  ],
+  "amendments": [
+    {
+      "date": "2026-12-25",
+      "by": "design-review-label-25f",
+      "note": "Plan mode label corrected from 'simulation' (not accepted by scripts/research.py) to 'synthetic' (matching data_access); no other plan change; plan_sha256 updated from 837f011573490afc0b09176d13a4190fd5f5eb84c49c2f570ade4358a5402c65 to faa9247acfb65392d55e76c4d0fd0b621712ef116124d56a8ab00f512a8be6d1. The review's status and judgement are unchanged."
+    }
   ]
 }
