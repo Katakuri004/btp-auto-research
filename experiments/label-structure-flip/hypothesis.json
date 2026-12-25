@@ -10,12 +10,13 @@
   "evidence": [
     "C34",
     "C45",
-    "C65"
+    "C65",
+    "C72"
   ],
-  "falsifier": "If every anchor and doubled-anchor arm stays within half of each threshold against the shape-matched control, with the 95% Monte Carlo interval inside plus or minus the threshold, the systematic pattern adds nothing material beyond error magnitude in this world.",
-  "metric": "Paired seed differences between each structured arm and its shape-matched control at sigma_x 0.03 mm: rank-reversal probability, transfer distortion (um), unsigned and signed replacement-visit error at VB 0.30 mm, and the unsigned and signed errors on histories truncated at the first true crossing.",
+  "falsifier": "If every anchor and doubled-anchor arm stays within half of each rubric threshold against the shape-matched control, with the 95% Monte Carlo interval inside plus or minus the threshold, the systematic pattern adds nothing material beyond error magnitude in this world. For offset-bearing arms (reader, deposit, combined) the signed replacement metrics are excluded from this test, because a uniform offset shifts every crossing the same way by arithmetic (textbook gauge bias); they are a pre-registered positive control instead.",
+  "metric": "Paired seed differences between each structured arm and its shape-matched control at sigma_x 0.03 mm: rank-reversal probability, transfer distortion (um), unsigned replacement-visit error at VB 0.30 mm on full and truncated histories, and, for the hetero arms only, the signed replacement errors. Offset arms' signed errors are checked against frozen truth-only predictions as a positive control.",
   "mode": "simulation",
-  "next_action": "Attempt 2 resolves design review 2026-12-25-01 (revise). Freeze and request a fresh independent design review.",
+  "next_action": "Attempt 3 resolves design review 2026-12-25-02 (revise). Freeze and request a fresh independent design review.",
   "novelty_test": "Not a novelty claim. A desk screen of whether candidate S-A's structured-error premise can matter at literature magnitudes, before any measurement study is planned.",
   "priority": 14,
   "proposal_change": "If positive, plan the Phase 1 measurement-system study of S-A to resolve the structures that crossed thresholds, at the precision this screen implies. If negative, drop S-A's propagation claim and keep only a measurement-precision paper or switch to S-B.",
