@@ -26,7 +26,7 @@
 py -3.12 experiments/label-structure-flip/runs/2026-12-25-05-structure/structure.py experiments/label-structure-flip/runs/2026-12-25-05-structure
 ```
 
-## Method
+## Method and quality checks
 
 **World.**
 - 3 speeds (coded −1, 0, 1), 3 inserts per speed, and 8 visits per insert.
@@ -64,7 +64,9 @@ py -3.12 experiments/label-structure-flip/runs/2026-12-25-05-structure/structure
 | reader_16 unsigned decision | +0.066 | +0.072 |
 | deposit_−16 signed decision | +0.233 | +0.234 |
 
-## Results (primary configuration σx = 0.03 mm, each structured arm minus its shape control, 95% Monte Carlo interval)
+## Results
+
+Primary configuration σx = 0.03 mm. Each value is the structured arm minus its shape control, with the 95% Monte Carlo interval.
 
 | Arm | Rank reversal | Transfer (µm) | Other rubric metrics | Call |
 |---|---|---|---|---|
@@ -95,7 +97,7 @@ py -3.12 experiments/label-structure-flip/runs/2026-12-25-05-structure/structure
 
 Full tables: [summary](summary.json) and [contrasts](contrasts.csv).
 
-## Interpretation and limits
+## Decision and next action
 
 - **At the anchored magnitudes, no structure changes a ranking, transfer or replacement conclusion beyond the effect of its error size.** That is the pre-registered harm criterion.
 - **The one channel that approaches materiality is condition-linked bias that the model learns as a spurious speed effect.** It reaches 8–9 points of rank reversal and about 3 µm of transfer, at a 16 µm deposit or with aligned reader and deposit offsets. Rank effects can exceed 10 points when the feature is precise.

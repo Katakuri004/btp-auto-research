@@ -217,5 +217,15 @@
       "unit": "um",
       "call": "unresolved"
     }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
   ]
 }
