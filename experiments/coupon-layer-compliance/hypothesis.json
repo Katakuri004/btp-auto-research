@@ -1,0 +1,21 @@
+{
+  "id": "coupon-layer-compliance",
+  "title": "Does layer-by-layer coupon shrinkage rival the designed shoulder contrast in the geometry-aware turning proposal?",
+  "topic": "M02",
+  "prediction": "Under the 22 December geometry-aware proposal, cutting four successive radial layers on one diagnostic coupon changes the bending compliance at the land contact by an amount comparable to the designed P versus Q shoulder contrast, so geometry advances with visit number and therefore with wear exposure. A schedule using two pre-turned coupons per profile can remove the layer-visit correlation.",
+  "mechanism": "Static compliance at contact x is the integral of (x-z)^2/(E I(z)) with I proportional to D^4. Shrinking the land diameters lowers I near the contact while the designed contrast changes I only in the shoulder near the support. Each coupon's layers can only be cut in descending order, so with one coupon per profile the layer index is tied to visit order.",
+  "baseline": "docs/project-scope.md",
+  "closest_work": "C21 and C98 report hammer-tested chuck, holder and tailstock frequencies and support-stiffness dependence in turning. C02 notes vibration depends on mounting and rigidity. The matched-land-compliance registration (M02) asks about land position, not layer progression.",
+  "control": "Reproduce the proposal's worked example (0.01118 and 0.01637 um/N). Check closed-form compliance against numerical integration and the uniform-cantilever first mode against the analytic value. Sweep a rotational support spring to represent chuck flexibility.",
+  "evidence": ["C02", "C21", "C98"],
+  "falsifier": "If the layer span of log compliance stays at or below one quarter of the P/Q contrast at both land contacts for the primary radial depth, the layer confound is negligible for this geometry.",
+  "metric": "Ratio of the layer-1-to-4 span in natural-log compliance to the P-Q contrast at layer 1, per contact, radial depth and support stiffness. Secondary: first bending mode in Hz, Pearson correlation of layer with visit for feasible schedules, and log-compliance change from the proposal's camera error targets.",
+  "mode": "analytic",
+  "next_action": "Freeze the geometry, depths, support stiffness sweep, schedule enumeration and rubric for independent design review.",
+  "novelty_test": "Not a novelty claim. A design screen of the supervisor-review proposal before any coupon is drawn.",
+  "priority": 13,
+  "proposal_change": "If the confound is material, use two pre-turned coupons per profile per history with a zero-correlation layer order, or report geometry only as a covariate confounded with exposure.",
+  "ready": true,
+  "resources": "Python with NumPy on CPU. No machine, private data, licence or FE package.",
+  "rival": "Chuck rotational flexibility may dominate the compliance and dilute both effects. The real contact and land layout may differ from the assumed drawing."
+}
