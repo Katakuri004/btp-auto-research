@@ -72,7 +72,7 @@ Skills: hypothesis-generation and scientific-critical-thinking (K-Dense), workin
 
 It is unchanged from the repo's design, with two changes:
 1. The useful VB margin is restated as a multiple of S-A's measured label floor.
-2. Stops are equalised across arms (Pereira 2009: fewer stops gave longer tool life).
+2. Stops are equalised across arms (Pereira 2009: fewer stops gave *shorter* mean tool life, 1,095 s at about 11 stops vs 686 s at 2; corrected 25 Dec).
 
 A priority check is still owed: Fanuc US10705000B2 and Avantec DE102020203375A1 full texts, the Okuma JP5543890B2 family, and an Espacenet search under CPC B23Q17/09.
 
