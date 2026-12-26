@@ -1,8 +1,8 @@
 # START HERE · CNC tool wear research
 
-**[Bachelor’s proposal · 24-page PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
+**[Bachelor’s proposal · 31-page PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
 
-**How reliable is the wear reading?** The next proposed check compares the same retired corner before and after removing stuck metal. No physical findings are claimed. Pages 20–21 link each completed calculation to its original report.
+**How reliable is the wear reading?** The next proposed check compares the same retired corner before and after removing stuck metal. No physical findings are claimed. The review starts on page 2. Pages 25–26 link each calculation to its original report.
 
 **Can a short test cut tell us how worn a lathe tool is?** We want to know whether measuring vibration at one common speed gives a better estimate of wear, and whether the gain justifies the time and metal used.
 
@@ -143,7 +143,7 @@ flowchart TD
 | Git, the GitHub connector and GitHub Actions | Git shares changes. The connector shows check results. GitHub Actions runs tests on pushes and pull requests. |
 | Mermaid | Draws the diagrams in this file on GitHub. If your editor shows code, open the file on GitHub. |
 | Python, NumPy, OpenCV and h5py | Python runs the basic checks. Particular data and image studies use the additional libraries. |
-| LaTeX and BibTeX | Rebuild the proposal. Anyone can read the finished PDF. |
+| LaTeX and Biber | Rebuild the current article. The earlier speed proposal uses BibTeX. |
 
 **Optional connectors.** Zotero MCP can connect a personal paper library. Paper Search MCP can provide extra search sources. Both need separate setup. A fork does not inherit another person’s accounts or plugins. [Optional configuration](config/codex-config.example.toml) · [Setup instructions](SETUP.md)
 
@@ -192,7 +192,7 @@ Start with the question you have. Expand a section below for individual files.
 
 | File | Use it to… |
 |---|---|
-| [Bachelor’s proposal](output/pdf/CNC-TURNING-PROPOSAL.pdf) · [source guide](docs/bachelors-proposal/README.md) | Edit the 24-page report by section. Its [metadata file](docs/bachelors-proposal/metadata.tex) controls the author block. |
+| [Bachelor’s proposal](output/pdf/CNC-TURNING-PROPOSAL.pdf) · [source guide](docs/bachelors-proposal/README.md) | Edit the 31-page report by section. Its [metadata file](docs/bachelors-proposal/metadata.tex) controls the author block. |
 | [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the eleven-page proposal or edit its source. |
 | [project-scope.md](docs/project-scope.md) | Understand the current idea and alternatives. |
 | [research-brief.md](docs/research-brief.md) | Find the team’s approved question and boundaries once filled in. The team owns this file. |

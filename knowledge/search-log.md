@@ -698,3 +698,38 @@ Searched the public web for the five queries below. The first four searches disp
 The direct full-text check of [Latifzada](cards/latifzada2013estimation.md) led to one new included source and C181–182. Section 11 proposes etching followed by applying models. No paired correction was inferred. The [Seid Ahmed et al. paper](https://www.mdpi.com/2079-6412/7/8/127) supplied the unchanged Figs. 5 and 7 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Earlier checks of [Hoier](cards/hoier2019transfer.md), [Daicu](cards/daicu2022methodology.md), [Holst](cards/holst2025segmentation.md) and the [ExtraDrey release](cards/schibsdat2026extradrey.md) constrain the comparison. No exhaustive novelty or independent laboratory validation claim.
 
 The 50 numbered bibliography entries in this edition occur in the DOI library and verified claim ledger. Two additional theses are linked by their institutional identifiers. The existing [year discrepancy](cards/insperger2007delay.md) is resolved using the 2007 issue. The library's unmatched [Zhao record](cards/zhao2020specific.md) is outside the numbered references. The register points to internal reports for the project's own results.
+
+## 2026-12-26 — Exploratory extension for the article-style turning proposal
+
+We used the supplied Word review to compare layout, identify topics and follow three references on surface finish, coolant and subsurface integrity. The Word document supplied no experimental values to the proposal. Selection favoured turning studies with an identifiable material, operation and observation. Studies with unconfirmed operations inform the measurement or materials discussion only. We kept roughness, notch formation, volume, mean flank width and local maximum width distinct. This was a targeted update to the working library. Search returns overlap, so the counts below cannot serve as a systematic review flow.
+
+**Discovery.** Four web queries with seven returned records each.
+
+- `turning AISI 304 adhesion wear surface roughness built up edge machined surface integrity Ahmed wear tool edge turning MQL Binali AISI 304 tool wear DOI`
+- `"turning" flank tool wear measurement transfer layer optical cleaning adhesion workpiece before after removal flank wear boundary material removal tungsten carbide VBB`
+- `orthogonal turning 316L adhesion tool wear SEM adhered material removal wear depth carbide wear layers mechanisms diffusion crater steel depth turning workpiece adhesive flank`
+- `turning flank wear optical measurement automated wear monitoring microscopy industrial error reference image adhesive material measurement uncertainty flank wear land CNC turning tool wear agreement 2025 2026`
+
+**Targeted verification.** Six searches with three records each, followed by direct checks on publisher or institutional pages.
+
+- `"Quantification of tool wear mechanisms" Hrechuk 316L Lund tool flank site:portal.research.lu.se`
+- `"On the diffusion wear of cemented carbides" AISI 316L tool flank university DiVA SEM dissolution`
+- `"Automated detection of tool wear in machining and characterization of its shape" turning Hrechuk site:lu.se`
+- `"Optimising subsurface integrity" Imran tool mild steel roughness 2025 VB site:sciencedirect.com`
+- `"Impact of cutting tool and workpiece material on initial notch wear" turning site:lu.se`
+- `"Studying the Factors Affecting Tool Vibration" Ho tool length CNC turning site:pmc.ncbi.nlm.nih.gov`
+
+**What entered the review.** The eight cards below give the original identifiers, locations and process limits. Four pending decisions became inclusions and four new titles joined the register. A lead on vibration in the supplied bibliography was not used for a claim without a verified primary passage.
+
+| Topic | Original evidence | Access |
+|---|---|---|
+| Notch formation by alloy | [Sirtuli et al.](cards/sirtuli2025notch.md) | Abstract |
+| Initial notch mechanism | [Svenningsson et al.](cards/svenningsson2026notch.md) | Full text |
+| Grain size and face-specific wear | [Saketi et al.](cards/saketi2019diffusion.md) | Abstract and highlights |
+| Inclusion chemistry | [Hrechuk et al.](cards/hrechuk2025mechanisms.md) | Abstract, operation unconfirmed |
+| Shape of the wear scar | [Hrechuk and Bushlya](cards/hrechuk2023shape.md) | Abstract, operation unconfirmed |
+| Surface and subsurface integrity, supplied review [4] | [Imran et al.](cards/imran2025subsurface.md) | Full text |
+| Surface finish versus tool wear, supplied review [38] | [Raghu et al.](cards/raghu2024comparative.md) | Full text |
+| Cutting medium, temperature and finish, supplied review [49] | [Binali et al.](cards/binali2023aspects.md) | Full text |
+
+[Claims C192–207](CLAIMS.md) document the eight sources. C208–213 specify locations for six existing works used in comparisons. The [paper](../output/pdf/CNC-TURNING-PROPOSAL.pdf) cites 67 works, of which 64 occur in Section II. Two institutional theses entered the common bibliography with their direct university links. The [metadata audit](reviews/ref-check.md) separates title-search suggestions from accepted references. Nothing in this extension establishes a signed cleaning correction for turning or priority for the design.

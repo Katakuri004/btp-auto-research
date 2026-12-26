@@ -1,6 +1,6 @@
 # Bibliography metadata check (2026-12-26)
 
-Checked 64 entries. MISMATCH 1, NOT FOUND 1, OK 62
+Checked 74 entries. MISMATCH 3, NOT FOUND 1, OK 70
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -8,6 +8,8 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 |---|---|---|---|---|
 | insperger2007delay | MISMATCH | year 2007, registry: 2006 | 10.1007/s11071-006-9068-2 | Crossref |
 | zhao2020specific | NOT FOUND | HTTP 404 |  | - |
+| latifzada2013estimation | MISMATCH | title similarity 0.55; year 2013, registry: 1995; first author latifzada, registry: Lim | 10.1016/0043-1648(95)80019-0 | Crossref |
+| hoier2019transfer | MISMATCH | title similarity 0.64; year 2019, registry: 1997; first author hoier, registry: missing | 10.1016/s0026-0657(97)86709-4 | Crossref |
 | siddhpura2013flank | OK | - | 10.1007/s00170-012-4177-1 | Crossref |
 | schibsdat2025greybox | OK | - | 10.1016/j.wear.2025.206348 | Crossref |
 | kuntoglu2021indirect | OK | - | 10.3390/s21010108 | Crossref |
@@ -70,3 +72,22 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | ee2001decomposition | OK | - | 10.1016/s0043-1648(01)00837-7 | Crossref |
 | sikdar2002area | OK | - | 10.1016/s0924-0136(02)00453-3 | Crossref |
 | choudhury2000ratio | OK | - | 10.1016/s0890-6955(99)00088-7 | Crossref |
+| sirtuli2025notch | OK | - | 10.1016/j.wear.2025.205942 | Crossref |
+| svenningsson2026notch | OK | - | 10.3390/machines14030297 | Crossref |
+| hrechuk2025mechanisms | OK | - | 10.1016/j.wear.2025.205944 | Crossref |
+| hrechuk2023shape | OK | - | 10.1016/j.wear.2023.204762 | Crossref |
+| imran2025subsurface | OK | - | 10.1016/j.jmrt.2025.01.246 | Crossref |
+| saketi2019diffusion | OK | - | 10.1016/j.wear.2019.05.010 | Crossref |
+| raghu2024comparative | OK | - | 10.3390/engproc2024061048 | Crossref |
+| binali2023aspects | OK | - | 10.3390/met13061088 | Crossref |
+
+## Interpretation for the bachelor's proposal
+
+The registry matched 70 entries automatically. Four results require a separate decision.
+
+- [Insperger et al.](../cards/insperger2007delay.md) has a 2006 registry date and a 2007 journal issue. The reference uses the issue year.
+- [Zhao 2020](../cards/zhao2020specific.md) returned a 404. This record is outside the proposal bibliography. The cited titanium paper is [Zhao et al. 2023](../cards/zhao2023titanium.md).
+- The title search for [Latifzada 2013](../cards/latifzada2013estimation.md) returned a different 1995 publication. The thesis uses the [Uppsala record](https://www.diva-portal.org/smash/get/diva2:665068/FULLTEXT01.pdf).
+- The title search for [Hoier 2019](../cards/hoier2019transfer.md) returned an unrelated 1997 publication. The thesis uses the [Chalmers record](https://research.chalmers.se/publication/511696).
+
+The two suggested thesis DOIs were rejected. The proposal links 65 registered DOIs and two university records. Metadata matching cannot establish the content of a paper. See [the claim ledger](../CLAIMS.md) for the underlying passages.

@@ -1,8 +1,8 @@
 # CNC turning tool-wear research
 
-**[Bachelor’s proposal · 24-page PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
+**[Bachelor’s proposal · 31-page PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
 
-The proposal asks how much workpiece metal stuck to a retired turning insert changes the measured width of its wear land. The literature review starts on page 4, the planned experiment on page 11 and the completed computational results on page 14. Print A4, double sided, long-edge binding.
+The proposal asks how much workpiece metal stuck to a retired turning insert changes the measured width of its wear land. The review compares studies on pages 2–12. Turn to page 13 for the proposed experiment, page 18 for computational results and pages 25–26 for links to the 36 reports. Print A4, double sided, long-edge binding.
 
 [![Shared queue counts and research coverage](docs/progress.svg)](PROGRESS.md)
 

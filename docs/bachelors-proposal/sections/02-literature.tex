@@ -1,225 +1,74 @@
-% C26, C61--76, C90, C181--182.
-\pagehead{Literature review / transfer of material}
-\section{Literature review}\label{sec:literature}
-\subsection{What remains on a worn cutting edge?}
-\begin{cols}
-The literature contains three related measurements. An operator sees the width of a band, a surface instrument measures the topography of an area, and a material analyst identifies what occupies that area. All three can refer to one tool. Establishing that a deposit exists answers only part of the question about a width reading.
+\section{Literature Review}\label{sec:literature}
+\subsection{Turning Parameters and Exposure}
 
-\sub{Steel and carbide in contact}
-Kümmel and colleagues reported several wear forms together in turning of normalized SAE 1045. After equal removed volume, the final widths showed a slight minimum at 100 m/min \citep{kummel2013turning}. The final width thus depended on the speed range under study. Even fixed stock removal does not fix contact time or the state of the surface.
+In longitudinal turning, a rotating workpiece passes a single cutting edge. The rake face guides the chip and the flank faces the newly generated surface. Let $d$ be the diameter in mm, $n$ the spindle speed in rev/min, $f$ the feed in mm/rev and $a_p$ the radial depth of cut in mm. The local cutting speed in m/min is
+\begin{equation}
+ V_{\rm c}=\frac{\pi d n}{1000}.
+ \label{eq:speed}
+\end{equation}
+For constant settings, the nominal cutting distance for $t$ minutes of engagement is $L=V_{\rm c}t$. To first order in $a_p/d$, the removed volume in mm$^3$ is $1000Lf a_p$. The first expression describes sliding exposure. The second accounts for the amount of stock removed. Equal time, equal distance and equal stock generally identify different comparison points.
 
-In wet finish turning of AISI 304 at 60 m/min, Ahmed and colleagues tracked deposit height and volume. They associated changes in force with both detachment and renewed build-up during nominally steady wear \citep{ahmed2017edge}. A changing force can thus provide evidence about the contact layer while remaining ambiguous about tool loss.
+The distinction helps interpret a speed effect. At equal cutting time the faster tool travels farther. At equal volume with constant feed and depth, the faster tool has less time in contact. Neither comparison fixes the interface temperature. In dry turning of normalized SAE 1045, Kümmel et al. reported a shallow minimum in final flank width near 100 m/min after 200 cm$^3$ of stock removal \citep{kummel2013turning}. Zhao et al. reported higher average flank wear in turning Ti--6Al--4V at 150 than at 75 m/min at a common 15,000 mm$^3$ of removal across the tool and cooling conditions they examined \citep{zhao2023titanium}. The differing material systems and speed ranges limit any attempt to infer a universal speed law.
 
-\sub{What before-and-after images establish}
-Seid Ahmed and colleagues measured wear and built-up material volumes on UNS S32750. They also applied an optical wear criterion of 0.3 mm \citep{seidahmed2017volume}. In their design, volume change and the optical criterion answered different questions. A volume cannot be converted to a boundary shift without a model for the thickness and spatial distribution of transferred material.
-\end{cols}
-\figstart\begin{minipage}{\linewidth}\centering
-\includegraphics[width=.94\linewidth]{figures/fig005.png}
-\fc{fig:optical}{Published surface maps of three insert conditions before and after treatment in wet turning. The comparison invites a quantitative question. Where would two readers mark the same boundary in each state? \ccfig{5}}
-\end{minipage}\figend
-\begin{cols}
-\sub{The closest comparisons}
-After face turning Alloy 718, Hoier and colleagues displayed a flank before and after removing much of its deposit. Their 16.2 min condition has a reported width of 185\um{} \citep{hoier2018topography}. That single value cannot reveal the change between states. In dry turning of super-duplex steel, Parsi and colleagues measured mean width every two passes. Their terminal etching informed a study of mechanisms \citep{parsi2020duplex}.
+\subsection{Flank Wear, Notching and Material Transfer}
 
-\sub{A reason to doubt the exposed boundary}
-Hoier's thesis \ext{hoier2019transfer}{T2} reports an oxygen-rich layer persisting at the worn-to-unworn transition for one supplier's 316L at 160 m/min. The second supplier did not exhibit that layer. A clean-looking boundary can retain workpiece material. We therefore propose an independent check on selected corners and will retain uncertain cases in the accounting.
-\end{cols}
+A wear land is a spatial object. The mean width along a prescribed zone, the maximum local width, the projected area of the scar and its missing volume preserve different information. For an edge coordinate $z$ and visible width $w(z)$ over length $b$, an ideal continuous mean is
+\begin{equation}
+ \bar w=b^{-1}\int_0^b w(z)\,{\rm d}z .
+ \label{eq:mean}
+\end{equation}
+A local peak of added height $h$ over a short length $\ell$ raises the mean by only $h\ell/b$ for a rectangular peak. A maximum can change by the full height. This simple geometric example explains why a notch near the depth-of-cut line needs its own record.
 
-% C09, C27, C33--34, C40--41, C44--45, C71--72.
-\pagehead{Literature review / metrology}
-\subsection{What does a microscope reading represent?}
-\lead{An individual corner is the unit of comparison. Measurements must cover the same positions each time.}
-\begin{cols}
-\sub{Mean, maximum and reference}
-Daicu and colleagues describe controlled orientation and readings in a defined flank zone \citep{daicu2022methodology}. Six trained operators used the same microscope. Their largest difference at an individual location reached 68\um{}. The largest difference between operator averages was 8\um{}. Neither range estimates the standard deviation of a treatment effect. Their contrast motivates recording the local values even if the primary report is a mean.
+Sirtuli et al. examined the onset of notching in AISI 316Ti, SAF 2507 and AISI 1045. Their abstract reports notch formation after 0.3 m in the two stainless steels and no indication at that distance in AISI 1045. The medium-carbon steel also produced less adhesion \citep{sirtuli2025notch}. This is evidence about early local damage. It does not establish how the central flank width ranks at retirement.
 
-Lazar and colleagues compared an image registration method with the mean of two independent experts' Keyence readings \citep{lazar2024registration}. Their turning endpoint used maximum wear with adhesion. They also examined average wear with progressive chipping in milling. Pooling those results would obscure both the geometry and the process.
+Svenningsson et al. combined chip analysis, optical inspection, acoustic emission and thermomechanical finite elements in dry turning of EN 1.4307 \citep{svenningsson2026notch}. Their Fig.~5a shows a 0.38 mm notch width after 30 s. The authors relate early damage to repeated adhesive bonding and fracture, drawing on material fragments on the chip. The measured notch width cannot be compared directly with a criterion stated for mean flank wear. The example also identifies a physical problem with interpreting images. The same contact can leave transferred material in one region and remove coating from a neighbouring region.
 
-\sub{What repeatability can show}
-Xiang and colleagues kept the insert clamped in a robot-assisted turning inspection. Their reported maximum used three optical profiles. A repositioning exercise repeated measurements on one tool \citep{xiang2026optical}. Such a design probes instrument positioning for that setup. It leaves variation between independently worn tools largely outside the repeat test.
+\begin{figure*}[!t]\centering
+\includegraphics[width=.79\textwidth]{figures/fig007.png}
+\fc{fig:sem}{Electron micrographs of a coated insert after turning UNS S32750. The authors identify adhesion before treatment in (a), the exposed surface in (b) and localized damage in (c)--(e). These images establish the coexistence of several surface features. \ccfig{7}}
+\end{figure*}
 
-In earlier turning work, Schibsdat and colleagues added a 100$\times$ view to 150$\times$ views to help locate the original edge. Their flank annotation included adhesion \citep{schibsdat2025greybox}. A model trained on such annotations learns a target that can include the deposit.
-\end{cols}
-\begin{grid}
-\tc{tab:met}{Which source of disagreement does each repeat test? The last column gives a proposed control.}
-\begin{tabularx}{\linewidth}{@{}P{32mm}YY@{}}
-\toprule
-\sans Comparison & \sans Variation exposed & \sans What to hold fixed\\\midrule
-Reread one frame & Reader placement and memory & Blind and shuffle fixed images.\\
-Reacquire a view & Focus, light and mounting & Re-establish the datum on one corner.\\
-Move the stations & Local wear shape and sampling & One image and a fixed shift.\\
-Treat the corner & Deposit, surface change and visibility & Fixed history. Check for residue.\\
-Compare inserts & Material and machining histories & One tool family and recorded jobs.\\
-\bottomrule
+\subsection{Workpiece Microstructure and Tool Material}
+
+The material adhering to a tool may cover a pre-existing scar, participate in its formation or protect part of the tool. These possibilities imply different relationships between the optical boundary and material loss.
+
+Saketi et al. compared three cemented carbide grades during orthogonal turning of AISI 316L. Their published abstract and highlights distinguish a greater crater wear rate on fine-grained carbide from a greater flank wear rate on coarse-grained carbide \citep{saketi2019diffusion}. A material ranking can consequently reverse when the observed face changes. A single grade and a specified face are necessary for the first comparison proposed here.
+
+Hrechuk et al. varied the chemistry and size of hard inclusions in controlled 316L and compared machining in air and argon \citep{hrechuk2025mechanisms}. They interpret oxides and carbides on the tool as possible barriers to diffusion. Hard particles may damage the barrier as well as the substrate. Their abstract provides a mechanism comparison. We could not establish the exact operation from the abstract and therefore exclude it from turning-specific estimates. Even in one alloy designation, an unrecorded batch or inclusion population can be a plausible alternative explanation for a between-job difference.
+
+A related study by Hrechuk and Bushlya used triangulation to characterize wear-scar shape. They found that maximum width and area could miss differences captured by a shape descriptor \citep{hrechuk2023shape}. The process remains unconfirmed in the available abstract. For the present measurement study, saving the ordered station readings preserves evidence of a local change even when the mean is stable.
+
+\begin{wide}
+\tc{tab:materials}{Comparison of cutting systems and the wear quantity actually observed}
+\begin{tabularx}{\linewidth}{|P{12mm}|P{31mm}|P{32mm}|P{27mm}|Y|}
+\hline\thd \sans Ref. & \sans Work material & \sans Tool or medium & \sans $V_{\rm c}$, $f$, $a_p$ & \sans Measured outcome\\\hline
+\citep{seidahmed2017volume} & UNS S32750 & Carbide, coated and uncoated, wet & 120, 0.30, 1 & Wear and deposit volumes before and after etching.\\\hline
+\citep{parsi2020duplex} & UNS S32750 & Carbide, coated and uncoated, dry & 100 or 140, 0.30, 2 & Average width every two passes. Terminal examination of mechanisms.\\\hline
+\citep{hoier2018topography} & Alloy 718 & Uncoated WC--Co, emulsion & 30, 0.075, 1 & Face turning. One width at 16.2 min and images of the same flank.\\\hline
+\citep{xiang2026optical} & 42CrMo4 & Coated carbide, dry & 200, 0.10--0.20, 1 & Maximum of three profiles on a clamped tool.\\\hline
+\citep{svenningsson2026notch} & EN 1.4307 & Alumina top layer, dry & 200, 0.20, 2 & Local notch width and evidence from chip surfaces.\\\hline
+\citep{abbas2020wiper} & AISI 4340 & Conventional and wiper geometries & 75 or 82, 0.05, 0.1 & Average and maximum flank widths with specific energy.\\\hline
+\citep{latifzada2013estimation} & Ovako 825 B & Coated inserts & 150--250, 0.15, NR & Orthogonal turning. Assessment of coating breach and wear growth.\\\hline
 \end{tabularx}
-\end{grid}
-\begin{cols}
-\sub{Evidence from a different process}
-Holst reports a drop from 30 to 12\um{} in the mean absolute discrepancy of automated maximum width against manual readings after cleaning in ball-end milling \citep{holst2025segmentation}. The difference is unsigned. It cannot tell us whether a turning reader tends to overestimate or underestimate mean wear. It supports checking surface condition and reporting the denominator of readable views.
+\studynote{Speeds in m/min, feed in mm/rev and depth in mm. Ranges summarize tested levels. NR denotes a value not recovered in the extraction. The rows identify conditions for interpretation. They are not matched treatment groups.}
+\end{wide}
 
-\sub{A direct predecessor}
-Latifzada \ext{latifzada2013estimation}{T1} studied coated inserts turning Ovako 825 B steel. Adhered material made coating breach hard to identify. The thesis suggested evaluating wear models after etching as future work. A useful extension would estimate the signed shift in an optical quantity and test whether treatment alone could explain it. That is the narrower question carried into this proposal.
-\end{cols}
+\subsection{Evidence After Deposit Removal}
 
-\figstart\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\plotsmall]
-\foreach \x/\n in {0/{A\enspace Even wear},56/{B\enspace Local peak},112/{C\enspace Obscured station}}{
-\begin{scope}[xshift=\x mm]
-\node[anchor=west] at (1,30) {\n};
-\fill[steel!10] (2,1) rectangle (52,25);
-\ifnum\x=0
-\fill[sea!28] (2,25) rectangle (52,15);
-\draw[thick,sea] (2,15)--(52,15);
-\else
-\fill[sea!28] (2,25)--(2,17)--(12,17)--(22,17)--(27,7)--(32,17)--(52,17)--(52,25)--cycle;
-\draw[thick,sea] (2,17)--(22,17)--(27,7)--(32,17)--(52,17);
-\fi
-\draw[ink,very thick] (2,25)--(52,25);
-\foreach \st in {7,17,27,37,47}{\draw[steel,dashed] (\st,25)--(\st,2);}
-\ifnum\x=112
-\fill[copper!60] (26,11) ellipse (7mm and 9mm);
-\node[ink,font=\bfseries] at (26,11) {?};
-\fi
-\end{scope}}
-\end{tikzpicture}
-\fc{fig:stations}{Five fixed readings give the same mean for a flat land (A) and a local peak (B). The maxima differ. In C, dropping the obscured peak would change the target. Schematic example.}
-\end{minipage}\figend
+In wet finishing of AISI 304 at 60 m/min, Ahmed et al. followed deposit height and volume and examined its composition. They associated force changes during nominally steady wear with detachment and renewed accumulation \citep{ahmed2017edge}. A change in force can therefore accompany an evolving contact layer without an equivalent change in the width of lost tool material.
 
-% C17--19, C23--24, C28, C57--58, C115--116, C137--138, C145, C157--162.
-\pagehead{Literature review / mechanics}
-\subsection{Force, heat and the history of the cut}
-\lead{Forces and temperatures can change before a wear land grows. A useful measurement model has to explain why a sensor changes when the optical target stays fixed.}
-\begin{cols}
-\sub{How much can force identify?}
-Ee and colleagues separated edge, secondary-face and groove-backwall contributions for a grooved tool using geometry and chip motion \citep{ee2001decomposition}. Sikdar and colleagues measured wear area and three force components in dry turning of AISI 4340. All three rose with area \citep{sikdar2002area}. A force ratio has also been calibrated against measured width under several conditions \citep{choudhury2000ratio}.
+Table~\ref{tab:materials} shows why the treatment comparison needs a narrower definition than a generic before-and-after image. Seid Ahmed et al. used focus variation to compare volumes in wet turning of super-duplex steel. Their optical 0.3 mm criterion served a separate purpose \citep{seidahmed2017volume}. A thin film extending a long way down a flank and a narrow thick patch can have the same volume. The first may move an optical boundary much farther. Figures~\ref{fig:sem} and \ref{fig:maps} show two types of evidence from this study.
 
-These studies motivate a simple dimensional model for an effective flank contact force,
-\[
-  F_{\mathrm{flank}}\simeq\bar{\tau}\,b\,w ,
-\]
-where $\bar{\tau}$ is an effective traction, $b$ is contact length along the edge and $w$ is land width. In N/mm$^2$ and mm the product is in newtons. Doubling the assumed traction halves the width inferred at fixed force. Local adhesion or a change in chip flow could therefore invalidate a calibration even when the force sensor works perfectly.
+\begin{figure*}[!t]\centering
+\includegraphics[width=.96\textwidth]{figures/fig005.png}
+\fc{fig:maps}{Published topographic comparisons for three insert conditions in wet turning, before and after treatment. The colour scales describe surface topography. They do not supply signed changes in fixed-station flank width. \ccfig{5}}
+\end{figure*}
 
-\sub{Active tests and controlled changes}
-Koren and colleagues separated immediate effects of cutting conditions from wear-mediated effects. The turning tests varied depth of cut \citep{koren1991flank}. Moriwaki and colleagues used additional feed-changing cycles to derive a wear index \citep{moriwaki2004cycles}. Another test-cut approach estimated wear intensity from chip thickness \citep{kisel2025testcut}. Salame and colleagues compared sharp and worn tools at several feeds using sound, acceleration and force \citep{salame2024identification}.
+In dry turning of the same nominal stainless grade, Parsi et al. used 45$\times$ optical examination after every two passes. Their 0.3 mm criterion refers to average flank width. Etching occurred after cutting and helped examine wear mechanisms \citep{parsi2020duplex}. Differences in depth, coating, medium and inspection sequence prevent a wet-versus-dry treatment estimate from these two papers.
 
-A short diagnostic cut has a cost. It adds contact and heat, and can move a deposit. The order of cuts becomes part of the experiment. A passive image of a retired edge avoids adding a new cutting history during the comparison.
-\end{cols}
-\figstart\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\plotsmall,box/.style={draw=steel,rounded corners=1.3pt,minimum height=9mm,text width=33mm,align=center,inner sep=2pt},arr/.style={-{Stealth[length=1.9mm]},thick,steel}]
-\node[box] (a) at (19,15) {Speed, feed, depth\\and elapsed contact};
-\node[box,fill=fog] (b) at (74,27) {Tool loss and\\contact geometry};
-\node[box,fill=fog] (c) at (74,3) {Transfer layer and\\temperature history};
-\node[box] (d) at (137,27) {Optical width at\\a fixed station};
-\node[box] (e) at (137,3) {Force, power\\and vibration};
-\draw[arr] (a.east)--(b.west);\draw[arr] (a.east)--(c.west);
-\draw[arr] (b)--(d);\draw[arr] (c)--(e);
-\draw[arr,copper] (c.east)--(d.west);\draw[arr] (b.east)--(e.west);
-\end{tikzpicture}
-\fc{fig:paths}{Proposed interpretation of the measurements. The diagonal from the transfer layer to the optical reading is the pathway of interest. A sensor and an optical mark can agree because both respond to the deposit.}
-\end{minipage}\figend
-\begin{cols}
-\sub{Thermal memory}
-Embedded thermocouples recorded cutting and non-cutting phases in continuous and interrupted turning \citep{liu2024temperature}. An interface sensor recorded a rising transient on entry into continuous engagement \citep{kesriklioglu2018interface}. In wet steel turning, similar average temperatures could coexist with oscillations under modulated speed \citep{albertelli2014modulation}. A fixed wait alone gives no evidence that two tools begin a probe at the same temperature.
+Hoier et al. showed a flank before and after removing most adhered material following face turning of Alloy 718. Their 16.2 min condition has one reported width of 185\um{} \citep{hoier2018topography}. The two images and one width do not identify the paired change. A further caution comes from longitudinal turning of 316L. Hoier found a persistent oxygen-rich layer at the worn-to-unworn transition for one supplier at 160 m/min, with no equivalent observation for the other supplier \citep{hoier2019transfer}. An apparently exposed edge may retain material exactly where a reader has to mark it.
 
-\sub{Cumulative wear}
-Abeni and colleagues compared predicted and measured wear over four machining cycles \citep{abeni2025cumulative}. In related work, two schedules reversed the speeds but spent different times at 350 m/min and ended at tool life \citep{abeni2025variable}. Interpreting the difference requires both order and duration. The proposed records will retain cutting time, distance where recoverable and the sequence of interruptions.
-\end{cols}
+Latifzada examined coating breach on inserts used in orthogonal turning of Ovako 825 B. The elemental analysis showed how transferred material could obscure an underlying coating. Applying estimation models after etching was suggested as future work \citep{latifzada2013estimation}. This is a direct precedent for the question. The contribution sought here is the magnitude and uncertainty of a particular signed contrast after checking residual transfer and treatment effects.
 
-\note{Consequence for a test cut}{A later comparison at two speeds should include repeat cuts at a single speed, a recorded wait and balanced order. Otherwise a difference between traces could reflect a second engagement, changed heat input or extra stock removal. The retired-corner study deliberately keeps cutting history fixed.}
-
-% C01--02, C16, C21, C25, C57, C73--76, C80--87, C97--100, C131--132, C139, C155.
-\pagehead{Literature review / sensing}
-\subsection{Which signal follows the tool?}
-\begin{cols}
-\sub{Spindle orders and structural modes}
-In turning, the current cut encounters a surface shaped by an earlier revolution. In the simplest delay approximation, $T=60/n$ seconds at $n$ rev/min. With radial displacement $x$, the dynamic thickness contribution is proportional to $x(t-T)-x(t)$. The delay can itself depend on motion \citep{insperger2007delay}. Coupled models add a force opposing velocity, with a coefficient that depends on chip width and cutting speed \citep{tyler2016coupled}.
-
-For the proposed comparison, a lower vibration level could therefore reflect a change in damping at a different speed. It might also reflect a shifted resonance. Li and colleagues used hammer tests on the chuck, holder and tailstock. A peak in their supported turning case initially fell and then rose at small diameter \citep{li2023vibration}. Stépán and colleagues modelled changes as stock was removed and checked predicted chatter locations against cutting evidence \citep{stepan2017chatter}. Operational modal analysis can also track proximity to instability during stable turning \citep{kim2019operational}.
-
-This literature gives an important constraint on any later vibration test. Even with one commanded surface speed, a changing diameter changes spindle frequency. The $k$th order at $kn/60$ Hz can cross a fixed analysis band. An accelerometer cannot identify the cause of a peak from its amplitude alone.
-
-\sub{A workable instrumentation hierarchy}
-A passive-force measurement has been used for CBN hard turning \citep{zhou2003monitoring}. A five-sensor comparison on turning reported the strongest maximum-width performance for cutting force \citep{schibsdat2026sensorvergleich}. In a different stainless-steel comparison, strain and vibration were the most sensitive on average \citep{alazmi2023fusion}. Sensitivity and predictive accuracy on unseen inserts are different tests.
-\end{cols}
-\begin{grid}
-\tc{tab:sensors}{Candidate measurements for a later monitoring experiment. The right column defines a diagnostic check before model fitting.}
-\begin{tabularx}{\linewidth}{@{}P{30mm}YY@{}}
-\toprule
-\sans Channel & \sans Response of interest & \sans Competing explanation and check\\\midrule
-Force & Contact and edge loading & Chip thickness and geometry. Compare matched settings and record tool changes.\\
-Acceleration & Dynamics of the loaded system & Orders and support modes. Record rpm, diameter, overhang and a repeatable reference response.\\
-Acoustic emission & Short events at the interface & Detachment can be the event. Align with deposit observations where possible.\\
-Drive power & Energy per unit time & Warm-up and air power. Record an idle reference at relevant speeds.\\
-Optical image & Visible wear-land boundary & Deposits and reflectance. Register stations and repeat acquisition.\\
-\bottomrule
-\end{tabularx}
-\end{grid}
-\begin{cols}
-\sub{A sensor can follow a deposit}
-Ahmed and colleagues used acoustic emission and force in dry turning of AISI 304 to model built-up edge height \citep{ahmed2019acoustic}. Wavelet processing has explicitly addressed separation of build-up and wear \citep{seidahmed2020wavelet}. A learner that uses these channels might reproduce an adhesion-sensitive target very well. Success on such a target alone gives limited evidence about wear beneath the layer.
-
-\sub{Electrical sensing}
-Drive-power work considers the thermal dependence of idle power \citep{cuppini1990power}. A longitudinal turning comparison at 80 and 45 mm diameter distinguished air and net power \citep{han2025power}. Current-based work also separates air cutting and engagement \citep{gavahian2023current}. These precedents favour a modest, well-documented sensor set once the reference measurement is defensible.
-\end{cols}
-
-\begin{cols}
-\sub{Checking orders before comparing spectra}
-With diameter $d$ in millimetres, a nominal constant surface speed gives $n=1000\Vc/(\pi d)$ rev/min. Under this simple kinematic relation, changing diameter from $d$ to $0.9d$ raises every spindle order by about 11\%. A holder mode can remain fixed.
-
-A frequency plot keeps a fixed resonance in one place. An order plot does the same for a synchronous peak as rpm changes. A future monitoring test should retain both, with a measured speed record and a common window duration. The present public checks use listed speeds and cannot verify the actual spindle motion.
-\end{cols}
-
-% C03--06, C10--11, C20, C86--87, C103--106, C119--120, C131--132, C141--143, C163--164.
-\pagehead{Literature review / learning and validation}
-\subsection{Can a model generalize to an unseen insert?}
-\lead{The strongest test with scarce labels is often a simple one. Hide an entire insert, give every candidate exactly the information available at inspection time, and compare errors in millimetres.}
-\begin{cols}
-\sub{What the split measures}
-Jaen-Cuellar and colleagues used current and stray flux in a design with one insert per wear class in each sweep. They describe random allocation of 370 and 30 of 400 values \citep{jaen2021fusion}. Neighbouring windows can share a tool signature under such a split. Similarly, the fusion study of Al-Azmi and colleagues trained a classifier on two tools and tested on all five \citep{alazmi2023fusion}. Both designs need careful interpretation for a new-tool claim.
-
-Colantonio and colleagues reserved six identified turning tools for an outer test with variable speeds \citep{colantonio2024bootstrap}. Wang and colleagues used leave-one-tool-out classification on three selected Vicomtech tools \citep{wang2026csakansformer}. A grouped design addresses identity overlap. The number of independent test tools still governs how much one unusual trajectory can change the conclusion.
-
-\sub{Competing model families}
-Mechanics can enter the model by generating training cases from a force law \citep{pashmforoush2024turning} or by incorporating the Kienzle relation in a network trained on two feeds and tested on a third \citep{stemmer2025informed}. Another approach separates condition and wear features with adversarial and contrastive learning. Its evaluations include Jilin turning and a separate NASA milling dataset \citep{he2026decoupling}. The processes must remain distinct.
-
-In turning of 1.4301 steel with four inserts, a cutting-parameter and time model outperformed a force and roughness estimator in leave-one-insert-out $R^2$ \citep{namboodri2026processaware}. This is a concrete reason to require an exposure-only baseline whenever an extra channel is proposed.
-\end{cols}
-\begin{grid}
-\tc{tab:compare}{Published tests with different targets. Their metrics cannot be ranked on a common scale.}
-\begin{tabularx}{\linewidth}{@{}P{37mm}YY@{}}
-\toprule
-\sans Turning study & \sans What the evaluator saw & \sans Reported result and restriction\\\midrule
-Force recurrence \citep{radhakrishnan2017recurrence} & 95 test observations from nine tools under a subset of training conditions. & Wear RMSE 0.0497 mm. The condition range limits transfer.\\
-Swiss-type turning \citep{pusmajurado2026fewshot} & 92 measured maxima from 17 tools. First-part-relative vibration indicators. & Held-tool partial least squares $R^2=-0.11$. A first-part reference alone did not ensure transfer.\\
-Intermittent inspection \citep{wan2026interval} & Preprint. 28 retained runs, 691 cuts. Inspection intervals simulated from denser labels. & Online RMSE 4.4\um{} for a five-cut held-condition case. A future label changes the task.\\
-\bottomrule
-\end{tabularx}
-\end{grid}
-\begin{cols}
-\sub{Time of information}
-An interpolated label can depend on a later observation \citep{debarrena2023brnn}. A retrospective reconstruction may use that point. An online prediction must operate without it. Recording the source and availability time of every label prevents inadvertent use of future information.
-
-\sub{What an interval promises}
-Swiss-type empirical bands covered 90--95\% at widths of 76--130\um{} \citep{pusmajurado2026fewshot}. Ordinary split conformal coverage assumes exchangeability, as under independent identically distributed pairs \citep{angelopoulos2021conformal}. Counting dependent windows as fresh calibration tools would overstate the evidence.
-\end{cols}
-
-\figstart\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\plotsmall]
-\foreach \i/\title in {0/{Mixed windows},85/{Held-out insert}}{
-\begin{scope}[xshift=\i mm]
-\node[anchor=west,text=ink,font=\plotsmall\bfseries] at (0,33){\title};
-\foreach \k/\n in {0/A,1/B,2/C}{
-\node[anchor=west] at (0,25-8*\k){Insert \n};
-\foreach \j in {0,...,7}{
-\ifnum\i=0\pgfmathtruncatemacro{\which}{mod(\j+2*\k,3)==0}\else\pgfmathtruncatemacro{\which}{\k==2}\fi
-\ifnum\which=1
-\filldraw[draw=copper,fill=copper!22] (18+7.5*\j,22.4-8*\k) rectangle ++(6.2,5.1);
-\draw[copper] (18+7.5*\j,22.4-8*\k)--++(6.2,5.1);
-\else
-\fill[sea] (18+7.5*\j,22.4-8*\k) rectangle ++(6.2,5.1);
-\fi}}
-\draw[steel,-Stealth] (18,3)--(77,3) node[midway,below]{Time};
-\end{scope}}
-\end{tikzpicture}
-\fc{fig:split}{Training windows are solid. Test windows carry a diagonal mark. In the left example, training includes every insert identity. On the right, the learner has never seen insert C. All views and derived features of C must remain together.}
-\end{minipage}\figend
+\input{sections/02-process}
+\input{sections/02-monitoring}

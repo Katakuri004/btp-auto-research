@@ -1,25 +1,19 @@
-% Ledger C01, C02, C26, C27, C61--64, C159--160.
-\pagehead{Background}
-\section{Introduction and background}\label{sec:intro}
-\lead{A wear measurement starts with a choice about a boundary. If workpiece metal covers the tool, a precise microscope can give a precise reading of the wrong boundary.}
-\begin{cols}
-\sub{The machining problem}
-In longitudinal CNC turning, a rotating workpiece passes a single cutting edge. The tool advances along the part. The rake face guides the chip, while the flank faces the newly generated surface. Wear on this flank leaves a land that can be measured when cutting stops. Turning studies distinguish direct inspection from inference through forces, vibration or other signals \citep{siddhpura2013flank,kuntoglu2021indirect}.
+\section{Introduction and Background}\label{sec:intro}
 
-These routes meet at the reference measurement. A model that estimates wear from acceleration still needs a target for training or validation. If attached metal shifts a reader's mark, a good fit to the mark need not describe the underlying tool surface. This problem remains even with a fully automated model.
+When a worn turning insert is placed under a microscope, the observer must reconstruct two lines. One is the original position of the cutting edge. The other is the lower boundary of the worn region on the flank. If material from the workpiece covers either line, an apparently precise measurement can give a misleading account of tool condition.
 
-\sub{Why the edge is difficult to read}
-In dry turning of normalized SAE 1045 with uncoated carbide, flank, crater and notch wear occurred alongside adhesion and built-up edge \citep{kummel2013turning}. In wet turning of AISI 304, researchers followed changes in deposit height and volume and used elemental analysis to characterize the material \citep{ahmed2017edge}. These observations motivate a measurement question. They give no universal sign for its answer.
+This uncertainty matters twice in a monitoring study. It affects the decision to continue using the tool, and it affects the reference value against which a prediction is judged. Reviews of turning distinguish direct inspection from indirect estimation using force, vibration, temperature, acoustic emission or drive signals \citep{siddhpura2013flank,kuntoglu2021indirect}. Both approaches eventually require a definition of wear that can be applied to a new insert.
 
-Imagine a dark patch extending below the true land. Including it makes the reading larger. If a bright deposit instead conceals part of the worn region, a reader may stop short. Both readings can be internally consistent. A repeat by the same reader on the same picture only tests one part of the problem.
-\end{cols}
-\figstart\begin{minipage}{\linewidth}\centering
-\includegraphics[width=.78\linewidth]{figures/fig007.png}
-\fc{fig:sem}{A coated insert after machining super-duplex stainless steel. The authors identify adhesion in panel (a), the post-treatment surface in (b), and local features in (c)--(e). The scale bars belong to the original images. These observations do not quantify a paired change in mean width. \ccfig{7}}
-\end{minipage}\figend
-\begin{cols}
-\sub{What counts as wear in this study?}
-We define a reproducible optical quantity before trying to recover a physical one. The working mean is the arithmetic average of widths at fixed stations in a selected flank zone. The largest local width and unreadable stations have separate records. The final zone definition awaits the team's standards check.
-\sub{Where the proposal stops}
-The primary comparison uses retired carbide corners from CNC turning. It asks whether the same edge reads differently after removal, with a control for the effect of treatment. It cannot recover the entire three-dimensional volume of tool material lost, establish tool life or authorize a replacement threshold.
-\end{cols}
+Consider two corners whose physical wear lands have the same width. On one, transferred metal extends below the land and the reader includes it. On the other, a deposit hides part of the land and the reader stops short. Repeated measurements may agree closely on each corner. Averaging them reduces random variation without necessarily recovering either physical boundary. Even the sign of the error depends on what the observer can see.
+
+\subsection{Scope and Method of the Review}
+
+This is an exploratory review of experimental turning studies, measurement methods, public datasets and computational tests. The project register contains 199 screened records. Of these, 77 have a completed extraction, 81 await a decision and 41 were excluded. These totals describe the working library. The bibliography includes the subset used here. The search does not establish priority or completeness.
+
+The review gave greatest weight to studies that identified the inspected surface, the wear quantity, the material pair and the timing of measurement. Searches combined terms for turning, adhered metal, cleaning, edge registration, flank topography and wear prediction. A second pass followed studies on steel microstructure, surface quality and cooling to determine whether their results bear directly on the intended measurement. Institutional theses were included where they documented treatment or residual layers. The \href{\RepoURL/blob/main/knowledge/search-log.md}{search record} and \href{\RepoURL/blob/main/knowledge/CLAIMS.md}{evidence ledger} give the search strings, access limits and locations of supporting passages.
+
+A turning study can be relevant even if its target differs from ours. A paper reporting wear volume can establish that a deposit was present. A study of maximum wear can demonstrate the importance of station spacing. Neither quantity identifies the signed change in a mean at the same stations. Milling and other machining processes are identified explicitly wherever they inform the measurement or validation method.
+
+\subsection{Question Addressed}
+
+The project asks how much a mean flank-width reading on a retired CNC turning corner changes when adhered workpiece material is removed. A second treatment will estimate how much the treatment itself can move the reading. The supporting computational work asks how errors in this reference quantity could influence the choice of a monitoring model. No new cuts or treatment measurements enter the results in this paper.

@@ -1,0 +1,65 @@
+\subsection{Surface Finish and the Cutting Environment}
+
+Surface finish is an important reason to monitor the cutting edge. In an ideal circular-nose construction, adjacent tool paths are separated by feed $f$. For nose radius $r_\epsilon$ and $f\ll r_\epsilon$, the geometric cusp height is
+\begin{equation}
+ h_g=r_\epsilon-\sqrt{r_\epsilon^2-f^2/4}
+      \simeq \frac{f^2}{8r_\epsilon}.
+\end{equation}
+This is a geometric height, distinct from the arithmetic mean profile deviation $R_a$. It predicts a change in surface geometry when the feed changes even if the edge has sustained no additional wear. Material side flow, vibration and an evolving built-up edge can all invalidate the ideal construction.
+
+Imran et al. examined wet and dry turning of mild steel with a coated carbide tool. They used white-light interferometry to study the workpiece surface. They reported the poorest surface quality in the final wear stage and attributed 43.37\% and 56.66\% of the roughness variation to cutting speed under wet and dry conditions, respectively \citep{imran2025subsurface}. These percentages belong to their factor ranges and analysis. They address areal topography and cannot be interpreted as percentages of flank-width variation.
+
+Raghu et al. provide a useful counterexample to the assumption that the smoothest part always identifies the least worn tool \citep{raghu2024comparative}. In their stainless-steel results, two conditions share 180 rev/min. At $f=0.045$ mm/rev and $a_p=1.0$ mm the reported $R_a$ was 0.583\um{} and tool wear was 90\um{}. At $f=0.070$ mm/rev and $a_p=1.5$ mm the corresponding readings were 1.713 and 57\um{}. The smoother surface coincided with the larger wear value. Both feed and depth changed, so this comparison cannot identify the effect of either variable alone. Their wear field is retained under its original description.
+
+Binali et al. compared dry turning and minimum quantity lubrication (MQL) of AISI 304 using a TiC-coated insert. Their factorial design examined cutting conditions alongside the environment. They measured temperature, force and chip morphology and averaged three roughness readings per part \citep{binali2023aspects}. Replicating a surface reading characterizes the measured part. It supplies no additional independent insert. For the proposed pilot, the defensible use of these studies is to record the medium and cutting conditions and to keep any roughness observations separate from the primary optical endpoint.
+
+\subsection{Optical Measurement and Observer Agreement}
+
+A microscope reading depends on three choices. The reader must estimate the original edge, trace a boundary and choose the positions over which width is summarized. Repeating only the last step can underestimate the variability of the full inspection.
+
+Daicu and Oancea reported a maximum difference of 68\um{} among six operators at an individual measurement location, compared with 8\um{} between their average readings on the same microscope \citep{daicu2022methodology}. The contrast is consistent with cancellation of local disagreements. Neither range estimates a standard deviation or the signed offset between laboratories.
+
+Lazar et al. used an unworn image to locate the reference edge. In their turning validation the reference was the average of two independent experts' microscope readings, with maximum wear assessed in the presence of adhesion \citep{lazar2024registration}. Their separate milling example evaluated average width with progressive chipping. Agreement with two experts establishes consistency with a convention. Both experts may still assign the same deposit boundary to wear.
+
+Xiang et al. kept the insert clamped and obtained three confocal profiles 100\um{} apart. Each contained 500 points with a 2\um{} pitch. They used the largest local width and repeated sensor positioning three times on one of five tools \citep{xiang2026optical}. Fine sampling along a profile improves localization in that direction. It cannot guarantee that a narrow peak between profiles has been sampled. Repositioning the sensor also leaves the insert seating unchanged. This distinction motivates independent remounts of retired specimens.
+
+Two adjacent measurement studies clarify the choice of stations. Colosimo et al. used 120 coordinate readings as the flatness reference on each of 130 face-turned iron discs. Sampling locations near likely extremes was useful in their comparison \citep{colosimo2008sampling}. In a gear-tool application Kamratowski et al. extracted the longest foreground segment in each image column and scaled the largest value to a maximum width \citep{kamratowski2026masks}. Neither study establishes the correct mean-width grid for turning. Selecting likely extremes would change the intended spatial average unless the weighting were also specified.
+
+\begin{wide}
+\tc{tab:met}{Which errors can a repeat measurement reveal?}
+\begin{tabularx}{\linewidth}{|P{14mm}|P{36mm}|Y|Y|}
+\hline\thd\sans Ref. & \sans Comparison & \sans Evidence available & \sans Unresolved source of error\\\hline
+\citep{daicu2022methodology} & Six operators, same microscope & Local range 68\um{}, range of averages 8\um{}. & Agreement can coexist with a common optical offset.\\\hline
+\citep{lazar2024registration} & Two expert readings and registration & An original view anchors the turning edge. & Expert consensus may include adhered material.\\\hline
+\citep{schibsdat2025greybox} & Two magnifications & A 100$\times$ flank view assists localization for 150$\times$ inspection. & The annotation convention includes adhesion.\\\hline
+\citep{xiang2026optical} & Sensor repositioning & Repeated acquisition on one clamped tool. & No direct estimate of independent insert remounting.\\\hline
+\citep{holst2025segmentation} & Cleaning in ball-end milling & Mean absolute discrepancy of maximum width was 30\um{} before and 12\um{} after cleaning. & Both the sign and the corresponding turning mean remain unknown.\\\hline
+\citep{hoier2019transfer} & Material inspection after removal & Transfer persisted at a transition for one 316L source. & An optically clear surface may still carry a residual layer.\\\hline
+\end{tabularx}
+\end{wide}
+
+Image labels also embed choices about the material that counts as worn. Schibsdat et al. combined 150$\times$ inspection with a 100$\times$ view to locate the original edge. The flank annotation included adhesion \citep{schibsdat2025greybox}. Holst reported a reduction from 30 to 12\um{} in the mean absolute discrepancy of automated maximum width against manual readings after cleaning in ball-end milling \citep{holst2025segmentation}. The difference is unsigned and belongs to milling. Subtracting 18\um{} from a turning measurement would assign both a sign and a transfer across processes that the comparison cannot establish. Table~\ref{tab:met} separates these repeatability questions.
+
+\subsection{Contact Force and the Inverse Problem}
+
+A net dynamometer reading combines the forces needed to form the chip with forces at the edge and on the flank. Ee et al. separated contributions at the edge, secondary face and groove backwall of a grooved tool using geometry, edge force and chip kinematics \citep{ee2001decomposition}. In dry turning of AISI 4340, Sikdar and Chen observed increases in all three force components as the measured wear area grew \citep{sikdar2002area}. The feed-to-cutting-force ratio has also been calibrated against flank wear across working conditions \citep{choudhury2000ratio}.
+
+For a uniform contact with an effective tangential traction $\bar\tau$, length $b$ along the edge and width $w$, a dimensional approximation is
+\begin{equation}
+ F_{\rm flank}\simeq\bar\tau b w .
+\end{equation}
+With traction in N/mm$^2$ and both lengths in mm the product is in newtons. At fixed force and length, doubling the assumed traction halves the inferred width. Even a noiseless force measurement cannot resolve the three factors separately. Adhesive material could change both the optical reading and the contact traction. Agreement between the two signals would then be a weak test of which one tracks substrate loss.
+
+Koren et al. modelled both immediate and wear-mediated effects of changing cutting conditions and varied depth of cut in turning tests \citep{koren1991flank}. Moriwaki et al. described diagnostic cycles that deliberately changed feed to estimate a force-based index \citep{moriwaki2004cycles}. Kisel et al. proposed estimating wear intensity from chip thickness during a test cut \citep{kisel2025testcut}. Salame et al. compared sharp and worn tools at several feeds with acceleration, sound and force \citep{salame2024identification}. Each controlled perturbation adds information, but the contact itself changes the tool history. A second cut can alter the deposit whose effect one wants to measure. This is why the proposed primary comparison uses retired corners and no intervening cut.
+
+\subsection{Thermal History and Cumulative Wear}
+
+A fixed inspection delay is useful only if its physical meaning is understood. As a first approximation, let $\theta$ denote the temperature above ambient and $\tau$ an effective cooling time. During an idle interval $t_p$, a one-state heat balance gives
+\begin{equation}
+ \theta(t_p)=\theta(0)\exp(-t_p/\tau).
+\end{equation}
+Two cuts with different starting temperatures retain the same fraction of their initial difference under this model. A common wait does not establish a common temperature. An insert, holder and spindle need not share one time constant.
+
+Stephenson et al. represented heat flux in steps with a varying source area. Their facing and stepped-turning tests used a tool--work thermocouple and force measurement \citep{stephenson1997contour}. Embedded thermocouples have resolved changing cutting and non-cutting phases in turning \citep{liu2024temperature}. An interface sensor recorded the rising transient on transition to continuous engagement \citep{kesriklioglu2018interface}. In wet steel turning, temperature oscillations under speed modulation coexisted with similar average temperatures \citep{albertelli2014modulation}. A sufficiently slow average can miss precisely the change that affects a short diagnostic window.
+
+Abeni et al. compared measured and predicted cumulative flank wear in four machining cycles \citep{abeni2025cumulative}. Their related variable-speed study reported steady-region slopes of 0.0036, 0.0049 and 0.0073 mm/min at 300, 350 and 400 m/min for a selected station \citep{abeni2025variable}. Schedules B and C reversed the sequence, but the intermediate block lasted 8 min 45 s in one and 11 min 30 s in the other. Both final blocks continued to tool life. Thus a difference between histories cannot be attributed to order alone. Jemielniak et al. reported a strong sequence effect for crater depth rate in carbon-steel turning \citep{jemielniak1985sequence}. That finding concerns a different tool face and response. The proposed intake record preserves the sequence and interruptions wherever job histories are available.

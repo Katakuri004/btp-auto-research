@@ -1,0 +1,6 @@
+flowchart TB
+  A("Group all observations by insert") --> B("Hold out complete inserts")
+  B --> C("Fit transforms and models<br/>on training inserts only")
+  C --> D("Freeze model and inspection times")
+  D --> E("Predict on the same held visits")
+  E --> F("Compare per-insert errors, coverage<br/>and first warning time")

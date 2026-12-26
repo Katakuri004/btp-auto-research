@@ -1,0 +1,52 @@
+\subsection{Vibration and the Dynamics of the Workpiece}
+
+In a turning model with a one-revolution delay $T=60/n$ s, the displacement contribution to instantaneous chip thickness is proportional to $x(t-T)-x(t)$. Insperger et al. discuss the approximation and how the delay can depend on the motion \citep{insperger2007delay}. Coupled models add a force opposing velocity, with a coefficient dependent on chip width and cutting speed \citep{tyler2016coupled}. A change in vibration amplitude on switching speeds can therefore arise even at constant flank width.
+
+The excitation and the mechanical response both evolve. At constant cutting speed a 10\% decrease in diameter raises spindle frequency by about 11\% from (\ref{eq:speed}). A peak at order $k$ moves to $kn/60$ Hz. The workpiece natural frequency can move for different reasons. Li et al. tested the chuck, holder and tailstock with a hammer. In a supported turning case a peak first fell and then rose as the diameter decreased \citep{li2023vibration}. Stépán et al. included material removal in a turning stability model and compared predicted chatter locations with cutting evidence \citep{stepan2017chatter}. Operational modal analysis can also indicate proximity to instability during an apparently stable cut \citep{kim2019operational}.
+
+A frequency plot follows a resonance at a fixed frequency. An order plot follows synchronous excitation across changes in rpm. A later comparison should retain both coordinates, a measured speed trace, the overhang, support conditions and a common observation duration. Otherwise a shifting spectral peak could be attributed to wear simply because successive inspections also correspond to smaller diameters. Section~\ref{sec:results} examines this possibility analytically.
+
+\subsection{What Indirect Sensors Measure}
+
+Passive force has been used to monitor a cubic boron nitride tool in precision hard turning \citep{zhou2003monitoring}. A five-sensor turning comparison reported its strongest maximum-width estimates with cutting force \citep{schibsdat2026sensorvergleich}. Al-Azmi et al. ranked strain and vibration highest in average sensitivity in stainless-steel turning \citep{alazmi2023fusion}. These outcomes are compatible. A channel can respond strongly to increasing wear within one history yet have an offset that prevents accurate prediction on another insert.
+
+Acoustic emission provides another example. Ahmed et al. analysed 231 sets of dry turning trials on AISI 304 and modelled built-up edge height from acoustic emission and force \citep{ahmed2019acoustic}. A related wavelet study examined separation of build-up and wear signals across 178 sets of tests \citep{seidahmed2020wavelet}. A learner can therefore reproduce an adhesion-sensitive label using information about a deposit. Removing that information may reduce agreement with a visible mark even if it improves agreement with the exposed surface.
+
+Spindle power offers a potentially accessible measurement, but the signal includes components unrelated to cutting. Cuppini et al. considered thermal dependence of idle spindle power \citep{cuppini1990power}. Han et al. distinguished air and net power in longitudinal turning at 80 and 45 mm diameter \citep{han2025power}. Gavahian and colleagues separated air cutting and engagement and used odd harmonic distortion of sub-spindle current to model remaining cycles \citep{gavahian2023current}. The practical implication is to measure idle behaviour at the relevant speeds and distinguish a remaining-cycle target from a width target.
+
+\subsection{Model Choice and Transfer Across Inserts}
+
+Table~\ref{tab:models} compares studies by the information available at evaluation. Prediction errors have meaning only after the target and the unit of separation are stated. A classifier that recognizes a wear class, a regression that estimates maximum width and a forecast of time to replacement solve three different problems.
+
+\begin{wide}
+\tc{tab:models}{Prediction and validation strategies in studies of turning}
+\begin{tabularx}{\linewidth}{|P{12mm}|P{33mm}|P{45mm}|Y|}
+\hline\thd\sans Ref. & \sans Method or input & \sans Experimental comparison & \sans Evidence and limitation\\\hline
+\citep{jaen2021fusion} & Current and stray flux & Three wear classes, one insert per class in each sweep. & Random allocation of 370 and 30 values does not demonstrate transfer to a new tool.\\\hline
+\citep{alazmi2023fusion} & Multisensor classification & Two tools used for training, all five for testing. & Test tools include training tools. Sensitivity is a separate outcome.\\\hline
+\citep{colantonio2024bootstrap} & Bootstrap-based prediction & Six named test tools with variable speeds between inspections. & An outer tool split directly tests transfer of a trained procedure.\\\hline
+\citep{wang2026csakansformer} & Feature fusion and classification & Leave-one-tool-out on three selected Vicomtech tools. & Disjoint tools. Few independent test histories and a categorical endpoint.\\\hline
+\citep{radhakrishnan2017recurrence} & Recurrence features from force & 95 test observations from nine tools within a subset of training conditions. & Reported wear RMSE 0.0497 mm. Transfer to a new condition remains separate.\\\hline
+\citep{pusmajurado2026fewshot} & First-part-relative vibration & 92 measured maximum widths on 17 tools. & Held-tool partial least squares $R^2=-0.11$. Referencing to the first part did not ensure transfer.\\\hline
+\citep{namboodri2026processaware} & Cutting time and parameters & Four inserts in turning of 1.4301 steel. & Higher held-insert $R^2$ than the process-aware force and roughness alternative.\\\hline
+\citep{stemmer2025informed} & Kienzle-informed neural network & Train on two feeds and test on a third. & Reported width improvement against regression and a plain network on that feed.\\\hline
+\citep{wan2026interval} & Intermittent labels & 28 retained hard-turning runs, 691 cuts. Simulated sparse inspection. & Preprint. Reported online RMSE 4.4\um{} for five-cut inspection with a held condition.\\\hline
+\end{tabularx}
+\studynote{RMSE denotes root mean squared error. The rows have different outcomes, operating ranges, histories and units of separation. Their reported errors do not define a performance ranking.}
+\end{wide}
+
+Jaen-Cuellar et al. used 1,024-sample windows of current and stray-flux data \citep{jaen2021fusion}. A random split can separate observation windows while preserving the identity of the tool, the setup and much of the time history on both sides. Similarly, Al-Azmi et al. evaluated a classifier on five tools including two used in training \citep{alazmi2023fusion}. Such comparisons need an additional disjoint test to answer how the system behaves when an operator installs another insert.
+
+An outer test on six reserved tools \citep{colantonio2024bootstrap} and leave-one-tool-out classification on three selected tools \citep{wang2026csakansformer} address identity overlap. They provide different amounts of information about variation between tools. In the Swiss-type study by Pusma Jurado et al., a three-speed, three-feed and two-cooling-condition design had one test per combination \citep{pusmajurado2026fewshot}. Even a disjoint split can mix the effect of a tool with the condition assigned to it. An additional run at a previously tested setting answers a question that another window from the original run cannot answer.
+
+Mechanics can enter a learning model in several ways. Pashmforoush et al. used a force model incorporating wear and edge forces to generate training cases for inverse estimation \citep{pashmforoush2024turning}. Stemmer et al. embedded a Kienzle force relation in a network tested at a third feed \citep{stemmer2025informed}. He et al. separated condition and wear features through adversarial and contrastive learning, with evaluations on Jilin turning and a separate NASA milling dataset \citep{he2026decoupling}. In the first case, transfer depends on the realism of the generated forces. In the second, the holdout concerns feed. In the third, process-specific results are needed before claiming transfer to turning.
+
+A useful comparator can be simpler than any of these models. In turning of 1.4301 steel, Namboodri et al. reported better held-insert $R^2$ from cutting parameters and time than from their force and roughness estimator \citep{namboodri2026processaware}. An exposure model can exploit regular wear progression without resolving the physical condition of any individual corner. Beating it at the same visits is consequently an essential test of the extra information supplied by a sensor.
+
+\subsection{Inspection Timing and Uncertainty}
+
+Linear interpolation between inspections, as used in the Vicomtech remaining-life study \citep{debarrena2023brnn}, supplies intermediate values for a completed history. The later endpoint would be unavailable for a live decision. Wan et al. distinguish online estimation from reconstruction using a later inspection in their preprint \citep{wan2026interval}. A model can appear to reduce error simply by changing the information it receives at evaluation.
+
+Uncertainty has a similar dependence on the decision unit. The Swiss-type study reported empirical coverage of 90--95\% with interval widths of 76--130\um{} \citep{pusmajurado2026fewshot}. A band that covers a randomly selected inspection can still miss one or more points in a complete tool history. In ordinary split conformal prediction, $n$ exchangeable calibration scores give a nominal rank $\lceil(n+1)(1-\alpha)\rceil$ for miscoverage $\alpha$ \citep{angelopoulos2021conformal}. At 90\% coverage and six independent calibration tools, the rank is seven. There is no seventh observed tool score. Treating dozens of windows from those tools as independent changes the unit for which a guarantee is sought.
+
+A second distinction concerns the physical quantity. An irreversible latent state may be sensible when modelling cumulative material loss, as in a study on the PHM milling benchmark \citep{umar2026degradation}. Monotonicity of the visible turning width is a separate assumption. A deposit can detach between inspections. Enforcing monotonicity before checking what the observer traced could suppress the very discrepancy this project needs to quantify.

@@ -217,3 +217,10 @@ Project scaffold created.
 - Added [Latifzada](cards/latifzada2013estimation.md), the targeted [search record](search-log.md), C181–191 and two attributed CC BY 4.0 figures. All 50 numbered sources and two institutional theses have evidence records. The [registry check](reviews/ref-check.md) retains the known Insperger year and Zhao lookup exceptions.
 - Rebuilt the extracted source, compared PDF text and layout, checked all 36 links against revision 3513b99 and inspected 24 rendered pages. No new experiments, assignments, private data, human brief or manuscript changes.
 - Await team names, final future work and approval of M05 prerequisites. See [the state file](STATE.md) for the pilot and three-state precision check. Desktop token use UNKNOWN.
+
+## 2026-12-26 — Article-style proposal and extended review
+
+- Reformatted the [A4 proposal](../output/pdf/CNC-TURNING-PROPOSAL.pdf) using the supplied review as a style reference. The [portable source](../output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) includes the diagram sources, vector PDFs, two credited figures, a bibliography snapshot and [rebuild instructions](../docs/bachelors-proposal/README.md).
+- Compared 64 works in Section II and cited 67 overall. [Eight new cards and the search record](search-log.md) support C192–213 together with six existing cards. The [registry review](reviews/ref-check.md) documents all four exceptions. The two institutional theses retain their university links.
+- Checked all 31 rendered pages, 36 report destinations and 67 bibliography links. Verified that the independent build of the source-only ZIP reproduces the PDF text and layout. No private data, new trials, queue changes or edits to the human brief or manuscript.
+- Continue in [future work](../docs/bachelors-proposal/sections/07-conclusions.tex) and [metadata](../docs/bachelors-proposal/metadata.tex) when the team supplies them. M05 still requires the standard, access, a practical allowance, appropriate specimens and independent design approval. Desktop token usage UNKNOWN.

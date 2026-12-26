@@ -1,41 +1,15 @@
-% Count the SOURCE ledger at the edition date. T1 added in this edition.
-\pagehead{Evidence synthesis}
-\section{Summary of the literature review}
-\begin{cols}
-\sub{How the review was assembled}
-The project maintains an exploratory screening register. It contains 195 records across turning, adjacent processes and methods. Of these, 69 were included, 85 await a decision and 41 were excluded. This proposal emphasizes direct turning comparisons, relevant measurement studies and tests with traceable splits. It uses adjacent processes only to identify questions worth testing.
+\section{Summary of the Literature Review}
 
-The focused update searched for paired flank readings after deposit removal, operator repeatability, coated-tool microscopy and public turning benchmarks. Search strings and source locations are in the \href{\RepoURL/blob/main/knowledge/search-log.md}{search log} and \href{\RepoURL/blob/main/knowledge/CLAIMS.md}{claim ledger}. Abstract-only records support only details stated in their abstracts. The register contains leads as well as studies. These counts describe the project library and do not establish exhaustive coverage.
+Three findings connect the studies. First, deposition and tool loss occur on the same edge, and the layer can participate in wear as well as hide it. The early notch comparisons in stainless steel and the observed residual layer on 316L show why the location and composition of the material matter \citep{sirtuli2025notch,svenningsson2026notch,hoier2019transfer}. Second, instrumentation defines what can be resolved. An expert average, a local maximum from three profiles and a volume from registered topography each preserve different aspects of the tool \citep{lazar2024registration,xiang2026optical,seidahmed2017volume}. Third, a learner can predict the observation convention it receives. Its error against that convention cannot establish which surface was measured.
 
-\sub{What the records agree on}
-A numerical wear target combines the condition of the tool and the way an observer measures it. Evidence for deposit chemistry, reproducibility of a mark and transfer to an unseen insert comes from different experiments. The matrix identifies which part of the proposed test each precedent addresses.
-\end{cols}
-\begin{grid}
-\tc{tab:matrix}{Evidence matrix for the measurement question. The last column identifies what would still be needed for the proposed estimate.}
-\begin{tabularx}{\linewidth}{@{}P{40mm}P{28mm}P{37mm}Y@{}}
-\toprule
-\sans Precedent & \sans Process & \sans Useful comparison & \sans Remaining distinction\\\midrule
-Seid Ahmed et al. \citep{seidahmed2017volume} & Wet turning & Before/after volumes & Signed mean width\\
-Hoier et al. \citep{hoier2018topography} & Face turning & Same flank, two views & Paired station values\\
-Parsi et al. \citep{parsi2020duplex} & Dry turning & Mean over tool life & Terminal width change\\
-Latifzada \ext{latifzada2013estimation}{T1} & Orthogonal turning & Coating breach & Post-treatment test proposed\\
-Daicu et al. \citep{daicu2022methodology} & Tool inspection & Six readers & Removal contrast\\
-Lazar et al. \citep{lazar2024registration} & CNC turning & Two experts & Mean in place of maximum\\
-Holst \citep{holst2025segmentation} & Ball-end milling & Cleaning discrepancy & Signed change in turning\\
-Proposed study & CNC turning & Same corner, three states & Requires treatment checks\\
-\bottomrule
-\end{tabularx}
-\end{grid}
-\medskip
-\section{Research gaps}\label{sec:gaps}
-\begin{cols}
-\sub{G1. Direction and scale}
-The closest records reviewed here do not yield a distribution of signed changes in mean flank width at the same stations on deposit-bearing turning corners. A reader needs the sign to know whether an apparent threshold crossing moves earlier or later.
+These distinctions determine the order of work. The most direct evidence for this proposal would be a set of signed differences at fixed positions on the same turning corner. No cited comparison provides that estimate with both a repeated treatment and an accounting of lost stations. The absence of a match in this exploratory review leaves open the possibility of an earlier study.
 
-\sub{G2. The intervention changes the reference}
-An exposed surface may retain transfer material. Treatment could also change the appearance of the tool. A single before-and-after comparison cannot separate these explanations. The second treatment and initially clear corners supply different tests of that assumption.
+\section{Research Gaps}\label{sec:gaps}
+\subsection{Direction of the Measurement Error}
+Topographic evidence demonstrates local change and cleaning studies report absolute discrepancies. Neither provides the distribution of the signed change in mean width needed to determine whether an apparent threshold crossing could move earlier or later. A near-zero group mean could also result from cancellation between large changes of opposite signs.
 
-\sub{G3. Consequences for modelling}
-A pooled optical change cannot identify a difference between training and test labels. That question requires assignment of readers, job histories and signs of errors. The computational work tests the sensitivity of a ranking to assumptions about those quantities.
-\end{cols}
-\note{Proposed contribution}{Estimate a signed, same-corner width change in one documented turning system and bound its sensitivity to treatment. A claim of priority remains open to contrary evidence. The monitoring application is secondary.}
+\subsection{Stability of the Exposed Reference}
+Treatment may alter reflectance or remove weakened surface material. Residue may remain where the reader estimates the boundary. A single before-and-after comparison confounds these changes with the deposit contribution. Initially clear controls and a repeated treatment on the same corner test different parts of this explanation.
+
+\subsection{Transfer to Monitoring Decisions}
+A common offset applied to all observations differs from an offset associated with a particular speed, job or reader. Estimating whether the model selected on one group of tools remains preferable on another requires signed differences between groups. A pooled mean alone cannot describe this shift.

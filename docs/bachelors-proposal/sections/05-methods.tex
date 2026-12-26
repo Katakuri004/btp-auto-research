@@ -1,40 +1,36 @@
 % Proposed design, not a record of a lab trial. See proposal-S-A3-v2.md, M05.
-\pagehead{Research methods / optical protocol}
-\section{Experimental and research methods}\label{sec:methods}
-\subsection{Recruitment and paired optical inspection}
-\begin{cols}
-\sub{Eligibility and independence}
+\section{Experimental and Research Methods}\label{sec:methods}
+\subsection{Recruitment and Paired Optical Inspection}
+The proposed study follows the inspection sequence in Table~\ref{tab:protocol} and Fig.~\ref{fig:inspection}. All interventions take place after retirement.
+\flowfigure{inspection}{fig:inspection}{Proposed inspection of one corner. All three states use the same station map. The second treatment estimates a possible change caused by the treatment itself.}
+
 The sampling frame will be a log of retired carbide inserts from a documented CNC turning operation. Choose one workpiece family, tool grade, coating and approved treatment route. Record each available corner before selection. Record why a job or corner is excluded, including fracture that destroys the datum. Keep partially obscured but eligible corners in the coverage count.
 
 An independent grader will assign the initial deposit fraction using a frozen area definition. A second grader will independently score a subset. The plan must specify the cut-off for the deposit-bearing set and the definition of an initially clear control. Match controls on tool family and operating history where possible. Store the original fraction so results can be checked against a change in cut-off.
 
-\sub{Calibrating the image}
 A stage scale will establish the conversion from pixels to millimetres at each magnification. Use a repeatable seating fixture. Record orientation, scale, focus, lighting and magnification in each session. Capture a reference field before and after the session. The supervisor must approve acceptable scale drift and registration error before inspection.
 
-Locate stable features outside the land in a wider view. Register a high-magnification field to this view and retain the transformation and residuals. Fix an edge coordinate system before boundary marking. Reject an unsupported transformation even when the two images appear similar. The public image checks in Section~\ref{sec:public} illustrate the risk.
+Locate stable features outside the land in a wider view. Register a high-magnification field to this view and retain the transformation and residuals. Fix an edge coordinate system before boundary marking. Reject an unsupported transformation even when the two images appear similar. The public image checks in Section~\ref{sec:results}.\ref{sec:public} illustrate the risk.
 
-\sub{What readers will see}
 Randomize anonymized views across states and jobs. Hide treatment labels, prior marks and other readers' answers. Readers may recognize visible deposits, so record any cues that reveal state. Every assigned reader will evaluate all states of a corner. Require independent marking before resolving any disagreement.
-\end{cols}
-\begin{grid}
-\tc{tab:protocol}{Prospective sequence. Treatment is terminal and restricted to retired corners under a separate laboratory authorization.}
-\begin{tabularx}{\linewidth}{@{}P{28mm}YY@{}}
-\toprule
-\sans State & \sans Required record & \sans Control or failure check\\\midrule
-Intake & Job, insert and corner identifiers. Tool and workpiece grade, program history and retirement reason. & Confirm traceability and availability of an independent datum. Do not select on a reader's width.\\
-$W_0$ as received & Deposit grade followed by at least three independent remount captures per state. & Include a no-cut, no-treatment repeat to measure reacquisition drift.\\
-$W_1$ exposed & Repeat the same views after one approved removal. Check every corner at higher magnification. & Record residual layer and any change to the coating. Seek elemental analysis on a prespecified subset if available.\\
-$W_2$ control & Repeat the approved treatment and the same imaging sequence. & Measure additional movement. Run clear controls through the same sequence.\\
-Release & Retain the marks, transformations, state means, exclusions and paired differences. & Audit complete pairs against intake. Freeze analysis before unmasking comparisons.\\
-\bottomrule
-\end{tabularx}
-\end{grid}
-\note{Laboratory boundary}{A supervisor must check ISO 3685:1993, \S8.3 and Annex G, confirm the measurement zone and approve the laboratory route. The proposed working definition carries no claim of standards compliance. A corner in an active two-cut comparison cannot enter treatment until its own study is finished.}
 
-\pagehead{Research methods / estimation}
-\subsection{Estimating a signed shift and its uncertainty}
-\begin{cols}
-\sub{From marks to a corner}
+\begin{wide}
+\tc{tab:protocol}{Proposed inspection sequence for retired turning corners}
+\begin{tabularx}{\linewidth}{|P{28mm}|Y|Y|}
+\hline\thd \sans State & \sans Required record & \sans Control or failure check\\\hline
+Intake & Job, insert and corner identifiers. Tool and workpiece grade, program history and retirement reason. & Confirm traceability and availability of an independent datum. Do not select on a reader's width.\\\hline
+$W_0$ as received & Deposit grade followed by at least three independent remount captures per state. & Include a no-cut, no-treatment repeat to measure reacquisition drift.\\\hline
+$W_1$ exposed & Repeat the same views after one approved removal. Check every corner at higher magnification. & Record residual layer and any change to the coating. Seek elemental analysis on a prespecified subset if available.\\\hline
+$W_2$ control & Repeat the approved treatment and the same imaging sequence. & Measure additional movement. Run clear controls through the same sequence.\\\hline
+Release & Retain the marks, transformations, state means, exclusions and paired differences. & Audit complete pairs against intake. Freeze analysis before unmasking comparisons.\\
+\hline
+\end{tabularx}
+\end{wide}
+
+A supervisor must check ISO 3685:1993, \S8.3 and Annex G, confirm the measurement zone and approve the laboratory route. The proposed working definition carries no claim of standards compliance. A corner in an active two-cut comparison cannot enter treatment until its own study is finished.
+
+\subsection{Estimating the Signed Change}
+
 At station $j$, let $p_j$ and $q_j$ be the projected positions of the presumed original edge and the visible land boundary, in pixels along the normal. With calibrated scale $s$ in mm/pixel and a fixed outward direction, the recorded width is
 \[
   w_j=s(q_j-p_j),\qquad
@@ -51,60 +47,69 @@ D=\Delta_1-\Delta_2=W_0-2W_1+W_2.\label{eq:D}
 \end{equation}
 A positive $D$ means the first apparent reduction exceeded the second. The primary estimand is the population mean of $D$ for eligible deposit-bearing corners under this measurement procedure. Report both changes so readers can see which drives the estimate.
 
-\sub{When is this a deposit effect?}
 Let $B$ denote the signed contribution of the initial deposit to the reading. Let $a_1$ and $a_2$ be treatment-induced reductions unrelated to deposits. Let $r_1,r_2$ be residual contributions after each treatment. Ignoring zero-mean reading noise gives
 \[
  D = B+(a_1-a_2)-2r_1+r_2 .
 \]
 If removal is complete and both treatments have the same other effect, $D$ recovers $B$. A first treatment that changes reflectance more than the second can imitate a positive $B$. Agreement on initially clear controls checks this assumption only indirectly. If the checks fail, retain $D$ as an optical contrast.
 
-\sub{Dependence and precision}
 Fit a model to the repeated state means with a fixed state effect, insert and nested corner effects, and terms for reader, reader by state and remount capture. Include a varying state response by insert where estimable. Use the contrast $(1,-2,1)$ on the fitted means. Report a direct corner-average comparison as a check on weighting. If the number of readers is small, condition on those readers and limit the interpretation accordingly.
 
 Use insert-level uncertainty. A proposed sensitivity analysis resamples whole inserts, retaining all corners, states and readers. Check sensitivity to one influential job at a time. If inserts share too few jobs to estimate a speed effect, present the job summaries without an inferential speed comparison.
-\end{cols}
-\begin{grid}
-\tc{tab:missing}{Readability analysis. Fix plausible width bounds and the minimum acceptable coverage before reading.}
-\begin{tabularx}{\linewidth}{@{}P{37mm}YY@{}}
-\toprule
-\sans Population & \sans What to show & \sans What it can reveal\\\midrule
-All eligible corners & Counts by deposit group, state and reason for missingness. & Whether the treatment selectively makes difficult corners readable.\\
-Complete station maps & Primary paired result and all three state means. & An estimate conditional on complete support. Report its denominator.\\
+
+\begin{wide}
+\tc{tab:missing}{Treatment of missing or unreadable measurements}
+\begin{tabularx}{\linewidth}{|P{37mm}|Y|Y|}
+\hline\thd \sans Population & \sans What to show & \sans What it can reveal\\\hline
+All eligible corners & Counts by deposit group, state and reason for missingness. & Whether the treatment selectively makes difficult corners readable.\\\hline
+Complete station maps & Primary paired result and all three state means. & An estimate conditional on complete support. Report its denominator.\\\hline
 Partial station maps & Repeat on common readable stations and bound missing widths using approved limits. & How far the overall conclusion could move under selective loss.\\
-\bottomrule
+\hline
 \end{tabularx}
-\end{grid}
-\note{Why repeat the middle state?}{With independent capture errors of variance $\sigma^2$ and $k$ remounts per state, their contribution to $\mathrm{Var}(D)$ is $6\sigma^2/k$. The middle state alone contributes $4\sigma^2/k$. Correlated errors require the full covariance matrix.}
+\end{wide}
+
+Table~\ref{tab:missing} defines the analysis sets. With independent capture errors of variance $\sigma^2$ and $k$ remounts per state, their contribution to $\mathrm{Var}(D)$ is $6\sigma^2/k$. The middle state alone contributes $4\sigma^2/k$. Correlated errors require the full covariance matrix.
 
 % C10--16, C35, C52. Software and access from the linked run reports.
-\pagehead{Research methods / data and software}
-\subsection{Data sources, technologies and verification}
-\lead{The computational work uses three types of input. Public observations test what existing data can support. Constructed cases isolate failure modes. Proposed local images would answer the primary measurement question.}
-\begin{grid}
-\tc{tab:provenance}{Provenance and permitted interpretation. The data sources have different endpoints and are analysed separately.}
-\begin{tabularx}{\linewidth}{@{}P{37mm}YY@{}}
-\toprule
-\sans Source and access & \sans Inputs used & \sans Purpose and limitation\\\midrule
-\href{https://doi.org/10.15480/882.17237}{ExtraDrey} \citep{schibsdat2026extradrey} & Longitudinal turning of C45+N and X5CrNi18-10. Workbook, 687 rows. Selected CT017--CT019 optical archives. & Audit speed coverage, time, diameter, image alignment and maximum width. The archive inventory limited access to aligned sensor signals.\\
-\href{https://github.com/Vicomtech/dataset-machine-tool-wear/tree/fa7941101847541cdd31339d6481ee61d152d80f}{Vicomtech public release} \citep{debarrena2023brnn} & Feature CSV, 2,054 rows and 13 tool IDs. The paper reports eight training and four test tools. & Check tool overlap in a new split. No explicit time, run or pass identifier in the header. Retain native units and avoid claiming the published split was recovered.\\
-Analytical and synthetic cases, Appendix~\ref{sec:register} & Beam sections, idealized contacts, thermal time scales, artificial wear curves, paired sensor traces and perturbed labels. & Test mechanisms and failure scenarios against known inputs. The parameter ranges are design assumptions unless identified otherwise.\\
+\subsection{Data Sources and Computational Methods}
+The computational work uses three types of input. Public observations test what existing data can support. Constructed cases isolate failure modes. Proposed local images would answer the primary measurement question.
+
+The data sources and their limitations are summarized in Table~\ref{tab:provenance}.
+
+\begin{wide}
+\tc{tab:provenance}{Data sources, variables and limits on interpretation}
+\begin{tabularx}{\linewidth}{|P{37mm}|Y|Y|}
+\hline\thd \sans Source and access & \sans Inputs used & \sans Purpose and limitation\\\hline
+\href{https://doi.org/10.15480/882.17237}{ExtraDrey} \citep{schibsdat2026extradrey} & Longitudinal turning of C45+N and X5CrNi18-10. Workbook, 687 rows. Selected CT017--CT019 optical archives. & Audit speed coverage, time, diameter, image alignment and maximum width. The archive inventory limited access to aligned sensor signals.\\\hline
+\href{https://github.com/Vicomtech/dataset-machine-tool-wear/tree/fa7941101847541cdd31339d6481ee61d152d80f}{Vicomtech public release} \citep{debarrena2023brnn} & Feature CSV, 2,054 rows and 13 tool IDs. The paper reports eight training and four test tools. & Check tool overlap in a new split. No explicit time, run or pass identifier in the header. Retain native units and avoid claiming the published split was recovered.\\\hline
+Analytical and synthetic cases, Appendix~\ref{sec:register} & Beam sections, idealized contacts, thermal time scales, artificial wear curves, paired sensor traces and perturbed labels. & Test mechanisms and failure scenarios against known inputs. The parameter ranges are design assumptions unless identified otherwise.\\\hline
 Proposed local study, M05 & Retired inserts, calibrated images, blind readings, job history and control treatments. & Future evidence for the paired mean. No local observations enter the reported calculations.\\
-\bottomrule
+\hline
 \end{tabularx}
-\end{grid}
-\begin{cols}
-\sub{Equipment and computing}
+\end{wide}
+
 A microscope, calibration standard, fixture and approved surface-treatment facility are prerequisites. Higher-magnification reinspection is essential. Scanning electron microscopy with energy-dispersive X-ray spectroscopy (SEM/EDS) would provide material evidence on a subset. Availability is unconfirmed. Keep all local images and job records private. Use pseudonymous join keys in local analysis.
 
 Python scripts read public tables and archive inventories. Numerical work includes nearest neighbours, ridge regression, finite elements and repeated simulation. For example, \runref{R01} and \runref{R15} used CPython 3.12.1 and NumPy 2.4.6 on one CPU. They took 35.6 and 141.3 seconds respectively on the recorded host. The beam solver was written in Python. Neither run used GPU training or commercial solvers.
 
-\sub{Verification sequence}
 Of 36 reports, 33 have separate design and result reviews. Three are historical. For the current workflow, a reviewer checks the design before execution. A second review checks results against the frozen criteria, including arithmetic, assumptions and wording. An invalid run keeps its own record even if a replacement succeeds.
 
+\subsection{Verification of a Monitoring Comparison}
+
+The proposed evaluation in Fig.~\ref{fig:evaluation} keeps complete insert histories together. The first comparator predicts a constant training median. The second uses elapsed engagement time and recorded cutting conditions. Only the third adds a sensor feature. The primary comparison for any new channel is the second against the third on identical observations.
+
+\flowfigure{evaluation}{fig:evaluation}{Protocol for a subsequent monitoring comparison. All windows, images and derived features belonging to a test insert remain outside model selection.}
+
 For a new comparison, partition complete parent tools before fitting any transformations. Tune using training tools only. Compare models at the same visits. Average absolute errors within tool and then equally across tools. Preserve failures to make a prediction. Report the loss of coverage beside the error. Where the task is online, freeze the latest admissible measurement time for each forecast.
-\end{cols}
-\begin{cols}
-\sub{Which checks remain independent?}
+
 Keep the pilot separate from the confirmation sample. A reviewer should be able to recompute one width from the image scale and marks, then reproduce the signed contrast from the three state means. A second review should test what happens when residual deposits and unreadable corners are included in the bounds.
-\end{cols}
-\note{Reproducibility}{Git identifies code and evidence revisions. JSON plans and decisions accompany dated run directories. Tables and figures in this document use LaTeX, TikZ, BibTeX and linked report values. No figure estimates a local wear rate.}
+
+For $K$ test inserts with $m_i$ admissible visits on insert $i$, let $e_{ij}$ be the prediction error in millimetres at visit $j$. Report the mean absolute error (MAE) with equal weight per insert,
+\begin{equation}
+ {\rm MAE}_{\rm tool}=
+ \frac{1}{K}\sum_{i=1}^{K}\frac{1}{m_i}
+ \sum_{j=1}^{m_i}|e_{ij}|.
+\end{equation}
+Report an insert with no admissible prediction as a coverage failure. A separate summary should state the number of such inserts before reporting an error conditional on successful prediction.
+
+The project stores plans and decisions in JSON with dated reports and versioned analysis code. Tables reproduce report values with units stated explicitly. No private job or image record is needed to reproduce these comparisons.

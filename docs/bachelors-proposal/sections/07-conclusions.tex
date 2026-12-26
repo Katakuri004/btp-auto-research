@@ -1,30 +1,44 @@
-\pagehead{Conclusions and future work}
 \section{Conclusions}
-\lead{The most useful next measurement is a signed change on one corner with its machining history held fixed. The available evidence does not yet establish the size or direction of that change.}
-\begin{cols}
-\sub{What has been established}
+The most useful next measurement is a signed change on one corner with its machining history held fixed. The available evidence does not yet establish the size or direction of that change.
+
 The literature documents transfer layers, changes after removal and disagreement between readers. It provides several credible ways in which a boundary can move. The closest turning comparisons reviewed here report different endpoints or leave the paired mean unreported. The proposed study would make that contrast and its uncertainty explicit for a defined sample.
 
 The public data checks identified a usable parent-held-out baseline for maximum wear at one speed. They also exposed limitations in cross-speed matching, archive alignment and the recovery of a stable datum. Reusing a released label without checking what it represents could change the scientific question.
 
 The simulations gave distinct answers. A parameter became easier to recover without a useful gain in single-trace prediction. The combined label error changed the model ranking more often than its matched control, yet the change did not clear the prespecified harm criterion. A stepped coupon model separated a small static effect from a potentially large change in modal frequency.
 
-\sub{What remains uncertain}
 The computational examples use constructed errors and idealized mechanical responses. A physical insert can carry several kinds of transfer at once. Surface treatment can change the coating or leave residue, and the first and second treatments may act differently. The proposed design can measure these warning signs. It cannot guarantee that the exposed flank represents the exact pre-deposit geometry.
 
 Retired corners may overrepresent severe damage. Jobs can share one operating practice or material batch. A narrow single-family study will therefore report its distribution of conditions and its coverage. The results could guide a subsequent transfer study, but would not establish a universal correction for CNC turning.
-\end{cols}
-\subsection{Future work and decisions for the supervisor}
-\begin{grid}
-\tc{tab:future}{Conditional sequence of work. Dates depend on access to retired inserts, measurement equipment and approvals.}
-\begin{tabularx}{\linewidth}{@{}P{34mm}YY@{}}
-\toprule
-\sans Stage & \sans Required action & \sans Deliverable or stopping rule\\\midrule
-1. Desk preparation & Select tool and material family, read the applicable standard and agree the allowance. Define signed-offset sensitivity before pilot data. & Frozen protocol including coverage, clearance checks and a new independent review.\\
-2. Pilot & Measure ten retired corners from at least four inserts. Evaluate residuals, remount variation and readability. & Pilot report and a revised precision calculation for $D$. Keep pilot corners out of confirmation.\\
-3. Confirmation & Proceed only if recruitment and controls are credible. Preserve raw marks and all three states. & Interval for the mean shift, its components, control results and missing-data bounds.\\
-4. Conditional application & Compare signed offsets between jobs and readers with the prespecified sensitivity analysis. & Decide if a monitoring study is warranted. Evaluate the same visits on entire unseen inserts.\\
-\bottomrule
+
+\subsection{Future Work}
+The sequence in Table~\ref{tab:future} is conditional on suitable specimens and laboratory approval. Appendix~\ref{sec:pilot} gives the precision calculation and a worksheet.
+\begin{wide}
+\tc{tab:future}{Proposed sequence of work and criteria for proceeding}
+\begin{tabularx}{\linewidth}{|P{34mm}|Y|Y|}
+\hline\thd \sans Stage & \sans Required action & \sans Deliverable or stopping rule\\\hline
+1. Desk preparation & Select tool and material family, read the applicable standard and agree the allowance. Define signed-offset sensitivity before pilot data. & Frozen protocol including coverage, clearance checks and a new independent review.\\\hline
+2. Pilot & Measure ten retired corners from at least four inserts. Evaluate residuals, remount variation and readability. & Pilot report and a revised precision calculation for $D$. Keep pilot corners out of confirmation.\\\hline
+3. Confirmation & Proceed only if recruitment and controls are credible. Preserve raw marks and all three states. & Interval for the mean shift, its components, control results and missing-data bounds.\\\hline
+4. Monitoring & Compare signed offsets between jobs and readers with the prespecified sensitivity analysis. & Decide if a monitoring study is warranted. Evaluate the same visits on entire unseen inserts.\\
+\hline
 \end{tabularx}
-\end{grid}
-\note{Decision requested}{Authorize preparation of a measurement pilot once the reference definition, practical tolerance, equipment and laboratory controls have been agreed. The current design is a proposal. Approval to collect or treat specimens remains outstanding.}
+\end{wide}
+
+\sub{Feasibility}
+Each corner requires at least nine captures of the measurement field, with three independent mountings in each of three states. Ten pilot corners would require at least 90 captures. The provisional 99-corner study would require 891 for the deposit-bearing group alone. These counts exclude reference fields, clear controls, additional repeats and rejected images. Recording acquisition and reading time separately during the pilot will show whether microscope access or reader time limits the study.
+
+\sub{What to report}
+Display both changes for each corner in millimetres. Identify initially clear controls. A mean contrast near zero can arise when both changes are small or when both are large and similar. Only the first pattern supports a stable reading through treatment.
+
+Opposite shifts on two corners may cancel in an insert average while changing a decision for either corner. Count crossings of the inspection limit by direction. Identify cases that repeatability alone makes ambiguous. A crossing cannot establish retrospectively when a tool should have been retired.
+
+\sub{Implications for monitoring}
+If job-specific offsets are credible, compare label definitions on the same held-out inserts with signal processing fixed. If registration fails preferentially on heavily covered corners, investigate another datum or measurement technique. Restricting prediction to readable images would leave the difficult cases unevaluated.
+
+Report the number of inserts for which the preferred model changes, alongside the difference in average error. If a single job accounts for most of the change, repeat the comparison without that job and report both estimates. This check can distinguish a local calibration problem from a recurring sensitivity to the wear definition.
+
+Specimen collection and treatment still require laboratory and supervisor approval.
+
+\subsection*{Data Availability and Research Assistance}
+The \href{\RepoURL/tree/\EvidenceRevision}{project archive} records the computational evidence used in this proposal. Table~\ref{tab:provenance} identifies the public data sources. The two sets of published surface images carry their original attribution. The workflow diagrams were rendered with Mermaid. Codex assisted with literature retrieval, synthesis, LaTeX preparation and document checks. Recorded computational reviews do not constitute external peer review. The team and supervisor retain responsibility for interpretation and approval of the proposed work.

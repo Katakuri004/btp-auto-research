@@ -22,35 +22,39 @@ def main():
         raise SystemExit("Need library.bib from the bundle or refs/library.bib from the repository.")
     folder = args.output or (HERE / "build" if bib.parent == HERE else ROOT / "output" / "pdf")
     folder.mkdir(parents=True, exist_ok=True)
-    paths = [*HERE.glob("*.tex"), *HERE.glob("sections/*.tex"), *HERE.glob("figures/*.tex"), HERE / "figures/fig005.png", HERE / "figures/fig007.png",
+    paths = [*HERE.glob("*.tex"), *HERE.glob("sections/*.tex"),
+             *[HERE / "figures" / f for f in ("fig005.png","fig007.png","mermaid.json",
+               "inspection.mmd","inspection.pdf","evaluation.mmd","evaluation.pdf")],
              HERE / "build.py", HERE / "README.md"]
     with tempfile.TemporaryDirectory(prefix="turning-tex-") as tmp:
         workspace = Path(tmp)
         for p in paths:
-            if p.is_file():
-                local = workspace / p.relative_to(HERE)
-                local.parent.mkdir(exist_ok=True)
-                shutil.copyfile(p, local)
+            local = workspace / p.relative_to(HERE)
+            local.parent.mkdir(exist_ok=True)
+            shutil.copyfile(p, local)
         shutil.copyfile(bib, workspace / "library.bib")
-        if args.zip:
-            with zipfile.ZipFile(folder / (JOB + "-SOURCE.zip"), "w", zipfile.ZIP_DEFLATED) as bundle:
-                for p in sorted(workspace.rglob("*")):
-                    if p.is_file():
-                        bundle.write(p, p.relative_to(workspace).as_posix())
         latex = ["pdflatex", "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", "main.tex"]
-        for cmd in [latex, ["bibtex", "main"], latex, latex]:
+        for cmd in [latex, ["biber", "main"], latex, latex, latex]:
             run = subprocess.run(cmd, cwd=workspace, capture_output=True)
             if run.returncode:
-                raise SystemExit((run.stdout + run.stderr).decode(errors="replace")[-2200:])
+                raise SystemExit((run.stdout + run.stderr).decode(errors="replace")[-2500:])
         log = (workspace / "main.log").read_text(errors="replace")
+        blg = (workspace / "main.blg").read_text(errors="replace")
+        if "WARN -" in blg or "ERROR -" in blg:
+            raise SystemExit("\n".join(line for line in blg.splitlines() if "WARN -" in line or "ERROR -" in line))
         lines = log.splitlines()
         for i, line in enumerate(lines):
             if "Overfull" in line or "Warning:" in line:
                 print("\n".join(lines[i:i+3]))
         if any(x in log for x in ("undefined references", "undefined citations", "multiply defined",
-                                  "Overfull \\hbox", "Overfull \\vbox", "Rerun to get cross-references right")):
+                                  "Overfull \\hbox", "Overfull \\vbox", "Rerun to get cross-references right", "Please (re)run Biber")):
             raise SystemExit("Check overflow and cross-references before distributing the PDF.")
         shutil.copyfile(workspace / "main.pdf", folder / (JOB + ".pdf"))
+        if args.zip:
+            with zipfile.ZipFile(folder / (JOB + "-SOURCE.zip"), "w", zipfile.ZIP_DEFLATED) as bundle:
+                members = [p.relative_to(HERE) for p in paths] + [Path("library.bib")]
+                for member in sorted(members):
+                    bundle.write(workspace / member, member.as_posix())
         print(folder / (JOB + ".pdf"))
 
 

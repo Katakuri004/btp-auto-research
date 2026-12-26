@@ -1,7 +1,7 @@
-\pagehead{Appendix / planning and records}
-\section{Pilot planning and measurement record}\label{sec:pilot}
-\begin{cols}
-\sub{Which sample size is defensible?}
+\begingroup\compacttype{11}{14.6}
+\section{Pilot Planning and Measurement Record}\label{sec:pilot}
+\begin{multicols}{2}
+
 The \repo{knowledge/reviews/campaign-2026-12-25/proposal-S-A3-v2.md}{working design} suggests 99 deposit-bearing corners from at least 33 inserts. Its earlier precision table varies the size of a separate control group. The present primary contrast uses three readings of the same corner. Its variance depends on the covariance of those readings. The earlier power values cannot be applied directly.
 
 Let $\Sigma$ denote the covariance matrix of the three state means on one corner and $\mathbf c=(1,-2,1)^\mathsf{T}$. Then $\sigma_D^2=\mathbf c^\mathsf{T}\Sigma\mathbf c$. For $N$ corners, $m$ equal-size observations per insert and within-insert correlation $\rho_I$ of the contrasts, a planning approximation to the 95\% half-width is
@@ -11,35 +11,35 @@ Let $\Sigma$ denote the covariance matrix of the three state means on one corner
 \]
 With $N=99$, $m=3$, $\rho_I=0.30$ and an assumed $\sigma_D=15\um$, the design effect is 1.6. Effective size is about 62 and $h$ is about 3.74\um{}. These are illustrative inputs. Unequal cluster sizes, job effects and loss of stations can reduce precision.
 
-\sub{Pilot decision}
 Use the upper 80\% confidence limit for the pilot standard deviation of $D$ to replan. Decide how to account for clustering before collecting data. Four inserts give little information about the correlation, so include a range of plausible values. If the revised requirement exceeds 150 deposit-bearing corners, stop expansion and report the limited estimate with uncertainty.
 
-\sub{Worked sign check}
 Suppose the state means were 0.214, 0.201 and 0.199 mm. Then $\Delta_1=13\um$, $\Delta_2=2\um$ and $D=11\um$. The corner would read wider as received, even after allowing for the second change. These illustrative inputs serve only to check the sign convention.
 
-\sub{Bounding an unreadable state}
 For feasible limits $L_s\leq W_s\leq U_s$, a conservative interval for $D$ is
 \[
  [L_0-2U_1+L_2,\ U_0-2L_1+U_2].
 \]
 Use the observed value at both limits when a state is known. Report how expanding the plausible missing range changes the conclusion.
-\end{cols}
+\end{multicols}
+\medskip
 \begin{grid}
 \renewcommand{\arraystretch}{1.5}
-\tc{tab:sheet}{Local worksheet for one corner. Use a separate station-level record for each reader and remount. Blank entries are uncollected.}
-\begin{tabularx}{\linewidth}{@{}P{44mm}YYY@{}}
-\toprule
-\sans Traceability & \sans Job / insert / corner & \sans Grade / coating & \sans Operator / date\\[4mm]
-\midrule
+\tc{tab:sheet}{Local worksheet for one retired corner}
+\begin{tabularx}{\linewidth}{|P{44mm}|Y|Y|Y|}
+\hline\thd \sans Traceability & \sans Job / insert / corner & \sans Grade / coating & \sans Operator / date\\[4mm]
+\hline
 \sans Cutting history & \sans \Vc{} (m/min) & \sans $f$ (mm/rev) & \sans $a_p$ (mm)\\[4mm]
-\midrule
-\sans Required fields & \sans As received & \sans After removal & \sans After repeat\\\midrule
-Capture and calibration ID & \hrulefill & \hrulefill & \hrulefill\\
-Deposit or residual fraction & \hrulefill & \hrulefill & \hrulefill\\
-Stations read / intended & \hrulefill & \hrulefill & \hrulefill\\
-Mean / maximum (mm) & \hrulefill & \hrulefill & \hrulefill\\
-Exclusions and flags & \hrulefill & \hrulefill & \hrulefill\\
-\bottomrule
+\hline
+\sans Required fields & \sans As received & \sans After removal & \sans After repeat\\\hline
+Capture and calibration ID & \rule{0pt}{4mm} & \rule{0pt}{4mm} & \rule{0pt}{4mm}\\\hline
+Deposit or residual fraction & \rule{0pt}{4mm} & \rule{0pt}{4mm} & \rule{0pt}{4mm}\\\hline
+Stations read / intended & \rule{0pt}{4mm} & \rule{0pt}{4mm} & \rule{0pt}{4mm}\\\hline
+Mean / maximum (mm) & \rule{0pt}{4mm} & \rule{0pt}{4mm} & \rule{0pt}{4mm}\\\hline
+Exclusions and flags & \rule{0pt}{4mm} & \rule{0pt}{4mm} & \rule{0pt}{4mm}\\
+\hline
 \end{tabularx}
-\end{grid}
-\note{Storage}{Keep job records, scales, images, station coordinates, reader keys and raw widths in the approved private workspace. Publish only approved aggregate summaries. Preserve all unreadable and rejected cases in the denominator.}
+\end{grid}\medskip
+
+Keep job records, scales, images, station coordinates, reader keys and raw widths in the approved private workspace. Publish only approved aggregate summaries. Preserve all unreadable and rejected cases in the denominator.
+
+\endgroup

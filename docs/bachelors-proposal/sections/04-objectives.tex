@@ -1,44 +1,29 @@
-\pagehead{Research objectives}
-\section{Research objectives}
-\lead{For a retired carbide corner used in CNC turning, how much does the mean optical flank width change after removal of adhered work material, relative to a repeat treatment of the same corner?}
-\begin{cols}
-\sub{Primary objective}
-Estimate the mean of the corrected difference $D$ over eligible deposit-bearing corners in one material and tool family. Report its sign, a two-sided 95\% interval, the two changes contributing to it and the fraction for which all readings were possible. An increase and a decrease are both plausible.
+\section{Research Objectives}
+For a retired carbide corner used in CNC turning, how much does the mean optical flank width change after removal of adhered work material, relative to a repeat treatment of the same corner?
+
+The primary objective is to estimate the mean of the corrected difference $D$ over eligible deposit-bearing corners in one material and tool family. Report its sign, a two-sided 95\% interval, the two changes contributing to it and the fraction for which all readings were possible. An increase and a decrease are both plausible.
 
 The intended population is the eligible stream of retired corners available from the participating jobs. It excludes unrelated coatings, operations and failure modes. The sample describes corners that reached retirement under the local operating policy. Selection on retirement precludes estimating risk over the whole service life.
 
-\sub{Secondary objectives}
+Four secondary objectives address the interpretation of the measurement.
 \begin{enumerate}
 \item Separate changes in the visible boundary from changes in the reader's estimate of the original edge.
 \item Quantify reader disagreement, remount variation and the loss of readable stations in each state.
 \item Check whether clear corners, residual deposits or a failed registration could explain a shift.
 \item If job records allow, describe how the change varies with speed and whether a signed difference could affect a model comparison.
 \end{enumerate}
-Only the first, paired measurement question will support the principal contribution. The remaining analyses test explanations or establish feasibility.
-\end{cols}
-\figstart\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\plotsmall,box/.style={draw=sea,rounded corners=2pt,minimum height=14mm,text width=33mm,align=center,inner sep=2pt},arr/.style={-{Stealth[length=1.7mm]},thick,steel}]
-\foreach \i/\s/\t in {0/{01\quad Design}/{Select family, margin\\and controls},1/{02\quad Pilot}/{10 corners from\\at least 4 inserts},2/{03\quad Estimate}/{Lock sample size\\and analysis},3/{04\quad Interpret}/{Report interval,\\coverage and limits}}{
-\node[box,fill=fog] (b\i) at (19+42*\i,17) {\textbf{\s}\\[1pt]\t};
-}
-\draw[arr] (b0)--(b1);\draw[arr] (b1)--(b2);\draw[arr] (b2)--(b3);
-\draw[arr,copper] (b1.south)--++(0,-5) -| (19,-2);
-\node[anchor=west,text=copper] at (22,-2) {If infeasible, report pilot limits and stop.};
-\draw[arr] (b2.south)--++(0,-7) -| (145,-2);
-\node[anchor=east] at (143,-2) {Result review};
-\end{tikzpicture}
-\fc{fig:sequence}{Proposed order of decisions. Authorization and a fresh design review precede pilot readings. A later review assesses the results against the frozen analysis plan.}
-\end{minipage}\figend
-\begin{grid}
-\tc{tab:decisions}{Proposed decision rules to freeze before inspection. The practical allowance $\delta$ is a positive width chosen with the supervisor.}
-\begin{tabularx}{\linewidth}{@{}P{52mm}YY@{}}
-\toprule
-\sans Interval or observation & \sans Defensible conclusion & \sans Required response\\\midrule
-Entire interval above $+\delta$ or below $-\delta$ & Directionally important change under the design assumptions. & Verify the raw changes, clear controls and treatment checks before interpretation.\\
-Interval overlaps the allowance and extends beyond it & Both small and important effects remain plausible. & Report the compatible range. Preserve the result as inconclusive.\\
-Interval is wholly inside the allowance & Small changes are compatible with the available precision. & Any equivalence claim requires a separately specified test and adequate precision.\\
+The supervisor and team will define a positive practical allowance $\delta$ in millimetres before the study. Table~\ref{tab:decisions} gives the proposed decision rules. The exploratory analyses do not determine success of the primary comparison.
+
+\begin{wide}
+\tc{tab:decisions}{Interpretation of the interval for the mean signed shift}
+\begin{tabularx}{\linewidth}{|P{52mm}|Y|Y|}
+\hline\thd \sans Interval or observation & \sans Defensible conclusion & \sans Required response\\\hline
+Entire interval above $+\delta$ or below $-\delta$ & Directionally important change under the design assumptions. & Verify the raw changes, clear controls and treatment checks before interpretation.\\\hline
+Interval overlaps the allowance and extends beyond it & Both small and important effects remain plausible. & Report the compatible range. Preserve the result as inconclusive.\\\hline
+Interval is wholly inside the allowance & Small changes are compatible with the available precision. & Any equivalence claim requires a separately specified test and adequate precision.\\\hline
 Poor coverage or a change on initially clear corners & The physical source of the shift is uncertain. & Report optical changes and sensitivity bounds. Withhold attribution to adhesion.\\
-\bottomrule
+\hline
 \end{tabularx}
-\end{grid}
-\note{What counts as a useful outcome}{An accurate upper bound, a measured bias or a demonstration that the optical method fails on a specified fraction of corners would each inform how future wear labels should be recorded.}
+\end{wide}
+
+An accurate upper bound, a measured bias or a demonstration that the optical method fails on a specified fraction of corners would each inform how future wear labels should be recorded.

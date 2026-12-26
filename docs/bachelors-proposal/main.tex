@@ -1,9 +1,8 @@
-% Compile with pdfLaTeX, BibTeX, pdfLaTeX twice. See README.md.
-\documentclass[10pt,a4paper,twoside]{article}
+% pdfLaTeX, Biber, pdfLaTeX twice. Figures are already rendered.
+\documentclass[a4paper,twoside,12pt]{article}
 \input{settings}
 \input{metadata}
 \begin{document}
-\color{ink}
 \input{sections/00-front}
 \input{sections/01-background}
 \input{sections/02-literature}
@@ -12,7 +11,9 @@
 \input{sections/05-methods}
 \input{sections/06-results}
 \input{sections/07-conclusions}
+\onecolumn
 \appendix
+\titleformat{\section}[block]{\centering\bfseries\normalsize}{APPENDIX \thesection.}{.44em}{\MakeUppercase}
 \input{sections/08-appendix}
 \input{sections/09-register}
 \input{sections/10-bibliography}
