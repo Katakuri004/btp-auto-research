@@ -11,6 +11,8 @@
 
 This project tests whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex), [pilot worksheet](docs/pilot-protocol.md) and [supervisor decision sheet](docs/measurement-decision.md). The team approves the scientific scope and physical trials.
 
+**Latest team decision.** [S-A3 v2](knowledge/reviews/campaign-2026-12-25/proposal-S-A3-v2.md) is the proposed next check for [M05](experiments/deposit-boundary/hypothesis.json). It asks how much adhered material changes the measured wear on the same insert corner. The check remains on hold pending approval and independent design review.
+
 **What the simulations changed.** In [192 simulated campaigns](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md), pairing training cuts reduced error in the speed–wear coefficient by about 27%. On a new insert the gain over training on the same rows without pairing was **+0.879 µm at 120 m/min and −0.116 µm at 270 m/min**. [See the comparison](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/gain.svg). We are keeping the physical comparison of two alternative observation speeds as the primary study.
 
 **Would a second measurement help?** The [mechanics and ML review](knowledge/reviews/paired-mechanics.md#when-do-two-speeds-beat-a-repeat) explains when switching speeds could beat repeating the more sensitive measurement. See [page 9 of the proposal](docs/research-proposal.pdf#page=9). A [separate public-data check](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) uses four constant-speed tools with no paired signals.

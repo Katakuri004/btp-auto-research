@@ -198,3 +198,15 @@ Project scaffold created.
 - [Further screening](search-log.md) added four records, two cards and C153–156. [Nouioua](cards/nouioua2026modal.md) already tests damping and frequency on two turning edges. [Kim](cards/kim2019operational.md) targets stability. Added the closest comparator on p. 8 and inspected all ten pages after rebuilding. The [registry](reviews/ref-check.md) matched 59/61 with the same two exceptions. Check the fifth author in the final Nouioua publication.
 - An independent algebra review checked the covariance equivalence and linear update in [H3](reviews/paired-mechanics.md). Include mounting offsets, noise in the optical target, weight scaling and an unpaired control. This was a protocol review only. No training-pair results, new apparatus or physical trial. The brief and manuscript are unchanged. Desktop token counts UNKNOWN.
 - Resume at [q-0008](../experiments/flank-load-identifiability/hypothesis.json) subject to the [live queue](../PROGRESS.md). At this update, no open worker branch, live lease or pending result review.
+
+## 2026-12-22 · Five reviewed studies
+
+- Completed q-0008 through q-0012. [Force and cooling](https://github.com/Katakuri004/btp-auto-research/commit/9c6b5fc), [damping](https://github.com/Katakuri004/btp-auto-research/commit/2f042c2) and [coverage and paired training](https://github.com/Katakuri004/btp-auto-research/commit/04268ad) retain the review histories, including the first invalid damping attempt. Queue closure at `4e9505f`.
+- [The proposal and evidence update](https://github.com/Katakuri004/btp-auto-research/commit/8aed171) added C157–180. The [five checks](reviews/paired-mechanics.md#what-the-five-checks-changed) distinguish learning a coefficient from improving the estimate. No machining or private-data upload.
+- Three further ideas were previewed only. No new queue items or assignments resulted. Desktop token counts UNKNOWN.
+
+## 2026-12-26 · Synchronization and handoff
+
+- Pulled [PR #1](https://github.com/Katakuri004/btp-auto-research/pull/1) at `c113d79` and [PR #2](https://github.com/Katakuri004/btp-auto-research/pull/2) at `b3b5694` by fast-forward. The latter refreshed the generated dashboard and [passed CI](https://github.com/Katakuri004/btp-auto-research/actions/runs/51951032518).
+- Linked the [campaign record](reviews/campaign-2026-12-25/RESEARCH-LOG.md) and [S-A3 v2](reviews/campaign-2026-12-25/proposal-S-A3-v2.md) in the handoff. The team selected this as the next M05 attempt. Its design and human prerequisites remain open.
+- All 12 queue items are complete. No open PR, live assignment or outstanding worker merge at this check. No new research, registration, manuscript change or report. Resume with the team's report instructions.
