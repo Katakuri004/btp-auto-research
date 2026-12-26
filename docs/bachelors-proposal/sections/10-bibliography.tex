@@ -1,0 +1,30 @@
+\pagehead{References}
+\phantomsection\addcontentsline{toc}{section}{Bibliography}
+\section*{Bibliography}
+\renewcommand{\bibsection}{}
+\renewcommand{\bibfont}{\fontsize{9.6}{11.8}\selectfont}
+\setlength{\bibsep}{5pt}
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\bibhang}{1em}
+\begin{multicols}{2}
+\raggedright\raggedcolumns
+\interlinepenalty=10000
+\bibliographystyle{unsrtnat}
+\IfFileExists{library.bib}{\bibliography{library}}{\bibliography{../../refs/library}}
+\end{multicols}
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\flag{University theses and source notes}\par\smallskip
+\small
+\phantomsection\label{src:latifzada2013estimation}\noindent
+\textbf{[T1]} Mushtaq Ahmad Latifzada. \emph{Estimation of flank wear growth on coated inserts}. Master's thesis in physics, Uppsala University, 2013. \href{https://www.diva-portal.org/smash/get/diva2:665068/FULLTEXT01.pdf}{University full text}, discussion and future work, \S\S 9--11.\par
+\phantomsection\label{src:hoier2019transfer}\noindent
+\textbf{[T2]} Philipp Hoier. \emph{The effect of workpiece material and its microstructure on tool wear in metal cutting}. Doctoral thesis, Chalmers University of Technology, 2019. ISBN 978-91-7905-141-9. \href{https://research.chalmers.se/publication/511696/file/511696_Fulltext.pdf\#page=52}{University full text}, Fig.~25 and discussion.\par
+\smallskip
+\noindent\textbf{Persistent identifiers.} \href{https://doi.org/10.18154/RWTH-2025-01423}{Holst, dissertation}~\citep{holst2025segmentation}\enspace$\cdot$\enspace \href{https://doi.org/10.20944/preprints202611.2487.v1}{Wan et al., preprint}~\citep{wan2026interval}\enspace$\cdot$\enspace \href{https://arxiv.org/abs/2107.07511}{Angelopoulos and Bates}~\citep{angelopoulos2021conformal}\enspace$\cdot$\enspace\href{https://doi.org/10.15480/882.17237}{ExtraDrey, TUHH}~\citep{schibsdat2026extradrey}.\par
+\smallskip
+\noindent\textbf{Illustrations and computation.} The two reproduced sets of surface images are credited in Figures~\ref{fig:sem} and \ref{fig:optical}. The other drawings and graphs were prepared for this proposal. Appendix~\ref{sec:register} links the computational sources. The public data releases are identified in Table~\ref{tab:provenance}. ISO 3685:1993 is listed as a pending methods check, with no claim of verified conformity.
+\par\smallskip
+\noindent\textbf{Research assistance.} The team maintains a shared repository for agent-assisted searches, numerical work and review. OpenAI Codex assisted with this synthesis, the source checks, LaTeX preparation and layout review. A recorded computational review does not constitute independent laboratory replication or academic peer review. The authors and supervisor retain responsibility for the final text and any experiment.
+\end{minipage}

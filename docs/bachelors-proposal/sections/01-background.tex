@@ -1,0 +1,25 @@
+% Ledger C01, C02, C26, C27, C61--64, C159--160.
+\pagehead{Background}
+\section{Introduction and background}\label{sec:intro}
+\lead{A wear measurement starts with a choice about a boundary. If workpiece metal covers the tool, a precise microscope can give a precise reading of the wrong boundary.}
+\begin{cols}
+\sub{The machining problem}
+In longitudinal CNC turning, a rotating workpiece passes a single cutting edge. The tool advances along the part. The rake face guides the chip, while the flank faces the newly generated surface. Wear on this flank leaves a land that can be measured when cutting stops. Turning studies distinguish direct inspection from inference through forces, vibration or other signals \citep{siddhpura2013flank,kuntoglu2021indirect}.
+
+These routes meet at the reference measurement. A model that estimates wear from acceleration still needs a target for training or validation. If attached metal shifts a reader's mark, a good fit to the mark need not describe the underlying tool surface. This problem remains even with a fully automated model.
+
+\sub{Why the edge is difficult to read}
+In dry turning of normalized SAE 1045 with uncoated carbide, flank, crater and notch wear occurred alongside adhesion and built-up edge \citep{kummel2013turning}. In wet turning of AISI 304, researchers followed changes in deposit height and volume and used elemental analysis to characterize the material \citep{ahmed2017edge}. These observations motivate a measurement question. They give no universal sign for its answer.
+
+Imagine a dark patch extending below the true land. Including it makes the reading larger. If a bright deposit instead conceals part of the worn region, a reader may stop short. Both readings can be internally consistent. A repeat by the same reader on the same picture only tests one part of the problem.
+\end{cols}
+\figstart\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.78\linewidth]{figures/fig007.png}
+\fc{fig:sem}{A coated insert after machining super-duplex stainless steel. The authors identify adhesion in panel (a), the post-treatment surface in (b), and local features in (c)--(e). The scale bars belong to the original images. These observations do not quantify a paired change in mean width. \ccfig{7}}
+\end{minipage}\figend
+\begin{cols}
+\sub{What counts as wear in this study?}
+We define a reproducible optical quantity before trying to recover a physical one. The working mean is the arithmetic average of widths at fixed stations in a selected flank zone. The largest local width and unreadable stations have separate records. The final zone definition awaits the team's standards check.
+\sub{Where the proposal stops}
+The primary comparison uses retired carbide corners from CNC turning. It asks whether the same edge reads differently after removal, with a control for the effect of treatment. It cannot recover the entire three-dimensional volume of tool material lost, establish tool life or authorize a replacement threshold.
+\end{cols}

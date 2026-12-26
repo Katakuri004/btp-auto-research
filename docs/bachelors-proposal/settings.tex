@@ -1,0 +1,82 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,inner=23mm,outer=18mm,top=22mm,bottom=22mm,headheight=21pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{helvet}
+\usepackage{graphicx,microtype,multicol,tabularx,array,booktabs,caption}
+\usepackage{titlesec,enumitem,fancyhdr,etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,bookmarksnumbered,pdfdisplaydoctitle=true,pdfstartview=FitH,pdfpagelayout=TwoPageRight]{hyperref}
+\definecolor{ink}{HTML}{122A3B}
+\definecolor{sea}{HTML}{006960}
+\definecolor{copper}{HTML}{A74116}
+\definecolor{steel}{HTML}{3B576C}
+\definecolor{blue}{HTML}{205886}
+\definecolor{fog}{HTML}{EAF3F1}
+\definecolor{rulegray}{HTML}{B6C8CF}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=blue,citecolor=blue}
+\urlstyle{same}
+\setlength{\columnsep}{7mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.8pt plus .5pt}
+\setlength{\multicolsep}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.35em}
+\linespread{1.035}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlist{nosep,leftmargin=1.45em,itemsep=2.4pt,topsep=3pt}
+\setlist[enumerate]{label=\textcolor{sea}{\textbf{\arabic*.}}}
+\setlist[itemize]{label=\textcolor{sea}{\small\textbullet}}
+\newcommand{\sans}{\sffamily\bfseries}
+\newcommand{\running}{Proposal}
+\newcommand{\run}[1]{\renewcommand{\running}{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{steel}\running}
+\fancyhead[LO,RE]{\sffamily\small\color{sea}\textbf{CNC TURNING}\enspace / \enspace TOOL WEAR}
+\fancyfoot[LE,RO]{\sans\color{sea}\thepage}
+\fancyfoot[LO,RE]{\sffamily\footnotesize\color{steel}Bachelor's project proposal\quad\textbar\quad\ReportDate}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{18}{21}\selectfont\color{ink}}{\textcolor{sea}{\thesection}}{.68em}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{13.5}{16.5}\selectfont\color{sea}}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\fontsize{10.7}{12.5}\selectfont\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{7pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf,color=sea},labelsep=period,justification=justified,singlelinecheck=false,skip=4pt}
+\newcommand{\fc}[2]{\captionof{figure}{#2}\label{#1}}
+\newcommand{\tc}[2]{\captionof{table}{#2}\label{#1}}
+\newcommand{\um}{\ensuremath{\,\mathrm{\mu m}}}
+\newcommand{\VB}{\ensuremath{VB_{\mathrm{B}}}}
+\newcommand{\VM}{\ensuremath{VB_{\mathrm{max}}}}
+\newcommand{\Vc}{\ensuremath{V_{\mathrm{c}}}}
+\newcommand{\sub}[1]{\subsubsection*{#1}}
+\newcommand{\lead}[1]{\par\noindent{\fontsize{11.3}{14.2}\selectfont\color{steel}#1\par}\smallskip}
+\newcommand{\note}[2]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{sea}{\sans #1}\enspace #2}}\par\endgroup}
+\newcommand{\flag}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\repo}[2]{\href{\RepoURL/blob/\EvidenceRevision/#1}{#2}}
+\newcommand{\ext}[2]{\hyperref[src:#1]{\textcolor{blue}{[#2]}}}
+\newcommand{\runref}[1]{\hyperref[run:#1]{\textcolor{blue}{\textsf{#1}}}}
+\newcommand{\pagehead}[1]{\clearpage\run{#1}}
+\newcommand{\bodyfont}{\fontsize{10.95}{13.6}\selectfont}
+\newenvironment{cols}{\begin{multicols}{2}\bodyfont}{\end{multicols}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newenvironment{grid}{\par\smallskip\begingroup\small\fontsize{9.65}{11.7}\selectfont\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}\noindent}{\par\endgroup\vspace{7pt}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\plotsmall}{\sffamily\fontsize{9}{10.8}\selectfont}
+\newcommand{\figstart}{\par\medskip\noindent}
+\newcommand{\figend}{\par\vspace{7pt}}
+\newcommand{\ccfig}[1]{\emph{Source.} Seid Ahmed, Paiva, Covelli and Veldhuis \citep{seidahmed2017volume}, Fig.~#1. \textcopyright{} 2017 the authors. Reproduced unchanged under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\makeatletter
+\newcommand{\contentslist}{\@starttoc{toc}}
+\makeatother
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt plus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt}}

@@ -210,3 +210,10 @@ Project scaffold created.
 - Pulled [PR #1](https://github.com/Katakuri004/btp-auto-research/pull/1) at `c113d79` and [PR #2](https://github.com/Katakuri004/btp-auto-research/pull/2) at `b3b5694` by fast-forward. The latter refreshed the generated dashboard and [passed CI](https://github.com/Katakuri004/btp-auto-research/actions/runs/51951032518).
 - Linked the [campaign record](reviews/campaign-2026-12-25/RESEARCH-LOG.md) and [S-A3 v2](reviews/campaign-2026-12-25/proposal-S-A3-v2.md) in the handoff. The team selected this as the next M05 attempt. Its design and human prerequisites remain open.
 - All 12 queue items are complete. No open PR, live assignment or outstanding worker merge at this check. No new research, registration, manuscript change or report. Resume with the team's report instructions.
+
+## 2026-12-26 · Editable A4 proposal
+
+- Built the [duplex PDF](../output/pdf/CNC-TURNING-PROPOSAL.pdf) and [portable LaTeX](../output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) from [modular sources](../docs/bachelors-proposal/README.md). The selected M05 design is prospective. The older speed study remains accessible.
+- Added [Latifzada](cards/latifzada2013estimation.md), the targeted [search record](search-log.md), C181–191 and two attributed CC BY 4.0 figures. All 50 numbered sources and two institutional theses have evidence records. The [registry check](reviews/ref-check.md) retains the known Insperger year and Zhao lookup exceptions.
+- Rebuilt the extracted source, compared PDF text and layout, checked all 36 links against revision 3513b99 and inspected 24 rendered pages. No new experiments, assignments, private data, human brief or manuscript changes.
+- Await team names, final future work and approval of M05 prerequisites. See [the state file](STATE.md) for the pilot and three-state precision check. Desktop token use UNKNOWN.

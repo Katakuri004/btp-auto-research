@@ -1,0 +1,29 @@
+% Original conceptual illustration. Coordinates are schematic.
+\figstart
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\plotsmall,>=Stealth]
+\foreach \shift/\tag/\name in {0/01/As received,56/02/After removal,112/03/Repeat treatment}{
+\begin{scope}[xshift=\shift mm]
+\draw[rounded corners=2pt,rulegray,fill=white] (0,0) rectangle (53,42);
+\node[anchor=west,font=\plotsmall\bfseries,text=sea] at (2,37.5) {\tag\enspace \name};
+\fill[steel!18] (4,5) rectangle (49,31);
+\fill[sea!35] (4,31) -- (49,31) -- (49,21) .. controls (39,23) and (31,11) .. (20,17) .. controls (13,20) and (9,18) .. (4,22) --cycle;
+\draw[sea,thick] (4,22) ..controls (9,18) and (13,20)..(20,17) ..controls (31,11) and (39,23)..(49,21);
+\ifnum\shift=0
+\filldraw[draw=copper,fill=copper!60] (14,24) ..controls(17,30) and (27,24)..(33,24) ..controls(42,20) and (36,10)..(28,12) ..controls(17,8) and (16,17)..cycle;
+\fi
+\draw[very thick,ink] (4,31)--(49,31);
+\foreach \x in {9,18,27,36,45}\draw[dashed,ink!65] (\x,32)--(\x,7);
+\foreach \x in {9,18,27,36,45}\fill[ink] (\x,31) circle (.52);
+\end{scope}}
+\draw[<->,very thick,ink] (83,30.6)--(83,15.1) node[midway,right,fill=white,inner sep=1pt] {$w_j$};
+
+\end{tikzpicture}
+\par\smallskip
+{\plotsmall\textcolor{ink}{\rule{9pt}{2pt}}\enspace Original edge\qquad
+\textcolor{sea!65}{\rule{9pt}{6pt}}\enspace Wear land\qquad
+\textcolor{copper!75}{\rule{9pt}{6pt}}\enspace Adhered material\qquad
+Dashed lines mark fixed stations.}
+\fc{fig:corner}{Proposed observation sequence on one retired corner. The optical boundary may shift even though there is no cutting between images. The drawings are schematic. The final view represents a control, not an assumed observation.}
+\end{minipage}\figend

@@ -1,4 +1,4 @@
-# Bibliography metadata check (2026-12-22)
+# Bibliography metadata check (2026-12-26)
 
 Checked 64 entries. MISMATCH 1, NOT FOUND 1, OK 62
 

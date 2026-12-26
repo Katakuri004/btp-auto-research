@@ -1,0 +1,75 @@
+\pagehead{Appendix / computational register}
+\section{Computational register}\label{sec:register}
+\noindent The 36 reports cover 26 hypotheses. Outcome labels describe each original test. A positive result can identify a problem. Each day is paired with a code. A indicates analysis, S simulation and P a public-data check. Dates refer to December 2026.
+\begin{grid}
+\fontsize{9.25}{11}\selectfont\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3pt}
+\tc{tab:register0}{Mechanics, exposure, label and optical checks, R01--R18.}
+\begin{tabularx}{\linewidth}{@{}l l P{32mm} Y l@{}}
+\toprule
+\sans ID & \sans Date & \sans Study and report & \sans Result in the tested setting & \sans Outcome\\\midrule
+\phantomsection\label{run:R01}\textbf{R01} & 25 / A & \repo{experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/REPORT.md}{Stepped coupons} & Across eight primary cases the static layer effect was 0.0038--0.1055 of the intended contrast. Mode shifts remained sensitive to support. & Negative\\[2.3pt]
+\phantomsection\label{run:R02}\textbf{R02} & 22 / S & \repo{experiments/damping-speed-contrast/runs/2026-12-22-01-modal/REPORT.md}{Damping, first attempt} & A containment assertion stopped execution before output. The failed check is retained. No slope estimate was accepted. & Invalid\\[2.3pt]
+\phantomsection\label{run:R03}\textbf{R03} & 22 / S & \repo{experiments/damping-speed-contrast/runs/2026-12-22-02-modal/REPORT.md}{Damping, corrected} & All 20 perturbed point slopes had the expected sign. Mean absolute error 4.898--5.033 N\,s/(m\,mm) missed the target of 3. & Inconclusive\\[2.3pt]
+\midrule
+\phantomsection\label{run:R04}\textbf{R04} & 12 / A & \repo{experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/REPORT.md}{Diameter allowance} & A 3 rev/min span over 99.0--146.3 mm required a 19.041\% speed allowance. The illustrative 2\% allowance was insufficient. & Positive\\[2.3pt]
+\phantomsection\label{run:R05}\textbf{R05} & 13 / A & \repo{experiments/energy-inversion/runs/2026-12-13-01-verification/REPORT.md}{Energy inversion} & At one published verification setting the inverse error was 0.02109 mm in magnitude, compared with 0.01050 mm for the median. & Negative\\[2.3pt]
+\phantomsection\label{run:R06}\textbf{R06} & 13 / P & \repo{experiments/equal-output-growth/runs/2026-12-13-01-matched-stock/REPORT.md}{Matched stock} & Higher maximum widths on faster histories did not ensure higher growth. One of four additional-wear contrasts reversed sign. & Inconclusive\\[2.3pt]
+\midrule
+\phantomsection\label{run:R07}\textbf{R07} & 11 / P & \repo{experiments/extradrey-cross-speed-coverage/runs/2026-12-11-01-coverage/REPORT.md}{Speed matching} & No pair or triple passed the ExtraDrey material, feed, depth and independent parent requirements. & Negative\\[2.3pt]
+\phantomsection\label{run:R08}\textbf{R08} & 11 / P & \repo{experiments/extradrey-exposure-baseline/runs/2026-12-11-01-time-only/REPORT.md}{Time baseline} & At 230 m/min a time line beat the training median for both the nominal cohort and the matched subset. & Positive\\[2.3pt]
+\phantomsection\label{run:R09}\textbf{R09} & 11 / P & \repo{experiments/extradrey-exposure-baseline/runs/2026-12-11-02-archive-alignment/REPORT.md}{Archive catalogue} & Three candidate TAR archives covered 38 workbook checkpoints. The planned ZIP reader could not establish signal alignment. & Inconclusive\\[2.3pt]
+\midrule
+\phantomsection\label{run:R10}\textbf{R10} & 11 / P & \repo{experiments/extradrey-exposure-baseline/runs/2026-12-11-03-tar-members/REPORT.md}{Partial archive audit} & Range queries worked. The scan reached its prefix budget without a regular MATLAB file. Absence remained unproven. & Inconclusive\\[2.3pt]
+\phantomsection\label{run:R11}\textbf{R11} & 12 / P & \repo{experiments/extradrey-exposure-baseline/runs/2026-12-12-01-ct017-raw/REPORT.md}{CT017 inventory} & The verified full archive supplied none of the 11 prescribed paths. The planned signal reader could not be used. & Negative\\[2.3pt]
+\phantomsection\label{run:R12}\textbf{R12} & 12 / P & \repo{experiments/extradrey-exposure-baseline/runs/2026-12-12-02-matched-inventory/REPORT.md}{Three-edge inventory} & None of 38 selected CT017--CT019 keys matched the required MATLAB member. The result applies to the inspected archives. & Negative\\[2.3pt]
+\midrule
+\phantomsection\label{run:R13}\textbf{R13} & 21 / A & \repo{experiments/flank-load-identifiability/runs/2026-12-21-01-load/REPORT.md}{Flank load} & At one common force, the two admissible histories required a worst-case error radius of at least 12.08\um{} after 1 km. & Positive\\[2.3pt]
+\phantomsection\label{run:R14}\textbf{R14} & 22 / S & \repo{experiments/insert-interval-coverage/runs/2026-12-22-01-bands/REPORT.md}{Prediction bands} & A 5\% wear-rate shift in either direction reduced simultaneous coverage by 19.82--19.98 percentage points across six comparisons. & Positive\\[2.3pt]
+\phantomsection\label{run:R15}\textbf{R15} & 25 / S & \repo{experiments/label-structure-flip/runs/2026-12-25-05-structure/REPORT.md}{Label error pattern} & The combined rank change reached 7.6 percentage points. No harmful shift cleared the primary rule. See Figure~\ref{fig:rank}. & Inconclusive\\[2.3pt]
+\midrule
+\phantomsection\label{run:R16}\textbf{R16} & 19 / S & \repo{experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md}{Sparse labels} & Interpolating visits 3, 5 and 7 changed the guarded decision in four of 360 curved cases. Interpolating 2, 4 and 6 produced none. & Positive\\[2.3pt]
+\phantomsection\label{run:R17}\textbf{R17} & 12 / P & \repo{experiments/morphology-and-wear-label/runs/2026-12-12-01-optical-coverage/REPORT.md}{CT017 optical views} & All 11 end-time keys had both flank magnifications and heightmap names. The audit found no matching masks. & Positive\\[2.3pt]
+\phantomsection\label{run:R18}\textbf{R18} & 12 / P & \repo{experiments/morphology-and-wear-label/runs/2026-12-12-02-flank-alignment/REPORT.md}{Silhouette alignment} & All 11 pairs passed preliminary geometry and texture checks. None passed the full two-threshold silhouette rule. & Negative\\[2.3pt]
+\bottomrule
+\end{tabularx}
+\end{grid}
+\note{Design history}{Four earlier design submissions for \runref{R15} were returned for revision. They are included in the 40 plans but contribute no additional results. The first failed damping run remains visible as \runref{R02}.}
+
+\pagehead{Appendix / computational register}
+\subsection*{Computational register continued}
+\noindent Open a study title for its full report, including the plan, method and review trail. Each day is paired with a code. A indicates analysis, S simulation and P a public-data check. Dates refer to run identifiers in December 2026.
+\begin{grid}
+\fontsize{9.25}{11}\selectfont\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3pt}
+\tc{tab:register1}{Registration, monitoring and decision checks, R19--R36.}
+\begin{tabularx}{\linewidth}{@{}l l P{32mm} Y l@{}}
+\toprule
+\sans ID & \sans Date & \sans Study and report & \sans Result in the tested setting & \sans Outcome\\\midrule
+\phantomsection\label{run:R19}\textbf{R19} & 12 / P & \repo{experiments/morphology-and-wear-label/runs/2026-12-12-03-datum-transfer/REPORT.md}{Edge datum} & At all 11 endpoints at least one registration route failed. No endpoint supported a comparison of the full paths. & Negative\\[2.3pt]
+\phantomsection\label{run:R20}\textbf{R20} & 12 / P & \repo{experiments/morphology-and-wear-label/runs/2026-12-12-04-pairing/REPORT.md}{Filename pairing} & Texture selected the correct time in seven CT018 and 16 CT019 triplets when a matching image was present. & Positive\\[2.3pt]
+\phantomsection\label{run:R21}\textbf{R21} & 12 / P & \repo{experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/REPORT.md}{Missing partner} & Removing the true mate induced four wrong selections in 30 CT019 trials and none in 12 CT018 trials. & Negative\\[2.3pt]
+\midrule
+\phantomsection\label{run:R22}\textbf{R22} & 14 / A & \repo{experiments/order-mode-crossing/runs/2026-12-14-01-diameter-sweep/REPORT.md}{Mode crossing} & No common spring and spindle order produced a buffered extra crossing in both narrow diameter ranges at the 2\% screen. & Negative\\[2.3pt]
+\phantomsection\label{run:R23}\textbf{R23} & 12 / A & \repo{experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/REPORT.md}{Width uncertainty} & Of 512 synthetic pairs passing at the midpoint, 242 survived all shared widths. Allowing 3\um{} change reduced the count to 180. & Positive\\[2.3pt]
+\phantomsection\label{run:R24}\textbf{R24} & 22 / S & \repo{experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md}{Paired training} & Across 192 campaigns, parameter recovery improved. Prediction gains over independent training were $+0.879$ and $-0.116\um$. & Negative\\[2.3pt]
+\midrule
+\phantomsection\label{run:R25}\textbf{R25} & 22 / S & \repo{experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md}{Cooling and settling} & In 40 of 48 simulated campaigns, settling also reproduced the two-window cooling signature under both wait schedules. & Negative\\[2.3pt]
+\phantomsection\label{run:R26}\textbf{R26} & 12 / P & \repo{experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/REPORT.md}{Spindle variation} & Only CT019 crossed the one-spacing rule. Adding rpm raised its test MAE from 0.03114 to 0.16104 mm. & Inconclusive\\[2.3pt]
+\phantomsection\label{run:R27}\textbf{R27} & 12 / P & \repo{experiments/reference-speed-rpm/runs/2026-12-12-02-diameter/REPORT.md}{Diameter convention} & All 687 listed speeds of rotation were reconstructed from diameter after subtracting twice the depth. This checks workbook arithmetic. & Positive\\[2.3pt]
+\midrule
+\phantomsection\label{run:R28}\textbf{R28} & 12 / S & \repo{experiments/second-cut-history/runs/2026-12-12-01-order-bias/REPORT.md}{Second-cut history} & In 18 of 108 constructed penalty settings, an apparent gain passed 5\um{} even though the standalone gain was 2.5\um{}. & Positive\\[2.3pt]
+\phantomsection\label{run:R29}\textbf{R29} & 21 / S & \repo{experiments/sensor-common-visits/runs/2026-12-21-01-availability/REPORT.md}{Common visits} & Dropping the last two visits could give duplicate forecasts 6--9\um{} of apparent improvement against uniform loss. & Positive\\[2.3pt]
+\phantomsection\label{run:R30}\textbf{R30} & 11 / S & \repo{experiments/spectral-window-length/runs/2026-12-11-01-fixed-hz/REPORT.md}{Spectral duration} & Unequal windows produced up to 10.725 percentage points of spurious amplitude contrast. Identical windows gave zero. & Positive\\[2.3pt]
+\midrule
+\phantomsection\label{run:R31}\textbf{R31} & 21 / P & \repo{experiments/speed-block-order/runs/2026-12-21-01-flow/REPORT.md}{Speed-block order} & A constructed order effect was possible. The public comparison improved at 130 m/min and worsened at 300. Signed ranges included zero. & Positive\\[2.3pt]
+\phantomsection\label{run:R32}\textbf{R32} & 19 / A & \repo{experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md}{Thermal memory} & At two short waits the smallest normalized initial gap was 0.115. After four time constants the maximum in the wider check was 0.0092. & Positive\\[2.3pt]
+\phantomsection\label{run:R33}\textbf{R33} & 12 / P & \repo{experiments/time-or-distance/runs/2026-12-12-01-held-speed/REPORT.md}{Exposure measure} & Travel beat elapsed time at 130 m/min and lost at 300. The median beat both on all four held-out parent tools. & Inconclusive\\[2.3pt]
+\midrule
+\phantomsection\label{run:R34}\textbf{R34} & 10 / P & \repo{experiments/tool-group-split-audit/runs/2026-12-10-01-vicomtech/REPORT.md}{Tool overlap} & Five-neighbour MAE rose from 59.72 to 104.73 native units on unseen tool IDs. The median was strongest in that comparison. & Positive\\[2.3pt]
+\phantomsection\label{run:R35}\textbf{R35} & 14 / S & \repo{experiments/wear-alert-blind-interval/runs/2026-12-14-01-paired-delay/REPORT.md}{Warning delay} & Twelve of 15,500 ordered pairs passed all nine cases. Lower mean error could coexist with a warning one inspection later. & Positive\\[2.3pt]
+\phantomsection\label{run:R36}\textbf{R36} & 14 / S & \repo{experiments/wear-grid-offset/runs/2026-12-14-01-sampling/REPORT.md}{Station spacing} & Ten staggered readings reduced worst peak loss by 20.0--38.4\um{} versus five repeated positions. Thin peaks could still be missed. & Positive\\[2.3pt]
+\bottomrule
+\end{tabularx}
+\end{grid}
+\note{Accounting}{The 36 reports contain 17 positive, 11 negative, seven inconclusive and one invalid outcome. These checks share data and assumptions. The counts cannot be interpreted as an independent success rate.}

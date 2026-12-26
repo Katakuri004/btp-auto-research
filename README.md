@@ -1,5 +1,9 @@
 # CNC turning tool-wear research
 
+**[Bachelor’s proposal · 24-page PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
+
+The proposal asks how much workpiece metal stuck to a retired turning insert changes the measured width of its wear land. The literature review starts on page 4, the planned experiment on page 11 and the completed computational results on page 14. Print A4, double sided, long-edge binding.
+
 [![Shared queue counts and research coverage](docs/progress.svg)](PROGRESS.md)
 
 **[Open PROGRESS.md](PROGRESS.md)** · [Who owns each idea](PROGRESS.md#shared-queue) · [Test results and timing](PROGRESS.md#results-by-hypothesis) · [Daily progress](PROGRESS.md#progress-by-day)
@@ -9,13 +13,13 @@
 >
 > [Copy the starter prompt](START-HERE.md#start-with-your-agent) · [See how ideas get tested](START-HERE.md#how-an-idea-becomes-evidence) · [Tools and plugins](START-HERE.md#tools-and-plugins) · [File map](START-HERE.md#file-map)
 
-This project tests whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex), [pilot worksheet](docs/pilot-protocol.md) and [supervisor decision sheet](docs/measurement-decision.md). The team approves the scientific scope and physical trials.
+The related monitoring study asks whether a short cut at a common reference speed improves flank-wear estimation at unseen production speeds. See the [earlier speed-comparison proposal](docs/research-proposal.pdf), [LaTeX source](docs/research-proposal.tex), [pilot worksheet](docs/pilot-protocol.md) and [supervisor decision sheet](docs/measurement-decision.md). The team approves the scientific scope and physical trials.
 
 **Latest team decision.** [S-A3 v2](knowledge/reviews/campaign-2026-12-25/proposal-S-A3-v2.md) is the proposed next check for [M05](experiments/deposit-boundary/hypothesis.json). It asks how much adhered material changes the measured wear on the same insert corner. The check remains on hold pending approval and independent design review.
 
-**What the simulations changed.** In [192 simulated campaigns](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md), pairing training cuts reduced error in the speed–wear coefficient by about 27%. On a new insert the gain over training on the same rows without pairing was **+0.879 µm at 120 m/min and −0.116 µm at 270 m/min**. [See the comparison](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/gain.svg). We are keeping the physical comparison of two alternative observation speeds as the primary study.
+**What the simulations changed.** In [192 simulated campaigns](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md), pairing training cuts reduced error in the speed–wear coefficient by about 27%. On a new insert the gain over training on the same rows without pairing was **+0.879 µm at 120 m/min and −0.116 µm at 270 m/min**. [See the comparison](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/gain.svg). The speed comparison remains the primary question of that monitoring study. The measurement proposal addresses the reference used to judge both speeds.
 
-**Would a second measurement help?** The [mechanics and ML review](knowledge/reviews/paired-mechanics.md#when-do-two-speeds-beat-a-repeat) explains when switching speeds could beat repeating the more sensitive measurement. See [page 9 of the proposal](docs/research-proposal.pdf#page=9). A [separate public-data check](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) uses four constant-speed tools with no paired signals.
+**Would a second measurement help?** The [mechanics and ML review](knowledge/reviews/paired-mechanics.md#when-do-two-speeds-beat-a-repeat) explains when switching speeds could beat repeating the more sensitive measurement. See [page 9 of the monitoring proposal](docs/research-proposal.pdf#page=9). A [separate public-data check](experiments/speed-block-order/runs/2026-12-21-01-flow/transfer.svg) uses four constant-speed tools with no paired signals.
 
 **Planning the lathe study?** Use the [campaign worksheet](docs/turning-campaign.md) to estimate time, stock and cost. Two independently checked calculations explain why we plan to **keep every inspection stop and vary which images get measured for training**. See [how pause timing matters in a model](experiments/thermal-history-equivalence/runs/2026-12-19-01-pause/REPORT.md) and [how missing readings can change a decision](experiments/label-thinning-gain/runs/2026-12-19-01-label-mask/REPORT.md). Physical testing awaits approval.
 

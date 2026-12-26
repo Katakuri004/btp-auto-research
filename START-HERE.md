@@ -1,17 +1,21 @@
 # START HERE · CNC tool wear research
 
+**[Bachelor’s proposal · 24-page PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
+
+**How reliable is the wear reading?** The next proposed check compares the same retired corner before and after removing stuck metal. No physical findings are claimed. Pages 20–21 link each completed calculation to its original report.
+
 **Can a short test cut tell us how worn a lathe tool is?** We want to know whether measuring vibration at one common speed gives a better estimate of wear, and whether the gain justifies the time and metal used.
 
 This is a mechanical engineering bachelor’s project. We keep paper summaries, tests and decisions here so another person and their AI agent can continue without the original chat.
 
-[Read the proposal (PDF)](docs/research-proposal.pdf) · [See current progress](PROGRESS.md) · [Read the handoff](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
+[Read the earlier monitoring proposal (PDF)](docs/research-proposal.pdf) · [See current progress](PROGRESS.md) · [Read the handoff](knowledge/STATE.md) · [Start with your agent](#start-with-your-agent) · [Tools and plugins](#tools-and-plugins) · [File map](#file-map)
 
 > [!IMPORTANT]
 > **Where we are on 26 December 2026**
 >
 > **Several people can now work at once.** [See available work](PROGRESS.md#shared-queue), [learn how to reserve it](docs/parallel-queue-guide.md) or [create better questions](docs/hypothesis-design.md). The original queue PDF describes an older version. Use these links for current commands.
 >
-> **What did the tests show?** A model trained on [two signals](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md) learned the simulated relationship between speed and wear more accurately. This made little difference when the model got only one signal on a new insert. We still need the lathe experiment to learn whether a common speed helps. See page 9 of the proposal.
+> **What did the tests show?** A model trained on [two signals](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md) learned the simulated relationship between speed and wear more accurately. This made little difference when the model got only one signal on a new insert. We still need the lathe experiment to learn whether a common speed helps. See page 9 of the earlier monitoring proposal.
 >
 > **Latest team decision.** [S-A3 v2](knowledge/reviews/campaign-2026-12-25/proposal-S-A3-v2.md) asks whether material stuck to an insert changes the wear reading on the same corner. This check remains on hold. All 12 existing queue items are complete. See [current status](knowledge/STATE.md).
 >
@@ -149,7 +153,7 @@ Start with the question you have. Expand a section below for individual files.
 
 | I want to… | Open |
 |---|---|
-| Understand the project | [README.md](README.md) and the [proposal PDF](docs/research-proposal.pdf) |
+| Understand the project | [README.md](README.md) and the [current proposal PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf) |
 | Resume the research | [STATE.md](knowledge/STATE.md), [LOG.md](knowledge/LOG.md) and [AGENTS.md](AGENTS.md) |
 | Find out why something changed | [DECISIONS.md](knowledge/DECISIONS.md) |
 | Set up another computer | [SETUP.md](SETUP.md) |
@@ -188,6 +192,7 @@ Start with the question you have. Expand a section below for individual files.
 
 | File | Use it to… |
 |---|---|
+| [Bachelor’s proposal](output/pdf/CNC-TURNING-PROPOSAL.pdf) · [source guide](docs/bachelors-proposal/README.md) | Edit the 24-page report by section. Its [metadata file](docs/bachelors-proposal/metadata.tex) controls the author block. |
 | [research-proposal.pdf](docs/research-proposal.pdf) · [LaTeX source](docs/research-proposal.tex) | Read the eleven-page proposal or edit its source. |
 | [project-scope.md](docs/project-scope.md) | Understand the current idea and alternatives. |
 | [research-brief.md](docs/research-brief.md) | Find the team’s approved question and boundaries once filled in. The team owns this file. |
