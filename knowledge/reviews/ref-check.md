@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-26)
+# Bibliography metadata check (2026-12-27)
 
-Checked 74 entries. MISMATCH 3, NOT FOUND 1, OK 70
+Checked 84 entries. MISMATCH 6, NOT FOUND 1, OK 77
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -10,6 +10,9 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | zhao2020specific | NOT FOUND | HTTP 404 |  | - |
 | latifzada2013estimation | MISMATCH | title similarity 0.55; year 2013, registry: 1995; first author latifzada, registry: Lim | 10.1016/0043-1648(95)80019-0 | Crossref |
 | hoier2019transfer | MISMATCH | title similarity 0.64; year 2019, registry: 1997; first author hoier, registry: missing | 10.1016/s0026-0657(97)86709-4 | Crossref |
+| jcgm100_2008 | MISMATCH | first author metrology, registry: missing | 10.59161/jcgm100-2008e | Crossref |
+| iso3685_1993 | MISMATCH | title similarity 0.19; first author iso, registry: Kukla | 10.1093/oso/9780195075106.003.0006 | Crossref |
+| iso8688_2_1989 | MISMATCH | title similarity 0.52; first author iso, registry: Lo Casto | 10.1016/0043-1648(89)90163-4 | Crossref |
 | siddhpura2013flank | OK | - | 10.1007/s00170-012-4177-1 | Crossref |
 | schibsdat2025greybox | OK | - | 10.1016/j.wear.2025.206348 | Crossref |
 | kuntoglu2021indirect | OK | - | 10.3390/s21010108 | Crossref |
@@ -80,14 +83,19 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | saketi2019diffusion | OK | - | 10.1016/j.wear.2019.05.010 | Crossref |
 | raghu2024comparative | OK | - | 10.3390/engproc2024061048 | Crossref |
 | binali2023aspects | OK | - | 10.3390/met13061088 | Crossref |
+| holmberg2024alloy | OK | - | 10.1007/s00170-023-12727-w | Crossref |
+| bushlya2024ageing | OK | - | 10.1016/j.cirp.2024.04.061 | Crossref |
+| bertolini2023uvat | OK | - | 10.1016/j.wear.2023.204785 | Crossref |
+| bland1986agreement | OK | - | 10.1016/s0140-6736(86)90837-8 | Crossref |
+| lakens2017equivalence | OK | - | 10.1177/1948550617697177 | Crossref |
+| shrout1979intraclass | OK | - | 10.1037/0033-2909.86.2.420 | Crossref |
+| burdick2003msa | OK | - | 10.1080/00224065.2003.11980232 | Crossref |
 
-## Interpretation for the bachelor's proposal
+## Interpretation for the revised proposal (2026-12-27, post-grilling)
 
-The registry matched 70 entries automatically. Four results require a separate decision.
+Crossref/DataCite matched **77 of 84** entries automatically, including all six new journal articles (`bushlya2024ageing`, `bertolini2023uvat`, `bland1986agreement`, `lakens2017equivalence`, `shrout1979intraclass`, `burdick2003msa`). Seven non-OK rows are documented exceptions:
 
-- [Insperger et al.](../cards/insperger2007delay.md) has a 2006 registry date and a 2007 journal issue. The reference uses the issue year.
-- [Zhao 2020](../cards/zhao2020specific.md) returned a 404. This record is outside the proposal bibliography. The cited titanium paper is [Zhao et al. 2023](../cards/zhao2023titanium.md).
-- The title search for [Latifzada 2013](../cards/latifzada2013estimation.md) returned a different 1995 publication. The thesis uses the [Uppsala record](https://www.diva-portal.org/smash/get/diva2:665068/FULLTEXT01.pdf).
-- The title search for [Hoier 2019](../cards/hoier2019transfer.md) returned an unrelated 1997 publication. The thesis uses the [Chalmers record](https://research.chalmers.se/publication/511696).
-
-The two suggested thesis DOIs were rejected. The proposal links 65 registered DOIs and two university records. Metadata matching cannot establish the content of a paper. See [the claim ledger](../CLAIMS.md) for the underlying passages.
+- `insperger2007delay` (year 2006 online vs. 2007 issue) and `zhao2020specific` (HTTP 404) are not cited in the revised proposal.
+- `latifzada2013estimation` and `hoier2019transfer` are university theses linked directly to Uppsala DiVA and Chalmers records (title-search DOI guesses rejected).
+- `jcgm100_2008` resolves to the exact BIPM DOI `10.59161/JCGM100-2008E`; the script flags only the missing Crossref `author` field for the institutional committee.
+- `iso3685_1993` and `iso8688_2_1989` are ISO standards without DOIs, linked directly to ISO catalogue pages (title-search guesses `Kukla` and `Lo Casto` rejected).

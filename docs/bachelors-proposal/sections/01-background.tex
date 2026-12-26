@@ -1,19 +1,29 @@
-\section{Introduction and Background}\label{sec:intro}
+\section{Introduction}\label{sec:intro}
 
-When a worn turning insert is placed under a microscope, the observer must reconstruct two lines. One is the original position of the cutting edge. The other is the lower boundary of the worn region on the flank. If material from the workpiece covers either line, an apparently precise measurement can give a misleading account of tool condition.
+When an inspector measures average flank wear ($\VB$) on a carbide turning insert under a microscope, two lines must be located: the original cutting edge ($p$) and the lower boundary of the worn flank land ($q$). If adhered workpiece material covers either line, repeated readings can agree tightly while misstating tool condition \citep{daicu2022methodology,hoier2018topography}.
 
-This uncertainty matters twice in a monitoring study. It affects the decision to continue using the tool, and it affects the reference value against which a prediction is judged. Reviews of turning distinguish direct inspection from indirect estimation using force, vibration, temperature, acoustic emission or drive signals \citep{siddhpura2013flank,kuntoglu2021indirect}. Both approaches eventually require a definition of wear that can be applied to a new insert.
+\subsection{Problem and Quantitative Stake}
 
-Consider two corners whose physical wear lands have the same width. On one, transferred metal extends below the land and the reader includes it. On the other, a deposit hides part of the land and the reader stops short. Repeated measurements may agree closely on each corner. Averaging them reduces random variation without necessarily recovering either physical boundary. Even the sign of the error depends on what the observer can see.
+Tool-life testing under ISO~3685:1993 commonly applies a $0.30\unit{mm}$ average flank-wear criterion for steel and cast-iron turning \citep{iso3685_1993}. At that limit, a systematic error of $\delta = 0.015\unit{mm}$ ($15\um$, or 5\% of the criterion) moves a borderline corner across the replacement threshold. Downstream monitoring datasets inherit the same label error whenever optical readings define ground truth \citep{kuntoglu2021indirect}. Yet cleaning every insert routinely adds labour and chemical risk, and chemical etching can attack cobalt binder in exposed carbide or leave persistent transfer layers \citep{hoier2019transfer}. An inspector therefore needs to know \emph{when} cleaning changes $\VB$ enough to matter.
 
-\subsection{Scope and Method of the Review}
+\subsection{Research Question and Estimation Framing}
 
-This is an exploratory review of experimental turning studies, measurement methods, public datasets and computational tests. The project register contains 199 screened records. Of these, 77 have a completed extraction, 81 await a decision and 41 were excluded. These totals describe the working library. The bibliography includes the subset used here. The search does not establish priority or completeness.
+\textbf{Research question.} For one carbide grade turning one steel alloy family, how much does verified deposit removal shift fixed-station mean flank width ($\VB$) relative to identically treated clean controls, and can features of the uncleaned image predict when that shift exceeds $15\um$ or flips a $0.30\unit{mm}$ replacement decision?
 
-The review gave greatest weight to studies that identified the inspected surface, the wear quantity, the material pair and the timing of measurement. Searches combined terms for turning, adhered metal, cleaning, edge registration, flank topography and wear prediction. A second pass followed studies on steel microstructure, surface quality and cooling to determine whether their results bear directly on the intended measurement. Institutional theses were included where they documented treatment or residual layers. The \href{\RepoURL/blob/main/knowledge/search-log.md}{search record} and \href{\RepoURL/blob/main/knowledge/CLAIMS.md}{evidence ledger} give the search strings, access limits and locations of supporting passages.
+Let $\Delta_1 = W_0 - W_1^*$ denote the paired signed change between the as-received reading ($W_0$) and the reading after verified stepwise removal ($W_1^*$). The \textbf{single primary estimand} is the controlled signed shift:
+\begin{equation}
+  \DiD = \bar{\Delta}_1^{\mathrm{dep}} - \bar{\Delta}_1^{\mathrm{clr}},
+  \label{eq:did_intro}
+\end{equation}
+comparing deposit-bearing corners ($\mathrm{dep}$) against matched clean controls ($\mathrm{clr}$). Rather than testing superiority against a non-zero margin (which is severely underpowered at realistic sample sizes; Section~\ref{sec:sizing}), this study is framed as an \textbf{estimation study}: we report $\DiD$ with its two-sided 95\% confidence interval (CI) alongside a \textbf{pre-specified} two one-sided tests (TOST) equivalence check (90\% CI against $[-15,+15]\um$) \citep{lakens2017equivalence}. The equivalence test is always executed as part of the ordered analysis flowchart (Fig.~\ref{fig:decision}), never selected after inspecting data.
 
-A turning study can be relevant even if its target differs from ours. A paper reporting wear volume can establish that a deposit was present. A study of maximum wear can demonstrate the importance of station spacing. Neither quantity identifies the signed change in a mean at the same stations. Milling and other machining processes are identified explicitly wherever they inform the measurement or validation method.
+\subsection{Objectives and Scope}
 
-\subsection{Question Addressed}
+Three measurable objectives structure the project:
+\begin{enumerate}
+\item \textbf{Controlled shift estimation (primary).} Estimate $\DiD$ across 11 fixed normal stations with insert-clustered 95\% CI and pre-specified TOST 90\% CI against $\delta = 15\um$, using a feasibility pilot first to confirm corner yield, removal completeness, and paired standard deviation (SD).
+\item \textbf{Noise-adjusted spread and cleaning rule (secondary).} Separate real deposit-induced shifts from capture noise by comparing deposit-arm absolute shift, share above $15\um$, and variance against clean controls and no-removal repeats; fit a held-out-insert rule predicting $|\Delta_1| > 15\um$ (or $0.30\unit{mm}$ flips) from uncleaned deposit area fraction, position, and apparent wear ($W_0$).
+\item \textbf{Uncertainty budget and verification (supporting).} Recheck 100\% of treated corners at higher magnification, verify a stratified subset ($\ge 12$ corners) by 3D optical profilometry or SEM/EDS if available, and compile a paired-difference GUM uncertainty budget ($u_c$, $U = 2u_c$) \citep{jcgm100_2008}.
+\end{enumerate}
 
-The project asks how much a mean flank-width reading on a retired CNC turning corner changes when adhered workpiece material is removed. A second treatment will estimate how much the treatment itself can move the reading. The supporting computational work asks how errors in this reference quantity could influence the choice of a monitoring model. No new cuts or treatment measurements enter the results in this paper.
+\textbf{Scope discipline.} This is a \emph{measurement and inspection-rule} study for carbide turning inserts. It excludes cutting-force modelling, thermal-history analysis, workpiece vibration and modal dynamics, machine-learning wear prediction, and conformal prediction bands. An optional subset compares gentle mechanical removal against chemical etching (Section~\ref{sec:rule}).

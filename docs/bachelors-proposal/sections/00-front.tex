@@ -1,20 +1,19 @@
-% The names in the format reference do not identify this proposal's authors.
+% Title block, ~160-word abstract, and keywords (fewer symbols, proposal-only).
 \twocolumn[%
 \begin{minipage}{\textwidth}
 \centering
-{\compacttype{14}{20}\bfseries\ProjectTitle\\\ProjectSubtitle\par}
-\vspace{6pt}
-{\compacttype{10}{13}\ifdefempty{\StudentNames}{Bachelor's Project Proposal in \DepartmentName}{\StudentNames}\par
+{\compacttype{13}{16.2}\bfseries\ProjectTitle\\\ProjectSubtitle\par}
+\vspace{3.5pt}
+{\compacttype{8.8}{11}\ifdefempty{\StudentNames}{Bachelor's Project Proposal in \DepartmentName\enspace$\cdot$\enspace\ReportDate}{\StudentNames\enspace$\cdot$\enspace\ReportDate}\par
 \ifdefempty{\Institution}{}{\DepartmentName, \Institution\par}
-\ifdefempty{\SupervisorName}{}{Supervisor\enspace\SupervisorName\par}}
-\vspace{11pt}
-\setlength{\fboxsep}{7pt}
+\ifdefempty{\SupervisorName}{}{Supervisor:\enspace\SupervisorName\par}}
+\vspace{6pt}
+\setlength{\fboxsep}{5.5pt}
 \fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-\justifying\setlength{\parindent}{0pt}
-\textbf{ABSTRACT}\enspace\textit{A turning insert can lose carbide and collect workpiece metal in the same region. The visible edge of the deposit can then displace or obscure the boundary used to measure flank wear. This review examines how contact mechanics, workpiece metallurgy, cutting conditions and optical inspection affect that reading. It distinguishes wear width from wear volume, localized notching and the roughness of the machined surface. We propose a paired study on retired carbide corners from one CNC turning application. Readers will mark the same positions before removal of adhered material, after removal and after a second treatment. The main outcome is the first signed change in mean width less the second change, with uncertainty estimated by insert. Public turning records and simulations establish why the distinction matters for monitoring. In 5,000 simulated campaigns a combined label error increased the frequency of model-ranking reversals by 7.6 percentage points relative to a matched control. The result remained inconclusive under the specified decision rule. A separate mechanical calculation showed that successive cuts could shift a workpiece resonance despite a small change in static compliance. These results guide the proposed controls. The magnitude and direction of any physical measurement bias remain unknown.}\par
+\justifying\setlength{\parindent}{0pt}\compacttype{8.8}{10.9}
+\textbf{ABSTRACT}\enspace\textit{Workpiece metal adhering to a turned carbide insert can hide or extend the flank-wear boundary used to measure average flank width. A 15\um{} error represents 5\% of the 0.30\unit{mm} ISO~3685 replacement limit and can flip a tool-change decision. Existing standards and turning studies already recognise adhesion and use etching, yet none verified here reports a controlled, fixed-station mean-width shift against matched clean controls alongside a practical rule for deciding when cleaning is needed. This estimation study measures inserts before and after verified stepwise removal across 11 registered flank stations, comparing deposit-bearing edges with clean controls treated identically. Ideally, fresh inserts are photographed before turning one steel at two cutting speeds (providing a known starting edge); retired shop inserts serve as a fallback if lathe access is unavailable. Expected outputs are the controlled shift and its confidence interval, noise-adjusted spread, a paired-difference GUM uncertainty budget, and a held-out-insert rule linking uncleaned deposit area to cleaning necessity. No inserts have yet been treated or measured.}\par
 \smallskip
-\textbf{Keywords}\enspace\textit{CNC turning, flank wear, adhesion, carbide inserts, optical measurement, tool condition monitoring.}
+\textbf{Keywords}\enspace\textit{CNC turning, flank wear, carbide inserts, adhesion, optical metrology, measurement uncertainty, cleaning rule.}
 \end{minipage}}\par
-\end{minipage}\vspace{10pt}]
+\end{minipage}\vspace{6pt}]
 \phantomsection\addcontentsline{toc}{section}{Abstract}
-\compactcontents

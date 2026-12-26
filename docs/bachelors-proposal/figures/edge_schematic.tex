@@ -1,0 +1,98 @@
+% Native TikZ schematic: protruding deposit, masking deposit, and verified removal.
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\fontsize{7.5}{8.8}\selectfont]
+  \definecolor{inkc}{RGB}{24,30,38}
+  \definecolor{landc}{RGB}{44,107,138}
+  \definecolor{depc}{RGB}{194,104,48}
+  \definecolor{bodyc}{RGB}{229,233,238}
+  \definecolor{mutec}{RGB}{100,110,122}
+  \definecolor{redc}{RGB}{168,48,48}
+
+  \begin{scope}[xshift=0mm]
+    \draw[rounded corners=1.5pt,mutec!60,fill=white,line width=0.45pt] (0,0) rectangle (51,39);
+    \node[anchor=west,font=\fontsize{7.5}{8.6}\selectfont\bfseries,text=inkc] at (2,35.6) {(a) Protruding deposit ($\Delta_1 > 0$)};
+    \fill[bodyc] (3.5,5.5) rectangle (47.5,30);
+    \fill[landc!30] (3.5,30) -- (47.5,30) -- (47.5,18.5)
+      .. controls (37,20) and (29,17) .. (21,17.5)
+      .. controls (13,18) and (8,19.5) .. (3.5,20) -- cycle;
+    \draw[landc,dashed,line width=0.7pt] (3.5,20)
+      .. controls (8,19.5) and (13,18) .. (21,17.5)
+      .. controls (29,17) and (37,20) .. (47.5,18.5);
+    \filldraw[fill=depc!68,draw=depc!95!black,line width=0.55pt]
+      (16,22.5) .. controls (21,24) and (31,23.5) .. (35,20.5)
+      .. controls (39,15) and (33,9) .. (25,9.8)
+      .. controls (17,10.3) and (13,16) .. cycle;
+    \draw[line width=1.35pt,inkc] (3.5,30) -- (47.5,30);
+    \foreach \x in {8,14.5,21,27.5,34,40.5} {
+      \draw[dotted,mutec!90,line width=0.42pt] (\x,31.3) -- (\x,7);
+      \fill[inkc] (\x,30) circle (0.52);
+    }
+    \draw[<->,redc,line width=0.7pt] (27.5,29.7) -- (27.5,10.1);
+    \fill[redc] (27.5,9.8) circle (0.62);
+    \node[anchor=west,text=redc,fill=white,inner sep=0.6pt,font=\fontsize{6.6}{7.5}\selectfont] at (28.7,12.5) {$q_j^{(0)}$};
+    \node[anchor=west,text=landc,font=\fontsize{6.6}{7.5}\selectfont] at (36.2,20.3) {$q_j^{\mathrm{true}}$};
+    \node[anchor=west,text=inkc,font=\fontsize{6.5}{7.5}\selectfont] at (3.8,32.2) {$p_j$ (marked once)};
+    \node[anchor=center,text=depc!85!black,font=\fontsize{6.4}{7.3}\selectfont] at (24.5,6.8) {over-reads land width};
+  \end{scope}
+
+  \begin{scope}[xshift=54mm]
+    \draw[rounded corners=1.5pt,mutec!60,fill=white,line width=0.45pt] (0,0) rectangle (51,39);
+    \node[anchor=west,font=\fontsize{7.5}{8.6}\selectfont\bfseries,text=inkc] at (2,35.6) {(b) Masking deposit ($\Delta_1 < 0$)};
+    \fill[bodyc] (3.5,5.5) rectangle (47.5,30);
+    \fill[landc!30] (3.5,30) -- (47.5,30) -- (47.5,18.5)
+      .. controls (37,20) and (29,17) .. (21,17.5)
+      .. controls (13,18) and (8,19.5) .. (3.5,20) -- cycle;
+    \draw[landc,dashed,line width=0.7pt] (3.5,20)
+      .. controls (8,19.5) and (13,18) .. (21,17.5)
+      .. controls (29,17) and (37,20) .. (47.5,18.5);
+    \filldraw[fill=depc!55,draw=depc!95!black,line width=0.55pt]
+      (11,24) .. controls (18,25) and (30,24.5) .. (34,22.2)
+      .. controls (36,19.4) and (33,16.4) .. (24,16.2)
+      .. controls (15,16.0) and (10,19.5) .. cycle;
+    \draw[line width=1.35pt,inkc] (3.5,30) -- (47.5,30);
+    \foreach \x in {8,14.5,21,27.5,34,40.5} {
+      \draw[dotted,mutec!90,line width=0.42pt] (\x,31.3) -- (\x,7);
+      \fill[inkc] (\x,30) circle (0.52);
+    }
+    \draw[<->,redc,line width=0.7pt] (27.5,29.7) -- (27.5,24.1);
+    \fill[redc] (27.5,23.8) circle (0.62);
+    \node[anchor=west,text=redc,fill=white,inner sep=0.6pt,font=\fontsize{6.6}{7.5}\selectfont] at (28.8,26.6) {$q_j^{(0)}$};
+    \node[text=redc,font=\fontsize{8.2}{9}\selectfont\bfseries] at (14.5,18.5) {$\times$};
+    \node[anchor=center,text=redc,font=\fontsize{6.2}{7.0}\selectfont,fill=white,inner sep=0.4pt] at (14.5,12.6) {unreadable};
+    \node[anchor=center,text=depc!85!black,font=\fontsize{6.4}{7.3}\selectfont] at (27.5,6.8) {under-reads or hides boundary};
+  \end{scope}
+
+  \begin{scope}[xshift=108mm]
+    \draw[rounded corners=1.5pt,mutec!60,fill=white,line width=0.45pt] (0,0) rectangle (51,39);
+    \node[anchor=west,font=\fontsize{7.5}{8.6}\selectfont\bfseries,text=inkc] at (2,35.6) {(c) Verified removal ($W_1^*$)};
+    \fill[bodyc] (3.5,5.5) rectangle (47.5,30);
+    \fill[landc!38] (3.5,30) -- (47.5,30) -- (47.5,18.5)
+      .. controls (37,20) and (29,17) .. (21,17.5)
+      .. controls (13,18) and (8,19.5) .. (3.5,20) -- cycle;
+    \draw[landc!90!black,line width=0.85pt] (3.5,20)
+      .. controls (8,19.5) and (13,18) .. (21,17.5)
+      .. controls (29,17) and (37,20) .. (47.5,18.5);
+    \draw[line width=1.35pt,inkc] (3.5,30) -- (47.5,30);
+    \draw[|<->|,mutec,line width=0.52pt] (8,32.7) -- (40.5,32.7)
+      node[midway,fill=white,inner sep=1.1pt,font=\fontsize{6.1}{7.0}\selectfont,text=inkc] {Zone B (11 stations)};
+    \foreach \x in {8,14.5,21,27.5,34,40.5} {
+      \draw[dotted,mutec!90,line width=0.42pt] (\x,31.1) -- (\x,7);
+      \fill[inkc] (\x,30) circle (0.52);
+    }
+    \draw[<->,inkc,line width=0.75pt] (27.5,29.7) -- (27.5,17.6);
+    \fill[landc!90!black] (27.5,17.3) circle (0.62);
+    \node[anchor=west,text=inkc,fill=white,inner sep=0.6pt,font=\fontsize{6.6}{7.5}\selectfont] at (28.7,23.8) {$w_j^{(1)}$};
+    \node[anchor=west,text=landc!90!black,font=\fontsize{6.6}{7.5}\selectfont] at (28.8,14.8) {$q_j^{(1)}\!\approx q_j^{\mathrm{true}}$};
+    \node[anchor=center,text=landc!90!black,font=\fontsize{6.4}{7.3}\selectfont] at (25.5,6.8) {register $W_0 \leftrightarrow W_1^*$; recheck high mag.};
+  \end{scope}
+
+  \node[anchor=north,align=center,font=\fontsize{7.0}{8.8}\selectfont,text=inkc] at (79.5,-1.0) {%
+    \textcolor{inkc}{\rule[0.5mm]{5mm}{1.35pt}}\hspace{1.2mm}Original edge $p_j$ (registered once)\qquad
+    \textcolor{landc!45}{\rule[-0.2mm]{4.5mm}{2.5mm}}\hspace{1.2mm}Wear land\qquad
+    \textcolor{depc!70}{\rule[-0.2mm]{4.5mm}{2.5mm}}\hspace{1.2mm}Adhered material\qquad
+    \tikz[baseline=-0.5ex]\draw[dotted,mutec,line width=0.7pt](0,0)--(5mm,0);\hspace{1mm}Fixed stations (6 of 11 shown)\qquad
+    \textcolor{redc}{$\times$}\hspace{0.7mm}Unreadable};
+\end{tikzpicture}
+\fc{fig:schematic}{Schematic of how adhered workpiece material shifts optical flank-width measurements along fixed normal stations. (a) A protruding deposit extends the apparent boundary below the wear land ($\Delta_1 > 0$). (b) A masking deposit shortens the visible land ($\Delta_1 < 0$) or hides a station ($\times$). (c) After image registration on unworn features and verified stepwise removal, $q_j^{(1)}$ is read against the same edge line $p_j$, cancelling absolute edge-datum bias from $\Delta_1 = W_0 - W_1^*$.}
+\end{figure*}

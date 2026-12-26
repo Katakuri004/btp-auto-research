@@ -1,5 +1,5 @@
-% pdfLaTeX, Biber, pdfLaTeX twice. Figures are already rendered.
-\documentclass[a4paper,twoside,12pt]{article}
+% Build: py -3.12 docs/bachelors-proposal/build.py --zip
+\documentclass[a4paper,twoside,10pt]{article}
 \input{settings}
 \input{metadata}
 \begin{document}
@@ -7,7 +7,6 @@
 \input{sections/01-background}
 \input{sections/02-literature}
 \input{sections/03-synthesis}
-\input{sections/04-objectives}
 \input{sections/05-methods}
 \input{sections/06-results}
 \input{sections/07-conclusions}
@@ -15,6 +14,5 @@
 \appendix
 \titleformat{\section}[block]{\centering\bfseries\normalsize}{APPENDIX \thesection.}{.44em}{\MakeUppercase}
 \input{sections/08-appendix}
-\input{sections/09-register}
 \input{sections/10-bibliography}
 \end{document}

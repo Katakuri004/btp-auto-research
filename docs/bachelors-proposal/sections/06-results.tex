@@ -1,120 +1,17 @@
-% R15 table, primary configuration. Intervals describe simulation precision.
-\section{Results and Discussions}\label{sec:results}
-The results below come from documented calculations and public datasets. The prospective difference $D$ has yet to be measured. Run identifiers refer to Appendix~\ref{sec:register}.
+\section{Pilot Plan, Estimation Sizing, and Workload}\label{sec:sizing}
 
-\subsection{Effect of Reference Error on Model Selection}
-In the main simulation, the combined error pattern raised the reversal rate by 7.6 percentage points relative to a matched control. The prespecified test remained inconclusive.
+No physical inserts have been measured yet. All calculations below use a standalone Python~3.12 standard-library module verified by unit tests (Section~\ref{sec:repro}).
 
-Run \runref{R15} generated 5,000 campaigns with three speed levels, three inserts per speed and eight visits per insert. A synthetic curve combined rapid early wear with a late cubic rise. It supplied the truth. Two ridge regressions used exposure alone or exposure plus a proxy. Each extreme speed was held out in turn. The primary proxy noise scale was 0.03 mm.
+\subsection{Why Superiority Testing Against 15\um{} Is Replaced by Estimation}
 
-A reversal occurred when the sign of the difference in model MAEs disagreed with the sign under clean labels. For each campaign the study compared structured errors with a control that randomized offset signs and permuted standard deviations within each fold and role. This matched error scale while disrupting its pattern. A simple comparison against clean data would mix these effects.
+Testing $H_0\!:\!|\theta| \le 15\um$ at two-sided $\alpha=0.05$ requires the entire 95\% CI to exceed $+15\um$. At $\sigma_{\Delta_1}=15\um$, $\mathrm{ICC}=0.30$ \citep{shrout1979intraclass}, $m=3$ corners/insert ($\mathrm{DEFF}=1.6$), and $N=45$ per group ($\mathrm{SE}=4.00\um$), the chance of clearing $+15\um$ is only \textbf{2.5\%} at a true $15\um$ shift, \textbf{23.9\%} at $20\um$, and \textbf{70.5\%} at $25\um$. Achieving 80\% power requires \textbf{57} corners/group at $25\um$ and \textbf{227} corners/group at $20\um$---exceeding practical BTP limits. Accordingly, the study \textbf{sizes for estimation precision} (target 95\% CI half-width) and reports pre-specified TOST 90\% CI power at $\theta=0$ for $\pm 15\um$ \citep{lakens2017equivalence}.
 
-The simulation used an 8\um{} reader offset, a wear-dependent remount standard deviation reaching 12.5\um{}, and an assumed low-speed under-reading of 8\um{}. The first two scales draw on operator and repositioning results \citep{daicu2022methodology,xiang2026optical}. Adapting them to this target is an assumption. No turning measurement supplied the signed deposit error.
+\subsection{Pilot Protocol and CI-Based Stop Gates}
 
-Checks reproduced clean truth, matched error energy within 0.97\% and independently verified eight decision controls. The rule required the entire Monte Carlo interval to exceed 10 percentage points for a harmful rate change, or 5\um{} for a harmful transfer change.
+A separate pilot of \textbf{10 deposit-bearing and 10 clean corners} ($\ge 4$ inserts; excluded from confirmatory estimates) measures: (i)~remount vs.\ reader variance components \citep{burdick2003msa} to pick $k=2$ or $k=3$; (ii)~check-landmark registration residuals and manual vs.\ semi-automatic marking time; (iii)~grader agreement on deposit fraction; (iv)~removal completeness; and (v)~empirical corner yield. Replanning applies the one-sided \textbf{upper 80\% SD confidence limit} ($\times 1.293$ at $\mathrm{df}=9$ corners; $\times 1.728$ at $\mathrm{df}=3$ inserts; $\times 1.177$ at $\mathrm{df}=19$ pooled) over $\mathrm{ICC} \in \{0.0, 0.15, 0.30, 0.50\}$, capped at 150 deposit corners.
 
-Table~\ref{tab:rank} reports the reversal contrasts. The intervals describe precision across repeated simulated campaigns under fixed assumptions. They give no confidence interval for the effect of a deposit on a real insert.
+\textbf{Noise-safe pause gates.} With $N_{\mathrm{clr}}=10$ and zero true shift, a naive point gate $|\bar{\Delta}_1^{\mathrm{clr}}| > 5\um$ false-fails \textbf{12.1\%} of the time at $\sigma=10.2\um$ and \textbf{29.2\%} at $15.0\um$. Instead, the pilot pauses before main collection only if: (1)~registration fails on $>20\%$ of pairs or median check residual exceeds $5\um$; (2)~the \textbf{entire 95\% CI} for $\bar{\Delta}_1^{\mathrm{clr}}$ lies outside $[-5, +5]\um$ without identifiable cause; (3)~visible deposits remain after 3 cycles on $>25\%$ of corners; or (4)~pilot upper-80\% SD demands $>150$ deposit corners for the target half-width.
 
-\begin{table}[!htb]
-\begin{grid}
-\tc{tab:rank}{Additional model-ranking reversals}
-\begin{tabularx}{\linewidth}{|Y|r|r|}
-\hline\thd\sans Error pattern & \sans Change & \sans 95\% interval\\\hline
-Reader $+8\um$ & 1.8 & 1.3 to 2.3\\\hline
-Deposit $-8\um$ & 3.8 & 3.3 to 4.4\\\hline
-Combined & 7.6 & 6.7 to 8.4\\\hline
-Reader $+16\um$ & 4.0 & 3.3 to 4.7\\\hline
-Deposit $-16\um$ & 8.7 & 7.9 to 9.5\\\hline
-\end{tabularx}
-\studynote{Percentage points relative to a matched error pattern, with Monte Carlo intervals. Selected cases in \runref{R15}. The threshold was 10 points.}
-\end{grid}
-\end{table}
+\subsection{Workload Comparison: Cutting Unnecessary Marking}
 
-The combined result exceeded half the harm threshold. A negative decision required small changes across all specified settings. The doubled deposit case reached 8.7 points. Doubling remount noise changed replacement error by 5.3 points for histories stopped at the known true 0.30 mm crossing.
-
-The combined case changed the low-minus-high feature error gap by $-2.17\um$ relative to its control. Model rankings responded to a common shift in held-out residuals. A pooled mean could hide opposite changes between jobs. Propagation to a monitoring study would require the signed training-to-test difference and explicit reader allocation.
-
-% C11--15, C22, C29--30, C35--39, C42--43, C47, C49, C52, C59--60.
-\subsection{Public Turning Data and Baseline Accuracy}\label{sec:public}
-
-On Vicomtech, the study held test rows and training counts fixed while changing whether a test tool appeared in training \runref{R34}. Five-nearest-neighbour MAE rose from 59.72 to 104.73 in native CSV units when complete tools were withheld. A training median performed best of three candidates on unseen IDs. These numbers describe the project's reanalysis. They do not reproduce the paper's remaining-life task \citep{debarrena2023brnn}.
-
-The release lists 67 edge archives. The workbook has 66 distinct tool and edge combinations with both keys \citep{schibsdat2026extradrey}. At fixed material, feed and depth, no speed pair or triple satisfied the requirement of at least three distinct labelled parent tools per speed after excluding reused parents \runref{R07}. A single nominal C45 cell at 230 m/min did allow a time baseline with nine parents and 147 labels \runref{R08}.
-
-Table~\ref{tab:base} separates within-speed generalization from the less well-supported held-speed comparison.
-
-\begin{table}[!htb]
-\begin{grid}
-\tc{tab:base}{Error in maximum flank width}
-\begin{tabularx}{\linewidth}{|Y|r|r|r|}
-\hline\thd\sans Test & \sans Median & \sans Time & \sans Travel\\\hline
-230 nominal & 42.14 & 24.92 & ---\\\hline
-230 matched & 34.82 & 26.15 & ---\\\hline
-130 held out & 71.15 & 147.49 & 93.63\\\hline
-300 held out & 56.84 & 58.90 & 64.17\\\hline
-\end{tabularx}
-\studynote{Equal-weight parent-tool MAE in micrometres. Speeds in m/min. At one speed, travel is proportional to time. The bottom rows use separate held-speed selections. Sources are \runref{R08} and \runref{R33}.}
-\end{grid}
-\end{table}
-
-At 230 m/min the linear time model beat the training median in both selections. On the held-speed comparisons, travel improved on time at 130 m/min and lost at 300 m/min. The training median beat both lines on each test parent. A stronger algorithm would need to clear that baseline under the intended transfer conditions.
-
-Across three inspected archives, none of 38 selected keys linked to the expected MATLAB files \runref{R12}. This limits that extraction path. It says nothing about availability elsewhere. All eleven CT017 end times had paired optical views. None passed the complete silhouette test \runref{R18}.
-
-A texture rule paired 23 of 23 reserved triplets correctly when a mate existed. With the true mate removed it accepted four wrong frames out of 30 on CT019, and zero out of 12 on CT018 \runref{R20}--\runref{R21}. The proposed local pipeline must be able to return an unmatched state. A plausible image pair does not establish a shared measurement datum.
-
-The ExtraDrey workbook reproduces all 687 listed rpm values using \(n=1000\Vc/[\pi(I-2a_p)]\), with \(I\) the listed stock diameter in mm \runref{R27}. This is evidence for a calculation convention. It cannot replace a measured tachometer trace.
-
-% R01 compliance and modal calculations, R03, R13, R25. C165--172.
-\subsection{Static Compliance and Vibration}
-A change in workpiece geometry had a small static effect in the selected design. Its effect on vibration frequency could be comparable to the intended contrast.
-
-The earlier test-cut design compared two cylindrical coupons, P and Q, with 36 and 32 mm shoulder diameters. The model represented four radial layers on 30 mm lands. Run \runref{R01} placed contacts at 51 and 69 mm from the support. With a rotational spring $k_\theta$ and a unit transverse force at $x$, beam compliance was
-\[
- C(x)=\int_0^x\frac{(x-z)^2}{E I(z)}\,dz+
- \frac{x^2}{k_\theta}.
-\]
-Here $E$ is Young's modulus. The second moment of area is $I(z)=\pi d(z)^4/64$ for local diameter $d(z)$. The squared lever arm weights the material near the support most heavily. Cutting a short land near the load can remove mass while changing static stiffness relatively little.
-
-For each profile the analysis divided the log compliance change from layer 1 to 4 by the initial log contrast between Q and P. All eight primary ratios at $a_p=0.5$ mm fell below the frozen 0.25 threshold. A wider shrinking span gave a ratio as high as 0.297 at that depth. The conclusion depends on the drawing and assumed contact positions.
-
-A 320-element Euler--Bernoulli model used $E=210$ GPa and density 7,850 kg/m$^3$. Its uniform-cantilever check returned 3,391.78 Hz against 3,391.77 Hz analytically. This validates a numerical check on the solver. Actual fixture stiffness remains unknown.
-
-Four layers raised the first mode by 183--239 Hz at the selected depth. Of 120 computed frequencies, 118 lay below 5 kHz. With a soft support the layer shift reached 5.9 times the P/Q frequency contrast. A fixed spectral band could therefore follow a moving workpiece mode. A later test needs a measured reference response at each geometry.
-
-At identical total force, two admissible load histories yielded 0.125831 and 0.150000 mm width after 1 km \runref{R13}. A thermal timing signature reproduced in 48 of 48 cooling simulations also appeared in 40 under nonthermal settling \runref{R25}. Independent load or temperature evidence would be needed to attribute either signal to one mechanism.
-
-A delay correction recovered the expected sign in 20 of 20 perturbed slope estimates \runref{R03}. At $\pm0.01\%$ delay tolerance and $\pm5\%$ force-power tolerance, reversed slopes also fitted all 20 cases in the sensitivity search. A correct point estimate alone did not identify damping.
-
-% R24 paired comparison, R14, R16, R23, R28--30, R35--36. C173--180.
-\subsection{Parameter Recovery and Predictive Accuracy}
-
-The earlier monitoring proposal compares a production-speed cut with a common-speed probe at evaluation. A related question concerns training. Can knowing which traces belong together improve predictions when only the production trace remains at evaluation? In \runref{R24}, 192 artificial nine-insert campaigns compared correctly matched training pairs with the same observations treated independently and with deliberately shifted partners. Holding out 120 or 270 m/min tested transfer beyond the training speed set.
-
-The simulated sensitivity varied inversely with speed. A shared insert offset and a shared visit offset entered both responses alongside trace-specific noise. Matching offers a way to cancel common disturbances and estimate a speed interaction. Single-trace prediction still has to tolerate those disturbances.
-
-Table~\ref{tab:paired} reports errors with identical training information and deliberately shifted partners as controls. Pairing reduced the mean absolute error in the imposed interaction coefficient by 26.8\% and 27.1\%. The largest mean prediction gain over independent use of identical data was 0.879\um{}. At the higher speed the mean gain was negative. All four three-standard-error upper limits against the two same-data comparators were below 2\um{}. None of the 192 campaigns cleared the illustrative 5\um{} criterion on both comparisons at both speeds.
-
-\begin{wide}
-\tc{tab:paired}{Reduction in single-trace test error after paired training}
-\begin{tabularx}{\linewidth}{|P{43mm}|r|r|Y|}
-\hline\thd \sans Comparator & \sans 120 m/min & \sans 270 m/min & \sans Which benefit is isolated?\\\hline
-Exposure alone & $+4.490$ & $+2.347$ & Signal plus pairing.\\\hline
-Same rows, independent & $+0.879$ & $-0.116$ & Added benefit of pairing.\\\hline
-Shifted partners & $+0.226$ & $+0.054$ & Correct pairing versus a wrong link.\\
-\hline
-\end{tabularx}
-\studynote{Comparator MAE minus paired-training MAE in micrometres, from \runref{R24}. Positive values favour pairing. Exposure alone omits both the signal and the matching information.}
-\end{wide}
-
-For known sensitivities $a>b>0$, equal noise variances and common pair correlation $\rho$, compare a mixed pair with two repeats at the stronger sensitivity. Under a linear model with the same error covariance, the mixed pair has greater precision exactly when
-\[
- \rho > \tfrac{1}{2}(1+b/a), \quad -1<\rho<1 .
-\]
-The \repo{knowledge/reviews/paired-mechanics.md}{project derivation} gives $b/a=2/3$ and $\rho=5/6$ for the primary example. Extending those same moments to repeats puts the example at equality. This algebra concerns a local linear estimate. It does not predict equality of observed MAEs.
-
-In \runref{R35}, 12 of 15,500 constructed forecast pairs met a joint error and delay condition across all nine settings. One forecast reduced mean error by 5.333\um{} yet warned one inspection later for every compatible threshold crossing. Ranking by error alone can miss the operational cost of delay.
-
-In \runref{R14}, pooling 48 visits from six calibration inserts produced 89.60\% individual coverage and 70.64\% complete-history coverage without a rate shift. In separate tests a 5\% rate mismatch cost about 20 percentage points of simultaneous coverage. A later monitoring comparison must report coverage by insert and count missed late visits, even if the remaining predictions look more accurate.
-
-Retain the sensor study as a conditional application. The immediate work is to determine what the optical target measures and how far it can move under a controlled change of surface state.
+Registering $W_0$ to $W_1^*$ (marking $p_j$ once), moving $W_2$ to a subset, and lowering $k$ from 3 to 2 where pilot variance permits cuts point-clicking burden by 5.6--13.6$\times$ (Table~\ref{tab:work}). Tables~\ref{tab:power}--\ref{tab:risks} are grouped together on the following planning sheet for ease of supervisor review.

@@ -1,58 +1,53 @@
-# Investigation of tool wear in CNC turning
+# When Must a Turning Insert Be Cleaned Before Flank Wear Is Measured?
 
-This is the article-style bachelor's proposal on the measurement of flank wear when workpiece material adheres to the tool. The team has yet to authorize specimen collection and treatment. The earlier common-speed study remains in the parent directory.
+This is the 9-page Bachelor's project proposal presenting a controlled removal-and-measurement protocol for carbide CNC turning inserts. Specimen collection, lathe allocation, ISO 3685 inspection, chemical approval, and testing have not yet started.
 
 ## Read and print
 
-Open `output/pdf/CNC-TURNING-PROPOSAL.pdf` from the repository root. Print A4 portrait, actual size, double sided, flipping on the long edge. Page 1 belongs on the right. The article has a centred title, full-width abstract and keywords, a compact contents list, justified 12 pt Times-style text, 25.4 mm margins and a 7.62 mm column gap. The references use IEEE numbering. Check the university or publisher's own template before submission.
+Open `output/pdf/CNC-TURNING-PROPOSAL.pdf` from the repository root. Format: A4 portrait, **9 balanced pages**, two-column body text (pp. 1–6), a one-page planning sheet with Tables VI–X (p. 7), Appendix A with demoted repeat-treatment algebra, bench recording sheet, and glossary (p. 8), and 24 IEEE-numbered references (p. 9). Populate `metadata.tex` (student names, institution, supervisor, and final Git release tag) before submission.
 
-## Edit the article
+## Key revisions from the 27 December 2026 grilling review
 
-Open `main.tex` to see the reading order. Edit the section files directly. LaTeX updates the contents, citations, figure numbers and table numbers when rebuilt.
+- **Estimation framing & margin-power audit:** Replaced superiority testing against `±15 µm` (only 2.5% / 23.9% / 70.5% power at 15 / 20 / 25 µm for `N = 45/grp`, `σ = 15 µm`, `ICC = 0.3`; 227/grp for 80% at 20 µm) with estimation sizing (95% CI half-width) and a **pre-specified** TOST equivalence test (90% CI vs. `±15 µm`). Dropped the inconsistent H2 test; edge-line scatter is reported as a diagnostic.
+- **Noise-floor correction:** Reports folded-normal pure-noise floors (`8.14 / 11.97 / 15.96 µm` mean `|Δ1|` and `14.1% / 31.7% / 45.3%` above `15 µm` at `σ = 10.2 / 15 / 20 µm`), side-by-side control metrics, and deposit-attributable spread `σ_exc = sqrt(max(0, s_dep² − s_clr²))`.
+- **Two-track specimen & cleaning-rule design:** Preferred **Track A** (fresh inserts photographed before turning one steel at two cutting speeds, giving a known starting edge); fallback **Track B** (retired shop inserts from one named supplier with ≥20 intake photos). Predicts `|Δ1| > 15 µm` and `0.30 mm` flips via leave-one-insert-out CV from uncleaned deposit area fraction, boundary contact, and `W0`, plus a soft-mechanical vs. chemical subset.
+- **Ordered decision logic & efficiency:** Replaced overlapping decision tables with an ordered flowchart (`Fig. 3`). Register `W0` to `W1*` and mark `p_j` once; move `W2` to a subset; cut `k` from 3 to 2 where pilot ANOVA supports it (reducing clicks from `87,912` to `15,642` or `6,468`). Uses CI-based pilot control stop gates (avoiding 12.1%–29.2% false fails) and station-level partial-map missingness bounds.
+- **Paired-difference GUM budget & completeness:** Rebuilt Table IV for `Δ1 = W0 − W1*` (`U = 10.13 / 11.66 / 21.76 µm`), added 16-week two-semester schedule, provisional budget, risk register with fallbacks, chemical safety/EHS assessment, conclusion, and expected contributions. Moved demoted repeat-treatment `D` algebra to Appendix A.
+- **Literature & standards:** Added `bushlya2024ageing`, `bertolini2023uvat`, `iso3685_1993`, `iso8688_2_1989`, `jcgm100_2008`, `bland1986agreement`, `lakens2017equivalence`, `shrout1979intraclass`, and `burdick2003msa`. Removed off-topic notch/grain/inclusion/flatness/gear citations and the synthetic model-ranking experiment. Flagged `bushlya2024ageing` and `bertolini2023uvat` (HTTP 403 on automated OA PDF fetch) and `iso3685_1993` for direct library inspection before lab work.
 
-| File | What to edit |
+## Source layout
+
+Active files loaded by `main.tex`:
+
+| File | Contents |
 |---|---|
-| `metadata.tex` | Student names, department, institution, supervisor, title and evidence revision. Personal details stay hidden until supplied. |
-| `settings.tex` | Typography, page layout, captions, references and links |
-| `sections/00-front.tex` and `01-background.tex` | Title, abstract, keywords, contents and introduction |
-| `sections/02-literature.tex` | Exposure, materials and deposit removal. This file also loads the other two review files. |
-| `sections/02-process.tex` and `02-monitoring.tex` | Cutting conditions, metrology, sensing, model evaluation and the limits of the available evidence |
-| `sections/03-synthesis.tex` and `04-objectives.tex` | Summary, gaps, objectives and interpretation criteria |
-| `sections/05-methods.tex` | Measurements, controls, analysis plan, data provenance and software |
-| `sections/06-results.tex` and `07-conclusions.tex` | Computational evidence, limitations, conditional future work and disclosures |
-| `sections/08-appendix.tex` and `09-register.tex` | Precision example, blank measurement record and links to individual run reports |
-| `sections/10-bibliography.tex` | Reference list layout |
-| `figures/` | Two published images, Mermaid text, diagram configuration and rendered vector PDFs |
+| `metadata.tex` | Title, subtitle, personal details (empty for neutral sharing), date, repo URL, release tag placeholder |
+| `settings.tex` | Compact A4 layout, typography, `\p@subsection`, TikZ/captions, IEEE biblatex config |
+| `sections/00-front.tex` | Title, 166-word proposal abstract, keywords |
+| `sections/01-background.tex` | ISO 3685 `0.30 mm` stake (`δ = 15 µm`), research question, estimation framing, 3 objectives, scope |
+| `sections/02-literature.tex` | Search strategy & screening table (209 records), 3 error sources, `fig007.png`, Table II matrix (24 refs) |
+| `sections/03-synthesis.tex` | Narrowed 4-part research gap |
+| `sections/05-methods.tex` | Track A/B, single-pass registration, bench/EHS spec sheet, cleaning rule, paired-difference GUM budget, noise floor, station-level bounds |
+| `sections/06-results.tex` | Margin-power audit, pilot & CI-based stop gates, workload summary |
+| `sections/07-conclusions.tex` | Schedule/budget/risk/repro/AI/conclusion prose + one-page Planning Tables sheet (Tables VI–X) |
+| `sections/08-appendix.tex` | Appendix A: demoted `D` algebra (Table XI), bench sheet (Table XII), glossary (Table XIII) |
+| `sections/10-bibliography.tex` | IEEE reference list (24 entries, p. 9) |
+| `figures/` | `edge_schematic.tex`, `workflow_tikz.tex` (ordered flowchart), `fig007.png` (CC BY 4.0), `inspection.mmd` |
 
-Add paragraphs where they belong. Use `\begin{wide} ... \end{wide}` for full-width tables and `\label`, `\ref` and `\citep{key}` for cross-references. The main text flows continuously in two columns. Reserve page breaks for major divisions. Edit future work in section file 07.
+Earlier legacy sections (`02-process.tex`, `02-monitoring.tex`, `04-objectives.tex`, `09-register.tex`) remain on disk unchanged (per repo Rule 8) and are excluded from the build.
 
-## Rebuild and share
-
-Install Python 3 and a full TeX distribution with pdfLaTeX, Biber, biblatex-ieee, csquotes, New TX and the other packages in `settings.tex`. Run the following from the repository root.
+## Reproducible calculations & rebuild
 
 ```powershell
+py -3.12 -m unittest discover -s scripts -p "test_deposit_contrast.py" -v
+py -3.12 scripts/deposit_contrast.py --report
 py -3.12 docs/bachelors-proposal/build.py --zip
 ```
 
-On macOS or Linux use `python3 docs/bachelors-proposal/build.py --zip`. The script uses the Python standard library, works in a temporary directory, disables shell escape and checks for overflowing boxes and unresolved citations.
+**Release tag:** The revised proposal sources, `scripts/deposit_contrast.py`, and `scripts/test_deposit_contrast.py` are published under Git tag `proposal-2026-12-27` (`metadata.tex`).
 
-The generated ZIP includes the figures and a snapshot of `refs/library.bib` named `library.bib`. Extract it and run `python build.py` to produce the article under `build/`, or import the ZIP as a LaTeX project with `main.tex` as the entry point. For a manual build run pdfLaTeX, Biber on `main`, then pdfLaTeX three times. Keep the repository bibliography in `refs/library.bib`. Update the evidence ledgers before adding a source.
+## Evidence and attribution
 
-### Update the workflows
-
-The printed figures already exist. Rebuild them only when changing the Mermaid sources or their shared style. With Mermaid CLI 11.12.0 and a compatible Chromium installed, run these commands inside `figures/` and then rebuild the report.
-
-```sh
-mmdc -c mermaid.json -i inspection.mmd -o inspection.pdf --pdfFit -b white
-mmdc -c mermaid.json -i evaluation.mmd -o evaluation.pdf --pdfFit -b white
-```
-
-Use `-p path/to/puppeteer.json` if a local browser path is required. Keep the two diagrams and their sources together. Check every rendered page before sharing.
-
-## Evidence and reuse
-
-- The register links to a fixed Git revision. Keep report identifiers stable. It includes a stopped run and excludes design revisions without results.
-- The exploratory review and the paper's other sections cite 67 works, including two university theses. Consult `knowledge/search-log.md`, `knowledge/cards/` and `knowledge/CLAIMS.md` for the access level and supporting passages.
-- The pilot precision example is an explanatory calculation. The earlier two-group calculation cannot establish power for the three-state contrast on one corner.
-- Figures `fig005.png` and `fig007.png` reproduce Figs. [5](https://mdpi-res.com/d_attachment/coatings/coatings-07-00127/article_deploy/html/images/coatings-07-00127-g005.png) and [7](https://mdpi-res.com/d_attachment/coatings/coatings-07-00127/article_deploy/html/images/coatings-07-00127-g007.png) from [Seid Ahmed, Paiva, Covelli and Veldhuis, Coatings 7 (2017), 127](https://doi.org/10.3390/coatings7080127). © 2017 the authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No modifications. Keep attribution with the images.
-- Keep private measurements, job records, books and credentials out of the source package.
+- All 24 cited entries map to verified rows in `knowledge/CLAIMS.md` (**15 full-text/reproduced, 9 abstract/catalogue-level, 0 missing**). `knowledge/reviews/ref-check.md`: **77/84 OK** (all 6 new journal articles OK; 7 documented thesis/standard/BIPM/uncited exceptions).
+- `figures/fig007.png` reproduces Fig. 7 from [Seid Ahmed, Paiva, Covelli and Veldhuis, Coatings 7 (2017), 127](https://doi.org/10.3390/coatings7080127). © 2017 the authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unmodified.
+- Keep private images, raw coordinates, job cards, reader keys, and books outside Git and outside the source ZIP.

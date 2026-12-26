@@ -1,20 +1,19 @@
-% A4 counterpart of the supplied review. 1 in margins and 0.30 in column gap.
+% Compact A4 two-column proposal layout (target: 11-12 balanced pages incl. references).
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
-\usepackage[a4paper,margin=25.4mm,footskip=13mm]{geometry}
+\usepackage[a4paper,left=17.5mm,right=17.5mm,top=16.5mm,bottom=16.5mm,footskip=9mm]{geometry}
 \usepackage{amsmath,newtxtext,newtxmath}
 \usepackage{graphicx,microtype,array,tabularx,multicol,ragged2e,etoolbox}
-\usepackage{xcolor}
-\usepackage{caption,titlesec,enumitem,indentfirst}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption,titlesec,enumitem,indentfirst,booktabs}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee,sorting=none,natbib=true,maxbibnames=6,minbibnames=1,doi=true,isbn=true,url=true]{biblatex}
 \IfFileExists{library.bib}{\addbibresource{library.bib}}{\addbibresource{../../refs/library.bib}}
 \usepackage{xurl}
 \usepackage[unicode,hidelinks,bookmarksnumbered,pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
 \urlstyle{same}
-% These journals use a single article number, or a hyphenated page range.
-% Preserve the shared BibTeX database for the earlier monitoring paper.
 \DeclareSourcemap{
   \maps[datatype=bibtex]{
     \map{
@@ -24,80 +23,73 @@
     }
   }
 }
-% Keep DOI strings together when they fit in one bibliography column.
 \newsavebox{\doiwidth}
 \DeclareFieldFormat{doi}{%
   \mkbibacro{DOI}\addcolon\space
   \sbox{\doiwidth}{\nolinkurl{#1}}%
   \href{https://doi.org/#1}{\ifdim\wd\doiwidth<\dimexpr\linewidth-5pt\relax
     \usebox{\doiwidth}\else\nolinkurl{#1}\fi}}
-\setlength{\columnsep}{7.62mm}
-\setlength{\parindent}{1.4em}
+\setlength{\columnsep}{6.0mm}
+\setlength{\parindent}{1.1em}
 \setlength{\parskip}{0pt}
-\linespread{1.29}
-\setlength{\emergencystretch}{2.1em}
+\linespread{1.03}
+\setlength{\emergencystretch}{2em}
 \pretolerance=200
 \tolerance=1750
 \widowpenalty=10000
 \clubpenalty=10000
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
-\setlist{leftmargin=1.4em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\setlist{leftmargin=1.2em,topsep=1.5pt,itemsep=1.5pt,parsep=0pt}
 \newcommand{\compacttype}[2]{\linespread{1}\fontsize{#1}{#2}\selectfont}
 \pagestyle{plain}
 \renewcommand{\thesection}{\Roman{section}}
 \renewcommand{\thesubsection}{\Alph{subsection}}
 \renewcommand{\thetable}{\Roman{table}}
 \renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
-\titleformat{\section}[block]{\centering\bfseries\normalsize}{\thesection.}{.44em}{\MakeUppercase}
-\titleformat{\subsection}[block]{\raggedright\bfseries\itshape\normalsize\hyphenpenalty=10000\relax}{\thesubsection.}{.42em}{}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection.}
+\makeatother
+\titleformat{\section}[block]{\centering\bfseries\fontsize{10}{12}\selectfont}{\thesection.}{.38em}{\MakeUppercase}
+\titleformat{\subsection}[block]{\raggedright\bfseries\itshape\fontsize{9.4}{11}\selectfont\hyphenpenalty=10000\relax}{\thesubsection.}{.32em}{}
 \titleformat{\subsubsection}[runin]{\bfseries\itshape\normalsize}{}{0em}{}[.]
-\titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{3pt}
-\titlespacing{\subsubsection}{0pt}{4pt}{.4em}
+\titlespacing*{\section}{0pt}{7pt plus 1.5pt minus 1.5pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{1.8pt}
+\titlespacing{\subsubsection}{0pt}{2.5pt}{.32em}
 \newcommand{\sub}[1]{\subsubsection*{#1}}
 \renewcommand{\figurename}{Fig.}
-\DeclareCaptionFont{ten}{\compacttype{10}{13}}
-\captionsetup{font=ten,hypcap=false,skip=5pt}
+\DeclareCaptionFont{nine}{\compacttype{8.2}{9.8}}
+\captionsetup{font=nine,hypcap=false,skip=3pt}
 \captionsetup[figure]{textfont=it,labelfont=it,name=Fig.,labelsep=period,singlelinecheck=false,justification=justified}
 \captionsetup[table]{labelfont=bf,textfont=bf,name=TABLE,labelsep=newline,justification=centering,position=top}
-\renewcommand{\topfraction}{.94}
-\renewcommand{\bottomfraction}{.87}
-\renewcommand{\textfraction}{.06}
-\renewcommand{\floatpagefraction}{.7}
-\renewcommand{\dbltopfraction}{.92}
-\renewcommand{\dblfloatpagefraction}{.7}
-\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\intextsep}{10pt}
-\setlength{\multicolsep}{4pt}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.88}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.72}
+\renewcommand{\dbltopfraction}{.94}
+\renewcommand{\dblfloatpagefraction}{.72}
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{5.5pt}
+\setlength{\multicolsep}{2.5pt}
 \raggedbottom
 \newcommand{\um}{\ensuremath{\,\mathrm{\mu m}}}
 \newcommand{\VB}{\ensuremath{VB_{\mathrm{B}}}}
 \newcommand{\VM}{\ensuremath{VB_{\mathrm{max}}}}
 \newcommand{\Vc}{\ensuremath{V_{\mathrm c}}}
-\newcommand{\unit}[1]{\,\mathrm{#1}}
-\newcommand{\repo}[2]{\href{\RepoURL/blob/\EvidenceRevision/#1}{#2}}
-\newcommand{\runref}[1]{\hyperref[run:#1]{#1}}
+\newcommand{\unit}[1]{\ensuremath{\,\mathrm{#1}}}
+\newcommand{\DiD}{\ensuremath{\hat{\theta}_{\mathrm{DiD}}}}
 \newcommand{\ccfig}[1]{Reproduced unchanged from Seid Ahmed et al. \citep{seidahmed2017volume}, Fig.~#1. \textcopyright{} 2017 the authors, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 \newcommand{\fc}[2]{\caption{#2}\label{#1}}
 \newcommand{\tc}[2]{\captionof{table}{\MakeUppercase{#2}}\label{#1}}
 \newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
 \newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
-\definecolor{tint}{RGB}{231,236,241}
+\definecolor{tint}{RGB}{234,239,244}
 \newcommand{\thd}{}
 \newcommand{\sans}{\bfseries}
-\newenvironment{grid}{\begingroup\compacttype{10}{11.6}\setlength{\tabcolsep}{3pt}%
-\renewcommand{\arraystretch}{1.14}\setlength{\arrayrulewidth}{.38pt}\parindent0pt}{\par\endgroup}
+\newenvironment{grid}{\begingroup\compacttype{7.6}{8.9}\setlength{\tabcolsep}{2.5pt}%
+\renewcommand{\arraystretch}{1.09}\setlength{\arrayrulewidth}{.42pt}\parindent0pt}{\par\endgroup}
 \newenvironment{wide}{\begin{table*}[!t]\centering\begin{grid}}{\end{grid}\end{table*}}
-\newcommand{\studynote}[1]{\par\smallskip{\compacttype{9.8}{12.3}\justifying\noindent\textit{Note.} #1\par}}
-\newcommand{\flowfigure}[3]{\begin{figure}[!htb]\centering
-\includegraphics[width=.975\linewidth]{figures/#1.pdf}\fc{#2}{#3}\end{figure}}
-\makeatletter
-\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{2.6em}{#1}{#2}}
-\newcommand{\compactcontents}{\phantomsection\pdfbookmark[1]{Table of contents}{contents}%
-\begin{center}\bfseries TABLE OF CONTENTS\end{center}\vspace{-3pt}
-{\compacttype{10.2}{13.3}\@starttoc{toc}}\par\medskip}
-\makeatother
-\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
-\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\studynote}[1]{\par\smallskip{\compacttype{7.4}{8.8}\justifying\noindent\textit{Note.} #1\par}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{1.8pt}\setlength{\belowdisplayshortskip}{2.2pt}}

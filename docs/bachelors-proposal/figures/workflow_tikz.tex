@@ -1,0 +1,47 @@
+% Native TikZ ordered decision flowchart (validity gates first, then estimation/TOST/excess spread).
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  x=1mm,y=1mm,>=Stealth,
+  gate/.style={draw=blue!45!black,rounded corners=2pt,fill=blue!5,line width=0.52pt,
+              align=center,inner sep=2.3pt,minimum height=8.8mm,text width=25.6mm,
+              font=\fontsize{6.8}{8.0}\selectfont},
+  outc/.style={draw=black!60,rounded corners=2pt,fill=black!4,line width=0.52pt,
+              align=center,inner sep=2.2pt,minimum height=8.4mm,text width=25.6mm,
+              font=\fontsize{6.6}{7.8}\selectfont},
+  stopb/.style={draw=red!58!black,rounded corners=2pt,fill=red!5,line width=0.5pt,
+              align=center,inner sep=2.1pt,minimum height=7.6mm,text width=25.6mm,
+              font=\fontsize{6.4}{7.5}\selectfont},
+  arr/.style={->,line width=0.55pt,black!75}
+]
+  % Top row: sequential ordered gates
+  \node[gate] (g1) at (0,0)     {\textbf{Step 1: Validity}\\Datum ok? Clear ctrl 95\% CI\\not wholly outside $\pm 5\um$?};
+  \node[gate] (g2) at (34.5,0)  {\textbf{Step 2: Missingness}\\Station-level bounds\\agree across $\pm 15\um$?};
+  \node[gate] (g3) at (69,0)    {\textbf{Step 3: Pre-spec.\ TOST}\\90\% CI of $\DiD$ wholly\\inside $[-15,+15]\um$?};
+  \node[gate] (g4) at (103.5,0) {\textbf{Step 4: Effect vs.\ $\pm 15$}\\95\% CI of $\DiD$ wholly\\outside $[-15,+15]\um$?};
+  \node[gate] (g5) at (138,0)   {\textbf{Step 5: Excess spread}\\Deposit $|\Delta_1|$, share$>\!15\um$,\\$\hat{\sigma}_{\mathrm{exc}}$ exceed controls?};
+
+  % Bottom row: mutually exclusive outcomes
+  \node[stopb] (o1) at (0,-15.5)     {\textbf{Unresolved / Optical only}\\Report shift \& control fail;\\no deposit attribution.};
+  \node[stopb] (o2) at (34.5,-15.5)  {\textbf{Bounds unresolved}\\Report complete-map est.\\\& station-level range.};
+  \node[outc,fill=green!6,draw=green!40!black] (o3) at (69,-15.5)
+    {\textbf{Mean negligible ($\pm 15\um$)}\\Still execute Step~5 for\\opposite-sign cancellation.};
+  \node[outc,fill=orange!8,draw=orange!55!black] (o4) at (103.5,-15.5)
+    {\textbf{Important mean shift}\\No $\Rightarrow$ inconclusive CI;\\check 3D/SEM \& crossings.};
+  \node[outc,fill=green!6,draw=green!40!black] (o5) at (138,-15.5)
+    {\textbf{Cleaning-rule output}\\Fit held-out deposit-area\\rule; else no-clean ok.};
+
+  \draw[arr] (g1) -- node[above,font=\fontsize{6.0}{7}\selectfont]{Yes} (g2);
+  \draw[arr] (g2) -- node[above,font=\fontsize{6.0}{7}\selectfont]{Yes} (g3);
+  \draw[arr] (g3) -- node[above,font=\fontsize{6.0}{7}\selectfont]{No}  (g4);
+  \draw[arr] (g4) -- node[above,align=center,font=\fontsize{5.5}{6.4}\selectfont]{Yes/\\[-1pt]No} (g5);
+
+  \draw[arr,red!58!black] (g1) -- node[right,font=\fontsize{6.0}{7}\selectfont]{No} (o1);
+  \draw[arr,red!58!black] (g2) -- node[right,font=\fontsize{6.0}{7}\selectfont]{No} (o2);
+  \draw[arr,green!40!black] (g3) -- node[right,font=\fontsize{6.0}{7}\selectfont]{Yes} (o3);
+  \draw[arr] (g4) -- (o4);
+  \draw[arr] (g5) -- (o5);
+  \draw[arr,dashed,green!40!black] (o3.south) -- ++(0,-2.6) -| (o5.south);
+\end{tikzpicture}
+\fc{fig:decision}{Ordered, mutually exclusive interpretation flowchart replacing overlapping decision tables. Validity checks (Steps~1--2) run before effect classification (Steps~3--4). Both negligible-mean and non-negligible-mean branches proceed to Step~5 so noise-adjusted excess spread and opposite-sign cancellation are always evaluated against clean controls.}
+\end{figure*}

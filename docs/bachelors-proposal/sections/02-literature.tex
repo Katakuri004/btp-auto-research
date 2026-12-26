@@ -1,74 +1,71 @@
-\section{Literature Review}\label{sec:literature}
-\subsection{Turning Parameters and Exposure}
+\section{Literature Review and Standards Context}\label{sec:literature}
 
-In longitudinal turning, a rotating workpiece passes a single cutting edge. The rake face guides the chip and the flank faces the newly generated surface. Let $d$ be the diameter in mm, $n$ the spindle speed in rev/min, $f$ the feed in mm/rev and $a_p$ the radial depth of cut in mm. The local cutting speed in m/min is
-\begin{equation}
- V_{\rm c}=\frac{\pi d n}{1000}.
- \label{eq:speed}
-\end{equation}
-For constant settings, the nominal cutting distance for $t$ minutes of engagement is $L=V_{\rm c}t$. To first order in $a_p/d$, the removed volume in mm$^3$ is $1000Lf a_p$. The first expression describes sliding exposure. The second accounts for the amount of stock removed. Equal time, equal distance and equal stock generally identify different comparison points.
+This review synthesises turning metrology, deposit-removal practice, and statistical standards by \emph{error source}, keeping milling evidence explicitly separate from turning.
 
-The distinction helps interpret a speed effect. At equal cutting time the faster tool travels farther. At equal volume with constant feed and depth, the faster tool has less time in contact. Neither comparison fixes the interface temperature. In dry turning of normalized SAE 1045, Kümmel et al. reported a shallow minimum in final flank width near 100 m/min after 200 cm$^3$ of stock removal \citep{kummel2013turning}. Zhao et al. reported higher average flank wear in turning Ti--6Al--4V at 150 than at 75 m/min at a common 15,000 mm$^3$ of removal across the tool and cooling conditions they examined \citep{zhao2023titanium}. The differing material systems and speed ranges limit any attempt to infer a universal speed law.
+\subsection{Search Strategy and Screening Status}
 
-\subsection{Flank Wear, Notching and Material Transfer}
-
-A wear land is a spatial object. The mean width along a prescribed zone, the maximum local width, the projected area of the scar and its missing volume preserve different information. For an edge coordinate $z$ and visible width $w(z)$ over length $b$, an ideal continuous mean is
-\begin{equation}
- \bar w=b^{-1}\int_0^b w(z)\,{\rm d}z .
- \label{eq:mean}
-\end{equation}
-A local peak of added height $h$ over a short length $\ell$ raises the mean by only $h\ell/b$ for a rectangular peak. A maximum can change by the full height. This simple geometric example explains why a notch near the depth-of-cut line needs its own record.
-
-Sirtuli et al. examined the onset of notching in AISI 316Ti, SAF 2507 and AISI 1045. Their abstract reports notch formation after 0.3 m in the two stainless steels and no indication at that distance in AISI 1045. The medium-carbon steel also produced less adhesion \citep{sirtuli2025notch}. This is evidence about early local damage. It does not establish how the central flank width ranks at retirement.
-
-Svenningsson et al. combined chip analysis, optical inspection, acoustic emission and thermomechanical finite elements in dry turning of EN 1.4307 \citep{svenningsson2026notch}. Their Fig.~5a shows a 0.38 mm notch width after 30 s. The authors relate early damage to repeated adhesive bonding and fracture, drawing on material fragments on the chip. The measured notch width cannot be compared directly with a criterion stated for mean flank wear. The example also identifies a physical problem with interpreting images. The same contact can leave transferred material in one region and remove coating from a neighbouring region.
-
-\begin{figure*}[!t]\centering
-\includegraphics[width=.79\textwidth]{figures/fig007.png}
-\fc{fig:sem}{Electron micrographs of a coated insert after turning UNS S32750. The authors identify adhesion before treatment in (a), the exposed surface in (b) and localized damage in (c)--(e). These images establish the coexistence of several surface features. \ccfig{7}}
-\end{figure*}
-
-\subsection{Workpiece Microstructure and Tool Material}
-
-The material adhering to a tool may cover a pre-existing scar, participate in its formation or protect part of the tool. These possibilities imply different relationships between the optical boundary and material loss.
-
-Saketi et al. compared three cemented carbide grades during orthogonal turning of AISI 316L. Their published abstract and highlights distinguish a greater crater wear rate on fine-grained carbide from a greater flank wear rate on coarse-grained carbide \citep{saketi2019diffusion}. A material ranking can consequently reverse when the observed face changes. A single grade and a specified face are necessary for the first comparison proposed here.
-
-Hrechuk et al. varied the chemistry and size of hard inclusions in controlled 316L and compared machining in air and argon \citep{hrechuk2025mechanisms}. They interpret oxides and carbides on the tool as possible barriers to diffusion. Hard particles may damage the barrier as well as the substrate. Their abstract provides a mechanism comparison. We could not establish the exact operation from the abstract and therefore exclude it from turning-specific estimates. Even in one alloy designation, an unrecorded batch or inclusion population can be a plausible alternative explanation for a between-job difference.
-
-A related study by Hrechuk and Bushlya used triangulation to characterize wear-scar shape. They found that maximum width and area could miss differences captured by a shape descriptor \citep{hrechuk2023shape}. The process remains unconfirmed in the available abstract. For the present measurement study, saving the ordered station readings preserves evidence of a local change even when the mean is stable.
+Targeted exploratory searches ran between 10 and 27 December 2026 across ranked web search, Crossref, DataCite, OpenAlex citation lists, and publisher/university repositories (Table~\ref{tab:search}). A dated Scopus/Web of Science search and full-text retrieval of two publisher-gated turning papers are required before any journal submission.
 
 \begin{wide}
-\tc{tab:materials}{Comparison of cutting systems and the wear quantity actually observed}
-\begin{tabularx}{\linewidth}{|P{12mm}|P{31mm}|P{32mm}|P{27mm}|Y|}
-\hline\thd \sans Ref. & \sans Work material & \sans Tool or medium & \sans $V_{\rm c}$, $f$, $a_p$ & \sans Measured outcome\\\hline
-\citep{seidahmed2017volume} & UNS S32750 & Carbide, coated and uncoated, wet & 120, 0.30, 1 & Wear and deposit volumes before and after etching.\\\hline
-\citep{parsi2020duplex} & UNS S32750 & Carbide, coated and uncoated, dry & 100 or 140, 0.30, 2 & Average width every two passes. Terminal examination of mechanisms.\\\hline
-\citep{hoier2018topography} & Alloy 718 & Uncoated WC--Co, emulsion & 30, 0.075, 1 & Face turning. One width at 16.2 min and images of the same flank.\\\hline
-\citep{xiang2026optical} & 42CrMo4 & Coated carbide, dry & 200, 0.10--0.20, 1 & Maximum of three profiles on a clamped tool.\\\hline
-\citep{svenningsson2026notch} & EN 1.4307 & Alumina top layer, dry & 200, 0.20, 2 & Local notch width and evidence from chip surfaces.\\\hline
-\citep{abbas2020wiper} & AISI 4340 & Conventional and wiper geometries & 75 or 82, 0.05, 0.1 & Average and maximum flank widths with specific energy.\\\hline
-\citep{latifzada2013estimation} & Ovako 825 B & Coated inserts & 150--250, 0.15, NR & Orthogonal turning. Assessment of coating breach and wear growth.\\\hline
+\tc{tab:search}{Search strategy, eligibility criteria, and working-library status (10--27 December 2026)}
+\begin{tabularx}{\linewidth}{|P{26mm}|Y|}
+\hline\thd\sans Element & \sans Recorded detail\\\hline
+Sources and APIs & Ranked web search (no date limit); Crossref and DataCite DOI checks; OpenAlex backward/forward citation lists (seeded on Ahmed~2017, Seid~Ahmed~2017, Parsi~2020, Hoier~2018, Lazar~2024, Daicu~2022); university repositories (DiVA, Chalmers, RWTH, Lund, Padua); ISO/BIPM public catalogues. Scopus/WoS search pending institutional access.\\\hline
+Representative queries & \texttt{turning "flank wear" "before and after" etching adhered material VB cleaning}; \texttt{"oxygen-rich" "flank wear" etching "Hoier" 316L}; \texttt{ISO 3685 1993 tool-life testing single-point turning}; \texttt{ISO 8688-2 1989 7.5 flank wear deposits removal etching}; \texttt{Bushlya "Effect of ageing on machining performance of grey cast iron"}; \texttt{Bertolini "ultrasonic vibration-assisted turning" SiC-reinforced}.\\\hline
+Inclusion / exclusion & Include primary metal-turning studies on optical wear measurement, adhesion/build-up, deposit removal, edge registration, or observer/remount scatter; milling papers/standards included \emph{only} as explicitly tagged analogies; foundational metrology/statistical references for GUM, Bland--Altman, TOST, ICC, and MSA. Exclude tool repair/reconditioning, non-wear endpoints, duplicates, and shadow-library copies.\\\hline
+Library & 209 screened records: 87 included, 41 excluded, and 81 pending screening (6 match optical/adhesion keywords and are scheduled for triage prior to pilot; 75 address outside-scope monitoring topics). This proposal cites \textbf{24 records}: 15 full-text/reproduced, 5 foundational statistical/metrology works, 2 ISO standards (catalogue/preview only), and 2 turning papers read at abstract level because OA PDFs returned HTTP~403 (flagged explicitly below).\\
+\hline
 \end{tabularx}
-\studynote{Speeds in m/min, feed in mm/rev and depth in mm. Ranges summarize tested levels. NR denotes a value not recovered in the extraction. The rows identify conditions for interpretation. They are not matched treatment groups.}
 \end{wide}
 
-\subsection{Evidence After Deposit Removal}
+\subsection{Error Source 1: Adhered Material and Build-Up Layers}
 
-In wet finishing of AISI 304 at 60 m/min, Ahmed et al. followed deposit height and volume and examined its composition. They associated force changes during nominally steady wear with detachment and renewed accumulation \citep{ahmed2017edge}. A change in force can therefore accompany an evolving contact layer without an equivalent change in the width of lost tool material.
+Adhered workpiece metal and tool wear coexist on the same flank face. In wet finish turning of AISI~304, Ahmed et al. tracked built-up edge (BUE) height, volume, and composition, linking force jumps to detachment and renewed build-up \citep{ahmed2017edge}. In dry SAE~1045 turning, K\"ummel et al. observed flank, crater, and notch wear alongside adhered layers \citep{kummel2013turning}. Deposit volume is not equivalent to linear flank width: Seid Ahmed et al. measured 3D wear and deposit volumes before and after etching in wet turning of UNS~S32750, keeping their $0.3\unit{mm}$ optical criterion separate (Fig.~\ref{fig:sem}) \citep{seidahmed2017volume}. A thin film extending far down the flank can shift $\VB$ much further than a thick patch of equal volume.
 
-Table~\ref{tab:materials} shows why the treatment comparison needs a narrower definition than a generic before-and-after image. Seid Ahmed et al. used focus variation to compare volumes in wet turning of super-duplex steel. Their optical 0.3 mm criterion served a separate purpose \citep{seidahmed2017volume}. A thin film extending a long way down a flank and a narrow thick patch can have the same volume. The first may move an optical boundary much farther. Figures~\ref{fig:sem} and \ref{fig:maps} show two types of evidence from this study.
+Adhered layers also interact with tool material and speed. In pcBN machining of grey cast iron, Bushlya et al. show in their abstract that cutting speed governs formation of protective $\mathrm{Al_2O_3}$ and $\mathrm{MnS}$ build-up layers versus diffusion or oxidation wear \citep{bushlya2024ageing}. \emph{Verification note:} an external review reported that Fig.~6b of that paper compares pcBN flank wear before and after etching with the real land much smaller than the optical reading; because our automated retrieval of the open-access PDF returned HTTP~403, direct library inspection of that figure is scheduled before citing its magnitude.
 
 \begin{figure*}[!t]\centering
-\includegraphics[width=.96\textwidth]{figures/fig005.png}
-\fc{fig:maps}{Published topographic comparisons for three insert conditions in wet turning, before and after treatment. The colour scales describe surface topography. They do not supply signed changes in fixed-station flank width. \ccfig{5}}
+\includegraphics[width=.64\textwidth]{figures/fig007.png}
+\fc{fig:sem}{Electron micrographs of a coated carbide insert after turning UNS~S32750: (a) adhered workpiece material before treatment, (b) exposed surface after treatment, and (c)--(e) localized wear damage. Adhesion and substrate loss coexist on the same flank. \ccfig{7}}
 \end{figure*}
 
-In dry turning of the same nominal stainless grade, Parsi et al. used 45$\times$ optical examination after every two passes. Their 0.3 mm criterion refers to average flank width. Etching occurred after cutting and helped examine wear mechanisms \citep{parsi2020duplex}. Differences in depth, coating, medium and inspection sequence prevent a wet-versus-dry treatment estimate from these two papers.
+\subsection{Error Source 2: Standards and Existing Removal Practice}
 
-Hoier et al. showed a flank before and after removing most adhered material following face turning of Alloy 718. Their 16.2 min condition has one reported width of 185\um{} \citep{hoier2018topography}. The two images and one width do not identify the paired change. A further caution comes from longitudinal turning of 316L. Hoier found a persistent oxygen-rich layer at the worn-to-unworn transition for one supplier at 160 m/min, with no equivalent observation for the other supplier \citep{hoier2019transfer}. An apparently exposed edge may retain material exactly where a reader has to mark it.
+Deposit interference is already recognised in machining standards and practice. ISO~3685:1993 sets single-point turning tool-life definitions, including the $0.30\unit{mm}$ $\VB$ limit for steel and cast iron \citep{iso3685_1993}; its copyrighted text must be obtained from the institute library to lock zone-B limits and any cleaning clauses prior to laboratory testing. For \emph{end milling} (explicitly a separate process), ISO~8688-2:1989 clause~7.5 notes that BUE and built-up layers impede wear measurement, discourages aggressive mechanical removal, allows soft tools (fingernail, wood, or plastic), restricts chemical etching to chemically very different tool/workpiece pairs, and requires reporting the exact method \citep{iso8688_2_1989}.
 
-Latifzada examined coating breach on inserts used in orthogonal turning of Ovako 825 B. The elemental analysis showed how transferred material could obscure an underlying coating. Applying estimation models after etching was suggested as future work \citep{latifzada2013estimation}. This is a direct precedent for the question. The contribution sought here is the magnitude and uncertainty of a particular signed contrast after checking residual transfer and treatment effects.
+Published turning work shows that clean-then-measure is established practice rather than a new protocol, yet controlled mean-$\VB$ contrasts remain rare:
+\begin{itemize}
+\item \textbf{Residual layers after etching.} In longitudinal turning of one supplier's 316L stainless steel, Hoier's doctoral thesis found an oxygen-rich transfer layer persisting \emph{after} etching at the worn-to-unworn transition, whereas another supplier's steel left none \citep{hoier2019transfer}. Clean-looking flanks can therefore retain boundary-shifting films.
+\item \textbf{Post-cut etching without paired controls.} In face turning of Alloy~718, Hoier et al. imaged one flank before and after removing most deposit but tabulated one $185\um$ width \citep{hoier2018topography}. In dry UNS~S32750 turning, Parsi et al. tracked $\VB$ optically and etched terminally for mechanism study \citep{parsi2020duplex}. Latifzada noted obscured coating breach in Ovako~825\,B turning and deferred post-etch modelling \citep{latifzada2013estimation}. Holmberg et al. applied stepwise removal with light microscopy and SEM in Alloy~718 turning, reporting terminal $\VM$ without a signed same-station mean contrast or clean controls \citep{holmberg2024alloy}. Bertolini et al. studied ultrasonic vibration-assisted turning of SiC-reinforced MMC with abrasion and adhesion \citep{bertolini2023uvat} (abstract verified; direct library inspection of the Padua PDF is pending to confirm reported post-cut etching details).
+\item \textbf{Milling analogy.} In ball-end milling (Holst's dissertation), automated-vs-manual $\VM$ mean absolute discrepancy fell from $30\um$ to $12\um$ after manual cleaning \citep{holst2025segmentation}. That unsigned milling metric cannot be transferred directly to turning $\VB$.
+\end{itemize}
 
-\input{sections/02-process}
-\input{sections/02-monitoring}
+\subsection{Error Source 3: Edge Datum, Repeatability, and Measurement Methods}
+
+Comparing an as-received image with a cleaned image requires anchoring both to a common original cutting edge ($p_j$). Lazar et al. used an unworn reference image in turning to anchor $\VM$ against two experts' average \citep{lazar2024registration}. Schibsdat et al. paired $100\times$ and $150\times$ flank views while explicitly including adhesion inside the annotated region \citep{schibsdat2025greybox}. On the public ExtraDrey turning image release \citep{schibsdat2026extradrey}, our diagnostic check found 0 of 11 flank pairs passed a full silhouette-alignment rule and 4 of 30 missing-mate trials accepted a wrong frame---demonstrating why blind keys and explicit registration failure states are mandatory.
+
+For observer and repositioning variation, Daicu and Oancea reported a $68\um$ local range across six operators on one microscope versus an $8\um$ range across their zone averages \citep{daicu2022methodology}. Xiang et al. repositioned a confocal sensor three times on one \emph{clamped} turning insert (three profiles, $100\um$ apart), obtaining six $\VM$ SDs from $1.7$ to $12.5\um$ (body series; abstract starts at $2.2\um$) \citep{xiang2026optical}. Full insert removal and remounting introduces seating variance absent from a clamped sensor check.
+
+Five foundational metrology and statistical references anchor our analysis: JCGM~100:2008 (GUM) for Type~A/B RSS uncertainty budgets \citep{jcgm100_2008}; Burdick, Borror, and Montgomery for ANOVA variance-component measurement-system analysis (Gauge R\&R) \citep{burdick2003msa}; Shrout and Fleiss for intraclass correlation (ICC) \citep{shrout1979intraclass}; Bland and Altman for mean bias and 95\% limits of agreement \citep{bland1986agreement}; and Lakens for pre-specified TOST equivalence testing \citep{lakens2017equivalence}. Table~\ref{tab:matrix} maps the closest studies and standards.
+
+\begin{wide}
+\setlength{\tabcolsep}{2.0pt}
+\tc{tab:matrix}{Closest-work and standards comparison matrix (NR = not reported; N/A = not applicable; Lib. = pending library PDF check)}
+\begin{tabularx}{\linewidth}{|P{24mm}|P{16mm}|P{21mm}|Y|c|c|c|c|c|c|}
+\hline\thd\sans Source & \sans Process & \sans Material / tool & \sans Endpoint or rule & \sans Fix. stn. & \sans Rem. chk. & \sans Clean ctrl & \sans 3D / SEM & \sans Uncert. budg. & \sans Clean rule\\\hline
+ISO~8688-2 \citep{iso8688_2_1989} & \textbf{Milling std.} & End mills & Cl.~7.5: soft tool / etch rule & N/A & Req. & No & No & No & Qual.\\\hline
+Ahmed 2017 \citep{ahmed2017edge} & Turning (wet) & AISI 304 / carbide & BUE height, vol. & No & No & No & Yes & No & No\\\hline
+Seid Ahmed 2017 \citep{seidahmed2017volume} & Turning (wet) & S32750 / carbide & 3D vol. (0.3\,mm sep.) & No & Part. & No & Yes & No & No\\\hline
+Parsi 2020 \citep{parsi2020duplex} & Turning (dry) & S32750 / carbide & Mean $\VB$ (pre-etch) & No & No & No & SEM & No & No\\\hline
+Hoier 2018 \citep{hoier2018topography} & Face turning & Alloy 718 / WC--Co & 1 width ($185\um$), maps & No & Vis. & No & 3D & No & No\\\hline
+Hoier 2019 \citep{hoier2019transfer} & Turning & 316L / carbide & $\VM$, transition EDS & No & EDS & Supp. & Yes & No & No\\\hline
+Bertolini 2023 \citep{bertolini2023uvat} & UVAT (MMC) & SiC-MMC / carbide & $\VM$ (etch: Lib.) & NR & Lib. & No & NR & No & No\\\hline
+Bushlya 2024 \citep{bushlya2024ageing} & Turning (GCI) & Grey iron / pcBN & BUL; pre/post etch (Lib.) & NR & Lib. & No & Yes & No & No\\\hline
+Holmberg 2024 \citep{holmberg2024alloy} & Turning (wet) & Alloy 718 / PVD carb. & Stepwise rem.; $\VM$ & NR & Step. & No & SEM & No & No\\\hline
+Latifzada 2013 \citep{latifzada2013estimation} & Orth.\ turning & Ovako 825\,B / coated & Breach (etch: future) & No & N/A & No & Yes & No & No\\\hline
+Holst 2025 \citep{holst2025segmentation} & \textbf{Milling only} & Tool steel / ball-end & Auto--man.\ $\VM$ MAE & No & Man. & No & No & No & No\\\hline
+\textbf{This proposal} & \textbf{Turning} & \textbf{1 steel / carbide} & \textbf{$\DiD$, noise-adj., LoA} & \textbf{Yes (11)} & \textbf{HM} & \textbf{Yes} & \textbf{Sub.} & \textbf{GUM} & \textbf{Yes}\\
+\hline
+\end{tabularx}
+\studynote{``Clean rule'' denotes a validated rule predicting when an uncleaned insert needs cleaning. Hoier~2019 is a PhD thesis, Latifzada~2013 an MSc thesis, and Holst~2025 a PhD dissertation. ``Lib.'' marks publisher-gated full texts awaiting direct library inspection after HTTP~403 on automated access.}
+\end{wide}

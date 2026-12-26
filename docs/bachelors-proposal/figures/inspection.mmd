@@ -1,8 +1,13 @@
 flowchart TB
-  A("Log retired corner and job history") --> B("Grade deposits before marking")
-  B --> C("Image as received · W₀")
-  C --> D("Approved removal and imaging · W₁")
-  D --> E("Repeat treatment and imaging · W₂")
-  E --> F{"Same stations<br/>readable?"}
-  F -->|Yes| G("Estimate paired shift<br/>and inspect residuals")
-  F -->|No| H("Record missingness<br/>and bound the shift")
+  A("Log job, insert, corner and datum") --> B("Independent deposit grading")
+  B --> C("Deposit-bearing group")
+  B --> D("Matched clear-corner controls")
+  C --> E("Baseline W0 (k=3 remounts) + handling repeat")
+  D --> E
+  E --> F("Stepwise treatment + high-mag removal check")
+  F --> G("Post-removal W1* (k=3 remounts)")
+  G --> H("Stratified 3D / SEM-EDS check")
+  G --> I("Secondary repeat treatment W2")
+  G --> J{"All stations readable?"}
+  J -->|Yes| K("DiD contrast, |d1|, share>15 um, LoA, 0.30 mm crossings, p vs q")
+  J -->|No| L("Log missing state and worst-case bounds")

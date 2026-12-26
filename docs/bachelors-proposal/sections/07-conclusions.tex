@@ -1,44 +1,118 @@
-\section{Conclusions}
-The most useful next measurement is a signed change on one corner with its machining history held fixed. The available evidence does not yet establish the size or direction of that change.
+\section{Schedule, Budget, Risks, and Conclusion}\label{sec:plan}
 
-The literature documents transfer layers, changes after removal and disagreement between readers. It provides several credible ways in which a boundary can move. The closest turning comparisons reviewed here report different endpoints or leave the paired mean unreported. The proposed study would make that contrast and its uncertainty explicit for a defined sample.
+\subsection{Two-Semester Schedule (16 Weeks)}
 
-The public data checks identified a usable parent-held-out baseline for maximum wear at one speed. They also exposed limitations in cross-speed matching, archive alignment and the recovery of a stable datum. Reusing a released label without checking what it represents could change the scientific question.
+Approvals and standard procurement begin \emph{before} pilot cutting or treatment so the ten-week lab window is not compressed (Table~\ref{tab:schedule}).
 
-The simulations gave distinct answers. A parameter became easier to recover without a useful gain in single-trace prediction. The combined label error changed the model ranking more often than its matched control, yet the change did not clear the prespecified harm criterion. A stepped coupon model separated a small static effect from a potentially large change in modal frequency.
+\subsection{Provisional Budget and Resources}
 
-The computational examples use constructed errors and idealized mechanical responses. A physical insert can carry several kinds of transfer at once. Surface treatment can change the coating or leave residue, and the first and second treatments may act differently. The proposed design can measure these warning signs. It cannot guarantee that the exposed flank represents the exact pre-deposit geometry.
+Table~\ref{tab:budget} lists required line items for departmental sign-off. Exact local quotes replace every TBD entry before purchase; no fabricated costs are assumed.
 
-Retired corners may overrepresent severe damage. Jobs can share one operating practice or material batch. A narrow single-family study will therefore report its distribution of conditions and its coverage. The results could guide a subsequent transfer study, but would not establish a universal correction for CNC turning.
+\subsection{Risk Register and Fallback Deliverables}
 
-\subsection{Future Work}
-The sequence in Table~\ref{tab:future} is conditional on suitable specimens and laboratory approval. Appendix~\ref{sec:pilot} gives the precision calculation and a worksheet.
-\begin{wide}
-\tc{tab:future}{Proposed sequence of work and criteria for proceeding}
-\begin{tabularx}{\linewidth}{|P{34mm}|Y|Y|}
-\hline\thd \sans Stage & \sans Required action & \sans Deliverable or stopping rule\\\hline
-1. Desk preparation & Select tool and material family, read the applicable standard and agree the allowance. Define signed-offset sensitivity before pilot data. & Frozen protocol including coverage, clearance checks and a new independent review.\\\hline
-2. Pilot & Measure ten retired corners from at least four inserts. Evaluate residuals, remount variation and readability. & Pilot report and a revised precision calculation for $D$. Keep pilot corners out of confirmation.\\\hline
-3. Confirmation & Proceed only if recruitment and controls are credible. Preserve raw marks and all three states. & Interval for the mean shift, its components, control results and missing-data bounds.\\\hline
-4. Monitoring & Compare signed offsets between jobs and readers with the prespecified sensitivity analysis. & Decide if a monitoring study is warranted. Evaluate the same visits on entire unseen inserts.\\
+Table~\ref{tab:risks} defines explicit fallbacks so every failure mode still yields a defensible BTP outcome.
+
+\subsection{Reproducibility, Data Privacy, and AI Disclosure}\label{sec:repro}
+
+All calculations in this proposal (folded-normal noise floor, estimation grid, margin-power audit, control-gate false-fail rate, paired-difference GUM budgets, workload counts, and repeat-treatment counterexamples) run on the Python~3.12 standard library in under $0.1\unit{s}$. Public repository: \url{\RepoURL}. \emph{Release tag:} the sizing script, unit tests, and revised proposal sources are published under tag \texttt{\EvidenceTag} (separate from earlier exploratory vibration/damping archives). All future specimen images, raw coordinates, job records, and reader keys remain strictly local and private; only approved aggregate summaries will be released.
+
+\textbf{AI-assistance disclosure.} AI assistants helped with literature search organisation, LaTeX typesetting, and drafting/reviewing the planning script and unit tests. All scientific choices, library checks of gated papers and standards, laboratory approvals, and final submitted text remain the authors' and supervisor's responsibility. Automated scripts do not constitute external peer review.
+
+\subsection{Conclusion and Expected Contributions}
+
+This proposal establishes a lean, noise-aware, standards-grounded protocol to determine when adhered workpiece metal must be removed before measuring optical flank wear ($\VB$) on carbide CNC turning inserts. By pairing fresh-insert (or verified retired) specimens with clean controls, single-pass image registration, a paired-difference GUM budget, and held-out validation of an uncleaned-image decision rule, the project answers an immediate shop-floor inspection question while producing a defensible deliverable even if SEM/EDS, lathe access, or chemical cleaning prove limiting.
+
+\textbf{Expected contributions:}
+\begin{enumerate}
+\item A controlled, noise-adjusted estimate (with 95\% CI and pre-specified TOST check) of cleaning shift on fixed-station mean $\VB$ for one carbide-turning system.
+\item A paired-difference GUM uncertainty budget (JCGM~100:2008) separating remount, reader, and registration errors across $k=2$ vs.\ $3$ remounts.
+\item A held-out-insert cleaning rule linking uncleaned deposit area and position to cleaning necessity, plus a soft-mechanical vs.\ chemical comparison subset.
+\end{enumerate}
+
+\onecolumn
+\clearpage
+\begin{center}\textbf{\fontsize{10}{12}\selectfont PLANNING TABLES: SIZING, WORKLOAD, SCHEDULE, BUDGET, AND RISK REGISTER}\end{center}
+\vspace{-2pt}
+\begin{grid}
+\compacttype{7.6}{8.9}\renewcommand{\arraystretch}{1.08}
+\tc{tab:power}{Estimation-precision grid for two-group $\DiD$ ($m=3$ corners/insert, $\alpha=0.05$, margin $\pm 15\um$)}
+\begin{tabularx}{\linewidth}{|r|r|r|r|r|r|r|r|Y|}
+\hline\thd\sans $\sigma_{\Delta_1}$ ($\um$) & \sans ICC & \sans $N$/grp & \sans DEFF & \sans $n_{\mathrm{eff}}$/grp & \sans SE ($\um$) & \sans 95\% HW ($\um$) & \sans TOST pwr.\ ($\theta\!=\!0$) & \sans $N$/grp for HW $\le 7.5 / 5.0\um$\\\hline
+$10.2$ & $0.00$ & $24$ & $1.0$ & $24.0$ & $2.94$ & $5.77$ & $0.999$ & $15 / 33$ (ICC $0$)\\\hline
+$10.2$ & $0.30$ & $30$ & $1.6$ & $18.8$ & $3.33$ & $6.53$ & $0.996$ & $23 / 52$\\\hline
+$10.2$ & $0.30$ & $45$ & $1.6$ & $28.1$ & $2.72$ & $5.33$ & $1.000$ & $23 / 52$\\\hline
+$15.0$ & $0.00$ & $36$ & $1.0$ & $36.0$ & $3.54$ & $6.93$ & $0.991$ & $31 / 70$ (ICC $0$)\\\hline
+$15.0$ & $0.30$ & $36$ & $1.6$ & $22.5$ & $4.47$ & $8.77$ & $0.913$ & $50 / 111$\\\hline
+$15.0$ & $0.30$ & $45$ & $1.6$ & $28.1$ & $4.00$ & $7.84$ & $0.965$ & $50 / 111$\\\hline
+$15.0$ & $0.30$ & $60$ & $1.6$ & $37.5$ & $3.46$ & $6.79$ & $0.993$ & $50 / 111$\\\hline
+$17.7$ & $0.30$ & $99$ & $1.6$ & $61.9$ & $3.18$ & $6.24$ & $0.998$ & $69 / 155$\\\hline
+$20.0$ & $0.30$ & $99$ & $1.6$ & $61.9$ & $3.60$ & $7.05$ & $0.988$ & $88 / 197$\\
 \hline
 \end{tabularx}
-\end{wide}
+\studynote{Normal approximation; superiority power against $H_0\!:\!|\theta|\le 15\um$ is omitted intentionally (see Section~\ref{sec:sizing}). Minimum $N$/grp for 80\% pre-specified TOST power at $\theta=0$, $\mathrm{ICC}=0.30$ is 13, 28, 39, and 49 for $\sigma_{\Delta_1} = 10.2, 15.0, 17.7, 20.0\um$.}
+\end{grid}
 
-\sub{Feasibility}
-Each corner requires at least nine captures of the measurement field, with three independent mountings in each of three states. Ten pilot corners would require at least 90 captures. The provisional 99-corner study would require 891 for the deposit-bearing group alone. These counts exclude reference fields, clear controls, additional repeats and rejected images. Recording acquisition and reading time separately during the pilot will show whether microscope access or reader time limits the study.
+\medskip
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\begin{grid}
+\compacttype{7.5}{8.8}\renewcommand{\arraystretch}{1.1}
+\tc{tab:work}{Marking workload comparison (3 readers, 11 stations)}
+\begin{tabularx}{\linewidth}{|Y|r|r|r|}
+\hline\thd\sans Design option & \sans Capt. & \sans Read. & \sans Clicks\\\hline
+$111\!+\!111$, $k\!=\!3$, mark twice, no $W_2$ & $1{,}332$ & $3{,}996$ & $87{,}912$\\\hline
+$45\!+\!45$, $k\!=\!2$, mark once, $W_2\!=\!12$ & $384$ & $1{,}152$ & $15{,}642$\\\hline
+Track~A: $24\!+\!12$, $k\!=\!2$, mark once, $W_2\!=\!8$ & $160$ & $480$ & $6{,}468$\\
+\hline
+\end{tabularx}
+\studynote{Excludes overview shots, retakes, and 3D/SEM-EDS views. Semi-automatic tracing (pilot-checked) can reduce clicks further.}
+\end{grid}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\begin{grid}
+\compacttype{7.5}{8.8}\renewcommand{\arraystretch}{1.08}
+\tc{tab:budget}{Provisional resource and budget items (TBD)}
+\begin{tabularx}{\linewidth}{|P{23mm}|Y|c|}
+\hline\thd\sans Line item & \sans Specification / quantity & \sans Cost\\\hline
+Carbide inserts & 1 ISO grade/coating, 10--20 (Track~A) & TBD\\\hline
+Workpiece stock & 1 steel bar lot, traceable (Track~A) & TBD\\\hline
+Chemicals \& PPE & Reagent, neutraliser, PPE, waste & TBD\\\hline
+Kinematic fixture & Workshop machining, stops, fasteners & TBD\\\hline
+Instrument hours & Lathe, microscope, 3D/SEM slots & TBD\\\hline
+ISO~3685:1993 & Library access or licensed copy & TBD\\
+\hline
+\end{tabularx}
+\studynote{Internal lab access may cover lathe, microscope, and ISO~3685; Track~B omits bar stock and lathe.}
+\end{grid}
+\end{minipage}
 
-\sub{What to report}
-Display both changes for each corner in millimetres. Identify initially clear controls. A mean contrast near zero can arise when both changes are small or when both are large and similar. Only the first pattern supports a stable reading through treatment.
+\medskip
+\begin{grid}
+\compacttype{7.5}{8.8}\renewcommand{\arraystretch}{1.08}
+\tc{tab:schedule}{Proposed 16-week (two-semester) execution schedule and gates}
+\begin{tabularx}{\linewidth}{|P{27mm}|P{14mm}|Y|Y|}
+\hline\thd\sans Phase & \sans Weeks & \sans Core activities & \sans Gate / deliverable\\\hline
+1. Approvals \& std. & 1--3 & Obtain ISO~3685:1993, EHS/SDS approval, lathe/microscope/3D-SEM bookings, and dated Scopus/WoS search; check Bushlya~2024 \& Bertolini~2023 full texts. & Signed Table~\ref{tab:spec} and safety clearance before lab work.\\\hline
+2. Fixture \& setup & 4--5 & Machine/verify kinematic fixture; stage-micrometer calibration; recruit \& train 3 readers + 2 graders; verify Track~A 1-day cutting trial (or Track~B $\ge 20$ photos). & Verified deposit presence, pixel scale, and dry-run recording sheet.\\\hline
+3. Feasibility pilot & 6--7 & Process 10 deposit + 10 clean corners ($\ge 4$ inserts); run ANOVA variance split ($k=2$ vs.\ $3$), semi-auto vs.\ manual test, high-mag.\ checks, and timing audit. & Pilot report, measured Table~\ref{tab:gum}, upper-80\% SD sizing ($\le 150$ cap). Pause on gate fail.\\\hline
+4. Main campaign & 8--12 & Machine/collect sized cohort; execute $W_0$, soft-removal subset, stepwise $W_1^*$, $W_2$ subset, and stratified 3D/SEM-EDS ($\ge 12$ corners); blind intermixed reading. & Locked coordinate logs, residuals, and complete attrition counts.\\\hline
+5. Analysis \& thesis & 13--16 & Mixed model, TOST, noise-adjusted spread, LoA, $0.30\unit{mm}$ crossings, held-out cleaning rule, station-level bounds, write-up, and tagged code release. & Final BTP thesis, reproducible package, and cleaning threshold card.\\
+\hline
+\end{tabularx}
+\end{grid}
 
-Opposite shifts on two corners may cancel in an insert average while changing a decision for either corner. Count crossings of the inspection limit by direction. Identify cases that repeatability alone makes ambiguous. A crossing cannot establish retrospectively when a tool should have been retired.
-
-\sub{Implications for monitoring}
-If job-specific offsets are credible, compare label definitions on the same held-out inserts with signal processing fixed. If registration fails preferentially on heavily covered corners, investigate another datum or measurement technique. Restricting prediction to readable images would leave the difficult cases unevaluated.
-
-Report the number of inserts for which the preferred model changes, alongside the difference in average error. If a single job accounts for most of the change, repeat the comparison without that job and report both estimates. This check can distinguish a local calibration problem from a recurring sensitivity to the wear definition.
-
-Specimen collection and treatment still require laboratory and supervisor approval.
-
-\subsection*{Data Availability and Research Assistance}
-The \href{\RepoURL/tree/\EvidenceRevision}{project archive} records the computational evidence used in this proposal. Table~\ref{tab:provenance} identifies the public data sources. The two sets of published surface images carry their original attribution. The workflow diagrams were rendered with Mermaid. Codex assisted with literature retrieval, synthesis, LaTeX preparation and document checks. Recorded computational reviews do not constitute external peer review. The team and supervisor retain responsibility for interpretation and approval of the proposed work.
+\medskip
+\begin{grid}
+\compacttype{7.5}{8.8}\renewcommand{\arraystretch}{1.08}
+\tc{tab:risks}{Key project risks, mitigations, and guaranteed fallback deliverables}
+\begin{tabularx}{\linewidth}{|P{31mm}|P{14mm}|Y|Y|}
+\hline\thd\sans Risk & \sans Likelihood & \sans Mitigation & \sans Fallback deliverable\\\hline
+No lathe time (Track~A) & Med. & Book 1-day trial early; prepare named shop supplier in parallel. & Switch to Track~B retired inserts ($\ge 20$ verified photos).\\\hline
+No 3D / SEM-EDS access & Med. & Request institute slot in Week~1; keep 100\% optical high-mag.\ check. & Report optical shifts and GUM budget only; withhold carbide-loss attribution.\\\hline
+Acid attacks Co binder & Low--Med. & Clean controls + stepwise time limit; monitor grain pull-out. & Shift to soft mechanical removal (wood/plastic) + report etch limit.\\\hline
+Too few deposits / corners & Med. & Track~A low-speed trial; Track~B intake photo screen before cutting. & Report precision-limited baseline repeatability and control calibration.\\\hline
+Registration / datum fails & Low--Med. & Unworn fresh image (Track~A), kinematic stops, held-back landmark. & Publish audited datum-failure analysis showing optical protocol limits.\\\hline
+High noise swamps $\pm 15\um$ & Med. & Pilot variance split; target fixture improvements before main study. & Report measured Gauge R\&R and required precision threshold for cleaning.\\
+\hline
+\end{tabularx}
+\end{grid}
+\clearpage

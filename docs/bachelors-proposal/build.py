@@ -1,4 +1,4 @@
-"""Portable, out-of-tree build of the two-column undergraduate proposal."""
+"""Portable, out-of-tree build of the Bachelor's project proposal PDF."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -22,22 +22,33 @@ def main():
         raise SystemExit("Need library.bib from the bundle or refs/library.bib from the repository.")
     folder = args.output or (HERE / "build" if bib.parent == HERE else ROOT / "output" / "pdf")
     folder.mkdir(parents=True, exist_ok=True)
-    paths = [*HERE.glob("*.tex"), *HERE.glob("sections/*.tex"),
-             *[HERE / "figures" / f for f in ("fig005.png","fig007.png","mermaid.json",
-               "inspection.mmd","inspection.pdf","evaluation.mmd","evaluation.pdf")],
-             HERE / "build.py", HERE / "README.md"]
+    active_sections = [
+        "00-front.tex", "01-background.tex", "02-literature.tex", "03-synthesis.tex",
+        "05-methods.tex", "06-results.tex", "07-conclusions.tex", "08-appendix.tex",
+        "10-bibliography.tex",
+    ]
+    paths = [
+        *HERE.glob("*.tex"),
+        *[HERE / "sections" / s for s in active_sections],
+        HERE / "figures" / "fig007.png",
+        HERE / "figures" / "edge_schematic.tex",
+        HERE / "figures" / "workflow_tikz.tex",
+        HERE / "figures" / "inspection.mmd",
+        HERE / "build.py",
+        HERE / "README.md",
+    ]
     with tempfile.TemporaryDirectory(prefix="turning-tex-") as tmp:
         workspace = Path(tmp)
         for p in paths:
             local = workspace / p.relative_to(HERE)
-            local.parent.mkdir(exist_ok=True)
+            local.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(p, local)
         shutil.copyfile(bib, workspace / "library.bib")
         latex = ["pdflatex", "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", "main.tex"]
         for cmd in [latex, ["biber", "main"], latex, latex, latex]:
             run = subprocess.run(cmd, cwd=workspace, capture_output=True)
             if run.returncode:
-                raise SystemExit((run.stdout + run.stderr).decode(errors="replace")[-2500:])
+                raise SystemExit((run.stdout + run.stderr).decode(errors="replace")[-3000:])
         log = (workspace / "main.log").read_text(errors="replace")
         blg = (workspace / "main.blg").read_text(errors="replace")
         if "WARN -" in blg or "ERROR -" in blg:
