@@ -12,15 +12,16 @@ import pilot_schedule
 import probe_order
 import rotational_margin
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 class PlanningChecks(unittest.TestCase):
     def test_frozen_examples(self):
-        root = Path(__file__).resolve().parents[1]
         for file, value in (
             ("experiments/paired-label-sensitivity/runs/2026-12-12-01-gain-bounds/gain-grid.json", paired_gain.grid()),
             ("experiments/second-cut-history/runs/2026-12-12-01-order-bias/order-grid.json", probe_order.evaluate()),
         ):
-            self.assertEqual(json.loads((root / file).read_text(encoding="utf-8")),
+            self.assertEqual(json.loads((ROOT / file).read_text(encoding="utf-8")),
                              json.loads(json.dumps(value)))
 
     def test_small_exact_gain_cases(self):
@@ -33,9 +34,8 @@ class PlanningChecks(unittest.TestCase):
             paired_gain.gain_bounds(1, 2, 3, 2, 0)
 
     def test_geometric_bound_and_public_example(self):
-        root = Path(__file__).resolve().parents[1]
-        panel = root / "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json"
-        output = root / "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/margins.json"
+        panel = ROOT / "experiments/reference-speed-rpm/runs/2026-12-12-01-rotation/rotation.json"
+        output = ROOT / "experiments/diameter-order-budget/runs/2026-12-12-01-feasibility/margins.json"
         observed = rotational_margin.example(json.loads(panel.read_text(encoding="utf-8")))
         for key, saved in json.loads(output.read_text(encoding="utf-8")).items():
             for rule, expected in saved["minimum_fraction"].items():

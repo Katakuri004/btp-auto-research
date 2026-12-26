@@ -154,8 +154,6 @@ def check_lock(lock):
 def load_locks(root):
     folder = queue_root(root) / "locks"
     locks = {}
-    if not folder.is_dir():
-        return locks
     for path in sorted(folder.glob("*.json")):
         lock = record(path)
         check_lock(lock)
@@ -183,8 +181,6 @@ def audit(root, agent_id, action, detail):
 def select(config, locks, reference=None):
     """Return the index of the next claimable item, or None. Pure: no I/O."""
     items = config["items"]
-    if not items:
-        return None
     held = live_locks(locks, reference)
     mode = config["dispatch_mode"]
     free = [i for i, item in enumerate(items) if item["state"] == "queued" and item["id"] not in held]
@@ -203,6 +199,21 @@ def blocking_predecessors(config, index):
     return [item["id"] for item in config["items"][:index] if item["state"] not in ("done", "dead")]
 
 
+def retire(root, queue_id, item, lock, reason, expired_at, recorded_at):
+    item["state"] = "dead"
+    write_json(dead_path(root, queue_id), {
+        "queue_id": queue_id,
+        "hypothesis_id": item.get("hypothesis_id"),
+        "reason": reason,
+        "attempts": item["attempts"],
+        "last_agent": lock["agent_id"],
+        "last_state": lock["state"],
+        "expired_at": expired_at,
+        "recorded_at": recorded_at,
+        "needs_human": True,
+    })
+
+
 def reap(root, config, locks, *, reference=None):
     """Expire stale leases back to the ring or the dead-letter queue."""
     reference = reference or now()
@@ -212,18 +223,8 @@ def reap(root, config, locks, *, reference=None):
             continue
         _, item = find_item(config, queue_id)
         if item["attempts"] >= config["max_attempts"]:
-            item["state"] = "dead"
-            write_json(dead_path(root, queue_id), {
-                "queue_id": queue_id,
-                "hypothesis_id": item.get("hypothesis_id"),
-                "reason": "lease expired after the maximum number of attempts",
-                "attempts": item["attempts"],
-                "last_agent": lock["agent_id"],
-                "last_state": lock["state"],
-                "expired_at": lock["expires_at"],
-                "recorded_at": stamp(reference),
-                "needs_human": True,
-            })
+            retire(root, queue_id, item, lock, "lease expired after the maximum number of attempts",
+                   lock["expires_at"], stamp(reference))
             action = "dead-letter"
         else:
             item["state"] = "queued"
@@ -305,7 +306,6 @@ def op_claim(root, args):
         "run_path": None,
         "hypothesis_id": item.get("hypothesis_id"),
     }
-    check_lock(lock)
     item["state"] = "claimed"
     item["attempts"] += 1
     if config["dispatch_mode"] in ("ring", "window"):
@@ -323,7 +323,6 @@ def op_claim(root, args):
 
 
 def held_lock(root, queue_id, agent, *, force=False):
-    require(re.fullmatch(QUEUE_ID, queue_id), "invalid queue id")
     path = lock_path(root, queue_id)
     require(path.is_file(), f"no lock held on {queue_id}")
     lock = record(path)
@@ -349,7 +348,6 @@ def op_heartbeat(root, args):
                 (lock.get("hypothesis_id") is None or parts[1] == lock["hypothesis_id"]),
                 "run path must belong to the locked hypothesis")
         lock["run_path"] = args.run_path
-    check_lock(lock)
     write_json(lock_path(root, args.queue_id), lock)
     audit(root, args.agent, "heartbeat", {"queue_id": args.queue_id, "state": lock["state"]})
     publish(root, args.branch, f"queue: heartbeat {args.queue_id}", offline=args.offline)
@@ -363,18 +361,7 @@ def op_release(root, args):
     if args.reason == "blocked":
         require(args.note.strip(), "describe the blocker and what would resolve it")
     if item["attempts"] >= config["max_attempts"]:
-        item["state"] = "dead"
-        write_json(dead_path(root, args.queue_id), {
-            "queue_id": args.queue_id,
-            "hypothesis_id": item.get("hypothesis_id"),
-            "reason": args.note or args.reason,
-            "attempts": item["attempts"],
-            "last_agent": lock["agent_id"],
-            "last_state": lock["state"],
-            "expired_at": None,
-            "recorded_at": stamp(now()),
-            "needs_human": True,
-        })
+        retire(root, args.queue_id, item, lock, args.note or args.reason, None, stamp(now()))
         outcome = f"{args.queue_id} moved to the dead-letter queue"
     else:
         item["state"] = "queued"
@@ -624,7 +611,6 @@ def add_parser(commands):
                             ("dlq", "List dead-letter entries"),
                             ("verify", "Check queue invariants")):
         shared(actions.add_parser(name, help=help_text), agent=False)
-    return queue
 
 
 def run(args, root=ROOT):

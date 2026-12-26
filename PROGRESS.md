@@ -4,7 +4,7 @@
 
 **12 queue items** · 0 waiting · 0 in progress · 12 completed · 0 need help
 
-**24 of 34 hypotheses have results** across 34 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**26 of 36 hypotheses have results** across 36 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
@@ -31,14 +31,16 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 
 ## Results by hypothesis
 
-**17 positive** · **10 negative** · **6 inconclusive** · **1 invalid**
+**17 positive** · **11 negative** · **7 inconclusive** · **1 invalid**
 
-**31 of 34 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**33 of 36 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
+| [Does structured flank-wear label error change ranking, replacement and transfer conclusions more than iid error of equal energy?](experiments/label-structure-flip/hypothesis.json)<br>[2026-12-25 · synthetic · structure](experiments/label-structure-flip/runs/2026-12-25-05-structure/REPORT.md) | 🟠 Inconclusive · retest | claude-campaign-25 | [result-review-label-25](experiments/label-structure-flip/runs/2026-12-25-05-structure/result-review.json) | [29m 37s](experiments/label-structure-flip/runs/2026-12-25-05-structure/result.json) |
+| [Does layer-by-layer coupon shrinkage rival the designed shoulder contrast in the geometry-aware turning proposal?](experiments/coupon-layer-compliance/hypothesis.json)<br>[2026-12-25 · analytic · layers](experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/REPORT.md) | 🔴 Negative · drop | claude-geometry-25 | [result-review-25](experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/result-review.json) | [2m 1s](experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/result.json) |
 | [Can two observation windows separate a reversible pause response from permanent wear in turning?](experiments/pause-wear-separation/hypothesis.json)<br>[2026-12-22 · synthetic · cooling](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md) | 🔴 Negative · drop | codex-cool-22 | [codex-turning-19](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/result-review.json) | [2m 36s](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/result.json) |
 | [Can paired speed observations in training improve one production trace on a held turning speed?](experiments/paired-training-transfer/hypothesis.json)<br>[2026-12-22 · synthetic · contrast](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/REPORT.md) | 🔴 Negative · drop | codex-pairs-1 | [codex-bound-22](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/result-review.json) | [3m 30s](experiments/paired-training-transfer/runs/2026-12-22-01-contrast/result.json) |
 | [How does a change of turning speed affect prediction bands calibrated on whole inserts?](experiments/insert-interval-coverage/hypothesis.json)<br>[2026-12-22 · synthetic · bands](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/REPORT.md) | 🟢 Positive · advance | codex-interval-1 | [codex-turning-19](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/result-review.json) | [2m 50s](experiments/insert-interval-coverage/runs/2026-12-22-01-bands/result.json) |
@@ -88,7 +90,7 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | [M01 · Reference-speed probe improves flank-wear estimation](experiments/matched-reference-speed/hypothesis.json) | On hold | Await lab inventory and sign-off, then use the pilot worksheet to freeze wear-change tolerance, valid coverage, and added time and stock limits. |
 | [M02 · Axial land compliance can mimic a reference-pass signal difference](experiments/matched-land-compliance/hypothesis.json) | On hold | Read the beam and shaft locators in knowledge/reviews/book-chapter-mechanics.md. Obtain support geometry and local diameter/runout, bound expected deflection, and plan paired same-speed position checks only if geometry or repeatability warrants it. |
 | [M04 · Does the widest measured wear region move farther than optical repositioning can explain?](experiments/peak-location/hypothesis.json) | On hold | Obtain approved complete calibrated profiles with stable spatial references and independent no-cut repeats. Freeze registration, tie and censoring rules and effect thresholds, then review a plan before testing. Public scalar VBmax cannot locate a peak. |
-| [M05 · Suspected deposits can bias a readable mean flank-width measurement](experiments/deposit-boundary/hypothesis.json) | On hold | Keep on hold. See knowledge/reviews/wear-boundary.md and C61-C72. Obtain independent retired turning edges, supervisor approval and a validated boundary reference. Define matched clear controls, no-cut repeats, coverage and an error margin in mm before independent design review. Never clean between A and B. |
+| [M05 · Suspected deposits can bias a readable mean flank-width measurement](experiments/deposit-boundary/hypothesis.json) | On hold | Keep on hold. 2026-12-25 team decision: the next attempt uses the design in knowledge/reviews/campaign-2026-12-25/proposal-S-A3-v2.md (terminal cleaned edge with a within-corner second-clean control as the verified fixed-station reference; insert-clustered precision, about 99 deposit-bearing corners from at least 33 inserts; preregistered reading protocol). Before independent design review: obtain retired turning edges with recoverable material and Vc, supervisor approval, etchant safety approval and reader consent; read ISO 3685:1993 section 8.3 and Annex G; set the practical allowance in mm (UNKNOWN). Keep the wear-boundary.md prerequisites: matched clear controls, no-cut repeats and coverage. Never clean between A and B, and do not reuse S-C's A/B corners before that study ends. |
 | [M07 · Thermal carryover within a paired visit](experiments/same-speed-thermal-carryover/hypothesis.json) | On hold | Await supervised lathe access, fast optical repeatability checks and feasible safe delays before collecting the physical repeat. |
 | [M08 · Coolant delivery adds observation-state variation](experiments/coolant-vibration/hypothesis.json) | On hold | Use the lubrication screen in knowledge/reviews/lubrication-screen.md. Confirm coolant use and approved idle states, then plan matched-RPM state contrast and same-state repeats if applicable. |
 | [M09 · Sensor mounting shifts usable vibration bands](experiments/sensor-mount-repeatability/hypothesis.json) | On hold | Await candidate fixture and sensor dimensions, then size the repeatability check before deciding on CAD or ANSYS work. |
@@ -113,6 +115,8 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | codex-pairs-1 | 0 | 0 | 1 | 1 | 0 |
 | independent-output-reviewer | 0 | 0 | 0 | 0 | 2 |
 | availability-review | 0 | 0 | 0 | 0 | 1 |
+| claude-campaign-25 | 0 | 0 | 0 | 1 | 0 |
+| claude-geometry-25 | 0 | 0 | 0 | 1 | 0 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | flow-review | 0 | 0 | 0 | 0 | 1 |
 | grid-reviewer | 0 | 0 | 0 | 0 | 1 |
@@ -121,6 +125,8 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | modal-reviewer | 0 | 0 | 0 | 0 | 1 |
 | pause-reviewer | 0 | 0 | 0 | 0 | 1 |
 | quality-22 | 0 | 0 | 0 | 0 | 1 |
+| result-review-25 | 0 | 0 | 0 | 0 | 1 |
+| result-review-label-25 | 0 | 0 | 0 | 0 | 1 |
 | Unrecorded | 0 | 0 | 0 | 3 | 0 |
 
 The first three columns count queue items. The last two count attempts. These are recorded agent IDs. A shared ID can represent several sessions.
@@ -137,6 +143,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-19 | 5 | 2 | 17 |
 | 2026-12-21 | 3 | 3 | 20 |
 | 2026-12-22 | 0 | 5 | 24 |
+| 2026-12-25 | 0 | 2 | 26 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 

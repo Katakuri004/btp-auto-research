@@ -5,6 +5,7 @@ Usage:
   python verify_refs.py refs/library.bib --mailto you@uni.edu --out report.md
 """
 import argparse
+from collections import Counter
 import difflib
 import json
 from pathlib import Path
@@ -53,8 +54,6 @@ def get(url, params=None):
 
 
 def first_surname(authors):
-    if not authors:
-        return ""
     a = authors.split(" and ")[0].strip()
     surname = a.split(",")[0] if "," in a else (a.split() or [""])[-1]
     toks = norm(surname)
@@ -142,9 +141,7 @@ def main():
     for key, _typ, f in entries:
         rows.append(check(key, f, a.mailto))
         time.sleep(0.5)
-    counts = {}
-    for _, status, _, _, _ in rows:
-        counts[status] = counts.get(status, 0) + 1
+    counts = Counter(status for _, status, _, _, _ in rows)
     summary = f"Checked {len(rows)} entries. " + ", ".join(f"{key} {value}" for key, value in sorted(counts.items()))
     if not rows:
         summary = "EMPTY: no BibTeX entries to verify."

@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import research
+import research_queue
 
 
 class ResearchLedgerTest(unittest.TestCase):
@@ -208,8 +209,6 @@ class IndependentValidationTest(unittest.TestCase):
         return self.write("result-review.json", {**review, **overrides})
 
     def test_queue_gate_requires_committed_review_and_matching_run(self):
-        import research_queue
-
         item = {"hypothesis_id": self.hypothesis_id}
         lock = {"run_path": self.folder.relative_to(self.root).as_posix()}
         files = self.write_result(self.commit_design())
