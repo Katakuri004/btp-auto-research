@@ -733,3 +733,20 @@ We used the supplied Word review to compare layout, identify topics and follow t
 | Cutting medium, temperature and finish, supplied review [49] | [Binali et al.](cards/binali2023aspects.md) | Full text |
 
 [Claims C192–207](CLAIMS.md) document the eight sources. C208–213 specify locations for six existing works used in comparisons. The [paper](../output/pdf/CNC-TURNING-PROPOSAL.pdf) cites 67 works, of which 64 occur in Section II. Two institutional theses entered the common bibliography with their direct university links. The [metadata audit](reviews/ref-check.md) separates title-search suggestions from accepted references. Nothing in this extension establishes a signed cleaning correction for turning or priority for the design.
+
+## 2026-12-27 — Jury challenge to the three-state measurement claim
+
+Exploratory, targeted verification for the [jury review](reviews/jury-2026-12-27/README.md) of revision ea3f25f. Web search with no year restriction, no language filter and no platform-wide exclusion. Numbers refer to displayed ranked search items. They overlap and do not provide a systematic-review denominator. We sought a prior result with CNC turning, removal, a repeated control treatment, fixed-station signed mean width and missing stations. We also checked the units and source of the main error scales. No additional paper was inserted into the frozen proposal.
+
+- 6 displayed · `turning insert flank wear measurement width before after removal adhered workpiece metal etching built up layer flank wear land optical measurements VB`
+- 6 displayed · `turning carbide measurement flank wear before and after cleaning etching adhering material tool wear width flank surface adhered metal removal 3D cutting tools`
+- 6 displayed · `"flank wear" "before and after" etching removal adhered material turning cutting insert wear width stainless steel measurement repeat cleaning`
+- 6 displayed · `ISO 3685 1993 section 8.3 flank wear adherent material removed zone B annex G wear measurement turning single point tools`
+- 5 displayed · `"flank wear" "before and after" etching tool flank workpiece transfer turning measurement land width adhesion -milling`
+- 5 displayed · `"flank wear" tool wear "after cleaning" lathe turning wear measurement before built-up edge microscopy width metrology insert`
+- 5 displayed · `S32750 Seid Ahmed Paiva Veldhuis etching tool wear volume flank wear turning adhesion metrology Holst tool segmentation cleaning`
+- 5 displayed · `"Xiang" "robot-assisted optical approach" measurement wear development "12.5" µm Production Engineering flank tool 4.8 µm`
+
+Only primary publisher and university records were used to verify content. Excerpts, commercial catalogues, unofficial standards copies and reposts were not evidence. We rechecked [Hoier](cards/hoier2018topography.md), [Seid Ahmed](cards/seidahmed2017volume.md), [Sirtuli](cards/sirtuli2025notch.md), [Latifzada](cards/latifzada2013estimation.md), [Daicu and Oancea](cards/daicu2022methodology.md) and the publisher's indexed §4.2 excerpt for [Xiang](cards/xiang2026optical.md). The [ISO catalogue](https://www.iso.org/standard/9151.html) establishes the standard's scope only. The institution still needs to check the full provisions.
+
+The one new direct comparator selected for detailed screening was [Holmberg et al.](cards/holmberg2024alloy.md). We recorded the paper for review before inclusion. It documents staged removal and evaluates maximum width. The accessible passages do not supply this project's signed three-state mean. Rechecking the detailed material and cutting parameters added C214–215 and the comparator added C216–217. This bounded check cannot certify worldwide novelty.

@@ -224,3 +224,10 @@ Project scaffold created.
 - Compared 64 works in Section II and cited 67 overall. [Eight new cards and the search record](search-log.md) support C192–213 together with six existing cards. The [registry review](reviews/ref-check.md) documents all four exceptions. The two institutional theses retain their university links.
 - Checked all 31 rendered pages, 36 report destinations and 67 bibliography links. Verified that the independent build of the source-only ZIP reproduces the PDF text and layout. No private data, new trials, queue changes or edits to the human brief or manuscript.
 - Continue in [future work](../docs/bachelors-proposal/sections/07-conclusions.tex) and [metadata](../docs/bachelors-proposal/metadata.tex) when the team supplies them. M05 still requires the standard, access, a practical allowance, appropriate specimens and independent design approval. Desktop token usage UNKNOWN.
+
+## 2026-12-27 — Jury review and reproduction audit
+
+- Reviewed the 31-page article at ea3f25f. Saved [prioritized changes and defence questions](reviews/jury-2026-12-27/README.md) separately. The paper, ZIP, bibliography, measurement plan and all runs remain unchanged.
+- Rebuilt the standalone PDF with matching layout text. Replayed 35 completed calculations and one expected assertion, ran 14 original checkers and reconciled [57 numerical files and four console summaries](reviews/jury-2026-12-27/audit.md). All decisions held. R01 needs its support range qualified and R15 needs both offset signs.
+- Rechecked the 74-entry library, selected original passages and a [staged removal comparator](cards/holmberg2024alloy.md). The [search log](search-log.md) and C214–217 record the scope. No external peer review or physical measurement took place.
+- Await the team's revision choices. Resolve the target population, treatment controls and practical allowance before a protocol change. No queue action, new hypothesis or data upload. Desktop token use UNKNOWN.
