@@ -1,0 +1,74 @@
+flowchart TD
+    %% V3 Safe, Ordered Decision Flowchart for Flank-Wear Cleaning Assessment
+    %% Replaces V2 workflow_tikz.tex (fixes inverted g1 gate, unsubstantiated +-50 um g2, and unsafe o5 "else no-clean ok")
+
+    S0["Start: Specimen Intake & Manifest Binding<br/>(Verify ISO turning insert, alloy/grade match,<br/>OOD check, kinematic seating, pre-treatment grading)"]
+
+    G0{"Step 0: Technical &<br/>Datum Validity?<br/>(Manifest intact, fiducial ok,<br/>reg. residual &lt;= gate, no failure)"}
+    O_FAIL["STATE 5 — TECHNICAL FAILURE<br/>Quarantine specimen. Log failure code.<br/>Do NOT interpret ΔW.<br/>Action: Retain approved inspection practice;<br/>re-capture or escalate."]
+
+    G_OOD{"Step 0b: Within<br/>Validated Domain?<br/>(Same alloy, carbide grade, coating,<br/>wear mode, coolant, W0 range)"}
+    O_OOD["STATE 4 — OUT-OF-DISTRIBUTION<br/>Outside validated alloy/grade/mode envelope.<br/>Do NOT apply empirical rule.<br/>Action: Retain approved inspection practice<br/>(clean if standard/SOP requires)."]
+
+    G1{"Step 1: TOST Control<br/>Equivalence Gate<br/>(Worn Tier 1/2 Controls:<br/>90% CI wholly inside [-δ_eq, +δ_eq]?)"}
+    O_CTRL_FAIL["CONTROLS FAIL / UNACCEPTABLE<br/>Treatment shifts worn substrate beyond ±δ_eq.<br/>Causal deposit attribution BLOCKED.<br/>Report optical shift + control failure only.<br/>Action: Retain approved inspection practice."]
+    O_CTRL_INC["CONTROLS INCONCLUSIVE<br/>90% CI crosses ±δ_eq (underpowered/noisy).<br/>Do NOT claim treatment equivalence.<br/>Action: Expand pilot or halt attribution;<br/>retain approved inspection practice."]
+
+    G2{"Step 2: Missingness &<br/>Readability Check<br/>(Complete map or sensitivity<br/>bounds agree across ±δ?)"}
+    O_UNREAD["STATE 3 — UNCERTAIN / UNREADABLE<br/>Boundary obscured or bounds cross ±δ<br/>(MNAR informative missingness).<br/>Do NOT impute or drop silently.<br/>Action: Flag unreadable; clean if safe &amp; SOP<br/>permits, else retain approved inspection practice."]
+
+    G3{"Step 3: Pre-Specified<br/>Study-Level TOST<br/>(90% CI of DiD wholly<br/>inside [-δ, +δ]?)"}
+    O_NEGL["Study mean shift within ±δ<br/>(Proceed to Step 5 to check<br/>opposite-sign cancellation &amp; spread)"]
+
+    G4{"Step 4: Study-Level<br/>Effect vs ±δ<br/>(95% CI of DiD wholly<br/>outside [-δ, +δ]?)"}
+    O_EFF["Meaningful mean shift (&gt;δ)<br/>(Proceed to Step 5 &amp; verify<br/>3D/SEM-EDS + 0.30 mm crossings)"]
+    O_INC["Study CI inconclusive<br/>(Spans ±δ boundary)<br/>NO rule claim allowed.<br/>Action: Retain approved inspection practice."]
+
+    G5{"Step 5: Excess Spread &amp;<br/>Rule Validation Check<br/>(Excess spread σ_exc &gt; 0 OR<br/>validated rule meets sensitivity<br/>lower CI bound target?)"}
+    O_NO_RULE["CONSERVATIVE DEFAULT<br/>No reliable cleaning rule established<br/>(underpowered / unvalidated / mixed signs).<br/>Action: Retain existing approved<br/>inspection practice. (NO 'no-clean ok'!)"]
+
+    G6{"Step 6: Validated<br/>Per-Corner Guard-Band<br/>Evaluation<br/>(Uncleaned features +<br/>3-state label uncertainty)"}
+    O_ST1["STATE 1 — CLEANING INDICATED<br/>Predicted significant interference or<br/>critical-boundary contact (q_j).<br/>Action: Perform verified stepwise cleaning<br/>before VB_B reading."]
+    O_ST2["STATE 2 — CLEANING NOT INDICATED<br/>(WITHIN VALIDATED CONDITIONS ONLY)<br/>Independent validation lower 95% CI bound<br/>on sensitivity met; zero boundary contact;<br/>readable uncleaned map.<br/>Action: Proceed with optical VB_B reading;<br/>log rule version &amp; audit sample rate."]
+    O_ST3["STATE 3 — UNCERTAIN / INDETERMINATE<br/>Inside guard band or low confidence.<br/>Action: Treat as cleaning-indicated or<br/>retain approved inspection practice."]
+
+    S0 --> G0
+    G0 -->|No| O_FAIL
+    G0 -->|Yes| G_OOD
+    G_OOD -->|No| O_OOD
+    G_OOD -->|Yes| G1
+
+    G1 -->|Unacceptable: outside ±δ_eq| O_CTRL_FAIL
+    G1 -->|Inconclusive: crosses ±δ_eq| O_CTRL_INC
+    G1 -->|Equivalent: wholly inside ±δ_eq| G2
+
+    G2 -->|No / Partially obscured| O_UNREAD
+    G2 -->|Yes| G3
+
+    G3 -->|Yes| O_NEGL
+    G3 -->|No| G4
+    G4 -->|Yes| O_EFF
+    G4 -->|No: inconclusive| O_INC
+
+    O_NEGL --> G5
+    O_EFF --> G5
+    O_INC --> O_NO_RULE
+
+    G5 -->|No / Validation insufficient| O_NO_RULE
+    G5 -->|Yes: independently validated| G6
+
+    G6 -->|High risk / contact q_j| O_ST1
+    G6 -->|Validated low risk| O_ST2
+    G6 -->|Guard band / uncertain| O_ST3
+
+    classDef fail fill:#fde8e8,stroke:#9b1c1c,color:#7f1d1d,stroke-width:1.5px;
+    classDef warn fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px;
+    classDef safe fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e,stroke-width:1.5px;
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px;
+    classDef gate fill:#f1f5f9,stroke:#334155,color:#0f172a,stroke-width:1.2px;
+
+    class O_FAIL,O_CTRL_FAIL fail;
+    class O_OOD,O_CTRL_INC,O_UNREAD,O_INC,O_NO_RULE,O_ST3 warn;
+    class O_ST1 safe;
+    class O_ST2 ok;
+    class O_NEGL,O_EFF,G0,G_OOD,G1,G2,G3,G4,G5,G6 gate;
