@@ -1,0 +1,40 @@
+{
+  "experiment": "E04_image_registration_benchmark",
+  "git_commit": "be86634704f2ca91146c1e001593c339b5100791",
+  "seed": 20261227,
+  "ransac_seed": 17,
+  "software": {
+    "python": "3.12.16",
+    "opencv_python_headless": "5.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0",
+    "akaze_available": false
+  },
+  "runtimes_s": {
+    "reproduce_baseline": 113.699,
+    "diagnosis": 197.212,
+    "real_longitudinal": 298.542,
+    "synthetic_benchmark": 495.482
+  },
+  "files": [
+    "REPORT.md",
+    "common.py",
+    "diagnosis.py",
+    "figures/fig1_scale_bar_pollution.png",
+    "figures/fig2_real_success_vs_failure.png",
+    "figures/fig3_synthetic_error_curves.png",
+    "figures/fig4_longitudinal_decay_and_roc.png",
+    "figures/fig5_runtime_comparison.png",
+    "make_figures.py",
+    "real_longitudinal.py",
+    "reproduce_baseline.py",
+    "results/baseline_reproduction.json",
+    "results/diagnosis.json",
+    "results/real_longitudinal.json",
+    "results/synthetic_benchmark.json",
+    "synthetic_benchmark.py",
+    "test_e04.py"
+  ]
+}
