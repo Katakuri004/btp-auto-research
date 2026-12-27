@@ -195,3 +195,61 @@ def test_exploratory_metadata_flags() -> None:
     assert res["five_state_wrapper_audit"]["unvalidated_skip_count"] == 0
     assert res["five_state_wrapper_audit"]["adversarial_probes_all_safe"] is True
     assert "development_riley_2020" in res["riley_2020_sizing_constraint"]
+
+
+def test_safe_wrapper_rejects_high1_fail_open_inputs() -> None:
+    import pytest
+
+    class LowRiskModel:
+        def predict_proba(self, X):
+            return np.tile([0.99, 0.01], (len(X), 1))
+
+    wrapper = e13.SafeCleaningRuleWrapper(LowRiskModel(), model_validated=True)
+
+    # NaN / disordered constructor thresholds must raise ValueError
+    with pytest.raises(ValueError):
+        e13.SafeCleaningRuleWrapper(LowRiskModel(), model_validated=True, p_skip_max=float("nan"))
+    with pytest.raises(ValueError):
+        e13.SafeCleaningRuleWrapper(LowRiskModel(), model_validated=True, u_single_um=float("nan"))
+    with pytest.raises(ValueError):
+        e13.SafeCleaningRuleWrapper(LowRiskModel(), model_validated=True, p_skip_max=0.5, p_clean_min=0.4)
+
+    def base_feat(**overrides):
+        d = {
+            "deposit_area_fraction": 0.01,
+            "boundary_intersection_length_um": 0.0,
+            "n_obscured_stations": 0.0,
+            "dist_from_cutting_edge_clipped_um": 120.0,
+            "min_dist_to_qj_clipped_um": 40.0,
+            "log_deposit_aspect_ratio": 0.5,
+            "touches_boundary": 0.0,
+            "mean_opacity": 0.4,
+            "w_obs_uncleaned_um": 200.0,
+        }
+        d.update(overrides)
+        return d
+
+    # Valid clean low-risk interior deposit passes ONLY when every check is strictly valid
+    ok = wrapper.evaluate(e13.SpecimenContext(features=base_feat(), w_obs_um=200.0))
+    assert ok["state"] == e13.RULE_STATE_NO_CLEAN
+
+    bad_cases = [
+        e13.SpecimenContext(features=base_feat(deposit_area_fraction=-5.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(deposit_area_fraction=5.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(boundary_intersection_length_um=-100.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(touches_boundary=1.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(n_obscured_stations=5.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(min_dist_to_qj_clipped_um=0.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(mean_opacity=-2.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(deposit_area_fraction=False), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(), w_obs_um=200.0, manifest_ok="false"),  # type: ignore[arg-type]
+        e13.SpecimenContext(features=base_feat(), w_obs_um=200.0, dual_grader_agree="no"),  # type: ignore[arg-type]
+        e13.SpecimenContext(features=base_feat(), w_obs_um=200.0, n_readable_stations=12),
+        e13.SpecimenContext(features=base_feat(w_obs_uncleaned_um=296.0), w_obs_um=200.0),
+        e13.SpecimenContext(features=base_feat(), w_obs_um=np.complex128(200 + 1j)),  # type: ignore[arg-type]
+        e13.SpecimenContext(features=["bad"], w_obs_um=200.0),  # type: ignore[arg-type]
+    ]
+    for ctx in bad_cases:
+        out = wrapper.evaluate(ctx)
+        assert out["skip_cleaning_permitted"] is False, f"Failed open on {ctx}: {out}"
+        assert out["state"] != e13.RULE_STATE_NO_CLEAN

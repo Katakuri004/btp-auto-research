@@ -843,6 +843,18 @@ class SafeCleaningRuleWrapper:
       conservative state (States 1, 3, 4, or 5) — NEVER to `cleaning_not_indicated_validated`.
     """
 
+    FEATURE_BOUNDS: Dict[str, Tuple[float, float]] = {
+        "deposit_area_fraction": (0.0, 1.0),
+        "boundary_intersection_length_um": (0.0, 1e5),
+        "n_obscured_stations": (0.0, 11.0),
+        "dist_from_cutting_edge_clipped_um": (0.0, 1e4),
+        "min_dist_to_qj_clipped_um": (0.0, 1e4),
+        "log_deposit_aspect_ratio": (0.0, 20.0),
+        "touches_boundary": (0.0, 1.0),
+        "mean_opacity": (0.0, 1.0),
+        "w_obs_uncleaned_um": (0.0, 1e4),
+    }
+
     def __init__(
         self,
         model: Any,
@@ -860,7 +872,7 @@ class SafeCleaningRuleWrapper:
     ) -> None:
         self.model = model
         self.feature_names = tuple(feature_names)
-        self.model_validated = bool(model_validated)
+        self.model_validated = model_validated is True
         self.allowed_alloys = set(allowed_alloys)
         self.allowed_grades = set(allowed_grades)
         self.allowed_wear_modes = set(allowed_wear_modes)
@@ -869,6 +881,32 @@ class SafeCleaningRuleWrapper:
         self.u_single_um = float(u_single_um)
         self.p_skip_max = float(p_skip_max)
         self.p_clean_min = float(p_clean_min)
+        if not (
+            all(
+                math.isfinite(x)
+                for x in (
+                    self.min_w_um,
+                    self.max_w_um,
+                    self.u_single_um,
+                    self.p_skip_max,
+                    self.p_clean_min,
+                )
+            )
+            and 0.0 <= self.min_w_um < self.max_w_um
+            and self.u_single_um >= 0.0
+            and 0.0 <= self.p_skip_max < self.p_clean_min <= 1.0
+        ):
+            raise ValueError("Invalid SafeCleaningRuleWrapper thresholds")
+
+    @staticmethod
+    def _strict_real(val: Any) -> Optional[float]:
+        """Accept finite real numbers only; reject bool, complex, str, and None."""
+        if val is None or isinstance(val, (bool, np.bool_, complex, np.complexfloating, str)):
+            return None
+        if not isinstance(val, (int, float, np.integer, np.floating)):
+            return None
+        fval = float(val)
+        return fval if math.isfinite(fval) else None
 
     def _result(self, state: str, reason: str, prob: Optional[float] = None) -> Dict[str, Any]:
         return {
@@ -880,45 +918,53 @@ class SafeCleaningRuleWrapper:
         }
 
     def evaluate(self, ctx: SpecimenContext) -> Dict[str, Any]:
-        # Gate 0: Technical integrity (State 5)
-        if not (
-            ctx.manifest_ok
-            and ctx.calibration_ok
-            and ctx.focus_ok
-            and ctx.datum_ok
-            and ctx.removal_protocol_ok
-        ):
-            failed = [
-                k
-                for k, ok in (
-                    ("manifest", ctx.manifest_ok),
-                    ("calibration", ctx.calibration_ok),
-                    ("focus", ctx.focus_ok),
-                    ("datum", ctx.datum_ok),
-                    ("removal_protocol", ctx.removal_protocol_ok),
-                )
-                if not ok
-            ]
+        # Gate 0: Technical integrity (State 5) — require exact boolean True
+        if not isinstance(ctx.features, dict):
+            return self._result(RULE_STATE_TECH_FAIL, "malformed_features_mapping")
+        failed = [
+            k
+            for k, ok in (
+                ("manifest", ctx.manifest_ok),
+                ("calibration", ctx.calibration_ok),
+                ("focus", ctx.focus_ok),
+                ("datum", ctx.datum_ok),
+                ("removal_protocol", ctx.removal_protocol_ok),
+            )
+            if ok is not True
+        ]
+        if failed:
             return self._result(RULE_STATE_TECH_FAIL, f"technical_gate_failed:{','.join(failed)}")
 
-        # Parse & validate observable features (missing/NaN/Inf -> State 5)
+        # Parse & strictly validate observable features (invalid/NaN/Inf/OOB -> State 5)
         vec: List[float] = []
+        parsed: Dict[str, float] = {}
         for fn in self.feature_names:
-            val = ctx.features.get(fn, None)
-            if val is None:
+            if fn not in ctx.features:
                 return self._result(RULE_STATE_TECH_FAIL, f"missing_feature:{fn}")
-            try:
-                fval = float(val)
-            except (TypeError, ValueError):
-                return self._result(RULE_STATE_TECH_FAIL, f"non_numeric_feature:{fn}")
-            if not math.isfinite(fval):
-                return self._result(RULE_STATE_TECH_FAIL, f"non_finite_feature:{fn}")
+            fval = self._strict_real(ctx.features.get(fn))
+            if fval is None:
+                return self._result(RULE_STATE_TECH_FAIL, f"invalid_feature:{fn}")
+            lo, hi = self.FEATURE_BOUNDS.get(fn, (-math.inf, math.inf))
+            if not (lo <= fval <= hi):
+                return self._result(RULE_STATE_TECH_FAIL, f"out_of_range_feature:{fn}")
+            parsed[fn] = fval
             vec.append(fval)
 
-        w_obs = ctx.w_obs_um if ctx.w_obs_um is not None else ctx.features.get("w_obs_uncleaned_um", None)
-        if w_obs is None or not isinstance(w_obs, (int, float, np.number)) or not math.isfinite(float(w_obs)):
+        # Validate w_obs and reject conflicts with features['w_obs_uncleaned_um']
+        w_feat_raw = ctx.features.get("w_obs_uncleaned_um", None)
+        w_feat = self._strict_real(w_feat_raw) if w_feat_raw is not None else None
+        if w_feat_raw is not None and w_feat is None:
+            return self._result(RULE_STATE_TECH_FAIL, "invalid_w_obs_feature")
+        if ctx.w_obs_um is not None:
+            w_obs_f = self._strict_real(ctx.w_obs_um)
+            if w_obs_f is None:
+                return self._result(RULE_STATE_TECH_FAIL, "missing_or_invalid_w_obs")
+            if w_feat is not None and abs(w_obs_f - w_feat) > 1e-6:
+                return self._result(RULE_STATE_TECH_FAIL, "conflicting_w_obs_fields")
+        elif w_feat is not None:
+            w_obs_f = w_feat
+        else:
             return self._result(RULE_STATE_TECH_FAIL, "missing_or_invalid_w_obs")
-        w_obs_f = float(w_obs)
 
         # Gate 0b: Domain / OOD check (State 4)
         ood_reasons: List[str] = []
@@ -933,17 +979,32 @@ class SafeCleaningRuleWrapper:
         if ood_reasons:
             return self._result(RULE_STATE_OOD, f"ood:{','.join(ood_reasons)}")
 
-        # Gate 1: Readability & grader agreement (State 3)
-        if ctx.n_readable_stations < 11:
+        # Gate 1: Readability & exact boolean grader agreement (State 3)
+        if (
+            isinstance(ctx.n_readable_stations, (bool, np.bool_))
+            or not isinstance(ctx.n_readable_stations, (int, np.integer))
+            or int(ctx.n_readable_stations) != 11
+        ):
             return self._result(
                 RULE_STATE_UNCERTAIN, f"unreadable_stations:{ctx.n_readable_stations}/11"
             )
-        if not ctx.dual_grader_agree:
+        if ctx.dual_grader_agree is not True:
             return self._result(RULE_STATE_UNCERTAIN, "dual_grader_disagreement")
+
+        # Validate auxiliary contact keys even if omitted from custom feature_names
+        for aux_key in ("boundary_intersection_length_um", "touches_boundary", "n_obscured_stations", "min_dist_to_qj_clipped_um"):
+            if aux_key in ctx.features and aux_key not in parsed:
+                aux_val = self._strict_real(ctx.features.get(aux_key))
+                if aux_val is None:
+                    return self._result(RULE_STATE_TECH_FAIL, f"invalid_feature:{aux_key}")
+                lo, hi = self.FEATURE_BOUNDS.get(aux_key, (-math.inf, math.inf))
+                if not (lo <= aux_val <= hi):
+                    return self._result(RULE_STATE_TECH_FAIL, f"out_of_range_feature:{aux_key}")
+                parsed[aux_key] = aux_val
 
         # Hard physical safety check: if model is NOT independently validated,
         # NEVER permit skipping cleaning!
-        if not self.model_validated:
+        if self.model_validated is not True:
             return self._result(RULE_STATE_UNCERTAIN, "no_independently_validated_rule")
 
         # Gate 2: Run probabilistic model inside fault-isolation try/except
@@ -956,9 +1017,18 @@ class SafeCleaningRuleWrapper:
         if not math.isfinite(proba) or proba < 0.0 or proba > 1.0:
             return self._result(RULE_STATE_TECH_FAIL, "invalid_model_probability")
 
-        # Gate 3: Boundary contact & near-0.30 mm triggers (State 1)
-        contact_len = float(ctx.features.get("boundary_intersection_length_um", 0.0))
-        if contact_len > 0.0 or ctx.contact_within_guard_band:
+        # Gate 3: Require ALL boundary-contact cues to be clean + guard-band (State 1)
+        contact_len = parsed.get("boundary_intersection_length_um", 0.0)
+        touches = parsed.get("touches_boundary", 0.0)
+        obscured = parsed.get("n_obscured_stations", 0.0)
+        min_dist_qj = parsed.get("min_dist_to_qj_clipped_um", 1.0)
+        if (
+            contact_len > 0.0
+            or touches > 0.0
+            or obscured > 0.0
+            or min_dist_qj <= 0.0
+            or (ctx.contact_within_guard_band is not False)
+        ):
             return self._result(RULE_STATE_CLEAN, "deposit_contacts_boundary_or_guardband", proba)
 
         if abs(w_obs_f - REPLACEMENT_LIMIT_UM) <= self.u_single_um:
