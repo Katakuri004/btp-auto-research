@@ -1,0 +1,80 @@
+\section{Experimental/Research methods}\label{methods}
+
+\subsection{Specimens and cutting conditions}
+
+We propose a 16-week pilot on one CNC lathe using one heat of steel, one coated tungsten-carbide grade and one insert geometry. The team will confirm the workpiece certificate, hardness, tool coating, holder, coolant and workshop access before cutting. The operator and supervisor will select a single approved cutting condition from the tool supplier's range after a short setup trial. The trial corners will be excluded from the analysis.
+
+Each insert will receive a unique identifier. The operator will record the corner, cutting speed $V_c$ (m/min), feed $f$ (mm/rev), depth of cut $a_p$ (mm), passes, cumulative cutting time and any chatter or chipping. After the last approved pass the corner leaves service. It will not cut again between the two measurements.
+
+\begin{table}[htbp]
+\caption{Planned pilot sample. Corners on one insert share a common manufacturing and handling history.}
+\label{tab:sample}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}Yrrp{27mm}@{}}
+\toprule
+Condition & Corners & Inserts & Purpose\\
+\midrule
+Worn, with deposit & 10 & 4 & Paired readings\\
+Worn, visibly clear & 10 & 4 & Treatment shift\\
+Unused & 4 & 2 & Surface damage\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We will screen consecutive eligible corners, log all exclusions and allow at most three worn corners per insert. A parent insert will contribute to only one worn group. We will match groups on cutting history and initial width as far as practical. Unused corners have no wear land and cannot estimate the change on a worn control. If naturally clear worn corners are scarce, we will report the shortfall and restrict interpretation to paired observations.
+
+\subsection{Finding the same eleven positions}
+
+Before cutting, photograph the unused flank in a locating fixture with fixed orientation, magnification, illumination and exposure. Calibrate each session with a traceable stage micrometer. Keep the untouched image and record the scale $s$ in micrometres per pixel. Exclude the nose and depth-of-cut notch. On the remaining straight segment of length $L$, define eleven stations at $x_j=jL/10$ for $j=0,\ldots,10$. Lock these coordinates before the treatment images are read.
+
+Image registration means bringing the photographs into the same coordinate system. Use persistent marks on the insert outside the wear land to fit translation and rotation. Exclude labels and scale bars from matching. At each station the reader marks the outer boundary $q_j$ along the local normal to the original edge $p_j$. In pixel coordinates the width and its average are
+\begin{equation}\label{eq:width}
+ w_j=s(q_j-p_j),\qquad W=\frac{1}{11}\sum_{j=0}^{10} w_j .
+\end{equation}
+An unreadable boundary stays missing. We will never move a station to a more convenient spot.
+
+\subsection{A pilot test of alignment error}
+
+A small error at one landmark can coexist with a rotation error at the far end. Even with the near end exactly aligned, a rotation of $0.3^\circ$ over a 1\,mm span displaces the far end by about $5.2\um$.
+
+First remount a calibrated grid in the flank plane. Fit the transform with designated marks and withhold a second row of targets spanning all eleven positions. For each of three independent mountings, calculate the signed normal displacement at every withheld target. Report the maximum absolute displacement and a plot of error against position.
+
+Repeat the test on untreated worn inserts using independent, persistent surface features near the stations. Record both normal and along-edge errors. Where a shift along the edge changes the sampled width, re-evaluate the trace at the displaced coordinate. If a station lacks a local check, flag it as unverified. A grid alone cannot establish accuracy on a worn tool. A provisional $5\um$ local limit applies at \emph{every} checked station. Failure triggers one documented realignment and a repeat check, with both attempts retained.
+
+\subsection{Removal and independent checks}
+
+Two graders will classify pre-treatment images before seeing the measured changes. They will trace the deposit and record its area and whether it touches the apparent outer boundary. A visibly clear worn control must have a readable land with no visible deposit at any station or within $15\um$ of either boundary. We will retain disagreements and use a separate reviewer to resolve them before measurement.
+
+Start with inspection and a supervised soft removal check on sacrificial corners. Dilute hydrochloric acid is a \emph{candidate} for steel transfer because Seid Ahmed and colleagues used it on steel deposits on carbide. Its selectivity on the proposed coating and exposed binder is unknown. A laboratory specialist must first qualify a method on sacrificial worn surfaces under an approved chemical safety and waste procedure. We will compare micrographs and, where available, surface profiles and elemental maps for residual iron, binder loss, pits and coating damage. Visible attack or inability to establish compatibility ends the chemical route.
+
+Before enrolling the pilot, fix one approved procedure and an exposure schedule for both worn groups. Apply the same handling and exposure to matched controls. Check after each stage for residual deposits and surface damage. Stop on damage. If verification is optical only, report apparent clearance and avoid attributing the change solely to steel removal.
+
+\subsection{Which pairs will count?}
+
+Three readers will receive coded images in random order without dates, group labels or paired views. They will each read three independent mountings per state. We will average the three readers' estimates of $W$ for each mounting and then average the mounting means to obtain $W_0$ before treatment and $W_1$ afterwards.
+
+A usable pair requires all eleven stations in every reading, successful local alignment, apparent clearance without detected damage, and a range of mounting means no greater than $15\um$ in \emph{each} state. We will also report the largest reader disagreement. The $15\um$ allowance is a proposed working target, one twentieth of the illustrative $0.30$\,mm width. The supervisor must confirm its practical relevance before enrolment.
+
+The primary result is $k/n$, where $k$ counts usable pairs and $n$ counts all enrolled deposit-bearing corners. Even an unreadable first image stays in the denominator. We will report results by insert and compare deposit coverage between successful and failed corners. Eight usable pairs out of ten would meet a proposed 75\% feasibility target. Fewer than ten enrolled corners would leave feasibility undecided.
+
+\subsection{How much did a reading move?}
+
+For each usable corner we will report
+\begin{equation}\label{eq:shift}
+ \Delta=W_0-W_1,\qquad A=|\Delta|.
+\end{equation}
+A positive $\Delta$ means the corner appeared wider before treatment. For each insert, average the signed changes across its usable corners. The difference between the deposit and clear groups' means of these insert averages estimates the excess shift associated with deposits. A treatment can act differently on exposed and covered areas, so this difference alone cannot identify a causal effect.
+
+To see how far a line moves even without cleaning, we will compare the first and second untreated mountings of each corner. For that corner we will then compare the first untreated and first treated mounting. If differences of similar magnitude occur in both comparisons, remounting alone is a plausible explanation.
+
+We will plot every $A$ by boundary contact and compare medians within overlapping ranges of deposit area and initial width. We will show how the contrast changes when each parent insert is omitted. Eleven stations increase spatial coverage without creating eleven independent tools.
+
+\subsection{What precision would be adequate?}
+
+We will estimate uncertainty from repeated readings, calibration and the measured station errors. For standard uncertainties $u_0$ and $u_1$ and correlation $\rho$ between the two readings, the propagation rule gives
+\begin{equation}\label{eq:uncert}
+ u_\Delta^2=u_0^2+u_1^2-2\rho u_0u_1 .
+\end{equation}
+The shared edge reference can induce correlation. Following JCGM~100:2008, we will report the correlation used and vary it in a sensitivity analysis.\nocite{jcgm100_2008}
+
+Following JCGM~106:2012, we propose to flag any interval for $\Delta$ that crosses $-15$ or $+15\um$ as unresolved.\nocite{jcgm106_2012} These pairs stay in the report. Before a larger comparison, the 90\% confidence interval for the mean shift of clear insert controls should lie wholly within $[-5,5]\um$ \parencite{lakens2017equivalence}. An inconclusive interval calls for more control data.

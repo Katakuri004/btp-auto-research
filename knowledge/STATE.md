@@ -1,22 +1,25 @@
 # Research state
 
-**28 December 2026 · Writing and verification.** [Version 3 LaTeX proposal](../output/pdf/CNC-TURNING-PROPOSAL-V3.pdf) · [Source ZIP](../output/pdf/CNC-TURNING-PROPOSAL-V3-SOURCE.zip) · [Build guide](../docs/bachelors-proposal-v3/README.md). The current study asks how removing adhered material affects optical flank-wear readings on carbide turning inserts. The team has measured no paired physical specimens.
+**28 December 2026 · Writing and review.** [Current bachelor's proposal](../output/pdf/CNC-TURNING-PROPOSAL-V4.pdf) · [Source ZIP](../output/pdf/CNC-TURNING-PROPOSAL-V4-SOURCE.zip) · [Rebuild](../docs/bachelors-proposal-v4/README.md) · [Review and source checks](reviews/proposal-v4.md).
 
-## Done this session
+The pilot asks how often a deposit-bearing carbide turning corner yields a complete, repeatable measurement before and after deposit removal. The secondary prediction concerns boundary contact at comparable area and initial width. The team has no physical measurement pairs. The student copy contains names and roll numbers. Review disclosure before any publication or push.
 
-- Fast-forwarded main from `0f1c25c` to PR #3 at `60a0ba4`. Read the [V3 change log](../v3/CHANGELOG.md), [14-study summary](../v3/RESULTS_SUMMARY.md), [corrections](../v3/review/CORRECTION_REPORT.md) and [decision memo](../v3/review/FINAL_DECISION_MEMO.md).
-- Built 19 A4 pages with pdfLaTeX and Biber. Removed overflows and blank identity labels, tightened three diagram margins and corrected four dataset references. The standalone ZIP reproduced the page text and layout. Preserved the [original Chrome edition](../docs/bachelors-proposal-v3/CNC-TURNING-PROPOSAL-V3.pdf) and [9-page V2](../output/pdf/CNC-TURNING-PROPOSAL.pdf).
-- Checked 41 V3 bibliography entries, including 34 cited. The [metadata report](reviews/v3-ref-check.md) covers 31 automatic matches and 10 manually checked exceptions. This does not establish claim-level coverage for V3.
-- Passed all 79 tests across seven separate processes on Windows with Python 3.12.10 and the pinned packages. Restored required public inputs from matching local partial files and publisher downloads under ignored `data/public/`. These were unit and integration checks, not full reruns of all benchmarks.
+## Completed
+
+- Created a separate six-page A4 preprint with the ten requested headings, a linked contents list, one working hypothesis, three objectives, a controlled 24-corner pilot and a 16-week laboratory plan. Preserved the [earlier report](../output/pdf/CNC-TURNING-PROPOSAL-V3.pdf), its source, the queue and experimental records.
+- Corrected the model, sample sizing and workload interpretations. [Evidence checks](../docs/bachelors-proposal-v4/evidence.py) verified archived E02, E03, E04, E06, E09 and E13 outputs. No original benchmark was rerun as a new experiment.
+- Read the [Bertolini full text](cards/bertolini2023uvat.md), checked Holst's Inconel 718 milling context, end-milling guidance and the limits of the proposed etchant. All 17 cited keys have supporting ledger rows. The ISO 3685 catalogue supports scope only.
+- The standalone ZIP reproduced layout text and all six rendered pages. The final pdfLaTeX and Biber logs were clean.
 
 ## Resume here
 
-1. Read [AGENTS.md](../AGENTS.md), the last three [log entries](LOG.md) and the [track comparison](../v3/protocol/track_comparison_framework.md). The [existing queue](../PROGRESS.md) is unchanged. All 12 assignments remain complete. M05 is on hold.
-2. At M1 the team must confirm written lab, microscopy and EHS access for Track 2 (limited pilot) or select Track 3 (computational study). Match the title and [author fields](../docs/bachelors-proposal-v3/metadata.tex) to the approved track. Track 1 requires later pilot gates, a funded plan and independent review.
-3. Reconcile V3-specific statements with [CLAIMS.md](CLAIMS.md) and the [V3 evidence matrix](../v3/lit/evidence_matrix.md) before submission. Resolve outstanding [review issues](../v3/design/issue_tracker.md), full-text gaps and the proposed tolerance. Keep the cleaning rule exploratory.
+1. Read [AGENTS.md](../AGENTS.md), this state and the last three [log entries](LOG.md). Work from [the current sources](../docs/bachelors-proposal-v4/), not the separate HTML renderer. Do not publish the identified copy without authorization.
+2. Obtain a lawful copy of [Bushlya](cards/bushlya2024ageing.md) and inspect Fig. 6b before making any figure-level claim. The current text relies only on the abstract. An institution name has not been supplied.
+3. Confirm workshop and microscopy bookings, the steel and carbide specification, supervisor agreement on the tolerance and independent design review. Obtain institutional safety approval before any physical treatment. Verify local errors at all eleven stations and retain failed pairs.
+4. Use [the detailed protocol](../v3/protocol/physical_protocol.md) as background. Reconcile the proposed simplified pilot with the approved design before collecting data. Keep prediction exploratory. No change to the human-owned brief. M05 is on hold. All 12 queue assignments remain complete.
 
-## Earlier library and experiment counts
+## Counts and limits
 
-- **Library totals:** 209 [screened records](SOURCES.md) (87 included, 81 pending, 41 excluded); 80 carded; [226 verified claims](CLAIMS.md) (174 full-text/reproduced, 52 abstract/catalogue-level, 0 unverified); [ref-check.md](reviews/ref-check.md) 77/84 OK (7 documented exceptions).
-- **Unchanged computational archive:** 36 hypotheses, 26 with results and 10 on hold; 40 registered plans, 36 results (33 double-reviewed, 3 historical; 17 positive, 11 negative, 7 inconclusive, 1 invalid). See [jury audit](reviews/jury-2026-12-27/audit.md).
-- **Blockers:** ISO 3685 / Bushlya 2024 / Bertolini 2023 full texts; Scopus/WoS search; lathe/shop/EHS/instrument/SEM-EDS access and quotes; reader consent; human brief/venue selection. [Machines special issue](../docs/venues.md) closes 31 March 2027 (93 days). Desktop stage token usage remains UNKNOWN.
+- 212 [screened records](SOURCES.md) include 90 retained, 81 pending and 41 excluded. There are 83 cards and 240 [verified ledger rows](CLAIMS.md), including 188 full-text or checked calculations and 52 abstract or catalogue records. [Library metadata](reviews/ref-check.md) yielded 79/87 automatic matches. The preprint subset had 12/17 matches and 5 manual identifier checks.
+- Original archive of 36 hypotheses and 40 registered attempts. The later [14 computational studies](../v3/RESULTS_SUMMARY.md) are a separate archive. No active experiment or queue claim in this session.
+- The [venue list](../docs/venues.md) records 31 March 2027 for the Machines special issue, 93 days from this handoff. The team has not selected a venue. Desktop token count UNKNOWN.

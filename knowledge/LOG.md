@@ -249,3 +249,10 @@ Project scaffold created.
 - Compiled the [19-page LaTeX edition](../output/pdf/CNC-TURNING-PROPOSAL-V3.pdf) and [source ZIP](../output/pdf/CNC-TURNING-PROPOSAL-V3-SOURCE.zip). Checked all page previews, zero TeX overflows or unresolved references, and identical extracted layout text after a clean standalone build.
 - Updated four dataset attributions and recorded [31 automatic matches and 10 manually checked metadata exceptions](reviews/v3-ref-check.md). V3 claim-level review is still pending.
 - Verified 79/79 tests after restoring public test inputs locally and isolating seven suites. Strict artifact checks passed (28 JSON files, 110 paths, 129 links), as did research, progress and queue checks. No new experiments, physical measurements or track decisions. Desktop token usage UNKNOWN.
+
+## 2026-12-28 — Two-column student proposal
+
+- Prepared the [six-page preprint](../output/pdf/CNC-TURNING-PROPOSAL-V4.pdf) and [portable ZIP](../output/pdf/CNC-TURNING-PROPOSAL-V4-SOURCE.zip) with ten required sections, a 150-word abstract, 17 MLA-style references and the supplied student and supervisor details. The identified release stays local.
+- Reframed the proposed pilot around the usable-pair fraction, independent station checks, worn controls and a boundary-contact prediction. Retained negative evidence and separated simulation, public turning observations and future lab work.
+- Added [review notes](reviews/proposal-v4.md), three sources, C227–240 and a full-text update for Bertolini. Bushlya remains abstract-only pending a lawful copy. The human-owned brief and private data are unchanged.
+- Rebuilt the ZIP with identical page text and rendered pages, checked six result files plus arithmetic, and passed the strict V3, repository, progress and queue checks. No new hypothesis run. Token usage UNKNOWN.

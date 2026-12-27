@@ -1,0 +1,78 @@
+\section{Results and discussions}\label{results}
+
+The findings below come from public images, simulations and planning calculations. Table~\ref{tab:sample} describes a proposed sample. We have yet to measure a physical pair.
+
+\subsection{How often did image matching work?}
+
+We used public images from the ExtraDrey longitudinal turning dataset \parencite{schibsdat2026extradrey}. For three edges, we matched each later flank image to its initial view. We cropped annotations, located distinctive patches with SIFT and fitted a transformation with RANSAC in Python and OpenCV. The test required at least 12 consistent matches spanning 600 pixels horizontally and 200 vertically.
+
+Only 7 of 49 comparisons met this support test (Fig.~\ref{fig:evidence}A). These are repeated visits to three edges. Cutting took place between visits, so this is a demanding transfer test. It provides no estimate of the success rate for a same-day remount without cutting. It explains why the pilot needs physical reference marks and an independent check at each station.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/evidence.pdf}
+\caption{\textbf{A.} Each square represents a later view of one real turning edge. Dark squares passed the image-matching test. Grey squares failed. The fractions give passes over comparisons. \textbf{B.} Simulated deposits of nearly equal area produce different eleven-station errors. A negative value means that the apparent width is smaller than the known width.}
+\label{fig:evidence}
+\end{figure*}
+
+\subsection{Why location matters}
+
+In the geometric model, the actual land is $250\um$ wide. Each test patch covers approximately $24{,}000\,\mu\mathrm{m}^2$, with at most 0.25\% deviation from that target. A patch lying entirely inside the land leaves the boundary unchanged by construction. A patch covering the outer edge masks part of the land. A protrusion extends it (Fig.~\ref{fig:evidence}B).
+
+The tall and narrow protrusion covers three stations and adds $120\um$ at each. It changes the sampled mean by $3(120)/11=32.7\um$. The wide and thin protrusion adds $40\um$ at seven stations, or $25.5\um$ on average. The difference arises partly from where the eleven stations fall. For the pilot we will also sample the ten midpoints between stations and report the change as a sampling sensitivity check.
+
+A second simulation deliberately mixed 1,500 protruding and 1,500 masking cases. The mean signed error was $-0.098\um$ and the mean absolute error was $22.707\um$. In 2,343 of 3,000 cases the absolute error exceeded $15\um$. We chose the mixture to demonstrate cancellation. Its 78.1\% exceedance rate says nothing about the prevalence of deposits in a workshop.
+
+A separate segmentation test missed an $85\um$ notch. The predicted and reference masks still overlapped closely (intersection over union $0.979$). The mean width fell by just $3.19\um$, but the maximum fell by $85\um$. This is why we will retain both the local trace and the mean.
+
+\subsection{Precision and workload}
+
+Table~\ref{tab:precision} gives conditional estimates for the difference between worn groups. The calculation assumes corner standard deviations of $15\um$ and $10\um$, an intraclass correlation of 0.30 and clusters of up to three corners. At three corners per insert the variance inflation factor is $1+2(0.30)=1.60$. The pilot interval is too wide to settle a $15\um$ effect reliably.
+
+\begin{table}[htbp]
+\caption{Planning estimates for two worn groups. The half-width uses an approximate insert-level Welch interval.}
+\label{tab:precision}\tablefont
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Quantity & Pilot & Larger study\\
+\midrule
+Worn corners, deposit / clear & 10 / 10 & 54 / 36\\
+Parent inserts, deposit / clear & 4 / 4 & 18 / 12\\
+Standard error ($\mu$m) & 7.21 & 3.33\\
+95\% interval half-width ($\mu$m) & 19.90 & 6.83\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For an individual difference, a separate uncertainty model assumes that registration error is uniform between $-5$ and $+5\um$. Including calibration, reader and remount terms, the expanded uncertainty at coverage factor two is $11.94\um$ for three mountings and $13.26\um$ for two. These estimates depend on an error bound the pilot still has to test. They describe one measurement, whereas Table~\ref{tab:precision} describes a group comparison.
+
+At a fixed 222 corners and three readers, marking both boundaries on every view requires 87,912 point selections. Registering the original edge once reduces the count to 51,282. Reducing three mountings to two \emph{after} that change gives 36,630. The successive reductions are $1.71\times$ and $1.40\times$, or $2.40\times$ overall. This is a comparison of marking effort at fixed sample size. We will time the actual work before reducing replication.
+
+\subsection{What can a prediction model tell us?}
+
+We used a calibrated gradient-boosting classifier in scikit-learn to explore whether image-derived features could flag a simulated geometric error exceeding $15\um$. The evaluation held out entire simulated inserts. A second cohort changed deposit shapes, noise and treatment bias. Table~\ref{tab:ml} compares the same metrics in both populations.
+
+\begin{table}[htbp]
+\caption{Simulated prediction performance. Sensitivity uses a fixed probability threshold of 0.50.}
+\label{tab:ml}\tablefont
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Test population & Original & Shifted\\
+\midrule
+Simulated inserts & 60 & 30\\
+Simulated corners & 1,200 & 600\\
+Area under the ROC curve & 0.963 & 0.925\\
+Sensitivity & 82.1\% & 47.8\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The ranking remained relatively good, but at the chosen threshold the model missed more than half the positive cases under the shift. We would keep normal inspection practice unchanged.
+
+For a three-parameter model, assume an event proportion of 0.35 and an anticipated area under the curve of 0.80. Adapting the criteria of Riley and colleagues, we obtain 95 independent observations to limit coefficient shrinkage and 71 to limit optimism in model fit.\nocite{riley2020_bmj} The larger corresponds to about 152 clustered corners at the assumed factor of 1.60.
+
+Estimating the proportion to within five percentage points at 95\% confidence separately requires
+\[
+ n=\left\lceil\frac{1.96^2(0.35)(0.65)}{0.05^2}\right\rceil=350 .
+\]
+The prevalence precision goal drives the combined requirement of 350 independent or about 560 clustered corners. Even the smaller development target exceeds the pilot. Prediction remains exploratory.

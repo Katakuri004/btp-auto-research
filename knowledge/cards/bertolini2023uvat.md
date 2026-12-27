@@ -1,14 +1,15 @@
-# Bertolini et al. (2023) · Ultrasonic vibration-assisted turning of SiC-reinforced MMC
+# Bertolini et al. (2023) · Terminal etching and repeat flank measurements
 
-R. Bertolini, A. Ghiotti, N. Tamil Alagan, and S. Bruschi. *Tool wear reduction in ultrasonic vibration-assisted turning of SiC-reinforced metal-matrix composite*. Wear 523, 204785 (2023). [DOI](https://doi.org/10.1016/j.wear.2023.204785) · [Padua handle](https://hdl.handle.net/11577/3475085)
+R. Bertolini, A. Ghiotti, N. Tamil Alagan and S. Bruschi. *Tool wear reduction in ultrasonic vibration-assisted turning of SiC-reinforced metal-matrix composite*. Wear 523, 204785. [DOI](https://doi.org/10.1016/j.wear.2023.204785) · [University of Padua full text](https://www.research.unipd.it/bitstream/11577/3475085/1/Tool%20wear%20reduction%20in%20ultrasonic%20vibration-assisted%20turning%20of%20SiC-reinforced%20metal-matrix%20composite.pdf#page=4)
 
-**Access** ABSTRACT-ONLY (automated fetch of University of Padua OA bitstream returned HTTP 403; team must open directly in a browser/library before citing etching-procedure sentences). Process: ultrasonic vibration-assisted turning (UVAT) vs. conventional turning of SiC-reinforced metal-matrix composite.
+**FULLTEXT** · 28 December 2026. Read the indexed institutional PDF, including §§2.2–2.3, Table 2, Fig. 5, results and conclusions. This supersedes the 27 December abstract-only record. The repository's direct-download service returned HTTP 403 but the indexed university copy provided the actual article.
 
-## Verified abstract findings
+## Experiment and measurement
 
-- Evaluates ultrasonic vibration-assisted turning (UVAT) versus conventional turning of SiC-reinforced metal-matrix composites.
-- Reports flank wear reduction (up to 51% in the cited summary) alongside abrasion from SiC particles and workpiece material adhesion (built-up edge/layer).
+- Longitudinal turning on a Mori Seiki NL 1500, with conventional and ultrasonic vibration-assisted cutting of an SiC-reinforced aluminium composite. PVD TiAlN coated VCGX 11 03 04-AL 1105 carbide inserts (§2.2). Table 2 gives Vc 60 and 120 m/min, f 0.02, 0.06 and 0.10 mm/rev, ap 0.5 mm.
+- The focus-variation profiler measured maximum flank width and an average across five points (§2.3, Fig. 5). At the final removed volume of 660 mm³ the authors used Kroll and Keller solution on the tools and repeated the measurements. They explain the decision to defer etching until the end so that it could not change earlier wear progression.
+- Their conclusions link ultrasonic assistance to less wear in this composite under the studied conditions. This is a process comparison, distinct from the measured change caused by removing material from a single tool.
 
-## Relevance and open verification
+## Relevance
 
-An external review (27 December 2026) noted that turned inserts were etched and re-measured because adhesion may distort wear readings, without a reported before/after contrast. Direct etching text remains `UNKNOWN / TO-VERIFY-IN-LIBRARY` until the team opens the Padua repository PDF.
+Direct precedent for before/after remeasurement in turning. Do not claim the first use of terminal etching or paired measurements. The proposed comparison asks how often fixed-station pairs can be recovered on steel-turning inserts, with a worn clear control. The composite reagent is not transferred to steel. Number of independent inserts available for the proposed comparison and signed changes at eleven fixed stations are UNKNOWN. No predictive split applies.

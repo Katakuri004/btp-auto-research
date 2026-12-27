@@ -1,0 +1,56 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[american]{babel}
+\usepackage[a4paper,left=17mm,right=17mm,top=19mm,bottom=18mm,headheight=13pt,headsep=5mm,footskip=8mm]{geometry}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage{microtype,graphicx,booktabs,tabularx,ragged2e,enumitem,caption,xcolor,etoolbox,fancyhdr,balance,csquotes,xurl}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage[backend=biber,style=mla,doi=true,isbn=false,sorting=nyt,maxcitenames=2,maxbibnames=2,minnames=1]{biblatex}
+\addbibresource{sources.bib}
+\usepackage[hidelinks,unicode,pdfdisplaydoctitle,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={\StudyTitle},pdfsubject={Bachelor's project proposal in mechanical engineering},
+  pdfauthor={\AuthorA, \AuthorB, \AuthorC, \AuthorD, \AuthorE}}
+\definecolor{ink}{HTML}{142F47}
+\definecolor{teal}{HTML}{006861}
+\definecolor{slate}{HTML}{415463}
+\urlstyle{same}
+\setlength{\columnsep}{7.5mm}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{1.4pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.045}
+\setlist{leftmargin=1.5em,itemsep=2.5pt,topsep=3pt,parsep=0pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\topfraction}{.84}
+\renewcommand{\bottomfraction}{.67}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\bottomtitlespace}{4\baselineskip}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}MECHANICAL ENGINEERING\enspace / \enspace BACHELOR'S PROJECT PROPOSAL}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}GROUP \GroupID}
+\fancyfoot[L]{\small\itshape\color{slate}Flank-wear measurement in CNC turning}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\titleformat{\section}{\color{ink}\bfseries\fontsize{13}{15}\selectfont}{\thesection.}{.42em}{}
+\titleformat{\subsection}{\color{teal}\bfseries\fontsize{10.7}{12.4}\selectfont}{\thesubsection}{.48em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{5pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2pt}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,singlelinecheck=false,justification=raggedright,skip=4pt}
+\captionsetup[table]{position=above}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\tablefont}{\small\setlength{\tabcolsep}{3.3pt}\renewcommand{\arraystretch}{1.18}}
+\newcommand{\um}{\ensuremath{\,\mu\mathrm{m}}}
+\newcommand{\vb}{\ensuremath{V\!B_{\mathrm B}}}
+\newcommand{\student}[2]{\begin{tabular}[t]{@{}c@{}}\textbf{#1}\\[-1pt]\small\textcolor{slate}{#2}\end{tabular}}
+\newcommand{\tocitem}[2]{\noindent\hyperref[#1]{#2\dotfill\pageref*{#1}}\par}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\bibitemsep}{3pt}
+\AtBeginBibliography{\raggedright}
+\setlength{\bibhang}{1em}
+\renewcommand*{\bibfont}{\normalfont\small}
+% Keep the identifier as one unspaced string, including JCGM106-2012.
+\DeclareFieldFormat{doi}{\iffieldundef{eid}{}{article~\thefield{eid}\addperiod\space}\href{https://doi.org/#1}{\mbox{doi:\,#1}}}

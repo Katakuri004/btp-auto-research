@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-27)
+# Bibliography metadata check (2026-12-28)
 
-Checked 84 entries. MISMATCH 6, NOT FOUND 1, OK 77
+Checked 87 entries. MISMATCH 7, NOT FOUND 1, OK 79
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -13,6 +13,7 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | jcgm100_2008 | MISMATCH | first author metrology, registry: missing | 10.59161/jcgm100-2008e | Crossref |
 | iso3685_1993 | MISMATCH | title similarity 0.19; first author iso, registry: Kukla | 10.1093/oso/9780195075106.003.0006 | Crossref |
 | iso8688_2_1989 | MISMATCH | title similarity 0.52; first author iso, registry: Lo Casto | 10.1016/0043-1648(89)90163-4 | Crossref |
+| jcgm106_2012 | MISMATCH | first author metrology, registry: missing | 10.59161/jcgm106-2012 | Crossref |
 | siddhpura2013flank | OK | - | 10.1007/s00170-012-4177-1 | Crossref |
 | schibsdat2025greybox | OK | - | 10.1016/j.wear.2025.206348 | Crossref |
 | kuntoglu2021indirect | OK | - | 10.3390/s21010108 | Crossref |
@@ -90,12 +91,15 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | lakens2017equivalence | OK | - | 10.1177/1948550617697177 | Crossref |
 | shrout1979intraclass | OK | - | 10.1037/0033-2909.86.2.420 | Crossref |
 | burdick2003msa | OK | - | 10.1080/00224065.2003.11980232 | Crossref |
+| riley2020_bmj | OK | - | 10.1136/bmj.m441 | Crossref |
+| sutthiruangwong2003corrosion | OK | - | 10.1016/s0263-4368(03)00027-1 | Crossref |
 
-## Interpretation for the revised proposal (2026-12-27, post-grilling)
+## Manual checks for the 28 December preprint
 
-Crossref/DataCite matched **77 of 84** entries automatically, including all six new journal articles (`bushlya2024ageing`, `bertolini2023uvat`, `bland1986agreement`, `lakens2017equivalence`, `shrout1979intraclass`, `burdick2003msa`). Seven non-OK rows are documented exceptions:
+The project library now contains 87 entries. Of the eight registry exceptions, the following five occur in the preprint.
 
-- `insperger2007delay` (year 2006 online vs. 2007 issue) and `zhao2020specific` (HTTP 404) are not cited in the revised proposal.
-- `latifzada2013estimation` and `hoier2019transfer` are university theses linked directly to Uppsala DiVA and Chalmers records (title-search DOI guesses rejected).
-- `jcgm100_2008` resolves to the exact BIPM DOI `10.59161/JCGM100-2008E`; the script flags only the missing Crossref `author` field for the institutional committee.
-- `iso3685_1993` and `iso8688_2_1989` are ISO standards without DOIs, linked directly to ISO catalogue pages (title-search guesses `Kukla` and `Lo Casto` rejected).
+- The [Chalmers record](https://research.chalmers.se/publication/511696) confirms Hoier's 2019 thesis. The DOI suggested by title similarity is unrelated.
+- [ISO 3685:1993](https://www.iso.org/standard/9151.html) and [ISO 8688-2:1989](https://www.iso.org/standard/16092.html) were matched by their ISO identifiers. The title-search DOIs in the table are not part of the citations. The first supports scope only. The end-milling guidance is from the [clause 7.5 preview](https://standards.iteh.ai/catalog/standards/iso/fcfc12ce-1d33-4e59-92a8-f45fcfecc6b4/iso-8688-2-1989).
+- The registry lacks first-author surnames for the two organizational guides. Both DOI strings match the official [BIPM list](https://www.bipm.org/en/committees/jc/jcgm/publications). Read [JCGM 100, §5.2](https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf) and [JCGM 106, Fig. 9](https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf).
+
+The remaining three exceptions are outside this paper. Insperger uses a 2007 issue year and 2006 online year. The Zhao lookup returned HTTP 404. Latifzada is an [Uppsala thesis](https://www.diva-portal.org/smash/get/diva2:665068/FULLTEXT01.pdf) with an unrelated automatic DOI suggestion. See the [preprint audit](proposal-v4.md) for the exact 17-item subset.
