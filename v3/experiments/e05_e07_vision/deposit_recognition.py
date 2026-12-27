@@ -125,8 +125,15 @@ def audit_deposit_labels() -> dict[str, Any]:
                     jpg_count += 1
                 elif m.name.lower().endswith(".png"):
                     png_count += 1
-                    raw = tf.extractfile(m).read()
+                    fobj = tf.extractfile(m)
+                    if fobj is None:
+                        continue
+                    raw = fobj.read(50 * 1024 * 1024 + 1)
+                    if len(raw) > 50 * 1024 * 1024:
+                        raise ValueError(f"Archive member exceeds 50 MB: {m.name}")
                     arr = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_UNCHANGED)
+                    if arr is None:
+                        continue
                     vals, cnts = np.unique(arr, return_counts=True)
                     hist = {int(v): int(c) for v, c in zip(vals, cnts)}
                     fw_px += hist.get(85, 0)

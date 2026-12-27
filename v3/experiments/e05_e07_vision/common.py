@@ -171,7 +171,9 @@ def iter_extradrey_tar_images(
             fobj = tf.extractfile(m)
             if fobj is None:
                 continue
-            raw = fobj.read()
+            raw = fobj.read(50 * 1024 * 1024 + 1)
+            if len(raw) > 50 * 1024 * 1024:
+                raise ValueError(f"Archive member exceeds 50 MB: {m.name}")
             img = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
             if img is None:
                 continue
@@ -189,10 +191,18 @@ def load_ct002_3_pairs() -> list[dict[str, Any]]:
             jn = mn.replace("_mask.png", ".jpg")
             if jn not in members:
                 continue
-            m_raw = tf.extractfile(members[mn]).read()
-            j_raw = tf.extractfile(members[jn]).read()
+            mf = tf.extractfile(members[mn])
+            jf = tf.extractfile(members[jn])
+            if mf is None or jf is None:
+                continue
+            m_raw = mf.read(50 * 1024 * 1024 + 1)
+            j_raw = jf.read(50 * 1024 * 1024 + 1)
+            if len(m_raw) > 50 * 1024 * 1024 or len(j_raw) > 50 * 1024 * 1024:
+                raise ValueError(f"Archive member exceeds 50 MB: {mn} / {jn}")
             mask = cv2.imdecode(np.frombuffer(m_raw, np.uint8), cv2.IMREAD_UNCHANGED)
             img = cv2.imdecode(np.frombuffer(j_raw, np.uint8), cv2.IMREAD_COLOR)
+            if mask is None or img is None:
+                continue
             pairs.append({
                 "meta": parse_extradrey_filename(jn),
                 "image_name": jn,

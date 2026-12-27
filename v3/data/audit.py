@@ -217,6 +217,23 @@ def make_contact_sheet(
     return out_path
 
 
+MAX_MEMBER_BYTES = 50 * 1024 * 1024
+
+
+def _read_bounded(stream: Any, max_bytes: int = MAX_MEMBER_BYTES) -> bytes:
+    data = stream.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise ValueError(f"Archive member exceeds {max_bytes} bytes")
+    return data
+
+
+def _zip_read_bounded(zf: zipfile.ZipFile, info: zipfile.ZipInfo, max_bytes: int = MAX_MEMBER_BYTES) -> bytes:
+    if info.file_size > max_bytes:
+        raise ValueError(f"Zip member {info.filename!r} exceeds {max_bytes} bytes ({info.file_size})")
+    with zf.open(info, "r") as fh:
+        return _read_bounded(fh, max_bytes)
+
+
 def audit_extradrey() -> dict[str, Any]:
     ed_dir = DATA_ROOT / "extradrey-v1"
     if not ed_dir.exists():
@@ -265,7 +282,7 @@ def audit_extradrey() -> dict[str, Any]:
                     if img_members_inspected < 60:
                         fobj = tf.extractfile(m)
                         if fobj is not None:
-                            raw = fobj.read()
+                            raw = _read_bounded(fobj)
                             rec = analyze_image_bytes(raw, f"{tar_name}::{name}")
                             img_records.append(rec)
                             img_members_inspected += 1
@@ -343,7 +360,7 @@ def audit_zenodo_19239341() -> dict[str, Any]:
                 suf = Path(info.filename).suffix.lower()
                 ext_counts[suf] += 1
                 if suf in IMAGE_EXTS:
-                    raw = zf.read(info)
+                    raw = _zip_read_bounded(zf, info)
                     rec = analyze_image_bytes(raw, info.filename)
                     img_records.append(rec)
                 else:
@@ -352,7 +369,7 @@ def audit_zenodo_19239341() -> dict[str, Any]:
             img_infos = [i for i in infos if Path(i.filename).suffix.lower() in IMAGE_EXTS]
             step = max(1, len(img_infos) // 12)
             for info in img_infos[::step][:12]:
-                raw = zf.read(info)
+                raw = _zip_read_bounded(zf, info)
                 rec = analyze_image_bytes(raw, info.filename)
                 bn = Path(info.filename).name
                 line1 = f"{bn}"
@@ -397,7 +414,7 @@ def audit_ctu_20696006() -> dict[str, Any]:
             if suf == ".csv":
                 csv_names.append(info.filename)
             if suf in IMAGE_EXTS:
-                raw = zf.read(info)
+                raw = _zip_read_bounded(zf, info)
                 rec = analyze_image_bytes(raw, info.filename)
                 img_records.append(rec)
                 if len(sheet_items) < 12 and ("flank" in info.filename.lower() or "rake" in info.filename.lower() or len(sheet_items) < 6):

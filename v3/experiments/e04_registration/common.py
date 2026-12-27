@@ -93,7 +93,13 @@ def load_frames_from_tar(
             t_val = int(t_str[:-1])
             if wanted_times is not None and t_val not in wanted_times:
                 continue
-            buf = np.frombuffer(tar.extractfile(member).read(), dtype=np.uint8)
+            fobj = tar.extractfile(member)
+            if fobj is None:
+                continue
+            raw = fobj.read(50 * 1024 * 1024 + 1)
+            if len(raw) > 50 * 1024 * 1024:
+                raise ValueError(f"Archive member exceeds 50 MB: {member.name}")
+            buf = np.frombuffer(raw, dtype=np.uint8)
             im = cv.imdecode(buf, cv.IMREAD_COLOR | cv.IMREAD_IGNORE_ORIENTATION)
             if im is None or im.shape != (HEIGHT, WIDTH, 3):
                 raise ValueError(f"Unexpected shape at {member.name}: {None if im is None else im.shape}")

@@ -23,6 +23,7 @@ import zipfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
+from urllib.parse import urlparse
 
 import numpy as np
 import requests
@@ -125,6 +126,16 @@ def verify_file_integrity(path: Path, spec: FileSpec) -> dict:
     return checks
 
 
+def _safe_dest_file(dest_dir: Path, filename: str) -> Path:
+    if Path(filename).name != filename or filename in ("", ".", ".."):
+        raise ValueError(f"Unsafe filename: {filename!r}")
+    root = dest_dir.resolve()
+    target = (root / filename).resolve()
+    if target.parent != root:
+        raise ValueError(f"Path escapes dest_dir: {filename!r}")
+    return target
+
+
 def download_resumable(
     spec: FileSpec,
     dest_dir: Path,
@@ -133,9 +144,12 @@ def download_resumable(
     session: Optional[requests.Session] = None,
 ) -> dict:
     """Download a file with HTTP Range resume support and integrity verification."""
+    if urlparse(spec.url).scheme != "https":
+        raise ValueError(f"Refusing non-HTTPS URL: {spec.url!r}")
     dest_dir.mkdir(parents=True, exist_ok=True)
-    final_path = dest_dir / spec.filename
-    part_path = dest_dir / (spec.filename + ".part")
+    final_path = _safe_dest_file(dest_dir, spec.filename)
+    part_path = _safe_dest_file(dest_dir, spec.filename + ".part")
+    max_bytes = spec.expected_size if spec.expected_size is not None else 2 * 1024**3
 
     # Skip if already present and verified
     if final_path.exists():
@@ -165,6 +179,8 @@ def download_resumable(
                 mode = "ab"
 
             with sess.get(spec.url, headers=headers, stream=True, timeout=timeout, allow_redirects=True) as resp:
+                if urlparse(resp.url).scheme != "https":
+                    raise RuntimeError(f"Redirect downgraded scheme for {spec.url}: {resp.url!r}")
                 if resp.status_code == 416:
                     # Range not satisfiable: check if already complete or restart
                     part_path.unlink(missing_ok=True)
@@ -183,8 +199,12 @@ def download_resumable(
                     for chunk in resp.iter_content(chunk_size=CHUNK_SIZE):
                         if not chunk:
                             continue
-                        fh.write(chunk)
                         downloaded += len(chunk)
+                        if downloaded > max_bytes:
+                            raise RuntimeError(
+                                f"Download exceeded byte limit ({max_bytes}) for {spec.filename}"
+                            )
+                        fh.write(chunk)
                         now = time.monotonic()
                         if now - last_print > 10:
                             total = spec.expected_size or 0
@@ -417,13 +437,18 @@ BUILTIN_SPECS: dict[str, DatasetSpec] = {
 
 def acquire_git_dataset(ds: DatasetSpec, out_dir: Path) -> Path:
     dest = out_dir / ds.dataset_id
+    pinned = ds.git_commit
     if not (dest / ".git").exists():
         dest.mkdir(parents=True, exist_ok=True)
         subprocess.run(
-            ["git", "clone", "--depth", "1", ds.git_repo, str(dest)],
+            ["git", "clone", "--", ds.git_repo, str(dest)],
             check=True,
         )
+        if pinned:
+            subprocess.run(["git", "-C", str(dest), "checkout", "--detach", pinned], check=True)
     commit = subprocess.check_output(["git", "-C", str(dest), "rev-parse", "HEAD"], text=True).strip()
+    if pinned and commit != pinned:
+        raise RuntimeError(f"Git commit mismatch for {ds.dataset_id}: got {commit}, expected {pinned}")
     file_results = []
     for p in sorted(dest.rglob("*")):
         if ".git" in p.parts or not p.is_file() or p.name == "PROVENANCE.json":
@@ -436,7 +461,6 @@ def acquire_git_dataset(ds: DatasetSpec, out_dir: Path) -> Path:
             "md5": h["md5"],
             "status": "cloned_verified",
         })
-    ds.git_commit = commit
     return write_provenance(ds, dest, file_results)
 
 
