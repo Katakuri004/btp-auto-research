@@ -1,0 +1,31 @@
+{
+  "track": "Wave 2 Track B: E05, E06, E07",
+  "timestamp_utc": "2026-12-27T11:07:20.218856+00:00",
+  "git_commit": "cc69100",
+  "global_seed": 20261227,
+  "total_runtime_s": 66.27213716699043,
+  "peak_rss_mb": 1036.96875,
+  "compute": "CPU-only (NO PyTorch / NO GPU)",
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "opencv": "5.1.0",
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "artifacts": {
+    "e05_json": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/results/e05_measurement_engine.json",
+    "e06_json": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/results/e06_segmentation.json",
+    "e07_json": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/results/e07_deposit_recognition.json",
+    "e07_pilot_csv": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/results/e07_extradrey_heuristic_pilot.csv",
+    "figures": [
+      "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/figures/fig1_extradrey_scalebar_and_11station.png",
+      "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/figures/fig2_station_count_curves.png",
+      "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/figures/fig3_segmentation_and_mismatch.png",
+      "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/figures/fig4_real_extradrey_overlays.png",
+      "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/experiments/e05_e07_vision/figures/fig5_ood_feature_shift.png"
+    ]
+  }
+}
