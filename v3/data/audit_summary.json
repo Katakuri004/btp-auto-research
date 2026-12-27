@@ -1,0 +1,675 @@
+{
+  "extradrey-v1": {
+    "dataset_id": "extradrey-v1",
+    "archives": {
+      "CT017_1.tar": {
+        "bytes": 923494400,
+        "regular_files": 180,
+        "extensions": {
+          ".gz": 90,
+          ".jpg": 90
+        },
+        "view_tag_counts": {
+          "CE": 15,
+          "CEL": 15,
+          "FF": 15,
+          "FFL": 15,
+          "RF": 15,
+          "RFL": 15
+        },
+        "mat_members": 0,
+        "mask_members": 0,
+        "heightmap_like_members": 90,
+        "images_audited": 60,
+        "sample_image_paths": [
+          "CT017_1/Images/Image/CT017_1_0s_CE.jpg",
+          "CT017_1/Images/Image/CT017_1_0s_CEL.jpg",
+          "CT017_1/Images/Image/CT017_1_0s_FF.jpg",
+          "CT017_1/Images/Image/CT017_1_0s_FFL.jpg",
+          "CT017_1/Images/Image/CT017_1_0s_RF.jpg",
+          "CT017_1/Images/Image/CT017_1_0s_RFL.jpg",
+          "CT017_1/Images/Image/CT017_1_120s_CE.jpg",
+          "CT017_1/Images/Image/CT017_1_120s_CEL.jpg"
+        ]
+      },
+      "CT018_1.tar": {
+        "bytes": 965416960,
+        "regular_files": 192,
+        "extensions": {
+          ".gz": 96,
+          ".jpg": 96
+        },
+        "view_tag_counts": {
+          "CE": 16,
+          "CEL": 16,
+          "FF": 16,
+          "FFL": 16,
+          "RF": 16,
+          "RFL": 16
+        },
+        "mat_members": 0,
+        "mask_members": 0,
+        "heightmap_like_members": 96,
+        "images_audited": 60,
+        "sample_image_paths": [
+          "CT018_1/Images/Image/CT018_1_0s_CE.jpg",
+          "CT018_1/Images/Image/CT018_1_0s_CEL.jpg",
+          "CT018_1/Images/Image/CT018_1_0s_FF.jpg",
+          "CT018_1/Images/Image/CT018_1_0s_FFL.jpg",
+          "CT018_1/Images/Image/CT018_1_0s_RF.jpg",
+          "CT018_1/Images/Image/CT018_1_0s_RFL.jpg",
+          "CT018_1/Images/Image/CT018_1_120s_CE.jpg",
+          "CT018_1/Images/Image/CT018_1_120s_CEL.jpg"
+        ]
+      },
+      "CT019_1.tar": {
+        "bytes": 1243432960,
+        "regular_files": 251,
+        "extensions": {
+          ".jpg": 126,
+          ".gz": 125
+        },
+        "view_tag_counts": {
+          "CE": 21,
+          "CEL": 21,
+          "FF": 21,
+          "FFL": 21,
+          "RF": 21,
+          "RFL": 21
+        },
+        "mat_members": 0,
+        "mask_members": 0,
+        "heightmap_like_members": 125,
+        "images_audited": 60,
+        "sample_image_paths": [
+          "CT019_1/Images/Image/CT019_1_0s_CE.jpg",
+          "CT019_1/Images/Image/CT019_1_0s_CEL.jpg",
+          "CT019_1/Images/Image/CT019_1_0s_FF.jpg",
+          "CT019_1/Images/Image/CT019_1_0s_FFL.jpg",
+          "CT019_1/Images/Image/CT019_1_0s_RF.jpg",
+          "CT019_1/Images/Image/CT019_1_0s_RFL.jpg",
+          "CT019_1/Images/Image/CT019_1_120s_CE.jpg",
+          "CT019_1/Images/Image/CT019_1_120s_CEL.jpg"
+        ]
+      }
+    },
+    "images_audit": {
+      "total_images_inspected": 180,
+      "valid_images": 180,
+      "corrupt_images": 0,
+      "corrupt_examples": [],
+      "unique_resolutions": [
+        {
+          "resolution": "2048x1536",
+          "count": 180
+        }
+      ],
+      "color_modes": {
+        "RGB": 180
+      },
+      "exact_duplicate_groups": 0,
+      "exact_duplicate_extra_files": 0,
+      "exact_duplicate_examples": [],
+      "near_duplicate_pairs_excluding_exact": 113,
+      "near_duplicate_examples": [
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_120s_CEL.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_CEL.jpg",
+          "hamming": 3
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_120s_CEL.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_240s_CEL.jpg",
+          "hamming": 3
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_120s_CEL.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_270s_CEL.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_120s_RFL.jpg",
+          "b": "CT018_1.tar::CT018_1/Images/Image/CT018_1_0s_RFL.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_CE.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_210s_CE.jpg",
+          "hamming": 3
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_CEL.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_180s_CEL.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_CEL.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_240s_CEL.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_FF.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_210s_FF.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_RF.jpg",
+          "b": "CT018_1.tar::CT018_1/Images/Image/CT018_1_240s_RF.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_RFL.jpg",
+          "b": "CT019_1.tar::CT019_1/Images/Image/CT019_1_150s_RFL.jpg",
+          "hamming": 1
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_RFL.jpg",
+          "b": "CT019_1.tar::CT019_1/Images/Image/CT019_1_210s_RFL.jpg",
+          "hamming": 3
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_150s_RFL.jpg",
+          "b": "CT019_1.tar::CT019_1/Images/Image/CT019_1_240s_RFL.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_180s_CE.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_210s_CE.jpg",
+          "hamming": 2
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_180s_CE.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_300s_CE.jpg",
+          "hamming": 4
+        },
+        {
+          "a": "CT017_1.tar::CT017_1/Images/Image/CT017_1_180s_CEL.jpg",
+          "b": "CT017_1.tar::CT017_1/Images/Image/CT017_1_240s_CEL.jpg",
+          "hamming": 4
+        }
+      ],
+      "optical_artefacts": {
+        "clipped_high_pct": {
+          "min": 0.073,
+          "p10": 0.079,
+          "median": 0.09,
+          "p90": 0.099,
+          "max": 0.114
+        },
+        "clipped_low_pct": {
+          "min": 0.008,
+          "p10": 0.031,
+          "median": 12.133,
+          "p90": 37.262,
+          "max": 45.221
+        },
+        "laplacian_var": {
+          "min": 60.07,
+          "p10": 70.403,
+          "median": 110.78,
+          "p90": 136.438,
+          "max": 179.4
+        },
+        "mean_luminance": {
+          "min": 70.06,
+          "p10": 75.707,
+          "median": 82.1,
+          "p90": 104.261,
+          "max": 107.51
+        },
+        "std_luminance": {
+          "min": 30.55,
+          "p10": 33.888,
+          "median": 62.02,
+          "p90": 71.061,
+          "max": 79.65
+        },
+        "images_gt5pct_clipped_high": 0,
+        "images_gt10pct_clipped_low": 98,
+        "images_laplacian_lt50": 0
+      },
+      "aspect_ratio_stats": {
+        "min": 1.333,
+        "p10": 1.333,
+        "median": 1.333,
+        "p90": 1.333,
+        "max": 1.333
+      }
+    },
+    "contact_sheet": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/data/contact_sheets/extradrey_ct017_ct019.png"
+  },
+  "zenodo-19239341": {
+    "dataset_id": "zenodo-19239341",
+    "csv": {
+      "rows": 104,
+      "columns": [
+        "No.",
+        "Vbmax\n[mm]",
+        "Area\n[mm2]",
+        "Comment",
+        "Expert opinion"
+      ],
+      "delimiter": ";",
+      "sample_rows": [
+        {
+          "No.": "11A",
+          "Vbmax\n[mm]": "0,77",
+          "Area\n[mm2]": "0,3",
+          "Comment": "",
+          "Expert opinion": "2 - ok for ROUGH machining"
+        },
+        {
+          "No.": "11B",
+          "Vbmax\n[mm]": "0,2",
+          "Area\n[mm2]": "0,01",
+          "Comment": "",
+          "Expert opinion": "1- ok for FINE machining"
+        },
+        {
+          "No.": "11C",
+          "Vbmax\n[mm]": "1,53",
+          "Area\n[mm2]": "0,84",
+          "Comment": "",
+          "Expert opinion": "3 - damaged"
+        }
+      ],
+      "missing_by_column": {
+        "No.": 0,
+        "Vbmax\n[mm]": 3,
+        "Area\n[mm2]": 3,
+        "Comment": 83,
+        "Expert opinion": 0
+      }
+    },
+    "zip_extensions": {
+      ".jpg": 277
+    },
+    "non_image_members": [],
+    "images_audit": {
+      "total_images_inspected": 277,
+      "valid_images": 277,
+      "corrupt_images": 0,
+      "corrupt_examples": [],
+      "unique_resolutions": [
+        {
+          "resolution": "1920x1080",
+          "count": 277
+        }
+      ],
+      "color_modes": {
+        "RGB": 277
+      },
+      "exact_duplicate_groups": 0,
+      "exact_duplicate_extra_files": 0,
+      "exact_duplicate_examples": [],
+      "near_duplicate_pairs_excluding_exact": 250,
+      "near_duplicate_examples": [
+        {
+          "a": "11A (1).jpg",
+          "b": "11A (2).jpg",
+          "hamming": 2
+        },
+        {
+          "a": "11A (1).jpg",
+          "b": "11A (3).jpg",
+          "hamming": 2
+        },
+        {
+          "a": "11A (2).jpg",
+          "b": "11A (3).jpg",
+          "hamming": 2
+        },
+        {
+          "a": "11B (1).jpg",
+          "b": "11B (2).jpg",
+          "hamming": 1
+        },
+        {
+          "a": "11B (1).jpg",
+          "b": "11B (3).jpg",
+          "hamming": 0
+        },
+        {
+          "a": "11B (2).jpg",
+          "b": "11B (3).jpg",
+          "hamming": 1
+        },
+        {
+          "a": "11C (1).jpg",
+          "b": "11C (2).jpg",
+          "hamming": 1
+        },
+        {
+          "a": "11C (1).jpg",
+          "b": "11C (3).jpg",
+          "hamming": 2
+        },
+        {
+          "a": "11C (2).jpg",
+          "b": "11C (3).jpg",
+          "hamming": 1
+        },
+        {
+          "a": "11D (1).jpg",
+          "b": "11D (2).jpg",
+          "hamming": 3
+        },
+        {
+          "a": "11D (1).jpg",
+          "b": "11D (3).jpg",
+          "hamming": 2
+        },
+        {
+          "a": "11D (2).jpg",
+          "b": "11D (3).jpg",
+          "hamming": 1
+        },
+        {
+          "a": "12A (1).jpg",
+          "b": "12A (2).jpg",
+          "hamming": 1
+        },
+        {
+          "a": "12A (1).jpg",
+          "b": "12A (3).jpg",
+          "hamming": 0
+        },
+        {
+          "a": "12A (2).jpg",
+          "b": "12A (3).jpg",
+          "hamming": 1
+        }
+      ],
+      "optical_artefacts": {
+        "clipped_high_pct": {
+          "min": 0.004,
+          "p10": 0.014,
+          "median": 0.089,
+          "p90": 0.414,
+          "max": 1.063
+        },
+        "clipped_low_pct": {
+          "min": 0.001,
+          "p10": 0.002,
+          "median": 0.005,
+          "p90": 0.015,
+          "max": 0.143
+        },
+        "laplacian_var": {
+          "min": 151.83,
+          "p10": 245.974,
+          "median": 314.62,
+          "p90": 399.048,
+          "max": 609.17
+        },
+        "mean_luminance": {
+          "min": 57.61,
+          "p10": 59.794,
+          "median": 62.5,
+          "p90": 65.97,
+          "max": 70.54
+        },
+        "std_luminance": {
+          "min": 31.22,
+          "p10": 35.012,
+          "median": 39.32,
+          "p90": 43.958,
+          "max": 46.27
+        },
+        "images_gt5pct_clipped_high": 0,
+        "images_gt10pct_clipped_low": 0,
+        "images_laplacian_lt50": 0
+      },
+      "aspect_ratio_stats": {
+        "min": 1.778,
+        "p10": 1.778,
+        "median": 1.778,
+        "p90": 1.778,
+        "max": 1.778
+      }
+    },
+    "contact_sheet": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/data/contact_sheets/zenodo_19239341.png"
+  },
+  "ctu-20696006": {
+    "dataset_id": "ctu-20696006",
+    "total_files": 411,
+    "extensions": {
+      ".rtf": 224,
+      ".csv": 168,
+      ".png": 16,
+      ".db": 3
+    },
+    "variants": {
+      "EDM_PCBN": 55,
+      "EDM_PCD": 48,
+      "Grinding_PCBN": 55,
+      "Grinding_PCD": 48,
+      "Laser_PCBN": 55,
+      "Laser_PCD": 48,
+      "REDM_PCBN": 54,
+      "REDM_PCD": 48
+    },
+    "csv_count": 168,
+    "csv_samples": [
+      "Experimental_machining_dataset/EDM_PCBN/01/Cutting_edge_quality/Cutting_edge_surface_roughness/MeasuredData_CuttingEdgeTip.csv",
+      "Experimental_machining_dataset/EDM_PCBN/01/Cutting_edge_quality/Cutting_edge_surface_roughness/MeasuredData_LinearPartOfCuttingEdge.csv",
+      "Experimental_machining_dataset/EDM_PCBN/01/Cutting_edge_quality/Geometrical_characteristics_of_the_cutting_edge/MeasuredData_LinearPartOfCuttingEdge.csv",
+      "Experimental_machining_dataset/EDM_PCBN/01/Cutting_edge_quality/Geometrical_characteristics_of_the_cutting_edge/MeasuredData_ToolTipCuttingEdge.csv",
+      "Experimental_machining_dataset/EDM_PCBN/01/Tool_cutting_performance/Cutting_forces_during_machining/MeasuredData.csv",
+      "Experimental_machining_dataset/EDM_PCBN/01/Tool_cutting_performance/Machined_surface_roughness/MeasuredData.csv",
+      "Experimental_machining_dataset/EDM_PCBN/01/Tool_cutting_performance/Tool_wear/MeasuredData.csv",
+      "Experimental_machining_dataset/EDM_PCBN/02/Cutting_edge_quality/Cutting_edge_surface_roughness/MeasuredData_CuttingEdgeTip.csv",
+      "Experimental_machining_dataset/EDM_PCBN/02/Cutting_edge_quality/Cutting_edge_surface_roughness/MeasuredData_LinearPartOfCuttingEdge.csv",
+      "Experimental_machining_dataset/EDM_PCBN/02/Cutting_edge_quality/Geometrical_characteristics_of_the_cutting_edge/MeasuredData_LinearPartOfCuttingEdge.csv",
+      "Experimental_machining_dataset/EDM_PCBN/02/Cutting_edge_quality/Geometrical_characteristics_of_the_cutting_edge/MeasuredData_ToolTipCuttingEdge.csv",
+      "Experimental_machining_dataset/EDM_PCBN/02/Tool_cutting_performance/Cutting_forces_during_machining/MeasuredData.csv",
+      "Experimental_machining_dataset/EDM_PCBN/02/Tool_cutting_performance/Machined_surface_roughness/MeasuredData.csv",
+      "Experimental_machining_dataset/EDM_PCBN/02/Tool_cutting_performance/Tool_wear/MeasuredData.csv",
+      "Experimental_machining_dataset/EDM_PCBN/03/Cutting_edge_quality/Cutting_edge_surface_roughness/MeasuredData_CuttingEdgeTip.csv"
+    ],
+    "images_audit": {
+      "total_images_inspected": 16,
+      "valid_images": 16,
+      "corrupt_images": 0,
+      "corrupt_examples": [],
+      "unique_resolutions": [
+        {
+          "resolution": "603x269",
+          "count": 8
+        },
+        {
+          "resolution": "619x278",
+          "count": 2
+        },
+        {
+          "resolution": "619x271",
+          "count": 2
+        },
+        {
+          "resolution": "604x269",
+          "count": 2
+        },
+        {
+          "resolution": "604x270",
+          "count": 2
+        }
+      ],
+      "color_modes": {
+        "RGBA": 16
+      },
+      "exact_duplicate_groups": 8,
+      "exact_duplicate_extra_files": 8,
+      "exact_duplicate_examples": [
+        [
+          "Experimental_machining_dataset/EDM_PCBN/01/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png",
+          "Experimental_machining_dataset/EDM_PCBN/02/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png"
+        ],
+        [
+          "Experimental_machining_dataset/EDM_PCBN/01/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png",
+          "Experimental_machining_dataset/EDM_PCBN/02/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png"
+        ],
+        [
+          "Experimental_machining_dataset/Grinding_PCBN/01/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png",
+          "Experimental_machining_dataset/Grinding_PCBN/02/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png"
+        ],
+        [
+          "Experimental_machining_dataset/Grinding_PCBN/01/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png",
+          "Experimental_machining_dataset/Grinding_PCBN/02/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png"
+        ],
+        [
+          "Experimental_machining_dataset/Laser_PCBN/01/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png",
+          "Experimental_machining_dataset/Laser_PCBN/02/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png"
+        ],
+        [
+          "Experimental_machining_dataset/Laser_PCBN/01/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png",
+          "Experimental_machining_dataset/Laser_PCBN/02/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png"
+        ],
+        [
+          "Experimental_machining_dataset/REDM_PCBN/01/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png",
+          "Experimental_machining_dataset/REDM_PCBN/02/Tool_cutting_performance/Tool_wear/FlankWearMeasurement.png"
+        ],
+        [
+          "Experimental_machining_dataset/REDM_PCBN/01/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png",
+          "Experimental_machining_dataset/REDM_PCBN/02/Tool_cutting_performance/Tool_wear/RakeFaceWearMeasurement.png"
+        ]
+      ],
+      "near_duplicate_pairs_excluding_exact": 0,
+      "near_duplicate_examples": [],
+      "optical_artefacts": {
+        "clipped_high_pct": {
+          "min": 0.093,
+          "p10": 0.183,
+          "median": 0.926,
+          "p90": 8.291,
+          "max": 9.809
+        },
+        "clipped_low_pct": {
+          "min": 0.614,
+          "p10": 0.674,
+          "median": 0.919,
+          "p90": 1.094,
+          "max": 1.181
+        },
+        "laplacian_var": {
+          "min": 442.84,
+          "p10": 840.615,
+          "median": 1484.225,
+          "p90": 2217.865,
+          "max": 2272.82
+        },
+        "mean_luminance": {
+          "min": 61.6,
+          "p10": 65.295,
+          "median": 88.875,
+          "p90": 115.785,
+          "max": 122.13
+        },
+        "std_luminance": {
+          "min": 44.19,
+          "p10": 49.565,
+          "median": 61.795,
+          "p90": 77.535,
+          "max": 80.52
+        },
+        "images_gt5pct_clipped_high": 4,
+        "images_gt10pct_clipped_low": 0,
+        "images_laplacian_lt50": 0
+      },
+      "aspect_ratio_stats": {
+        "min": 2.227,
+        "p10": 2.232,
+        "median": 2.242,
+        "p90": 2.264,
+        "max": 2.284
+      }
+    },
+    "contact_sheet": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/data/contact_sheets/ctu_20696006.png"
+  },
+  "vicomtech-wear": {
+    "dataset_id": "vicomtech-wear",
+    "files": [
+      {
+        "filename": "Dataset_Machine_tool_wear.csv",
+        "bytes": 3346122,
+        "rows": 2054,
+        "columns_count": 154,
+        "columns_head": [
+          "AE_MAX",
+          "AE_KURT",
+          "AE_VAR",
+          "AE_RMS",
+          "AE_C_0.1",
+          "AE_C_0.15",
+          "AE_CF",
+          "Ax1_RMS",
+          "Ax1_SK",
+          "Ax1_MEAN",
+          "Ax1_MAX",
+          "Ax1_KURT",
+          "Ax2_RMS",
+          "Ax2_SK",
+          "Ax2_MEAN"
+        ],
+        "tool_col": "tool",
+        "unique_tools": 13,
+        "rows_per_tool": {
+          "10": 222,
+          "11": 213,
+          "12": 89,
+          "13": 97,
+          "14": 214,
+          "15": 274,
+          "16": 109,
+          "3": 109,
+          "4": 190,
+          "5": 88,
+          "6": 192,
+          "7": 169,
+          "9": 88
+        },
+        "vb_col": "Vb",
+        "vb_missing": 0,
+        "vb_min": 0.0,
+        "vb_max": 792.346,
+        "exact_duplicate_rows": 0
+      }
+    ]
+  },
+  "elte-tcm-46k": {
+    "dataset_id": "elte-tcm-46k",
+    "tool_count_in_csv": 115,
+    "columns": [
+      "tool_id",
+      "type",
+      "diameter_mm",
+      "flute_number",
+      "condition",
+      "coating",
+      "color",
+      "symmetrical",
+      "asymmetry_type",
+      "mean_dsi_pct",
+      "max_dsi_pct",
+      "num_frames",
+      "notes"
+    ],
+    "counts_condition": {
+      "new": 14,
+      "fractured": 66,
+      "used": 25,
+      "deposit": 4,
+      "worn": 6
+    },
+    "counts_type": {
+      "endmill": 70,
+      "drill": 14,
+      "taper": 19,
+      "chamfer": 7,
+      "central_drill": 2,
+      "reamer": 2,
+      "t_slot": 1
+    },
+    "remote_image_zips": 115,
+    "remote_image_total_gb": 418.883
+  }
+}
