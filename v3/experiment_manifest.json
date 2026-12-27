@@ -224,7 +224,7 @@
       "seed": 20261227,
       "runtime_s": 6.767,
       "status": "negative",
-      "headline_result": "ZERO pixel-level Adhesion=255 or Flank_Wear=85 masks exist in any downloaded archive (CT002_3 has Tool_Area=170 only). External ELTE-TCM-46k milling LogReg LOTO fails completely (AUROC=0.203, F1=0.000); synthetic blobs look deceptively easy (AUROC=0.984). Massive OOD shift vs ExtraDrey: Zenodo turning mean KS=0.842 / W1=2.772, ELTE milling KS=0.804 / W1=2.395, CTU pcBN KS=0.734 / W1=1.413. RGB alone cannot measure thickness or chemistry.",
+      "headline_result": "ZERO pixel-level Adhesion=255 or Flank_Wear=85 masks exist in any downloaded archive (CT002_3 has Tool_Area=170 only). External ELTE-TCM-46k milling LogReg LOTO fails completely (AUROC=0.297, F1=0.000; n_pos_tools=2); synthetic blobs look deceptively easy (AUROC=0.984). Massive OOD shift vs ExtraDrey: Zenodo turning mean KS=0.842 / W1=2.772, ELTE milling KS=0.804 / W1=2.395, CTU pcBN KS=0.734 / W1=1.413. RGB alone cannot measure thickness or chemistry.",
       "output_files": [
         "v3/experiments/e05_e07_vision/results/e07_deposit_recognition.json",
         "v3/experiments/e05_e07_vision/results/e07_extradrey_heuristic_pilot.csv",

@@ -30,15 +30,17 @@ The unified schema (\texttt{v3/data/schema.py}, \texttt{schema.md}) stores immut
 
 \section{Reproduction Commands}
 \begin{verbatim}
-PY=.venv/bin/python
-PYTEST=.venv/bin/pytest
+PY=../.venv/bin/python
 $PY v3/stats/control_gate.py && $PY v3/stats/sample_size.py && $PY v3/stats/tolerance_sensitivity.py
 $PY v3/uncertainty/run_all.py
+$PY v3/experiments/e04_registration/reproduce_baseline.py
+$PY v3/experiments/e04_registration/diagnosis.py
+$PY v3/experiments/e04_registration/real_longitudinal.py
+$PY v3/experiments/e04_registration/synthetic_benchmark.py
 $PY v3/experiments/e04_registration/make_figures.py
 $PY v3/experiments/e05_e07_vision/run_all.py
 $PY v3/experiments/e08_e09_e14_sim/run_all.py
 $PY v3/experiments/e13_cleaning_rule/cleaning_rule_e13.py
-$PYTEST -q v3/stats/test_stats.py v3/uncertainty/test_uncertainty.py \
-  v3/experiments/e04_registration/test_e04.py v3/experiments/e05_e07_vision/test_e05_e07.py \
-  v3/experiments/e08_e09_e14_sim/test_e08_e09_e14.py v3/experiments/e13_cleaning_rule/test_e13.py
+bash v3/run_all_tests.sh
+$PY v3/verify_artifacts.py --strict
 \end{verbatim}

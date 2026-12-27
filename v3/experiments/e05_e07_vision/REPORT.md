@@ -158,7 +158,7 @@ Visual inspection (`fig4`) shows immediately why **`Otsu` floods across the oxid
    - Random Forest: **`AUROC = 0.938, F1 = 0.737, Precision = 0.636, Recall = 0.875`**
    - *Explicitly caveat: synthetic blobs are far easier than real oxide/BUE discrimination; NOT field accuracy.*
 2. **`EXTERNAL_DOMAIN_MILLING_IMAGE_LEVEL`** (`ELTE-TCM-46k`, `20` preview JPGs, `10` tools, `2` deposit tools, strict leave-one-tool-out):
-   - Logistic Regression: **`AUROC = 0.203, F1 = 0.000`** — **clean negative result!** With only `n_pos_tools = 2` rotating milling tools (one chipped-looking, one rainbow-tinted), global image features fail completely to separate deposit tools from fractured/worn/new tools.
+   - Logistic Regression: **`AUROC = 0.297, F1 = 0.000`** (`0.296875` exact in JSON) — **clean negative result!** With only `n_pos_tools = 2` rotating milling tools (one chipped-looking, one rainbow-tinted), global image features fail completely to separate deposit tools from fractured/worn/new tools.
 3. **`HEURISTIC_NON_EXPERT_RULE`** (`e07_extradrey_heuristic_pilot.csv`, `18` sampled `FF` images, `6`/edge):
    - Flags **`14/18`** images (including real protruding flake candidates like `CT017_1_420s_FF.jpg` = `24,641 px` outside fitted edge, `CT017_1_120s_FF.jpg` = `10,093 px`, `CT018_1_120s_FF.jpg` = `12,624 px`, `CT019_1_60s_FF.jpg` = `23,779 px`). Clearly **NOT expert metallographic labels** — shows high false-alarm susceptibility to nose curvature and edge glare without expert annotation!
 
@@ -188,7 +188,7 @@ Visual inspection (`fig4`) shows immediately why **`Otsu` floods across the oxid
 | Zenodo pixel-space firewall | **RETAIN** | Refuses fake µm conversion; filters `174/277` green overlays automatically |
 | Classical `Otsu`/`Texture` wear segmentation | **REJECT for real coated inserts** | Floods into thermal-oxidation zone (`RMSE 174–190 µm`); use only as failure baseline |
 | Marker-based `Watershed` + specimen-split `RF` | **RETAIN as CPU baselines** | Best real `VB_Max` agreement (`Watershed RMSE 50.5 µm`) and `VB_B` rank tracking (`RF ρ=0.831`) |
-| RGB-only automated deposit classifier | **DEFER / DO NOT DEPLOY** | `0` pixel-level `Adhesion=255` masks exist; ELTE `AUROC=0.203`; cannot measure thickness/chemistry |
+| RGB-only automated deposit classifier | **DEFER / DO NOT DEPLOY** | `0` pixel-level `Adhesion=255` masks exist; ELTE `AUROC=0.297`; cannot measure thickness/chemistry |
 
 ---
 

@@ -23,7 +23,7 @@ $\ge 99\%$ & 0 / 1 / 2 FN & 299 / 473 / 628 & 368 / 555 / 720 & 1,227 / 1,850 / 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig_decision_flowchart.svg}
+  \includegraphics[width=0.92\linewidth]{figures/fig_decision_flowchart.png}
   \caption{Conservative five-state ordered decision architecture governing study gates, unreadable/MNAR states, OOD rejection, technical failures, and the safe fallback default.}
   \label{fig:flowchart}
 \end{figure}
@@ -65,6 +65,6 @@ Table~\ref{tab:schedule} presents an indicative 16-week bachelor-thesis schedule
 
 \textbf{Ethics.} Reader and grader participation requires informed consent and anonymized IDs (\texttt{R1--R3}, \texttt{G1--G2}); reading logs evaluate the measurement protocol, never individual staff performance.
 
-\textbf{Reproducibility.} Every computational script records git commit SHA, fixed random seeds, runtime, software versions, and JSON manifests, backed by automated \texttt{pytest} suites (E01/E02/E11: 12/12; E03/E10/E12: 19/19; E04: 7/7; E05--E07: 11/11; E08/E09/E14: 10/10; E13: 7/7 --- all passing). Public datasets remain read-only with verified SHA-256 checksums and CC-compatible attribution.
+\textbf{Reproducibility.} Computational modules log fixed random seeds, runtime, software versions, and JSON manifests (master manifest records exact git commit SHAs across all 14 experiments), backed by automated \texttt{pytest} suites (\textbf{79/79 passing}: E01/E02/E11: 12/12; E03/E10/E12: 19/19; data schema/audit: 12/12; E04: 7/7; E05--E07: 11/11; E08/E09/E14: 10/10; E13: 8/8). Public datasets remain read-only with verified SHA-256 checksums and CC-compatible attribution.
 
 \textbf{AI-Assistance Disclosure.} Large language model and agentic software tools assisted with literature-screening scripts, statistical/uncertainty simulation code, unit tests, figure generation, and proposal drafting/editing. All mathematical formulas, citations, DOIs, software test results, and factual claims were cross-checked programmatically against primary records, official BIPM/DOI metadata, and repository outputs; no experimental data, micrographs, vendor quotes, or bibliographic references were fabricated. The human author(s) and supervisor bear full responsibility for final scientific verification, EHS compliance, and approval prior to submission.
