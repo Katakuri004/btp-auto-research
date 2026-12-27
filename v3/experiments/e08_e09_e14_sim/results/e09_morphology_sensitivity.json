@@ -1,0 +1,501 @@
+{
+  "experiment": "E09_mechanical_morphology_sensitivity",
+  "seed": 20261227,
+  "runtime_s": 8.352,
+  "epistemic_status": "GEOMETRIC_SIMULATION_ONLY -- findings establish mathematical properties of the boundary-occlusion measurement model, NOT experimentally verified physical adhesion prevalence or effect sizes.",
+  "equal_area_experiment": {
+    "target_area_um2": 24000.0,
+    "w_true_um": 250.0,
+    "max_area_rel_err": 0.0025,
+    "cases": [
+      {
+        "label": "Interior (no contact)",
+        "mode": "interior",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 0.0,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 0,
+        "delta_w_geom_cont_um": 0.0,
+        "delta_w_geom_st11_um": 0.0,
+        "abs_delta_w_cont_um": 0.0,
+        "location_class": "interior"
+      },
+      {
+        "label": "Near $q_j$ (8 $\\mu m$ gap)",
+        "mode": "near_qj_no_touch",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 0.0,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 0,
+        "delta_w_geom_cont_um": 0.0,
+        "delta_w_geom_st11_um": 0.0,
+        "abs_delta_w_cont_um": 0.0,
+        "location_class": "interior"
+      },
+      {
+        "label": "Tall narrow ($q_j$ protrude)",
+        "mode": "qj_protruding",
+        "width_um": 200.0,
+        "height_um": 120.0,
+        "area_um2": 24060.0,
+        "area_rel_err": 0.0025,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 200.5,
+        "aspect_ratio": 1.67,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 24.06,
+        "delta_w_geom_st11_um": 32.727,
+        "abs_delta_w_cont_um": 24.06,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Wide thin ($q_j$ protrude)",
+        "mode": "qj_protruding",
+        "width_um": 600.0,
+        "height_um": 40.0,
+        "area_um2": 24020.0,
+        "area_rel_err": 0.000833,
+        "area_fraction": 0.0961,
+        "boundary_contact_len_um": 600.5,
+        "aspect_ratio": 15.0,
+        "n_obscured_stations": 7,
+        "delta_w_geom_cont_um": 24.02,
+        "delta_w_geom_st11_um": 25.455,
+        "abs_delta_w_cont_um": 24.02,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Mid width ($q_j$ straddle)",
+        "mode": "qj_straddle_half",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 12.02,
+        "delta_w_geom_st11_um": 10.909,
+        "abs_delta_w_cont_um": 12.02,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Mid width ($q_j$ masking)",
+        "mode": "qj_masking",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": -24.04,
+        "delta_w_geom_st11_um": -21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Edge $p_j$ (outward overhang)",
+        "mode": "pj_occlude_outward",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 24.04,
+        "delta_w_geom_st11_um": 21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "pj_cutting_edge"
+      },
+      {
+        "label": "Edge $p_j$ (inward masking)",
+        "mode": "pj_occlude_inward",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": -24.04,
+        "delta_w_geom_st11_um": -21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "pj_cutting_edge"
+      }
+    ]
+  },
+  "feature_sensitivity": {
+    "n_samples": 2000,
+    "abs_delta_w_geom": {
+      "target": "abs_delta_w_geom_um",
+      "r2_full_ols": 0.7483,
+      "r2_full_hgb_test": 0.9174,
+      "head_to_head_contact_vs_area": {
+        "r2_area_only": 0.4408,
+        "r2_area_frac_only": 0.269,
+        "r2_contact_len_only": 0.3845,
+        "r2_protrusion_amp_only": 0.5465,
+        "r2_obscured_stations_only": 0.3529,
+        "partial_pearson_contact_given_area": 0.5124,
+        "partial_pearson_area_given_contact": 0.5745,
+        "partial_spearman_contact_given_area": 0.6933,
+        "partial_spearman_area_given_contact": 0.2309
+      },
+      "features": [
+        {
+          "feature": "local_protrusion_amp_abs_um",
+          "label": "Local protrusion amp. |a|",
+          "univariate_r2": 0.5465,
+          "pearson_r": 0.7392,
+          "spearman_rho": 0.8257,
+          "ols_std_beta": 0.4874,
+          "perm_imp_r2_mean": 1.0754,
+          "perm_imp_r2_sd": 0.0544
+        },
+        {
+          "feature": "boundary_intersection_length_um",
+          "label": "Boundary contact length",
+          "univariate_r2": 0.3845,
+          "pearson_r": 0.62,
+          "spearman_rho": 0.7438,
+          "ols_std_beta": 0.3737,
+          "perm_imp_r2_mean": 0.1574,
+          "perm_imp_r2_sd": 0.0117
+        },
+        {
+          "feature": "deposit_aspect_ratio",
+          "label": "Deposit aspect ratio",
+          "univariate_r2": 0.019,
+          "pearson_r": -0.1379,
+          "spearman_rho": -0.1151,
+          "ols_std_beta": 0.0875,
+          "perm_imp_r2_mean": 0.1001,
+          "perm_imp_r2_sd": 0.0092
+        },
+        {
+          "feature": "dist_from_cutting_edge_um",
+          "label": "Dist. from cutting edge",
+          "univariate_r2": 0.0098,
+          "pearson_r": 0.0991,
+          "spearman_rho": 0.2034,
+          "ols_std_beta": 0.0893,
+          "perm_imp_r2_mean": 0.0938,
+          "perm_imp_r2_sd": 0.0107
+        },
+        {
+          "feature": "n_obscured_stations",
+          "label": "Obscured stations count",
+          "univariate_r2": 0.3529,
+          "pearson_r": 0.594,
+          "spearman_rho": 0.7283,
+          "ols_std_beta": -0.1685,
+          "perm_imp_r2_mean": 0.0675,
+          "perm_imp_r2_sd": 0.009
+        },
+        {
+          "feature": "deposit_area_fraction",
+          "label": "Deposit area fraction",
+          "univariate_r2": 0.269,
+          "pearson_r": 0.5186,
+          "spearman_rho": 0.3721,
+          "ols_std_beta": 0.0654,
+          "perm_imp_r2_mean": 0.0438,
+          "perm_imp_r2_sd": 0.0035
+        },
+        {
+          "feature": "total_deposit_area_um2",
+          "label": "Total deposit area",
+          "univariate_r2": 0.4408,
+          "pearson_r": 0.6639,
+          "spearman_rho": 0.4307,
+          "ols_std_beta": 0.3163,
+          "perm_imp_r2_mean": 0.0288,
+          "perm_imp_r2_sd": 0.0027
+        },
+        {
+          "feature": "location_code",
+          "label": "Location (int/$q_j$/$p_j$)",
+          "univariate_r2": 0.2113,
+          "pearson_r": 0.4596,
+          "spearman_rho": 0.7073,
+          "ols_std_beta": 0.0313,
+          "perm_imp_r2_mean": 0.0242,
+          "perm_imp_r2_sd": 0.0039
+        },
+        {
+          "feature": "wear_land_geom_code",
+          "label": "Wear-land geometry",
+          "univariate_r2": 0.0013,
+          "pearson_r": 0.0365,
+          "spearman_rho": 0.0042,
+          "ols_std_beta": 0.0178,
+          "perm_imp_r2_mean": -0.0,
+          "perm_imp_r2_sd": 0.0001
+        },
+        {
+          "feature": "boundary_curvature_inv_um",
+          "label": "Boundary curvature",
+          "univariate_r2": 0.0009,
+          "pearson_r": 0.0298,
+          "spearman_rho": 0.003,
+          "ols_std_beta": 0.0206,
+          "perm_imp_r2_mean": -0.0007,
+          "perm_imp_r2_sd": 0.002
+        }
+      ]
+    },
+    "abs_delta_w_obs": {
+      "target": "abs_delta_w_obs_um",
+      "r2_full_ols": 0.6137,
+      "r2_full_hgb_test": 0.7902,
+      "head_to_head_contact_vs_area": {
+        "r2_area_only": 0.4153,
+        "r2_area_frac_only": 0.2362,
+        "r2_contact_len_only": 0.2795,
+        "r2_protrusion_amp_only": 0.4247,
+        "r2_obscured_stations_only": 0.2586,
+        "partial_pearson_contact_given_area": 0.3816,
+        "partial_pearson_area_given_contact": 0.5538,
+        "partial_spearman_contact_given_area": 0.4069,
+        "partial_spearman_area_given_contact": 0.3434
+      },
+      "features": [
+        {
+          "feature": "local_protrusion_amp_abs_um",
+          "label": "Local protrusion amp. |a|",
+          "univariate_r2": 0.4247,
+          "pearson_r": 0.6517,
+          "spearman_rho": 0.6091,
+          "ols_std_beta": 0.4304,
+          "perm_imp_r2_mean": 0.9574,
+          "perm_imp_r2_sd": 0.057
+        },
+        {
+          "feature": "n_obscured_stations",
+          "label": "Obscured stations count",
+          "univariate_r2": 0.2586,
+          "pearson_r": 0.5085,
+          "spearman_rho": 0.5012,
+          "ols_std_beta": -0.0766,
+          "perm_imp_r2_mean": 0.1307,
+          "perm_imp_r2_sd": 0.0164
+        },
+        {
+          "feature": "boundary_intersection_length_um",
+          "label": "Boundary contact length",
+          "univariate_r2": 0.2795,
+          "pearson_r": 0.5286,
+          "spearman_rho": 0.5135,
+          "ols_std_beta": 0.2314,
+          "perm_imp_r2_mean": 0.1057,
+          "perm_imp_r2_sd": 0.0081
+        },
+        {
+          "feature": "dist_from_cutting_edge_um",
+          "label": "Dist. from cutting edge",
+          "univariate_r2": 0.0073,
+          "pearson_r": 0.0853,
+          "spearman_rho": 0.1135,
+          "ols_std_beta": 0.0841,
+          "perm_imp_r2_mean": 0.1,
+          "perm_imp_r2_sd": 0.0138
+        },
+        {
+          "feature": "deposit_aspect_ratio",
+          "label": "Deposit aspect ratio",
+          "univariate_r2": 0.0171,
+          "pearson_r": -0.1307,
+          "spearman_rho": -0.0868,
+          "ols_std_beta": 0.0854,
+          "perm_imp_r2_mean": 0.0905,
+          "perm_imp_r2_sd": 0.0144
+        },
+        {
+          "feature": "deposit_area_fraction",
+          "label": "Deposit area fraction",
+          "univariate_r2": 0.2362,
+          "pearson_r": 0.486,
+          "spearman_rho": 0.3837,
+          "ols_std_beta": 0.0346,
+          "perm_imp_r2_mean": 0.0401,
+          "perm_imp_r2_sd": 0.0054
+        },
+        {
+          "feature": "location_code",
+          "label": "Location (int/$q_j$/$p_j$)",
+          "univariate_r2": 0.1266,
+          "pearson_r": 0.3558,
+          "spearman_rho": 0.4148,
+          "ols_std_beta": -0.0092,
+          "perm_imp_r2_mean": 0.0242,
+          "perm_imp_r2_sd": 0.0034
+        },
+        {
+          "feature": "total_deposit_area_um2",
+          "label": "Total deposit area",
+          "univariate_r2": 0.4153,
+          "pearson_r": 0.6444,
+          "spearman_rho": 0.4707,
+          "ols_std_beta": 0.3705,
+          "perm_imp_r2_mean": 0.0158,
+          "perm_imp_r2_sd": 0.0024
+        },
+        {
+          "feature": "boundary_curvature_inv_um",
+          "label": "Boundary curvature",
+          "univariate_r2": 0.001,
+          "pearson_r": 0.0309,
+          "spearman_rho": 0.0215,
+          "ols_std_beta": 0.0204,
+          "perm_imp_r2_mean": 0.0027,
+          "perm_imp_r2_sd": 0.0019
+        },
+        {
+          "feature": "wear_land_geom_code",
+          "label": "Wear-land geometry",
+          "univariate_r2": 0.0018,
+          "pearson_r": 0.0428,
+          "spearman_rho": 0.0186,
+          "ols_std_beta": 0.0223,
+          "perm_imp_r2_mean": -0.0,
+          "perm_imp_r2_sd": 0.0005
+        }
+      ]
+    },
+    "signed_delta_w_geom_ols": {
+      "r2": 0.7358,
+      "std_betas": {
+        "total_deposit_area_um2": 0.0976,
+        "boundary_intersection_length_um": -0.0715,
+        "local_protrusion_amp_signed_um": 0.8335,
+        "n_obscured_stations": 0.0317,
+        "dist_from_cutting_edge_um": 0.0387,
+        "deposit_aspect_ratio": 0.0059
+      }
+    },
+    "contact_only_subgroup": {
+      "n_contacting": 1550,
+      "frac_contacting": 0.775,
+      "r2_area_all": 0.4408,
+      "r2_area_contacting_only": 0.6341,
+      "r2_contact_len_contacting_only": 0.2302
+    }
+  },
+  "signed_cancellation": {
+    "n_corners": 3000,
+    "mean_delta_w_geom_um": -0.084,
+    "mean_delta_w_obs_um": -0.098,
+    "median_delta_w_obs_um": -0.627,
+    "sd_delta_w_obs_um": 24.525,
+    "mae_delta_w_obs_um": 22.707,
+    "p90_abs_delta_w_um": 35.946,
+    "p95_abs_delta_w_um": 40.244,
+    "ci90_mean_um": [
+      -0.834,
+      0.639
+    ],
+    "passes_naive_tost_15um": true,
+    "passes_naive_tost_5um": true,
+    "frac_abs_gt_15um": 0.781,
+    "frac_abs_gt_20um": 0.5683,
+    "frac_abs_gt_30um": 0.215,
+    "overall_flip_300_rate": 0.1073,
+    "critical_band_250_350_n": 1373,
+    "critical_band_250_350_flip_300_rate": 0.2345,
+    "n30_naive_abs_mean_lt_5um_rate": 0.725,
+    "n30_naive_tost_15um_pass_rate": 0.913
+  },
+  "cancellation_mixture_sweep": [
+    {
+      "p_protrude": 0.0,
+      "mean_dw_um": -22.924,
+      "mae_dw_um": 22.924,
+      "frac_gt_15um": 0.79,
+      "frac_gt_30um": 0.215
+    },
+    {
+      "p_protrude": 0.1,
+      "mean_dw_um": -17.824,
+      "mae_dw_um": 22.247,
+      "frac_gt_15um": 0.758,
+      "frac_gt_30um": 0.195
+    },
+    {
+      "p_protrude": 0.2,
+      "mean_dw_um": -13.527,
+      "mae_dw_um": 22.467,
+      "frac_gt_15um": 0.789,
+      "frac_gt_30um": 0.2
+    },
+    {
+      "p_protrude": 0.3,
+      "mean_dw_um": -9.731,
+      "mae_dw_um": 22.68,
+      "frac_gt_15um": 0.785,
+      "frac_gt_30um": 0.222
+    },
+    {
+      "p_protrude": 0.4,
+      "mean_dw_um": -4.932,
+      "mae_dw_um": 22.674,
+      "frac_gt_15um": 0.784,
+      "frac_gt_30um": 0.215
+    },
+    {
+      "p_protrude": 0.5,
+      "mean_dw_um": -0.45,
+      "mae_dw_um": 22.568,
+      "frac_gt_15um": 0.78,
+      "frac_gt_30um": 0.216
+    },
+    {
+      "p_protrude": 0.6,
+      "mean_dw_um": 4.681,
+      "mae_dw_um": 22.508,
+      "frac_gt_15um": 0.798,
+      "frac_gt_30um": 0.199
+    },
+    {
+      "p_protrude": 0.7,
+      "mean_dw_um": 9.089,
+      "mae_dw_um": 22.841,
+      "frac_gt_15um": 0.792,
+      "frac_gt_30um": 0.205
+    },
+    {
+      "p_protrude": 0.8,
+      "mean_dw_um": 13.364,
+      "mae_dw_um": 22.637,
+      "frac_gt_15um": 0.791,
+      "frac_gt_30um": 0.205
+    },
+    {
+      "p_protrude": 0.9,
+      "mean_dw_um": 18.108,
+      "mae_dw_um": 22.527,
+      "frac_gt_15um": 0.788,
+      "frac_gt_30um": 0.2
+    },
+    {
+      "p_protrude": 1.0,
+      "mean_dw_um": 22.62,
+      "mae_dw_um": 22.62,
+      "frac_gt_15um": 0.792,
+      "frac_gt_30um": 0.212
+    }
+  ]
+}

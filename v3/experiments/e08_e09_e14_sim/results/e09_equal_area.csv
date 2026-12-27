@@ -1,0 +1,9 @@
+label,mode,width_um,height_um,area_um2,area_rel_err,area_fraction,boundary_contact_len_um,aspect_ratio,n_obscured_stations,delta_w_geom_cont_um,delta_w_geom_st11_um,abs_delta_w_cont_um,location_class
+Interior (no contact),interior,300.0,80.0,24040.0,0.001667,0.0962,0.0,3.75,0,0.0,0.0,0.0,interior
+Near $q_j$ (8 $\mu m$ gap),near_qj_no_touch,300.0,80.0,24040.0,0.001667,0.0962,0.0,3.75,0,0.0,0.0,0.0,interior
+Tall narrow ($q_j$ protrude),qj_protruding,200.0,120.0,24060.0,0.0025,0.0962,200.5,1.67,3,24.06,32.727,24.06,qj_boundary
+Wide thin ($q_j$ protrude),qj_protruding,600.0,40.0,24020.0,0.000833,0.0961,600.5,15.0,7,24.02,25.455,24.02,qj_boundary
+Mid width ($q_j$ straddle),qj_straddle_half,300.0,80.0,24040.0,0.001667,0.0962,300.5,3.75,3,12.02,10.909,12.02,qj_boundary
+Mid width ($q_j$ masking),qj_masking,300.0,80.0,24040.0,0.001667,0.0962,300.5,3.75,3,-24.04,-21.818,24.04,qj_boundary
+Edge $p_j$ (outward overhang),pj_occlude_outward,300.0,80.0,24040.0,0.001667,0.0962,300.5,3.75,3,24.04,21.818,24.04,pj_cutting_edge
+Edge $p_j$ (inward masking),pj_occlude_inward,300.0,80.0,24040.0,0.001667,0.0962,300.5,3.75,3,-24.04,-21.818,24.04,pj_cutting_edge
