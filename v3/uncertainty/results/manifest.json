@@ -1,0 +1,38 @@
+{
+  "track": "Wave 1 Track 2 \u2014 Metrology, Uncertainty Propagation, Label Error & Informative Missingness",
+  "blockers_addressed": [
+    "C",
+    "G",
+    "H"
+  ],
+  "experiments": [
+    "E03",
+    "E10",
+    "E12"
+  ],
+  "git_commit": "0f1c25cd4e53de23e03c685e95d075366522ed0e",
+  "python": "3.12.16",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "seeds": {
+    "E03": 20261227,
+    "E12": 20261228,
+    "E10": 20261229
+  },
+  "runtimes_s": {
+    "E03": 1.257,
+    "E12": 1.261,
+    "E10": 3.582,
+    "total": 6.104
+  },
+  "outputs": {
+    "e03_json": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/uncertainty/results/e03_gum_budget.json",
+    "e12_json": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/uncertainty/results/e12_label_uncertainty.json",
+    "e10_json": "/Users/ashish/.t3/scratch/2026-12-27-can-you-pull-this-https-ed6047d7/btp-auto-research/v3/uncertainty/results/e10_missingness.json",
+    "figures_count": 20
+  }
+}

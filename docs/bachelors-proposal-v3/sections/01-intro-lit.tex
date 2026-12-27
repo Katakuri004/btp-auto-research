@@ -1,0 +1,79 @@
+\section{Introduction and Engineering Significance}
+Accurate measurement of flank wear width (\VB) on cemented-carbide CNC turning inserts underpins tool-life testing, process qualification, surface-integrity control, and ground-truth labelling for automated tool condition monitoring (TCM). During cutting, high interfacial normal stress and temperature promote microwelding, smearing, built-up edge (BUE), and thin built-up layers (BUL) across the rake and flank faces \citep{ahmed2017edge,hoier2018topography,bushlya2024ageing}. When adhered material overhangs the original cutting edge ($p_j$), straddles the lower wear-land boundary ($q_j$), or alters optical reflectance across the breached coating, the apparent wear width differs systematically from the true underlying wear land.
+
+ISO~3685:1993 \citep{iso3685_1993} specifies $\VB = 0.30\unit{mm}$ for uniform flank wear ($\VM = 0.60\unit{mm}$ for irregular wear) as a widely cited tool-life testing baseline for steel and cast iron. However, $0.30\unit{mm}$ is a \emph{conditional testing baseline}, not a universal industrial replacement limit. In finish turning, surface roughness ($R_a$) or dimensional drift often governs tool change well before $0.30\unit{mm}$; conversely, heavy roughing with modern CVD/PVD grades frequently operates beyond $0.30\unit{mm}$, while stainless steels and nickel alloys commonly terminate via notch wear ($VB_{\mathrm{N}}$), chipping, or plastic deformation \citep{sirtuli2025notch,svenningsson2026notch}. Treating $0.30\unit{mm}$ strictly as an illustrative reference threshold prevents over-generalization while preserving comparability with published turning benchmarks.
+
+Inspection errors near a replacement threshold carry strongly \emph{asymmetric} operational consequences. Over-cleaning or premature indexing (false positive, producer's risk) incurs bounded, local technician time, consumable, waste-handling, and EHS-managed exposure costs. Missing required cleaning on an obscured, worn tool (false negative, consumer's risk) leaves an end-of-life insert in service, risking out-of-tolerance parts, surface-finish failure, batch scrap, accelerated tertiary wear, tool fracture, unscheduled spindle downtime, and corrupted training labels that degrade downstream TCM models across subsequent batches. No plant-floor rupee or cycle-time savings are fabricated here because no plant time-study data exist; the industrial significance rests on decision risk, metrological reliability, and TCM data integrity.
+
+\section{Critical Literature Synthesis}
+\subsection{Prior-Art Synthesis and Evidence Boundaries}
+Table~\ref{tab:prior-art} synthesizes verified prior art across turning, milling, sawing, coating-stripping, and optical metrology studies, distinguishing access levels neutrally (verified full text, abstract-level record, or catalogue record). Three patterns dominate the evidence base: (i)~chemical etching and mechanical cleaning before wear inspection are established techniques, not novel inventions; (ii)~prior turning studies lack matched, naturally worn control inserts processed through the identical cleaning cycle; and (iii)~none reports a correlated paired-difference uncertainty budget or guard-banded decision rule linking measurement noise to cleaning necessity.
+
+Several concrete primary-source findings shape the experimental design:
+\begin{itemize}
+  \item \textbf{Unverified aggressive etching and binder-leaching risk.} Holmberg et al.\ \citep{holmberg2024alloy} (online Dec.\ 2023, print 2024; verified full text, CC~BY~4.0) etched PVD-coated carbide inserts (\texttt{CNMG\,12\,0408--TS2500}) in \emph{37\% HCl at $\approx 75\,^\circ\mathrm{C}$ for 1\,h} (stirred every 5\,min) before post-etch SEM $\VM$ reading without clean-control verification. Saketi et al.\ \citep{saketi2019ti64} (verified full text, CC~BY~4.0) applied \emph{40\% HF for 20\,min at room temperature} to Ti-6Al-4V turning inserts (post-etch only; hydrofluoric acid is explicitly excluded from this proposal due to severe toxicity). Baskutis et al.\ \citep{baskutis2026bue} (verified full text, CC~BY~4.0) applied \emph{40\% aqueous $\mathrm{FeCl_3}$} to AISI~316L inserts for rake-face inspection post-etch only.
+  \item \textbf{Alkaline vulnerability of Al-bearing PVD coatings.} Kretschmer et al.\ \citep{kretschmer2023stripping} demonstrated that saturated alkaline solutions (especially NaOH) rapidly strip Al-Cr-N interlayers while leaving WC--Co intact---an important reagent-selection warning for AlTiN/AlCrN-coated inserts.
+  \item \textbf{Ambiguous before/after volume changes and residual films.} Seid Ahmed et al.\ \citep{seidahmed2017volume} (verified full text, CC~BY~4.0) performed same-insert Alicona 3D imaging and local spot EDS before and after HCl etching on UNS~S32750 turning inserts (Fig.~\ref{fig:seidahmed} reproduces the tilted SEM pair). Their Fig.~6 reports PVD AlTiN wear volume rising from $\sim 2.6$ to $\sim 5.0\times 10^8\,\mu\mathrm{m}^3$ despite negligible BUE volume ($\sim 0.2\times 10^8\,\mu\mathrm{m}^3$), illustrating how hidden cavities, substrate attack, or 3D registration shifts confound unverified etching. Their Table~4 also contains a typographical error (\texttt{Ni\,=\,8415\%} on EDS~6), and Fig.~9 pairs mismatched magnifications ($200\times$ vs.\ $500\times$). Meanwhile, Hoier \citep{hoier2019transfer} showed that sub-micron O-rich transfer films persist after etching on AISI~316L inserts, proving that visual cleanliness does not guarantee bare carbide.
+  \item \textbf{Absence of tool etching in dynamic BUE studies.} Ahmed et al.\ \citep{ahmed2017edge} (verified full text, CC~BY~4.0) tracked dynamic BUE height/volume and force spikes in AISI~304 turning without etching the cutting tool (etching occurred on workpiece specimens only). Latifzada \citep{latifzada2013estimation} proposed etching solely as future work, and Parsi et al.\ \citep{parsi2020duplex} separated periodic $45\times$ optical \VB\ readings from terminal mechanism etching.
+  \item \textbf{Non-turning benchmarks.} Holst \citep{holst2025segmentation} reported that manual cleaning reduced automated-to-manual $\VM$ MAE from $30\um$ to $12\um$ in \emph{ball-end milling of nickel alloy 2.4668 (Inconel~718)} (46 images; unsigned milling $\VM$, not signed turning \VB). Pan et al.\ \citep{pan2026masklennet} (\emph{MaskLenNet}, end milling) and Tandler \& M\"ohring \citep{tandler2026sawing} (metal band sawing; abstract-level record) highlight tool-disjoint splits and grayscale robustness under cutting-fluid reflections, respectively, but do not address deposit removal in turning.
+  \item \textbf{Optical repeatability and registration anchors.} Daicu \& Oancea \citep{daicu2022methodology} reported an $8\um$ six-operator range on zone-mean \VB\ versus $68\um$ on local readings. Xiang et al.\ \citep{xiang2026optical} quantified clamped confocal repeat SD ($1.7$--$12.5\um$ in body text; $2.2\um$ abstract) without full unclamp/remount variability. Lazar et al.\ \citep{lazar2024registration} registered worn views to unworn reference edges without deposit removal or control inserts.
+  \item \textbf{Abstract-level records.} Bushlya et al.\ \citep{bushlya2024ageing} (pcBN turning of grey cast iron; CC~BY~4.0) and Bertolini et al.\ \citep{bertolini2023uvat} (UVAT of SiC-MMC) are currently verified at abstract level only; their internal etching figures and procedures remain pending institutional library inspection and are not cited numerically here.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig_seidahmed_fig7.jpg}
+  \caption{Qualitative illustration of adhered-material removal on a PVD AlTiN-coated carbide insert (\texttt{CNMG432-SM}) after wet turning of UNS~S32750 super duplex stainless steel, before (a) and after (b) HCl etching (both $200\times$, $200\um$ scale bar). Spot EDS confirms local Fe/Cr drop (EDS~1 $\to$ EDS~2), but this is a tilted perspective SEM view of the corner/shoulder rather than an orthographic perpendicular flank view and cannot yield linear \VB. Reproduced unchanged from Seid Ahmed et al.\ \citep{seidahmed2017volume}, Fig.~7 (\textcopyright~2017 the authors, CC~BY~4.0).}
+  \label{fig:seidahmed}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Critical Prior-Art Matrix (Asterisk * Denotes Non-Turning Analogy Only)}
+\label{tab:prior-art}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}P{1.9cm}P{1.9cm}P{2.1cm}P{1.9cm}P{1.7cm}Y@{}}
+\toprule
+\textbf{Study (Access)} & \textbf{Material / Tool} & \textbf{Process / Treatment} & \textbf{Measurement} & \textbf{Controls} & \textbf{Uncertainty / Rule} & \textbf{Key Gap} \\
+\midrule
+ISO~8688-2:1989 cl.~7.5* (Cat.) \citep{iso8688_2_1989} & Steel, CI; HSS end mill & End milling*; soft tools, conditional etch & Qualitative optical & None & None / qual.\ note & Not turning; no quantitative bias, recipe, or control \\
+Seid Ahmed 2017 (FT) \citep{seidahmed2017volume} & UNS S32750; CNMG carbide & Turning; HCl (recipe NR) & Alicona 3D, opt.\ \VB\ sep., EDS & Local EDS only & None & Volume $\ne$ linear \VB; Fig.~6 jump; no clean ctrl \\
+Ahmed 2017 (FT) \citep{ahmed2017edge} & AISI 304; unctd.\ WC--Co & Finish turning; no tool etch & Keyence BUE, Alicona, force & None & None / 0.3\,mm & No tool etching or paired bias check \\
+Hoier 2018 (FT, NC-ND) \citep{hoier2018topography} & Alloy 718; unctd.\ WC--Co & Face turning; dil.\ HCl (NR) & SEM, WLI, EBSD & Visual patch & None & Single \VB=185\um; no paired delta or ctrl \\
+Hoier 2019 (Thesis) \citep{hoier2019transfer} & AISI 316L; carbide & Turning; 2-stage etch & Opt.\ $\VM$, SEM/EDS & 2 steel lots & None & O-rich film persisted post-etch; no \VB\ DiD \\
+Saketi 2019 (FT) \citep{saketi2019ti64} & Ti-6Al-4V; unctd.\ carbide & Turning; 40\% HF, 20\,min & Opt.\ prof., SEM/EDS/AES & None & None & Post-etch only; HF hazard; no clean ctrl \\
+Holmberg 2024 (FT) \citep{holmberg2024alloy} & AM Alloy 718; PVD CNMG & Turning; 37\% HCl, 75\,$^\circ$C, 1\,h & LOM (some), SEM $\VM$ & None & None & Post-etch $\VM$ only; severe Co-leach risk \\
+Baskutis 2026 (FT) \citep{baskutis2026bue} & AISI 316L; ctd.\ WNMG & Turning; 40\% aq.\ $\mathrm{FeCl_3}$ & Opt.\ + SEM rake face & None & None & Rake face post-etch only; no flank \VB \\
+Bushlya 2024 (Abs.) \citep{bushlya2024ageing} & Grey cast iron; pcBN & Turning; speed-managed BUL & Opt.\ + SEM/EDS (Fig.~6b pending) & Aged vs.\ non-aged & None verified & Abstract-level; pcBN/GCI $\ne$ WC--Co/steel \\
+Bertolini 2023 (Abs.) \citep{bertolini2023uvat} & SiC-MMC; NR & UVAT vs.\ conv.\ turning & Flank wear (details pending) & UVAT vs.\ CT & None verified & Abstract-level; MMC/UVAT differs \\
+Holst 2025* (Thesis) \citep{holst2025segmentation} & Alloy 2.4668 (Inconel~718); ball mill & Ball-end milling*; manual clean & Dino-Lite DL vs.\ manual $\VM$ & Pre/post 46 imgs & None & Milling*; unsigned $\VM$ MAE ($30{\to}12\um$) \\
+Daicu 2022 (FT) \citep{daicu2022methodology} & Carbide turning inserts & Turning; no removal & Microscope, 6 operators & Repeatability & Range: 8 vs.\ 68\um & No deposit removal or remount test \\
+Xiang 2026 (FT) \citep{xiang2026optical} & 42CrMo4; turning insert & Dry turning; no removal & Robot confocal (clamped) & 3 repeats & SD 1.7--12.5\um & Clamped only; no removal or ctrl \\
+Lazar 2024 (FT) \citep{lazar2024registration} & Carbide turning/milling & CNC; no removal & Edge-registered opt.\ $\VM$ & 2 experts & Inter-rater only & Registration only; no removal contrast \\
+Kretschmer 2023 (FT) \citep{kretschmer2023stripping} & AlCrN on WC--Co & Recycling strip (NaOH) & Interlayer selectivity & 4 bases & None & Warns NaOH attacks Al-PVD coatings \\
+\textbf{This Proposal} & 1 steel; 1 WC--Co grade & Single-pt.\ turning; stepwise & 11-st.\ opt.\ \VB\ + 3D/EDS subset & \textbf{Tier 1/2 + TOST} & \textbf{JCGM 100 + 106} & Conditional on lab/EHS confirmation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Standards Applicability and Conformity Assessment}
+Table~\ref{tab:standards} distinguishes the normative scope of turning versus milling and metrology standards. ISO~3685:1993 \citep{iso3685_1993} (catalogue ref.\ 9151; full text pending library inspection) governs single-point turning of steel and cast iron, whereas ISO~8688-2:1989 \citep{iso8688_2_1989} (catalogue ref.\ 16092) covers \emph{end milling} and enters strictly as a qualitative analogy for clause~7.5's caution against aggressive mechanical cleaning and requirement to report removal methods. Quantitative uncertainty propagation follows JCGM~100:2008 \citep{jcgm100_2008} (verified full text, clauses 4.2, 4.3, 5.1.2, 6.2.1, and Annex~G.4), and decision-making under uncertainty follows JCGM~106:2012 \citep{jcgm106_2012} (verified full text, clauses 7.6, 8.2, 8.3, and 9) and ISO~14253-1:2017 \citep{iso14253_1_2017} (catalogue record), which replace binary simple-acceptance limits with three-zone guard-banded decisions.
+
+\begin{table}[t]
+\centering
+\caption{Applicability of Referenced Metrology and Tool-Life Standards}
+\label{tab:standards}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}P{2.2cm}P{2.8cm}Y@{}}
+\toprule
+\textbf{Standard (ID / Access)} & \textbf{Normative Process} & \textbf{Deposit / Uncertainty Clause} & \textbf{Role in This Proposal} \\
+\midrule
+ISO~3685:1993 (ref.\ 9151; Cat.) \citep{iso3685_1993} & Single-point turning (steel, cast iron) & Wear zones ($B, C, N$); exact internal wording unread & Primary wear-metric taxonomy; $0.30\unit{mm}$ used as conditional baseline \\
+ISO~8688-2:1989 (ref.\ 16092; Cat.) \citep{iso8688_2_1989} & End milling (HSS cat.\ scope) & Cl.~7.5: soft removal preferred; report method & Qualitative analogy only; \emph{not} normative for turning \\
+JCGM~100:2008 (GUM; FT) \citep{jcgm100_2008} & General metrology & Type A/B, correlated RSS, $U=ku_c$, Welch--Satterthwaite & Correlated 16-component paired-difference \& single-state budgets \\
+JCGM~106:2012 (FT) \citep{jcgm106_2012} & Conformity assessment & Cl.~8.2--8.3 guard bands; cl.~9 consumer/producer risk & 3-state guard-band classification balancing FN vs.\ FP risk \\
+ISO~14253-1:2017 (Cat.) \citep{iso14253_1_2017} & GPS inspection rules & Default $\pm U$ acceptance, rejection, and indecision zones & Operational basis for explicit indeterminate/abstain outcomes \\
+\bottomrule
+\end{tabularx}
+\end{table}

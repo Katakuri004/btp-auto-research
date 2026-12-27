@@ -1,0 +1,17 @@
+% Build with pdflatex + biber (see build.py) or render HTML->PDF via build_html_pdf.py
+\documentclass[a4paper,10pt]{article}
+\input{settings}
+\input{metadata}
+\begin{document}
+\input{sections/00-front}
+\input{sections/01-intro-lit}
+\input{sections/02-gap-rq-scope}
+\input{sections/03-framework}
+\input{sections/04-preliminary}
+\input{sections/05-methodology}
+\input{sections/06-stats-gum-sizing}
+\input{sections/07-validation-mgmt}
+\appendix
+\input{sections/08-appendices}
+\input{sections/09-bibliography}
+\end{document}

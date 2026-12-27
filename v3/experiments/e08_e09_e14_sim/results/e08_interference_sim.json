@@ -1,0 +1,317 @@
+{
+  "experiment": "E08_physics_informed_deposit_interference_sim",
+  "seed": 20261227,
+  "runtime_s": 2.608,
+  "provisional_stress_ranges": {
+    "disclaimer": "PROVISIONAL STRESS-TESTING RANGES -- NOT measured population distributions. Replace with empirical distributions from the physical lathe/cleaning study.",
+    "reference_wear_um": [
+      50.0,
+      450.0
+    ],
+    "boundary_displacement_um": [
+      -100.0,
+      100.0
+    ],
+    "deposit_coverage_frac": [
+      0.0,
+      0.6
+    ],
+    "registration_error_um": [
+      0.0,
+      20.0
+    ],
+    "measurement_noise_sd_um": [
+      2.0,
+      20.0
+    ],
+    "calibration_scale_err_frac": [
+      -0.02,
+      0.02
+    ],
+    "blur_sigma_um": [
+      0.0,
+      12.0
+    ],
+    "specular_glare_frac": [
+      0.0,
+      0.25
+    ],
+    "contrast_loss_frac": [
+      0.0,
+      0.5
+    ],
+    "opacity_range": [
+      0.25,
+      1.0
+    ]
+  },
+  "data_provenance_counts": {
+    "independent_real_extradrey_base_images": 9,
+    "independent_real_parent_tools": 3,
+    "extradrey_split_tools": {
+      "train": [
+        "CT017"
+      ],
+      "val": [
+        "CT018"
+      ],
+      "test": [
+        "CT019"
+      ]
+    },
+    "synthetic_grid_draws": 1840,
+    "synthetic_morphology_gallery_draws": 8
+  },
+  "extradrey_split_isolation": {
+    "n_independent_base_images": 9,
+    "n_parent_tools": 3,
+    "split_tools": {
+      "train": [
+        "CT017"
+      ],
+      "val": [
+        "CT018"
+      ],
+      "test": [
+        "CT019"
+      ]
+    },
+    "zero_overlap": true
+  },
+  "analytic_rectangle_validation": {
+    "n_cases": 6,
+    "all_continuous_pass": true,
+    "all_station_within_bound": true,
+    "cases": [
+      {
+        "mode": "protrude",
+        "width_um": 200.0,
+        "height_um": 50.0,
+        "zone_b_um": 1000.0,
+        "w_true_um": 250.0,
+        "exact_delta_w_um": 10.0,
+        "sim_continuous_um": 10.025,
+        "sim_station11_um": 13.636364,
+        "continuous_abs_err_um": 0.025,
+        "station11_abs_err_um": 3.636364,
+        "station11_disc_bound_um": 5.0,
+        "within_cont_tol_0p5um": true,
+        "within_disc_bound": true
+      },
+      {
+        "mode": "protrude",
+        "width_um": 400.0,
+        "height_um": 80.0,
+        "zone_b_um": 1000.0,
+        "w_true_um": 250.0,
+        "exact_delta_w_um": 32.0,
+        "sim_continuous_um": 32.04,
+        "sim_station11_um": 36.363636,
+        "continuous_abs_err_um": 0.04,
+        "station11_abs_err_um": 4.363636,
+        "station11_disc_bound_um": 8.0,
+        "within_cont_tol_0p5um": true,
+        "within_disc_bound": true
+      },
+      {
+        "mode": "mask",
+        "width_um": 250.0,
+        "height_um": 60.0,
+        "zone_b_um": 1000.0,
+        "w_true_um": 250.0,
+        "exact_delta_w_um": -15.0,
+        "sim_continuous_um": -15.03,
+        "sim_station11_um": -16.363636,
+        "continuous_abs_err_um": 0.03,
+        "station11_abs_err_um": 1.363636,
+        "station11_disc_bound_um": 6.0,
+        "within_cont_tol_0p5um": true,
+        "within_disc_bound": true
+      },
+      {
+        "mode": "mask",
+        "width_um": 500.0,
+        "height_um": 40.0,
+        "zone_b_um": 1000.0,
+        "w_true_um": 300.0,
+        "exact_delta_w_um": -20.0,
+        "sim_continuous_um": -20.02,
+        "sim_station11_um": -18.181818,
+        "continuous_abs_err_um": 0.02,
+        "station11_abs_err_um": 1.818182,
+        "station11_disc_bound_um": 4.0,
+        "within_cont_tol_0p5um": true,
+        "within_disc_bound": true
+      },
+      {
+        "mode": "protrude",
+        "width_um": 300.0,
+        "height_um": 100.0,
+        "zone_b_um": 1000.0,
+        "w_true_um": 200.0,
+        "exact_delta_w_um": 30.0,
+        "sim_continuous_um": 30.05,
+        "sim_station11_um": 27.272727,
+        "continuous_abs_err_um": 0.05,
+        "station11_abs_err_um": 2.727273,
+        "station11_disc_bound_um": 10.0,
+        "within_cont_tol_0p5um": true,
+        "within_disc_bound": true
+      },
+      {
+        "mode": "interior_zero",
+        "width_um": 300.0,
+        "height_um": 60.0,
+        "zone_b_um": 1000.0,
+        "w_true_um": 250.0,
+        "exact_delta_w_um": 0.0,
+        "sim_continuous_um": 0.0,
+        "sim_station11_um": 0.0,
+        "continuous_abs_err_um": 0.0,
+        "station11_abs_err_um": 0.0,
+        "station11_disc_bound_um": 6.0,
+        "within_cont_tol_0p5um": true,
+        "within_disc_bound": true
+      }
+    ]
+  },
+  "canonical_morphology_table": [
+    {
+      "morphology": "interior",
+      "location_class": "interior",
+      "total_area_um2": 15171.5,
+      "area_fraction": 0.0759,
+      "qj_contact_len_um": 0.0,
+      "pj_contact_len_um": 0.0,
+      "n_obscured_stations": 0,
+      "delta_w_geom_continuous_um": 0.0,
+      "delta_w_geom_station11_um": 0.0,
+      "opacity": 0.92
+    },
+    {
+      "morphology": "boundary_intersecting",
+      "location_class": "qj_boundary",
+      "total_area_um2": 12135.6,
+      "area_fraction": 0.0607,
+      "qj_contact_len_um": 350.0,
+      "pj_contact_len_um": 0.0,
+      "n_obscured_stations": 3,
+      "delta_w_geom_continuous_um": 4.513,
+      "delta_w_geom_station11_um": 4.126,
+      "opacity": 0.85
+    },
+    {
+      "morphology": "protruding_bue",
+      "location_class": "qj_boundary",
+      "total_area_um2": 19417.0,
+      "area_fraction": 0.0971,
+      "qj_contact_len_um": 350.0,
+      "pj_contact_len_um": 0.0,
+      "n_obscured_stations": 3,
+      "delta_w_geom_continuous_um": 14.563,
+      "delta_w_geom_station11_um": 13.314,
+      "opacity": 0.96
+    },
+    {
+      "morphology": "boundary_masking_bul",
+      "location_class": "qj_boundary",
+      "total_area_um2": 15169.5,
+      "area_fraction": 0.0758,
+      "qj_contact_len_um": 350.0,
+      "pj_contact_len_um": 0.0,
+      "n_obscured_stations": 3,
+      "delta_w_geom_continuous_um": -14.259,
+      "delta_w_geom_station11_um": -13.037,
+      "opacity": 0.94
+    },
+    {
+      "morphology": "thin_transfer",
+      "location_class": "qj_boundary",
+      "total_area_um2": 6067.8,
+      "area_fraction": 0.0303,
+      "qj_contact_len_um": 350.0,
+      "pj_contact_len_um": 0.0,
+      "n_obscured_stations": 3,
+      "delta_w_geom_continuous_um": -2.67,
+      "delta_w_geom_station11_um": -2.441,
+      "opacity": 0.48
+    },
+    {
+      "morphology": "irregular_multipatch",
+      "location_class": "qj_boundary",
+      "total_area_um2": 21221.4,
+      "area_fraction": 0.1061,
+      "qj_contact_len_um": 316.0,
+      "pj_contact_len_um": 0.0,
+      "n_obscured_stations": 3,
+      "delta_w_geom_continuous_um": 3.183,
+      "delta_w_geom_station11_um": 2.464,
+      "opacity": 0.85
+    },
+    {
+      "morphology": "edge_localised_pj",
+      "location_class": "pj_cutting_edge",
+      "total_area_um2": 21995.8,
+      "area_fraction": 0.11,
+      "qj_contact_len_um": 0.0,
+      "pj_contact_len_um": 350.0,
+      "n_obscured_stations": 3,
+      "delta_w_geom_continuous_um": 14.563,
+      "delta_w_geom_station11_um": 13.314,
+      "opacity": 0.96
+    }
+  ],
+  "optical_2d_render_check": {
+    "cases": [
+      {
+        "case": "clean_ref",
+        "geom_delta_w_um": 0.0,
+        "pixel_det_clean_um": 200.34,
+        "pixel_det_bias_vs_clean_um": 0.0,
+        "pixel_det_degraded_um": 200.64,
+        "pixel_det_degraded_bias_um": 0.3
+      },
+      {
+        "case": "interior",
+        "geom_delta_w_um": 0.0,
+        "pixel_det_clean_um": 171.24,
+        "pixel_det_bias_vs_clean_um": -29.09,
+        "pixel_det_degraded_um": 161.34,
+        "pixel_det_degraded_bias_um": -39.0
+      },
+      {
+        "case": "protruding_bue",
+        "geom_delta_w_um": 22.92,
+        "pixel_det_clean_um": 194.04,
+        "pixel_det_bias_vs_clean_um": -6.3,
+        "pixel_det_degraded_um": 194.02,
+        "pixel_det_degraded_bias_um": -6.31
+      },
+      {
+        "case": "boundary_masking_bul",
+        "geom_delta_w_um": -20.84,
+        "pixel_det_clean_um": 177.36,
+        "pixel_det_bias_vs_clean_um": -22.97,
+        "pixel_det_degraded_um": 177.84,
+        "pixel_det_degraded_bias_um": -22.49
+      }
+    ]
+  },
+  "stress_grid_summary": {
+    "n_synthetic_draws": 1840,
+    "slices": {
+      "cov_x_disp": 700,
+      "reg_x_noise": 640,
+      "wtrue_x_disp": 500
+    },
+    "overall_mean_delta_w_obs_um": -0.118,
+    "overall_mae_delta_w_obs_um": 10.834,
+    "overall_sd_delta_w_obs_um": 14.936,
+    "overall_exceed_15um_frac": 0.2179,
+    "overall_exceed_30um_frac": 0.05,
+    "mean_missing_stations": 0.16,
+    "decision_flip_300_rate": 0.0147,
+    "zero_deposit_check_mean_obs_um": 0.036,
+    "zero_deposit_check_sd_obs_um": 3.473
+  }
+}

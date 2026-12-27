@@ -1,0 +1,824 @@
+{
+  "extradrey_item_status": 200,
+  "extradrey_meta": {
+    "dc.title": [
+      "Tool Wear Experiment Dataset for the Evaluation of Sensor Informativeness in Longitudinal Turning (ExtraDrey)"
+    ],
+    "dc.rights": [],
+    "dc.rights.uri": [
+      "https://creativecommons.org/publicdomain/mark/1.0/"
+    ],
+    "dc.date.issued": [
+      "2026-06-02"
+    ],
+    "dc.contributor.author": [
+      "Schibsdat, Sebastian"
+    ],
+    "dc.identifier.doi": [
+      "https://doi.org/10.15480/882.17237"
+    ],
+    "dc.description.abstract": [
+      "This dataset was collected at the Institute of Production Management and Technology (TUHH IPMT) to investigate tool wear behaviour in CNC longitudinal turning and to evaluate the suitability  of different in-process sensor modalities for predicting maximum flank wear using machine learning. Experiments were performed on two workpiece materials (C45+N, X5CrNi18-10) using indexable inserts. Process parameters were varied according to a Fractional Factorial Design, are fully documented in the accompanying metadata, and were held constant throughout the full life of each cutting edge until failure.\n\nFor each 30-second cutting experiment, the following in-situ online measurements are available: three-axis cutting forces and tool-side acceleration; structure-borne acoustic emission; rake-face temperature. In-situ offline measurements, recorded at 30-second intervals, include scattered light from the workpiece surface (Aq and macro profile angle) and microscope images of the cutting edge from three perspectives \u2014 flank face (FF), rake face (RF), and cutting-edge top view (CE) \u2014 at standard 150\u00d7 and optionally 100\u00d7 magnification, together with surface heightmaps via focus variation microscopy. Segmentation masks identifying the flank wear zone are available for selected images.\n\nThe maximum flank wear (VB_Max, \u00b5m) is provided as a quantitative wear label for each experiment, embedded in the sensor data files and listed in the accompanying documentation spreadsheet. It was creted through a machine vision programm.\n\nThe dataset is suitable for training and benchmarking machine learning models for tool condition monitoring, multi-modal sensor fusion, and wear-progression modelling. The combination of synchronised time-series sensor signals with microscope images, surface heightmaps, and segmentation masks supports investigation of the individual and combined informativeness of different sensor types for wear prediction. The segmentation masks additionally enable computer vision approaches to automated wear measurement. The documented Fractional Factorial design allows statistical analysis of parameter effects on wear behaviour, and the sensor signals can be used to validate physics-based wear models."
+    ]
+  },
+  "extradrey_files": [
+    {
+      "name": "CT017_1.tar",
+      "size": 923494400,
+      "uuid": "d2e51c6f-97d9-43ff-bd5c-29cfc33ab4a4",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "9fb25ee35caec47be98fe4c6732fc2d1"
+      }
+    },
+    {
+      "name": "CT018_1.tar",
+      "size": 965416960,
+      "uuid": "93a82171-7821-4110-931c-1e6a458ae6a4",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "86efe738f65dd030b9fdf19e198152b0"
+      }
+    },
+    {
+      "name": "CT019_1.tar",
+      "size": 1243432960,
+      "uuid": "3b98e8e5-26eb-423f-916e-5ec4cdb989c1",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "21d82c73aff15b53ce13d4457bac8b1a"
+      }
+    },
+    {
+      "name": "CT021_1.tar",
+      "size": 7939727360,
+      "uuid": "12904e0c-7b9f-4773-bbc3-db6684e28ae1",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "2dbfef6e41c5cc50d9ef1ea13c2c3754"
+      }
+    },
+    {
+      "name": "CT022_1.tar",
+      "size": 1671884800,
+      "uuid": "11b64181-7cb0-42ee-83e4-29c05c09342b",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "578f695fa51ae1c2c85e585706d0a589"
+      }
+    },
+    {
+      "name": "CT031_1.tar",
+      "size": 2784737280,
+      "uuid": "9e0531e2-ec4d-4fb8-9059-f2ec3c2c7f33",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "d180aa3b772ce11c42b098f21b850562"
+      }
+    },
+    {
+      "name": "CT032_1.tar",
+      "size": 8149483520,
+      "uuid": "b112f3a7-7d81-4085-8604-c859b8f337a4",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "56b3906ec6fa6ba63d443229fc40d129"
+      }
+    },
+    {
+      "name": "CT033_1.tar",
+      "size": 1064673280,
+      "uuid": "0b92cec4-2f77-4ce6-8211-a75772f828a7",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "380fe3581579b5da58e513c378d82357"
+      }
+    },
+    {
+      "name": "Experiment_Documentation.xlsx",
+      "size": 109333,
+      "uuid": "e57d3e95-a8f7-4794-a306-94ca4af93fcf",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "284c69db64212f2446c8ff3953204daa"
+      }
+    },
+    {
+      "name": "LabelDefinition.txt",
+      "size": 69,
+      "uuid": "c4e2fe83-f7f5-49e3-aefe-c76b4d225b79",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "e063ae8681c73669336548a8e5c27b03"
+      }
+    },
+    {
+      "name": "readme.txt",
+      "size": 3463,
+      "uuid": "adf1b408-a9ed-4136-994c-d9b97bdcbcab",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "26acdc78841e7e9e40e4cea97c16ed3d"
+      }
+    },
+    {
+      "name": "CT001_1.tar",
+      "size": 545812480,
+      "uuid": "64503f27-7005-45ba-9d2f-9cef0e21dc8f",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "d082683b68bf18057dda9dd16308e1c5"
+      }
+    },
+    {
+      "name": "CT001_2.tar",
+      "size": 614840320,
+      "uuid": "ae723c9c-2dc4-4feb-bca5-52c37e8e83e2",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "8d1d6ea61231ca6b02deefd383201b2a"
+      }
+    },
+    {
+      "name": "CT001_3.tar",
+      "size": 284559360,
+      "uuid": "34479ea0-22ef-43db-a307-823485bde728",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "b5e54fd10e7403372fb402fea3ae6cff"
+      }
+    },
+    {
+      "name": "CT001_4.tar",
+      "size": 352808960,
+      "uuid": "57def921-fb96-49d5-9ee4-18fadad77846",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "5e5df873a2f4721eaf2ca56c922bc1a1"
+      }
+    },
+    {
+      "name": "CT002_1.tar",
+      "size": 142622720,
+      "uuid": "7d984856-d1d1-4291-b741-f93796b1138d",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "daf8e766d01cbcf4adf409f892b8ad5b"
+      }
+    },
+    {
+      "name": "CT002_2.tar",
+      "size": 2415380480,
+      "uuid": "9f77acbc-1a6c-4984-8c1f-053d0e12bba6",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "50faf29b5afb05c5cbc1a38f090a5cec"
+      }
+    },
+    {
+      "name": "CT002_3.tar",
+      "size": 43130880,
+      "uuid": "3f56c3b6-a9bc-4514-8699-55248010f3b2",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "45f494950b869c52c030b04b486e6515"
+      }
+    },
+    {
+      "name": "CT003_1.tar",
+      "size": 103454720,
+      "uuid": "ffa4afa3-211b-463c-925a-88ac19f97392",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "6c2f9df80618ed7068d78f152a44dec5"
+      }
+    },
+    {
+      "name": "CT003_2.tar",
+      "size": 191733760,
+      "uuid": "a965cd0a-d8b6-4c7c-a1a7-e6209c2e7c47",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "c90d0423b0651e12dfa8ba561b99d778"
+      }
+    },
+    {
+      "name": "CT003_3.tar",
+      "size": 147865600,
+      "uuid": "136882ea-bdd2-4c8f-bf23-88524c8b811e",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "8dec61469f532f295a6c96a2ef364060"
+      }
+    },
+    {
+      "name": "CT003_4.tar",
+      "size": 2561986560,
+      "uuid": "f5162d52-a9c5-4dd0-956c-17e32a798af9",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "9cf8569d10bdf84894150b9d8af81a55"
+      }
+    },
+    {
+      "name": "CT004_1.tar",
+      "size": 1969387520,
+      "uuid": "2f43a139-c54b-472b-872e-8464ff427061",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "53c8b1c335c05739b5100f1f4964aeea"
+      }
+    },
+    {
+      "name": "CT004_2.tar",
+      "size": 1507133440,
+      "uuid": "683c19b2-d489-4747-8c4c-1c5517e3cecf",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "65ca6a0b9848c8918647eef80815dd9b"
+      }
+    },
+    {
+      "name": "CT004_3.tar",
+      "size": 578222080,
+      "uuid": "efa56871-142b-4711-a3b7-070ce54e97cb",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "2a6a0bb84c1f732102a475d1fb375388"
+      }
+    },
+    {
+      "name": "CT004_4.tar",
+      "size": 1038714880,
+      "uuid": "edb4f06a-9202-4f72-810e-a76d4ba88411",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "a043f86ee82681c303c4ec234ea2c26a"
+      }
+    },
+    {
+      "name": "CT005_1.tar",
+      "size": 2656256000,
+      "uuid": "f9fecfd3-a7f5-4785-ab35-86e9b6cee531",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "73254440bfa47fd3f7bc7eda20198f2e"
+      }
+    },
+    {
+      "name": "CT005_2.tar",
+      "size": 4965611520,
+      "uuid": "a78f815f-52a0-40e3-88ab-c2797db4257d",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "3f2979c8a669bcdda03a8330cf998f20"
+      }
+    },
+    {
+      "name": "CT005_3.tar",
+      "size": 1094307840,
+      "uuid": "7787d26b-c787-4143-8a89-5f96a61a3932",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "64cada61871047a40123d52705eab43c"
+      }
+    },
+    {
+      "name": "CT005_4.tar",
+      "size": 122542080,
+      "uuid": "572c2b0a-dbca-44a8-bc64-97b25defde92",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "577e4dfb3f27555d8fbc1b2c4673027c"
+      }
+    },
+    {
+      "name": "CT006_1.tar",
+      "size": 1209384960,
+      "uuid": "cf5cade2-9250-4076-8e27-472f3f1ef8d2",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "c10acf090824d31c4df586a3b86fd963"
+      }
+    },
+    {
+      "name": "CT006_2.tar",
+      "size": 1491507200,
+      "uuid": "536504f3-9b41-4e62-9b37-9a9450055854",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "2f4d9cf66e136aadcfacfd6134d89869"
+      }
+    },
+    {
+      "name": "CT006_3.tar",
+      "size": 1201356800,
+      "uuid": "2ece2364-a40e-4dcc-a6d4-bd79b4f6612d",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "fe7d2267064e568df7ae1434578dd007"
+      }
+    },
+    {
+      "name": "CT006_4.tar",
+      "size": 867594240,
+      "uuid": "25a19d92-d5c8-4973-9545-39555db1baa0",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "764d97ef4303458b98e8fa6efdac0029"
+      }
+    },
+    {
+      "name": "CT007_1.tar",
+      "size": 78571520,
+      "uuid": "6241107c-04bc-4dd4-896e-6e76f59d83ae",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "2c6179a01df00048439589d1ae02fdb2"
+      }
+    },
+    {
+      "name": "CT007_2.tar",
+      "size": 82442240,
+      "uuid": "543f7687-c81a-44a9-8cdd-0f35e47c1586",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "b51d83bfe9464be1f2421c9edf68e179"
+      }
+    },
+    {
+      "name": "CT007_3.tar",
+      "size": 79779840,
+      "uuid": "283c1583-2df6-4642-bb87-8ebc556f12ab",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "04ca9be16b84d5f5afe211ee0c781ec0"
+      }
+    },
+    {
+      "name": "CT007_4.tar",
+      "size": 77721600,
+      "uuid": "72af3333-2cfe-484b-81c8-c2e8debd89e3",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "b2a5912861e6f45a8b113e5118df6c2f"
+      }
+    },
+    {
+      "name": "CT008_1.tar",
+      "size": 78223360,
+      "uuid": "7ee27af7-6eaf-4f62-bf16-8f26a5f04297",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "d9663c7177c207455a9ffd89fe217ac1"
+      }
+    },
+    {
+      "name": "CT008_2.tar",
+      "size": 2430566400,
+      "uuid": "062ef84f-f93d-4bc9-a5dc-e2e1a2d4b160",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "38945bd31077fdd13bd4a8be96a385c7"
+      }
+    },
+    {
+      "name": "CT008_3.tar",
+      "size": 5112391680,
+      "uuid": "ddfb388c-8d63-4e0d-8e7c-fc7b4ca380aa",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "c455b5f4d58bb682d34fe5e0f2e3c9b1"
+      }
+    },
+    {
+      "name": "CT008_4.tar",
+      "size": 2572380160,
+      "uuid": "4485ac9e-3d37-486c-92a0-2f21bf7da17b",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "a6aef8134ab03a26c4ae17c7671507f6"
+      }
+    },
+    {
+      "name": "CT009_1.tar",
+      "size": 463902720,
+      "uuid": "030adf5f-7b36-4cd5-a047-250a08031950",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "f8098d1dcb81656b037ba9f4f87c5a7c"
+      }
+    },
+    {
+      "name": "CT009_2.tar",
+      "size": 430141440,
+      "uuid": "293721d3-6494-4c0a-91bf-4f595dd32336",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "0f74653c253d0efac815e8fc3a3fb469"
+      }
+    },
+    {
+      "name": "CT009_3.tar",
+      "size": 498432000,
+      "uuid": "98346078-c882-4dcb-9c9c-ce10386cb262",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "6105eeb3eee1cecffca49f55c1501589"
+      }
+    },
+    {
+      "name": "CT009_4.tar",
+      "size": 74936320,
+      "uuid": "64630fbc-1449-41d1-bbd6-32373087fbf8",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "91cf6733e923f9281e7b3016fc0701fc"
+      }
+    },
+    {
+      "name": "CT010_1.tar",
+      "size": 83435520,
+      "uuid": "f245f2db-5f6f-444c-990d-24b597f1990f",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "ebca667df52ca27293e834641fc60153"
+      }
+    },
+    {
+      "name": "CT010_2.tar",
+      "size": 478801920,
+      "uuid": "11786123-8483-4b64-89da-373029c6b298",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "f0c07ebf5fdb888d6f2fafd102777a00"
+      }
+    },
+    {
+      "name": "CT010_3.tar",
+      "size": 934748160,
+      "uuid": "7c5aaf6f-e600-4400-a154-e0fc76dc5fc7",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "6291bdf3fcf72f340bb7793425746ced"
+      }
+    },
+    {
+      "name": "CT011_1.tar",
+      "size": 4473784320,
+      "uuid": "031d543e-2b9a-48ef-895a-3b38355dcd5d",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "4ea2eaf8fb44d4d6894c624b166dbb8b"
+      }
+    },
+    {
+      "name": "CT011_2.tar",
+      "size": 4823941120,
+      "uuid": "e8506dc0-ccb0-4eb8-aa3c-edaa06e350c1",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "e8f6cdec3bb72895ad6f9609b6b44113"
+      }
+    },
+    {
+      "name": "CT011_3.tar",
+      "size": 4712263680,
+      "uuid": "505a82c6-bba7-43c9-bf96-338a0cab1ed2",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "839878308d847ab1d8d1491d3429aa02"
+      }
+    },
+    {
+      "name": "CT011_4.tar",
+      "size": 7050864640,
+      "uuid": "e7a07eb6-19cd-4a63-a63f-8f350eb0095f",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "747b6fa0edef4e69b3907437321a920f"
+      }
+    },
+    {
+      "name": "CT012_1.tar",
+      "size": 11393853440,
+      "uuid": "171f4928-0936-4ca1-bc63-4c4a1f7957e7",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "54bbd0589da7acd0466c356839a6f3bf"
+      }
+    },
+    {
+      "name": "CT012_2.tar",
+      "size": 9949132800,
+      "uuid": "302889ac-7b27-4717-94cd-6bb795feee1c",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "64a4f49e3cd25d84850277ab18c74342"
+      }
+    },
+    {
+      "name": "CT012_4.tar",
+      "size": 3093831680,
+      "uuid": "1c2b561d-5ff1-4b8f-babc-f05cb76d26e0",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "4d823e077bd265e954f50ea90e5e7e2c"
+      }
+    },
+    {
+      "name": "CT013_1.tar",
+      "size": 729518080,
+      "uuid": "26b9c137-0636-4aac-96f9-6447784fa7f2",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "af2a33fbb8fe644834b57f59d1fd914f"
+      }
+    },
+    {
+      "name": "CT013_2.tar",
+      "size": 1054115840,
+      "uuid": "9591ee0b-ded5-494d-b942-265208f4a10e",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "f47dd6a7a7a2440a75eb13394d1dd743"
+      }
+    },
+    {
+      "name": "CT013_3.tar",
+      "size": 602880000,
+      "uuid": "a6f95b35-07fe-47b0-8fb3-aca4ce2c46dd",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "a67110ee1bab977aa1861887ba7ecaf2"
+      }
+    },
+    {
+      "name": "CT013_4.tar",
+      "size": 7808122880,
+      "uuid": "faced20d-9b0f-458c-a3a8-0d6199b268a9",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "bbd39434c5b909315d48df7d50b08218"
+      }
+    },
+    {
+      "name": "CT014_1.tar",
+      "size": 7147253760,
+      "uuid": "3a463884-933a-4868-ac79-234aee1d3fc4",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "5f37d5050041832532a75ebbc650dbb8"
+      }
+    },
+    {
+      "name": "CT014_2.tar",
+      "size": 5894205440,
+      "uuid": "44e16517-d626-4f96-b2f5-3f69e351ddbe",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "8229e5439c16f9d570ab5cff9c9afede"
+      }
+    },
+    {
+      "name": "CT014_3.tar",
+      "size": 12144107520,
+      "uuid": "ab91cf48-eb6e-49b1-92bf-70a9b0b2d040",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "368be7b20713e013051396a29b93b733"
+      }
+    },
+    {
+      "name": "CT014_4.tar",
+      "size": 2480353280,
+      "uuid": "8ffef0cb-5810-4677-88b9-bc499ca4a1e9",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "7993b5666a5e779cfe090fd41599a9f2"
+      }
+    },
+    {
+      "name": "CT015_1.tar",
+      "size": 3290173440,
+      "uuid": "9dab5630-3ce2-421a-8a4b-a89d6e445cc0",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "ac6d18298dad08855dceb23a164dd844"
+      }
+    },
+    {
+      "name": "CT015_2.tar",
+      "size": 1789040640,
+      "uuid": "510f9051-83eb-44da-9f9e-efb089edd02d",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "283fef5f194c564fd0759f056ec53d6b"
+      }
+    },
+    {
+      "name": "CT015_3.tar",
+      "size": 12888186880,
+      "uuid": "8c5594aa-beac-4bae-8e3b-d87d905bf9fe",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "98702adfaa009609eeb73b91ab6a93a8"
+      }
+    },
+    {
+      "name": "CT015_4.tar",
+      "size": 8885043200,
+      "uuid": "30382155-b304-4bf6-b6a3-c01f45835f13",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "dfe68a90b8f207ee1b5f243276c6ed97"
+      }
+    },
+    {
+      "name": "CT016_1.tar",
+      "size": 8937564160,
+      "uuid": "99203447-2da9-403d-be7d-3bfdf5a77b71",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "60ea27a343d2d4d965ec24dc615750ee"
+      }
+    },
+    {
+      "name": "CT016_2.tar",
+      "size": 10766499840,
+      "uuid": "d2da1765-8311-4c26-8d01-559d8bde354c",
+      "checksum": {
+        "checkSumAlgorithm": "MD5",
+        "value": "156053ac73f37f6367dd8dd2b58a3a43"
+      }
+    }
+  ],
+  "extradrey_next_page": false,
+  "zenodo_19239341": {
+    "title": "Microscopic Dataset of Cutting Tool Flank Wear with Quantitative Measurements and Expert Labels (Project: Thermography Based Advanced Intelligent Tool Condition Monitoring System)",
+    "doi": "10.5281/zenodo.19239342",
+    "version": null,
+    "publication_date": "2026-03-26",
+    "access_right": "open",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "creators": [
+      "Brili, Nika"
+    ],
+    "description_head": "<p>Dataset description:<br>The dataset contains 104 unique cutting tool inserts and 277 microscope images of cutting tool inserts with varying levels of flank wear, accompanied by quantitative measurements and expert-based classification of tool condition.</p>\n<p>The dataset includes:<br>- microscope images of worn cutting inserts,<br>- quantitative measurements of flank wear (VBmax),<br>- additional geometric descriptors (wear area and perimeter),<br>- expert evaluation of tool usability.</p>",
+    "files": [
+      {
+        "key": "images.zip",
+        "size": 87283318,
+        "checksum": "md5:323f03880bf3ef830418bdfa104fba04",
+        "url": "https://zenodo.org/api/records/19239342/files/images.zip/content"
+      },
+      {
+        "key": "Measurements and classification.csv",
+        "size": 3780,
+        "checksum": "md5:ab55fdf87e99dab3330c4d4d5fcf07f0",
+        "url": "https://zenodo.org/api/records/19239342/files/Measurements%20and%20classification.csv/content"
+      },
+      {
+        "key": "Measurements and classification.pdf",
+        "size": 73600,
+        "checksum": "md5:b865b1bd10b9b914282415af7d91baa6",
+        "url": "https://zenodo.org/api/records/19239342/files/Measurements%20and%20classification.pdf/content"
+      },
+      {
+        "key": "ReadMe.txt",
+        "size": 5533,
+        "checksum": "md5:f535a51dd9524aa7761d5fcfdb27e35b",
+        "url": "https://zenodo.org/api/records/19239342/files/ReadMe.txt/content"
+      }
+    ]
+  },
+  "zenodo_20696006": {
+    "title": "Dataset from cutting tool performance and cutting edge quality testing in relation to machining process parameters",
+    "doi": "10.5281/zenodo.20696006",
+    "version": "v1.0",
+    "publication_date": "2026-06-15",
+    "access_right": "open",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "creators": [
+      "Czech Technical University in Prague",
+      "Rotana (Czechia)",
+      "V\u00edtek, Pavel",
+      "Novotn\u00fd, Anton\u00edn",
+      "Zeman, Pavel",
+      "Ma\u0161ek, Petr",
+      "Mal\u00fd, Jan",
+      "Koval\u010d\u00edk, Jaroslav"
+    ],
+    "description_head": "<p class=\"MsoNormal\">This dataset contains experimental data focused on the investigation of cutting tool performance and cutting edge quality in relation to machining process parameters.</p>\n<p class=\"MsoNormal\"><strong>The dataset is provided as a single archive: Experimental_machining_dataset.zip</strong></p>\n<p class=\"MsoNormal\">The archive contains one root folder named Experimental_machining_dataset. This root folder is divided into eight main dataset variants:</p>\n<p class=\"MsoNormal\">EDM_PCBN, EDM_PCD, Grinding_PCBN, Grinding_PCD, Laser_PCBN, Laser_PCD, REDM_PCBN and REDM_PCD.</p>\n<p c",
+    "files": [
+      {
+        "key": "Experimental_machining_dataset.zip",
+        "size": 7813122,
+        "checksum": "md5:5cfda0605c7034396698d43742ae9798",
+        "url": "https://zenodo.org/api/records/20696006/files/Experimental_machining_dataset.zip/content"
+      }
+    ]
+  },
+  "zenodo_22098899": {
+    "title": "Roughness profiles, cutting edge topographies and wear measurements from twelve tool life experiments in dry turning of AISI 1045 steel",
+    "doi": "10.5281/zenodo.22098899",
+    "version": null,
+    "publication_date": "2026-08-25",
+    "access_right": "restricted",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "creators": [
+      "M\u00fcller, Alexander"
+    ],
+    "description_head": "",
+    "files": []
+  },
+  "matwi": {
+    "status": -1,
+    "error": {
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>"
+    }
+  },
+  "elte_hf": {
+    "id": "alirezafalah/ELTE-TCM-46k",
+    "sha": "1a1879edc5e6412e5654b1383214497a94757a64",
+    "gated": false,
+    "private": false,
+    "downloads": 3976,
+    "license": "cc-by-4.0",
+    "tags": [
+      "task_categories:image-segmentation",
+      "task_categories:image-classification",
+      "task_categories:tabular-classification",
+      "language:en",
+      "license:cc-by-4.0",
+      "size_categories:n<1K",
+      "format:csv",
+      "modality:image",
+      "modality:tabular",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "doi:10.57967/hf/6145",
+      "region:us",
+      "cnc",
+      "tool-condition-monitoring",
+      "tcm",
+      "machine-vision"
+    ],
+    "siblings_count": 635,
+    "siblings_head": [
+      ".gitattributes",
+      "README.md",
+      "applied_per_tool_rotations.json",
+      "backgrounds/normal_background.tiff",
+      "backgrounds/paper_background.tiff",
+      "images/tool001.zip",
+      "images/tool002.zip",
+      "images/tool003.zip",
+      "images/tool004.zip",
+      "images/tool005.zip",
+      "images/tool006.zip",
+      "images/tool007.zip",
+      "images/tool008.zip",
+      "images/tool009.zip",
+      "images/tool010.zip",
+      "images/tool011.zip",
+      "images/tool012.zip",
+      "images/tool013.zip",
+      "images/tool014.zip",
+      "images/tool015.zip",
+      "images/tool016.zip",
+      "images/tool017.zip",
+      "images/tool018.zip",
+      "images/tool019.zip",
+      "images/tool020.zip",
+      "images/tool021.zip",
+      "images/tool022.zip",
+      "images/tool023.zip",
+      "images/tool024.zip",
+      "images/tool025.zip"
+    ]
+  },
+  "vicomtech_gh": {
+    "full_name": "Vicomtech/dataset-machine-tool-wear",
+    "size_kb": 1376,
+    "default_branch": "main",
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "description": "dataset_machine_tool_wear",
+    "pushed_at": "2024-05-09T08:45:12Z"
+  }
+}

@@ -1,0 +1,60 @@
+\section{Mechanical, Tribological, and Metrological Framework}
+\subsection{Physical Wear and Adhesion Mechanisms}
+Optical flank-wear reading operates on a complex tribological boundary where five mechanisms interact:
+\begin{enumerate}
+  \item \textbf{Adhesive transfer and microwelding:} Freshly sheared workpiece metal contacts the flank under high normal stress ($\sigma_n$) and temperature ($T_{\mathrm{int}}$), forming atomic junctions. Shear inside the workpiece produces transfer smear; sub-interface fracture pulls out coating islands or WC grains, masking cavities behind fresh metal.
+  \item \textbf{Built-up edge (BUE) vs.\ built-up layer (BUL):} BUE is a cyclically nucleating, work-hardened, protruding metallic stack overhanging the cutting edge ($p_j$) and upper flank, causing severe positive protrusion, masking, or occlusion. BUL is a thin ($<1$--$10\um$), quasi-steady tribochemical/oxide/sulfide or smeared film across the wear land that shifts reflectance and boundary contrast at $q_j$ \citep{bushlya2024ageing,hoier2019transfer}.
+  \item \textbf{Abrasive wear, diffusion, and plastic deformation:} Hard inclusions and detached BUE fragments plough directional grooves (defining regular Zone~B \VB\ while creating capillary etchant traps). Above grade-dependent temperatures, Fe/Ni/Cr diffuse into the Co binder while W/C migrate outward; thermal softening ($\sim 700$--$850\,^\circ\mathrm{C}$) induces edge sag that shifts the physical edge relative to $p_j$.
+  \item \textbf{Coating delamination and cobalt binder leaching:} Breached CVD ($\mathrm{TiCN}/\alpha\text{-}\mathrm{Al_2O_3}/\mathrm{TiN}$) or PVD ($\mathrm{TiAlN}/\mathrm{AlTiN}/\mathrm{AlCrN}$) coatings form irregular, feathered transition zones exposing metallic Co binder. In acid, $\mathrm{Co(s)} + 2\,\mathrm{HCl(aq)} \to \mathrm{CoCl_2(aq)} + \mathrm{H_2(g)}\uparrow$, dissolving the matrix and weakening WC grains while intact coatings on unused inserts remain shielded.
+  \item \textbf{Speed--temperature coupling:} Low \Vc\ stabilizes protruding BUE; intermediate \Vc\ shifts deposits to thin BUL/smear; high \Vc\ promotes oxidation, diffusion, and low visible deposit---creating a partial \Vc\ confounding risk if deposit-free controls come exclusively from high \Vc.
+\end{enumerate}
+
+\subsection{2D/3D Zone-B Geometry and Modality Limits}
+On a view aligned normal to the flank plane (Fig.~\ref{fig:zoneb}), Zone~B spans active length $L_B$ (excluding nose-radius Zone~C and notch Zone~N) with $|J|=11$ fixed normal stations $x_j$ ($\Delta x = L_B/10$, $j=0,\dots,10$) and calibrated scale $s$ ($\mathrm{mm/px}$). At state $t\in\{0,1^*,2\}$:
+\begin{equation}
+  w_j^{(t)} = s\bigl(q_j^{\mathrm{app},(t)} - p_j\bigr), \quad
+  W^{(t)} = \frac{1}{|J|}\sum_{j\in J} w_j^{(t)}, \quad
+  \Delta_1 = W^{(0)} - W^{(1^*)}, \quad
+  \DiD = \bar{\Delta}_1^{\mathrm{dep}} - \bar{\Delta}_1^{\mathrm{clr}}.
+\end{equation}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_geometry_zoneb.png}
+  \caption{ISO~3685 Zone-B coordinate model showing fixed normal stations ($j=0,\dots,10$), original cutting-edge datum $p_j$, lower boundary $q_j$, guard margin $\pm g_q$, deposit zone classes (\texttt{Z1--Z4}), and unworn fiducial/check landmarks.}
+  \label{fig:zoneb}
+\end{figure}
+Apparent lower boundaries obey $q_j^{\mathrm{app}}(0) = q_j^{\mathrm{true}} + \delta_{\mathrm{dep},j} + \varepsilon_{\mathrm{opt},j}^{(0)}$ and $q_j^{\mathrm{app}}(1^*) = q_j^{\mathrm{true}} + \delta_{\mathrm{res},j} + a_{\mathrm{worn},j} + \varepsilon_{\mathrm{opt},j}^{(1^*)}$, separating adhered-material shift ($\delta_{\mathrm{dep}}$), residual film ($\delta_{\mathrm{res}}$), non-deposit treatment recession ($a_{\mathrm{worn}}$), and optical/metrology error ($\varepsilon_{\mathrm{opt}}$). Crucially, \textbf{area fraction alone fails}: on a $1.00\times 0.30\unit{mm}$ Zone~B ($0.30\unit{mm}^2$), a $15\um$-wide ribbon along $q_j$ covers only $f_{\mathrm{dep}}=5.0\%$ yet shifts mean \VB\ by $15\um$ ($100\%$ of $\delta$). Hence critical-boundary contact ($p_j\pm g_q$, $q_j\pm g_q$, provisional $g_q=15\um$) governs both control eligibility and exploratory risk.
+
+Single-image 2D RGB microscopy \emph{cannot} reliably infer protruding vs.\ recessed height sign, hidden subsurface cavities beneath smear, coating-breach step depth versus thin-film rainbow interference, actual BUE volume, edge radius $r_\beta$, plastic sag $\Delta p_j^{\mathrm{phys}}$, areal roughness ($S_a, S_z$), or Co-binder leaching/sub-micron O-rich chemistry. Stratified 3D optical profilometry (signed height, $S_a$, volume) and SEM-EDS (Fe/Cr/Ni removal, Co/W ratio, residual O) are therefore required where secured.
+
+\textbf{Parameter Roles.} In controlled execution (Track~A): \Vc\ is a \emph{condition generator / partial confounder} (no unpowered confirmatory speed test); $f$, $a_p$, alloy/heat lot, carbide grade/coating, tool geometry ($\gamma,\alpha,\kappa_r,r_\varepsilon,r_\beta$), and coolant mode are \emph{held fixed}; hardness and bar lot are \emph{blocking covariates}; $W_0\in[0.10,0.45]\unit{mm}$ is the \emph{matching stratum} ($\pm 0.05\unit{mm}$).
+
+\subsection{Non-Equivalence of Artificial vs.\ Naturally Worn Lands (8 Dimensions)}
+Artificially ground, polished, or EDM-created flank flats (Tier~3) \emph{cannot} substitute for naturally turned wear lands (Tier~1/2) across eight physical dimensions: (1)~\textbf{surface morphology} (directional grooves, smear, thermal cracks trapping etchant vs.\ uniform grinding striations); (2)~\textbf{coating removal} (irregular feathered delamination prone to undercutting vs.\ crisp planar cutoff); (3)~\textbf{WC grain exposure} (attritious, cracked, pulled-out grains vs.\ fresh stoichiometric fractures); (4)~\textbf{Co binder exposure} (thermally softened, smeared, oxidized, or depleted Co vs.\ bulk nominal 6--10\,wt\% Co); (5)~\textbf{residual stresses} (coupled plastic/thermal-shock gradients vs.\ mechanical grinding stress or brittle EDM recast); (6)~\textbf{surface roughness} (heterogeneous BRDF and wetted area vs.\ stationary roughness); (7)~\textbf{chemical susceptibility} (coolant, W/Co oxides, Fe/Mn/S/Cr/O transfer films vs.\ chemically fresh flats); and (8)~\textbf{edge geometry} (evolved $r_\beta$, recessed $p_j$, nose curvature vs.\ idealized sharp facet).
+
+\subsection{Four-Tier Control Hierarchy and Why Unused Corners Fail}
+On an unused, coated corner, no wear land exists ($W_0 \equiv 0$, $W_1^* \ge 0$ boundary-censored at zero), $\{q_j^{\mathrm{true}}\}=\emptyset$, and intact PVD/CVD coating shields metallic Co. Consequently, $\mathbb{E}[\DiD^{\mathrm{unused}}] = B + (a_{\mathrm{worn}} - a_{\mathrm{coat}}) \ne B$, leaving substrate leaching unidentifiable. Table~\ref{tab:tiers} formalizes the four-tier control hierarchy.
+
+\begin{table}[t]
+\centering
+\caption{Four-Tier Control Hierarchy and Primary-Contrast Eligibility}
+\label{tab:tiers}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}P{1.1cm}P{3.6cm}P{3.0cm}P{1.6cm}Y@{}}
+\toprule
+\textbf{Tier} & \textbf{Definition} & \textbf{Study Role} & \textbf{In Primary $\DiD$?} & \textbf{Mandatory Eligibility / Stress Check} \\
+\midrule
+\textbf{Tier 1} & Naturally worn, $f_{\mathrm{dep}}=0\%$ optically, matched $W_0$ & Gold-standard worn-substrate counterfactual & \textbf{YES} & 11/11 readable; 0/11 hits on $p_j{\pm}g_q, q_j{\pm}g_q$; dual-grader $\kappa\ge 0.70$ \\
+\textbf{Tier 2} & Naturally worn, $0\%<f_{\mathrm{dep}}\le 5\%$ non-intersecting & Co-primary pragmatic worn control & \textbf{YES (sens.)} & Mandatory 0/11 boundary-hit exclusion + sweep at 0/2/5/10\% \\
+\textbf{Tier 3} & Artificially ground / polished / EDM wear land & Material-response diagnostic only & \textbf{NO} & Reported separately; never pooled with Tier~1/2 \\
+\textbf{Tier 4} & Unused inserts / sibling corners ($W_0=0$) & Coating-integrity \& gross-damage check & \textbf{NO} & Zero blistering/delamination required; zero causal attribution \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Seven Measurement Outcome States, 3-State Guard Band, and 5-State Safe Rule}
+Every recruited corner remains in the intake denominator and receives \emph{exactly one} of seven measurement outcome states: (S1)~\texttt{fully\_measurable\_wear\_land} (11/11 stations); (S2)~\texttt{partially\_obscured\_wear\_land} (1--10/11); (S3)~\texttt{completely\_unreadable\_boundary} (0/11); (S4)~\texttt{registration\_failure} (residual $>G$); (S5)~\texttt{incomplete\_deposit\_removal}; (S6)~\texttt{treatment\_damage}; and (S7)~\texttt{unresolved\_measurement\_state}.
+
+Individual-corner interference labels follow JCGM~106:2012 guard-banding with $g = k_{\mathrm{cov}}\,u_{\mathrm{obs}}$ ($k_{\mathrm{cov}}=1.96$ two-sided 95\% or $1.645$ one-sided 95\%): \texttt{SIGNIFICANT} if $|\Delta W_{\mathrm{adj}}|-g > \delta$; \texttt{WITHIN\_TOLERANCE} if $|\Delta W_{\mathrm{adj}}|+g \le \delta$; and \texttt{INDETERMINATE} otherwise (retained explicitly, never dropped silently).
+
+Operationally, the five-state decision architecture (replacing any binary ``clean vs.\ skip'' rule) enforces the \textbf{conservative default}: \emph{where no independently validated cleaning-skip rule exists, retain existing approved inspection practice.} The states are: \textbf{State~1} (\emph{cleaning indicated}: boundary contact, threshold exceeded, high predicted risk, or $W_0$ within $\pm U_{\mathrm{single}}$ of $0.30\unit{mm}$); \textbf{State~2} (\emph{cleaning not indicated---within validated conditions only}: requires passing TOST control gate, independent validation meeting minimum Clopper--Pearson lower 95\% CI on sensitivity, in-domain check, 11/11 readability, zero boundary hits, and 5--10\% periodic audit); \textbf{State~3} (\emph{uncertain or unreadable}: abstain and clean if safe or retain approved SOP); \textbf{State~4} (\emph{out-of-distribution}: different alloy/grade/coolant/wear mode/$W_0$ range); and \textbf{State~5} (\emph{technical failure}: manifest mismatch, calibration drift, focus loss, datum failure, residual, or damage).

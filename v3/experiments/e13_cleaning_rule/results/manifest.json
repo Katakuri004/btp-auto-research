@@ -1,0 +1,18 @@
+{
+  "experiment": "E13_exploratory_cleaning_rule",
+  "status": "EXPLORATORY_ONLY",
+  "industrially_validated": false,
+  "git_commit": "be86634704f2ca91146c1e001593c339b5100791",
+  "seed": 20261301,
+  "runtime_s": 30.901,
+  "outputs": [
+    "results/e13_cleaning_rule.json",
+    "results/manifest.json",
+    "figures/e13_roc_calibration_cost.png",
+    "figures/e13_roc_calibration_cost.svg",
+    "figures/e13_risk_coverage.png",
+    "figures/e13_risk_coverage.svg",
+    "figures/e13_decision_boundary_shift.png",
+    "figures/e13_decision_boundary_shift.svg"
+  ]
+}

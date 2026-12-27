@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 305" font-family="Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+    </marker>
+    <pattern id="hatch-dep" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#b45309" stroke-width="1.3" opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-wear" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="0.7" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Background panel -->
+  <rect x="0" y="0" width="820" height="305" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="20" y="24" font-size="11.5" font-weight="700" fill="#0f172a">ISO 3685 Zone-B Fixed-Station Flank-Wear Coordinate Model (View Normal to Flank Face)</text>
+
+  <!-- Intact Flank Body -->
+  <path d="M 48 64 L 680 64 Q 718 64 734 98 L 748 232 L 48 232 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.3"/>
+  <text x="64" y="218" font-size="9.5" fill="#475569" font-style="italic">Intact coated flank face (unworn WC–Co + CVD/PVD coating) — stable fiducial zone outside Zone B</text>
+
+  <!-- Zone C (nose radius) -->
+  <path d="M 632 64 L 680 64 Q 718 64 734 98 L 736 118 L 632 118 Z" fill="#cbd5e1" opacity="0.7" stroke="#64748b" stroke-dasharray="3,2"/>
+  <text x="684" y="96" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">Zone C</text>
+  <text x="684" y="108" font-size="8" fill="#475569" text-anchor="middle">(Nose rε)</text>
+
+  <!-- Zone N (notch wear) -->
+  <path d="M 48 64 L 136 64 L 136 168 Q 108 186 88 156 Q 68 122 48 118 Z" fill="#fde68a" opacity="0.55" stroke="#b45309" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="92" y="96" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">Zone N</text>
+  <text x="92" y="108" font-size="8" fill="#92400e" text-anchor="middle">(Notch VB_N)</text>
+
+  <!-- Zone B wear land (true q_j) -->
+  <path d="M 136 64 L 632 64 L 632 140 C 570 144, 515 138, 455 144 C 395 150, 325 140, 265 144 C 210 148, 170 141, 136 142 Z"
+        fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/>
+  <path d="M 136 64 L 632 64 L 632 140 C 570 144, 515 138, 455 144 C 395 150, 325 140, 265 144 C 210 148, 170 141, 136 142 Z"
+        fill="url(#hatch-wear)"/>
+
+  <!-- Guard band +-g_q around q_j -->
+  <path d="M 136 131 C 210 132, 265 133, 325 132 C 395 139, 455 133, 515 127 C 570 133, 600 131, 632 129
+           L 632 151 C 570 155, 515 149, 455 155 C 395 161, 325 151, 265 155 C 210 159, 170 152, 136 153 Z"
+        fill="#0284c7" opacity="0.14" stroke="#0284c7" stroke-width="0.7" stroke-dasharray="3,2"/>
+
+  <!-- True lower boundary q_j -->
+  <path d="M 136 142 C 170 141, 210 148, 265 144 C 325 140, 395 150, 455 144 C 515 138, 570 144, 632 140"
+        fill="none" stroke="#0f4c81" stroke-width="2"/>
+
+  <!-- Original cutting edge datum p_j -->
+  <line x1="136" y1="64" x2="632" y2="64" stroke="#15803d" stroke-width="2.3"/>
+
+  <!-- 11 Fixed Normal Stations j=0..10 (x = 136 to 632, step 49.6) -->
+  <g stroke="#0f172a" stroke-width="0.75" opacity="0.65" stroke-dasharray="2,2">
+    <line x1="136.0" y1="58" x2="136.0" y2="178"/>
+    <line x1="185.6" y1="64" x2="185.6" y2="145"/>
+    <line x1="235.2" y1="64" x2="235.2" y2="146"/>
+    <line x1="284.8" y1="64" x2="284.8" y2="144"/>
+    <line x1="334.4" y1="64" x2="334.4" y2="142"/>
+    <line x1="384.0" y1="64" x2="384.0" y2="147"/>
+    <line x1="433.6" y1="64" x2="433.6" y2="146"/>
+    <line x1="483.2" y1="64" x2="483.2" y2="141"/>
+    <line x1="532.8" y1="64" x2="532.8" y2="141"/>
+    <line x1="582.4" y1="64" x2="582.4" y2="142"/>
+    <line x1="632.0" y1="58" x2="632.0" y2="178"/>
+  </g>
+  <g fill="#0f4c81">
+    <circle cx="136.0" cy="142" r="2.6"/><circle cx="185.6" cy="144" r="2.6"/>
+    <circle cx="235.2" cy="146" r="2.6"/><circle cx="284.8" cy="143" r="2.6"/>
+    <circle cx="334.4" cy="142" r="2.6"/><circle cx="384.0" cy="147" r="2.6"/>
+    <circle cx="433.6" cy="145" r="2.6"/><circle cx="483.2" cy="141" r="2.6"/>
+    <circle cx="532.8" cy="141" r="2.6"/><circle cx="582.4" cy="142" r="2.6"/>
+    <circle cx="632.0" cy="140" r="2.6"/>
+  </g>
+
+  <!-- Z1 overhanging p_j BUE -->
+  <path d="M 168 64 C 170 46, 196 42, 224 46 C 244 49, 250 60, 248 76 C 232 82, 188 80, 168 64 Z"
+        fill="#f59e0b" fill-opacity="0.45" stroke="#b45309" stroke-width="1.3"/>
+  <path d="M 168 64 C 170 46, 196 42, 224 46 C 244 49, 250 60, 248 76 C 232 82, 188 80, 168 64 Z"
+        fill="url(#hatch-dep)"/>
+  <text x="208" y="55" font-size="8.2" font-weight="700" fill="#78350f" text-anchor="middle">Z1: p_j overhang</text>
+
+  <!-- Z2 interior deposit (zero geometric q_j shift) -->
+  <ellipse cx="305" cy="100" rx="28" ry="16" fill="#10b981" fill-opacity="0.32" stroke="#047857" stroke-width="1.2"/>
+  <text x="305" y="103" font-size="7.8" font-weight="700" fill="#065f46" text-anchor="middle">Z2: Interior</text>
+
+  <!-- Z3 boundary-straddling / protruding deposit -->
+  <path d="M 404 128 C 412 121, 446 121, 464 130 C 474 142, 468 176, 440 179 C 412 181, 396 158, 404 128 Z"
+        fill="#ef4444" fill-opacity="0.36" stroke="#991b1b" stroke-width="1.4"/>
+  <path d="M 404 128 C 412 121, 446 121, 464 130 C 474 142, 468 176, 440 179 C 412 181, 396 158, 404 128 Z"
+        fill="url(#hatch-dep)"/>
+  <text x="435" y="168" font-size="8" font-weight="700" fill="#7f1d1d" text-anchor="middle">Z3: q_j hit</text>
+  <line x1="433.6" y1="146" x2="433.6" y2="179" stroke="#991b1b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="480" y="165" font-size="8" fill="#991b1b">Δq_j &gt; 0 (protrude)</text>
+
+  <!-- Z3 thin ribbon masking -->
+  <rect x="515" y="133" width="90" height="14" rx="5" fill="#7c3aed" fill-opacity="0.28" stroke="#5b21b6" stroke-width="1.2"/>
+  <text x="560" y="128" font-size="7.6" font-weight="700" fill="#4c1d95" text-anchor="middle">Z3: Thin smear ribbon</text>
+
+  <!-- Z4 isolated trailing flank speck -->
+  <circle cx="206" cy="166" r="6" fill="#64748b" fill-opacity="0.45" stroke="#334155" stroke-width="1"/>
+  <text x="217" y="169" font-size="7.6" fill="#334155">Z4: Trailing flank (&gt; q_j + g_q)</text>
+
+  <!-- Fiducial markers outside Zone B -->
+  <g stroke="#0f766e" stroke-width="1.4" fill="none">
+    <circle cx="78" cy="202" r="5"/><line x1="70" y1="202" x2="86" y2="202"/><line x1="78" y1="194" x2="78" y2="210"/>
+    <circle cx="660" cy="198" r="5"/><line x1="652" y1="198" x2="668" y2="198"/><line x1="660" y1="190" x2="660" y2="206"/>
+    <polygon points="710,162 715,172 705,172" stroke="#b91c1c"/>
+  </g>
+  <text x="90" y="205" font-size="7.5" fill="#0f766e">Fiducial F1</text>
+  <text x="595" y="201" font-size="7.5" fill="#0f766e">Fiducial F2</text>
+  <text x="676" y="184" font-size="7.2" fill="#b91c1c" text-anchor="middle">Check pt (gate G)</text>
+
+  <!-- Dimension arrows -->
+  <line x1="138" y1="187" x2="630" y2="187" stroke="#1e293b" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <rect x="234" y="189" width="300" height="13" rx="2" fill="#e2e8f0" opacity="0.95"/>
+  <text x="384" y="199" font-size="8.2" font-weight="600" fill="#0f172a" text-anchor="middle">Zone B active length L_B (11 fixed normal stations j = 0…10; Δx = L_B / 10)</text>
+
+  <line x1="284.8" y1="65" x2="284.8" y2="141" stroke="#0f4c81" stroke-width="1.2" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+  <text x="278" y="127" font-size="8.5" font-weight="700" fill="#0f4c81" text-anchor="end">w_j</text>
+
+  <!-- Right-side mini callout legend -->
+  <rect x="20" y="242" width="780" height="53" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+  <g font-size="8.4" fill="#1e293b">
+    <line x1="34" y1="258" x2="62" y2="258" stroke="#15803d" stroke-width="2.4"/>
+    <text x="68" y="261"><tspan font-weight="700">p_j</tspan>: Original cutting-edge datum (marked once per registered pair)</text>
+
+    <line x1="382" y1="258" x2="410" y2="258" stroke="#0f4c81" stroke-width="2.2"/>
+    <text x="416" y="261"><tspan font-weight="700">q_j</tspan>: Lower wear-land boundary; shaded band = guard margin ±g_q (±15 µm prov.)</text>
+
+    <rect x="34" y="272" width="14" height="10" fill="#ef4444" fill-opacity="0.36" stroke="#991b1b" stroke-width="0.9"/>
+    <text x="54" y="280"><tspan font-weight="700">Z3 disqualifies Tier 1/2 controls</tspan> — even 5% ribbon along q_j (15 µm × 1 mm) shifts VB_B by 15 µm (100% of δ)</text>
+
+    <circle cx="520" cy="277" r="4" fill="#10b981" fill-opacity="0.4" stroke="#047857"/>
+    <text x="530" y="280">Z2 interior: zero q_j shift (may fool edge detector)</text>
+  </g>
+</svg>

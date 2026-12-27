@@ -1,0 +1,191 @@
+[
+  {
+    "filename": "CT017_0s_FF_half.jpg",
+    "tar_archive": "CT017_1.tar",
+    "tar_member": "CT017_1/Images/Image/CT017_1_0s_FF.jpg",
+    "parent_tool": "CT017",
+    "split": "train",
+    "time_s": 0,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "da91f475704a2e9fb75e340aabc9fe7ecaa0ef97c82a6e15d558e32aadbeb86a",
+    "scale_bar_100um_px_orig": 100,
+    "approx_um_per_px_saved": 2.0
+  },
+  {
+    "filename": "CT017_180s_FF_half.jpg",
+    "tar_archive": "CT017_1.tar",
+    "tar_member": "CT017_1/Images/Image/CT017_1_180s_FF.jpg",
+    "parent_tool": "CT017",
+    "split": "train",
+    "time_s": 180,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "13135be31734b5ed03c7ea0a997c7cc33f7ebc8369e05821d913cb70fd9414ae",
+    "scale_bar_100um_px_orig": 101,
+    "approx_um_per_px_saved": 1.9802
+  },
+  {
+    "filename": "CT017_420s_FF_half.jpg",
+    "tar_archive": "CT017_1.tar",
+    "tar_member": "CT017_1/Images/Image/CT017_1_420s_FF.jpg",
+    "parent_tool": "CT017",
+    "split": "train",
+    "time_s": 420,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "c33c24a14a5116fe77d13daadf44095949c3ce679a761a3e4696453aea06f1e9",
+    "scale_bar_100um_px_orig": 101,
+    "approx_um_per_px_saved": 1.9802
+  },
+  {
+    "filename": "CT018_0s_FF_half.jpg",
+    "tar_archive": "CT018_1.tar",
+    "tar_member": "CT018_1/Images/Image/CT018_1_0s_FF.jpg",
+    "parent_tool": "CT018",
+    "split": "val",
+    "time_s": 0,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "60e62f5efa3c71576f6768ba8eeb25146199f92fbd653eaac049b4abb40da369",
+    "scale_bar_100um_px_orig": 100,
+    "approx_um_per_px_saved": 2.0
+  },
+  {
+    "filename": "CT018_180s_FF_half.jpg",
+    "tar_archive": "CT018_1.tar",
+    "tar_member": "CT018_1/Images/Image/CT018_1_180s_FF.jpg",
+    "parent_tool": "CT018",
+    "split": "val",
+    "time_s": 180,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "e97373fe053b31e25031e44e3d0e27939cd557c39acc894faa22fe0ab23422ca",
+    "scale_bar_100um_px_orig": 101,
+    "approx_um_per_px_saved": 1.9802
+  },
+  {
+    "filename": "CT018_450s_FF_half.jpg",
+    "tar_archive": "CT018_1.tar",
+    "tar_member": "CT018_1/Images/Image/CT018_1_450s_FF.jpg",
+    "parent_tool": "CT018",
+    "split": "val",
+    "time_s": 450,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "0db2200c42e8a42bff630fbd10a3184e45ea256707062ec18558c1520f2da27f",
+    "scale_bar_100um_px_orig": 100,
+    "approx_um_per_px_saved": 2.0
+  },
+  {
+    "filename": "CT019_0s_FF_half.jpg",
+    "tar_archive": "CT019_1.tar",
+    "tar_member": "CT019_1/Images/Image/CT019_1_0s_FF.jpg",
+    "parent_tool": "CT019",
+    "split": "test",
+    "time_s": 0,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "4bd6b42157560212c9b53399ecc40689280eeaa9f736ea8242c82986f463cbf8",
+    "scale_bar_100um_px_orig": 100,
+    "approx_um_per_px_saved": 2.0
+  },
+  {
+    "filename": "CT019_180s_FF_half.jpg",
+    "tar_archive": "CT019_1.tar",
+    "tar_member": "CT019_1/Images/Image/CT019_1_180s_FF.jpg",
+    "parent_tool": "CT019",
+    "split": "test",
+    "time_s": 180,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "1e1f8e9e8a87200e1d3e3a21e59d2cc35893b6dc89aca450eacc98b8931d732b",
+    "scale_bar_100um_px_orig": 101,
+    "approx_um_per_px_saved": 1.9802
+  },
+  {
+    "filename": "CT019_600s_FF_half.jpg",
+    "tar_archive": "CT019_1.tar",
+    "tar_member": "CT019_1/Images/Image/CT019_1_600s_FF.jpg",
+    "parent_tool": "CT019",
+    "split": "test",
+    "time_s": 600,
+    "orig_shape_hwc": [
+      1536,
+      2048,
+      3
+    ],
+    "saved_shape_hwc": [
+      768,
+      1024,
+      3
+    ],
+    "orig_sha256": "0aff8844a4ee18f5ca023b7748293deb9fdbab3499396f97e8add49fdf04d562",
+    "scale_bar_100um_px_orig": 101,
+    "approx_um_per_px_saved": 1.9802
+  }
+]

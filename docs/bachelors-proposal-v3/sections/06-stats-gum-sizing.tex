@@ -1,0 +1,112 @@
+\section{Statistical Analysis Plan}
+\begin{itemize}
+  \item \textbf{Three-State TOST Control Gate:} On naturally worn Tier~1/2 controls, compute insert-level cluster means and apply TOST \citep{lakens2017equivalence} (90\% CI vs.\ $[-\delta_{\mathrm{eq}}, +\delta_{\mathrm{eq}}]$, $\alpha=0.05$/side): \emph{Equivalent} ($[L_{90},U_{90}]\subseteq [-\delta_{\mathrm{eq}},+\delta_{\mathrm{eq}}]$), \emph{Unacceptable} (wholly outside), or \emph{Inconclusive} (straddling boundary). Supplement with trimmed-mean / cluster-bootstrap sensitivity checks for skewness and outliers. Use $\delta_{\mathrm{eq}}=\pm 5\um$ only if pilot $\mathrm{SD}\le 8$--$10\um$ and $n_{\mathrm{clr}}\ge 36$--$60$; otherwise pre-specify $\pm 7.5\um$ explicitly.
+  \item \textbf{Primary Confirmatory Contrast (RQ1):} Insert-clustered linear mixed-effects model (random intercept for \texttt{insert\_id}) and insert-level Welch--Satterthwaite $t$-interval for $\DiD = \bar{\Delta}_1^{\mathrm{dep}} - \bar{\Delta}_1^{\mathrm{clr}}$, paired with stratified sensitivity sweeps at Tier~2 cutoffs ($f_{\mathrm{dep}}=0\%, \le 2\%, \le 5\%, \le 10\%$) and regression of $\Delta_1^{\mathrm{clr}}$ on continuous $f_{\mathrm{dep}}$. Test separate $p_j$ vs.\ $q_j$ shifts and excess spread $\hat{\sigma}_{\mathrm{exc}}$ to expose opposite-sign cancellation.
+  \item \textbf{Missingness (MNAR) Bounds:} Never drop unreadable corners silently or apply fixed $\pm 50\um$ neighbour envelopes. Report the complete seven-state ledger, Manski worst-case bounds, empirical pilot station-correlation bounds, and pattern-mixture tipping-point curves ($\delta_{\mathrm{tip}}$) whenever missingness $>0\%$.
+  \item \textbf{Guard-Band Labels and Exploratory-Only ML Rule (RQ3):} Report three-state JCGM~106:2012 labels (\texttt{SIGNIFICANT}, \texttt{WITHIN\_TOLERANCE}, \texttt{INDETERMINATE}) plus empirical Bayes posterior probabilities. Any predictive feature screening uses strict leave-one-insert-out CV, reports TRIPOD+AI items \citep{collins2024tripodai} (calibration slope, Brier, ECE, asymmetric FN{:}FP cost, exact Clopper--Pearson CI), and is labelled \emph{strictly exploratory}.
+  \item \textbf{Fallback Estimand:} If Tier~1/2 controls fail Gate~1 or Gate~3, report only the uncontrolled paired optical shift $\bar{\Delta}_1^{\mathrm{dep}}$ explicitly labelled as a combined deposit-removal and unquantified substrate effect.
+\end{itemize}
+
+\section{Measurement Uncertainty Framework (JCGM 100:2008)}
+Table~\ref{tab:gum} presents the 16-component correlated uncertainty budget \citep{jcgm100_2008} propagating $\mathrm{Var}(\Delta W) = \mathrm{Var}(W_0) + \mathrm{Var}(W_1^*) - 2\sum_i c_{i,0}c_{i,1}\rho_{i,01}u_{i,0}u_{i,1}$ for the target $k=3$, $r=3$, gate-consistent ($G=\pm 5.0\um$ rectangular) scenario ($u_c=5.970\um$, $U_{k=2}=11.939\um$, $\mathrm{Cov}_{01}=4.588\um^2$, $\rho_{\mathrm{eff}}=0.208$). Note explicitly that planning proxies (remount $\mathrm{SD}=5.0\um$ target; reader $\mathrm{SD}=3.157\um$ \citep{daicu2022methodology}; upper remount proxy $12.5\um$ \citep{xiang2026optical}) must be replaced by pilot ANOVA variance components.
+
+\begin{table}[t]
+\centering
+\caption{16-Component Correlated JCGM~100:2008 Budget (Target $k{=}3$, $r{=}3$, Gate $G{=}\pm 5.0\um$ Rectangular)}
+\label{tab:gum}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Yccrrrrr@{}}
+\toprule
+\textbf{Uncertainty Component} & \textbf{Type} & \textbf{Dist.} & $u_0$ ($\mu\mathrm{m}$) & $u_1$ ($\mu\mathrm{m}$) & $\rho_{01}$ & $u(\Delta W)$ ($\mu\mathrm{m}$) & \textbf{Var.\ (\%)} \\
+\midrule
+Remounting error ($k{=}3$, $\sigma{=}5.0\um$) & A & Normal & 2.887 & 2.887 & 0.00 & 4.082 & 46.77 \\
+Registration error (gate $\pm 5.0\um$) & B & Rect. & 2.887 & 0.000 & 0.00 & 2.887 & 23.38 \\
+Operator / reader variability ($r{=}3$) & A & Normal & 1.823 & 1.823 & 0.15 & 2.377 & 15.85 \\
+Edge localization ($\pm 1.5\um$) & B & Rect. & 0.866 & 0.866 & 0.00 & 1.225 & 4.21 \\
+Treatment-induced shift ($W_1^*$ only) & B & Normal & 0.000 & 1.000 & 0.00 & 1.000 & 2.81 \\
+Wear-boundary segmentation & B & Tri. & 0.735 & 0.408 & 0.00 & 0.841 & 1.98 \\
+Focus / depth-of-field & B & U-shape & 0.566 & 0.566 & 0.00 & 0.800 & 1.80 \\
+Static repeatability ($k{=}3$) & A & Normal & 0.462 & 0.462 & 0.00 & 0.653 & 1.20 \\
+Optical diffraction & B & Rect. & 0.375 & 0.375 & 0.25 & 0.460 & 0.59 \\
+Illumination variation & B & Rect. & 0.346 & 0.346 & 0.20 & 0.438 & 0.54 \\
+Shared calibration drift & B & Rect. & 0.289 & 0.000 & 0.00 & 0.289 & 0.23 \\
+Missing boundary segments ($W_0$ only) & B & Rect. & 0.289 & 0.000 & 0.00 & 0.289 & 0.23 \\
+Pixel calibration (shared micrometer) & B & Rect. & 0.866 & 0.866 & 0.95 & 0.274 & 0.21 \\
+Magnification / telecentricity & B & Rect. & 0.520 & 0.520 & 0.90 & 0.232 & 0.15 \\
+Lens distortion & B & Rect. & 0.289 & 0.289 & 0.90 & 0.129 & 0.05 \\
+Original-edge datum $p_j$ (registered) & B & Rect. & 1.732 & 1.732 & 1.00 & 0.000 & 0.00 \\
+\midrule
+\textbf{Combined / Expanded ($k{=}2$)} & \multicolumn{2}{c}{$\mathrm{Cov}_{01}=4.588\um^2$} & \textbf{5.133} & \textbf{4.298} & $\rho_{\mathrm{eff}}{=}0.208$ & \textbf{5.970} & \textbf{$U{=}11.939\um$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Crucially, uncertainty metrics must never be conflated: at $n=36$ clustered corners ($\mathrm{DEFF}=1.6$), single-measurement $u_c=5.97\um$ and $U_{k=2}=11.94\um$ coexist with a 95\% CI for the \emph{mean} of $\pm 5.10\um$ and a 95\% prediction interval for a \emph{single unseen corner} of $\pm 24.72\um$. Likewise, $0.30\unit{mm}$ limit classification uses \emph{single-state} uncertainty $u(W_{\mathrm{single}})$ (retaining shared calibration and $p_j$ terms), not paired $u(\Delta W)$ (Fig.~\ref{fig:paired-single}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/e03_paired_vs_single_crossing.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/e11_tolerance_dashboard.png}
+  \caption{Left: Paired-difference uncertainty versus single-state $0.30\unit{mm}$ threshold-crossing uncertainty (E03). Right: Tolerance sensitivity dashboard across $\delta\in\{5,10,15,20,30\}\um$ showing TUR, required $n$, and guard-band indeterminacy (E11).}
+  \label{fig:paired-single}\label{fig:e11}
+\end{figure}
+
+\section{Sample Size, Precision, and Feasibility}
+Table~\ref{tab:sizing} summarizes candidate physical designs accounting for insert clustering ($m=3$, $\mathrm{ICC}=0.30$), unequal allocation, heteroscedastic variance, finite-sample Welch insert-$t$, repeat remounts ($k$), and attrition buffers. The \textbf{Primary Recommended Main} cohort ($54$ deposit, $36$ worn control, $8$ unused Tier~4 corners; $18/12/3$ inserts; recruited to $68/45/10$ for 20\% attrition) achieves $\mathrm{SE}=3.33\um$, Welch insert-$t$ 95\% half-width $\pm 6.83\um$, and TOST $\pm 15\um$ power $0.994$ ($\theta=0$) / $0.900$ ($\theta=5\um$). Variable cluster sizes ($\mathrm{CV}_m=0.35$) inflate DEFF from $1.600$ to $1.710$.
+
+\begin{table}[t]
+\centering
+\caption{Provisional Pilot and Main-Study Sizing Table ($m{=}3$, $\mathrm{ICC}{=}0.30$, $r{=}3$ Readers, 11 Stations, Mark-Once)}
+\label{tab:sizing}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}P{1.6cm}P{1.9cm}P{1.5cm}crrrrr@{}}
+\toprule
+\textbf{Design Option} & \textbf{Inserts} (d/c/u) & \textbf{Analyz.\ Corners} (d/c/u) & \textbf{Recruit w/ Attr.} & $k/W_2$ & \textbf{SD} (d/c) & \textbf{SE} ($\mu\mathrm{m}$) & \textbf{HW$_{95}$ $t$} ($\mu\mathrm{m}$) & \textbf{Capt./Read.} & \textbf{Clicks} (attr.) \\
+\midrule
+Pilot (Feas.\ \& MSA) & 4/4/2 & 10/10/4 & 15\%$\to$12/12/5 & 3/4 & 15/10 & 7.21 & $\pm 19.90$ & 156/468 & 5,940 (7,095) \\
+Lean Track A & 12/8/2 & 36/24/6 & 20\%$\to$45/30/8 & 2/8 & 12/8 & 3.27 & $\pm 6.86$ & 280/840 & 11,418 (14,223) \\
+\textbf{Rec.\ Main} & \textbf{18/12/3} & \textbf{54/36/8} & \textbf{20\%$\to$68/45/10} & \textbf{2/12} & \textbf{15/10} & \textbf{3.33} & \textbf{$\pm 6.83$} & \textbf{416/1,248} & \textbf{16,962 (21,087)} \\
+High-Precision Main & 40/40/4 & 120/120/10 & 20\%$\to$150/150/13 & 2/16 & 15/15 & 2.45 & $\pm 4.88$ & 1,032/3,096 & 42,306 (52,701) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Equal-$n$ Workload Decomposition.} On the recommended cohort ($n=98$), V3 protocol efficiency (mark-once registration plus $k{=}3{\to}2$, including $W_2{=}12$) cuts clicks by $2.29\times$ ($38{,}808\to 16{,}962$) at \emph{identical} specimen count. At an illustrative manual pace of $20$--$30$ clicks/min (to be timed in the pilot), $16{,}962$--$21{,}087$ clicks represent $\approx 9.4$--$17.6\unit{h}$ combined across 3 readers (excluding microscope capture, setup, and etching).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.68\linewidth]{figures/e02_workload_decomposition.png}
+  \caption{Equal-$n$ workload decomposition separating true protocol efficiency (mark-once registration and $k=3\to 2$) from sample-size reduction (E02).}
+  \label{fig:workload}
+\end{figure}
+
+\textbf{Itemized Budget Estimates in INR.} Table~\ref{tab:budget} reports low-end (subsidized internal institute facilities and library access) to high-end (external commercial/CIF rates) planning bands. \textbf{Every entry is tagged \texttt{ESTIMATE (no vendor quote)}}; obtain 2--3 local quotations before any procurement.
+
+\begin{table}[t]
+\centering
+\caption{Itemized Planning Budget in INR (ALL Entries \texttt{ESTIMATE --- No Vendor Quote})}
+\label{tab:budget}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Category} & \textbf{Pilot Only} (10--12 ins.) & \textbf{Rec.\ Main Track A} (33--42 ins.) & \textbf{Track B Retired} \\
+\midrule
+Consumables (wipes, vials, trays, labels, swabs) & 2,500--6,000 & 5,000--12,000 & 4,500--11,000 \\
+Carbide inserts (1 ISO grade/lot; INR~600--1,200 ea.) & 6,000--14,400 & 19,800--50,400 & 3,000--12,000 \\
+Traceable steel bar lot + MTC & 2,500--6,000 & 7,000--18,000 & 0 (N/A) \\
+CNC lathe time (1 shift pilot; 2--3 shifts main) & 1,500--12,000 & 5,000--36,000 & 0 (N/A) \\
+Microscope, 3D profilometry \& SEM-EDS slots & 2,000--16,000 & 12,000--55,000 & 12,000--55,000 \\
+Stage micrometer calibration artefact (reusable) & 4,000--15,000 & 4,000--15,000 & 4,000--15,000 \\
+Kinematic seating fixture & 3,500--12,000 & 5,000--16,000 & 5,000--16,000 \\
+Reagents, PPE, neutralizer, haz-waste, styli & 3,000--10,000 & 6,000--18,000 & 6,000--18,000 \\
+Technician / reader support (excl.\ student = 0) & 0--10,000 & 4,000--25,000 & 4,000--25,000 \\
+ISO~3685:1993 access (library vs.\ direct buy) & 0--18,000 & 0--18,000 & 0--18,000 \\
+Contingency (15\%--20\%) & 3,750--23,880 & 10,170--52,680 & 5,775--34,000 \\
+\midrule
+\textbf{TOTAL PLANNING BAND (Track 3 = INR~0)} & \textbf{28,750--1,43,280} & \textbf{77,970--3,16,080} & \textbf{44,275--2,04,000} \\
+\bottomrule
+\end{tabularx}
+\end{table}

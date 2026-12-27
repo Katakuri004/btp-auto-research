@@ -1,0 +1,95 @@
+\section{Preliminary Computational Results}
+\textbf{Epistemic Notice.} All results in this section derive from executed, deterministic, unit-tested CPU-only simulations, uncertainty analyses, and forensic audits of \emph{public} datasets. \textbf{Zero private physical turning inserts have been machined, cleaned, or measured.}
+
+\subsection{Control Acceptance Gate Operating Characteristics (E01)}
+An inverted control rule that pauses only when the \emph{entire} 95\% CI of $\bar{\Delta}_1^{\mathrm{clr}}$ lies outside $[-5,+5]\um$ accepts iff $|\bar{x}| \le \delta_{\mathrm{eq}} + t_{\mathrm{df},0.975}s/\sqrt{n}$. Because rising noise widens the acceptance zone unboundedly, at $n_{\mathrm{clr}}=10$ and $\mathrm{SD}=10.2$--$20.0\um$ it wrongly accepts a $+10\um$ harmful shift $71.7\%$--$89.4\%$ of the time (and $+15\um$ $21.2\%$--$70.7\%$). Adopting a three-state TOST equivalence gate (90\% CI vs.\ $[-\delta_{\mathrm{eq}},+\delta_{\mathrm{eq}}]$) bounds boundary Type~I error $\le 0.05$ and routes underpowered pilots ($94.0\%$--$98.8\%$ inconclusive at $\theta=0$) to pause rather than falsely clear controls (Fig.~\ref{fig:e01}). Ignoring within-insert clustering ($\mathrm{ICC}=0.30, m=3$) inflates TOST boundary Type~I error from $0.0502$ to $0.0961$; insert-level Student-$t$ restores nominal control ($0.0432$). Gamma skewness ($k=1.5$) inflates Type~I error to $0.0901$, and 5\%--10\% outliers ($\pm 3.5\sigma$) cut power from $0.6898$ to $0.3859$--$0.1956$. For 80\% TOST power at $\theta=0$ ($\mathrm{SD}=10\um$, $\mathrm{ICC}=0.30$), required $n_{\mathrm{clr}}$ is $60$ ($\pm 5\um$), $29$ ($\pm 7.5\um$), or $19$ ($\pm 10\um$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/e01_gate_comparison_oc.png}
+  \caption{Analytical and Monte Carlo operating characteristics comparing an inverted 95\% CI pause rule against the three-state TOST equivalence gate at $\delta_{\mathrm{eq}}=\pm 5\um$ (10,000 draws/cell; max MC--analytical discrepancy $<0.010$).}
+  \label{fig:e01}
+\end{figure}
+
+\subsection{Clustered DiD Sizing, Predictive-Model Sizing, and Workload Decomposition (E02)}
+For $24$ deposit and $12$ control corners ($\mathrm{SD}=10\um$), a single-mean check ($z_{0.975}\cdot 10/\sqrt{24}=\pm 4.00\um$) omits both the control arm and clustering. The correct two-group normal 95\% half-width is $\pm 6.93\um$ independent ($1.73\times$), $\pm 8.77\um$ clustered ($\mathrm{DEFF}=1.6$, $2.19\times$), and $\pm 10.90\um$ under Welch insert-$t$ ($\mathrm{df}=6.1$, $2.73\times$). Monte Carlo checks (8,000 simulations/cell) confirm insert-level Welch coverage of $95.0\%$--$95.4\%$ versus naive corner-level coverage of $87.6\%$--$88.0\%$ (Fig.~\ref{fig:e02}).
+
+Using exact Riley et al.\ (2020) \citep{riley2020_bmj} binary-outcome sizing ($p=3$--$5$ predictors, $\phi=0.35$, $C=0.80$, shrinkage $\ge 0.90$), Criterion~3 alone requires \textbf{350 independent (560 clustered) corners}---far above naive 10~EPV heuristics ($86$--$143$) and far above any 24--90 corner BTP cohort. Independent validation of 95\% sensitivity (lower 95\% CI $\ge 90\%$) requires $127$ events / $363$ independent ($581$ clustered) corners. Consequently, predictive cleaning rules must remain strictly exploratory. Equal-$n$ workload decomposition shows that a combined $5.62\times$ click reduction ($87{,}912\to 15{,}642$) comprises $2.47\times$ sample-size reduction ($111{\to}45$/grp, widening 95\% HW $\pm 5.0{\to}\pm 7.84\um$) multiplied by $2.28\times$ genuine protocol efficiency (mark-once registration $1.71\times$, $k{=}3{\to}2$ $1.50\times$, combined $2.40\times$ without $W_2$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/e02_halfwidth_vs_n.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/e02_riley_vs_epv.png}
+  \caption{Left: Clustered two-group DiD 95\% half-width versus corner count (showing the $\pm 4.00\um$ single-mean error vs.\ $\pm 8.77\um$ clustered DiD). Right: Riley et al.\ (2020) \citep{riley2020_bmj} sample sizes versus naive 10~EPV heuristics across predictor count and prevalence.}
+  \label{fig:e02}
+\end{figure}
+
+\subsection{Correlated 16-Component GUM Budget and Resolution Limits (E03)}
+A 16-component correlated JCGM~100:2008 budget verified by 250,000-draw Gaussian-copula Monte Carlo ($u_c=5.970$ vs.\ MC $5.962\um$; $\mathrm{Cov}_{01}=4.588$ vs.\ MC $4.570\um^2$; $\rho_{\mathrm{eff}}=0.208$) resolves a key gate-consistency issue: a check-landmark acceptance gate of $G=\pm 5.0\um$ yields a uniform residual $u_{\mathrm{reg}}=5.0/\sqrt{3}=2.887\um$ (23.4\% variance share), \emph{not} $1.5/\sqrt{3}=0.866\um$ (2.7\% share). Under target remount SD $=5.0\um$ ($k=3, r=3$), $U_{k=2}(\Delta W)=11.94\um$ (remount 46.8\%, registration 23.4\%, reader 15.9\%), rising to $13.26\um$ at $k=2$ and $22.19\um$ under the $12.5\um$ upper remount proxy \citep{xiang2026optical} (Fig.~\ref{fig:e03}). At $\delta=15\um$, optical $\mathrm{TUR}=\delta/U_{k=2}$ is only $1.26$ (target $k=3$) or $0.68$ (upper proxy); no scenario reaches classical $\mathrm{TUR}\ge 4$ even at $\delta=30\um$. Shared pixel-calibration, magnification, distortion, and $p_j$-datum terms cancel in $\Delta W$ ($\rho_{01}\in[0.90,1.00]$) but persist in single-state $0.30\unit{mm}$ limit checks.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/e03_variance_contributions.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/e03_mc_verification_and_tur.png}
+  \caption{Left: Variance-share breakdown of the 16-component correlated GUM budget (gate-consistent $\pm 5\um$ rectangular residual). Right: 250,000-draw copula MC verification and optical Test Uncertainty Ratio (TUR) across $\delta\in\{5\text{--}30\}\um$.}
+  \label{fig:e03}
+\end{figure}
+
+\subsection{Tolerance Sensitivity, Informative Missingness, and Label Uncertainty (E10--E12)}
+Tolerance sweeps across $\delta\in\{5,10,15,20,30\}\um$ (E11, Fig.~\ref{fig:e11}) reveal that $\delta=5$--$10\um$ is optically unresolvable ($\mathrm{TUR}\le 0.84$ at gate-consistent $U=11.94\um$) with prohibitive sample sizes ($115$--$447$/grp for $\mathrm{HW}\le \delta/2$). At $\delta=15\um$, $53$/grp suffices, but single-corner guard-band indeterminacy explodes from $49.7\%$ ($\sigma=5\um$) to $95.4\%$ ($\sigma=10.2\um$).
+
+Under realistic MNAR heavy-deposit exclusion (E10, 1,500 campaigns $\times$ 60 corners), complete-case analysis (CCA) bias worsens from $-0.89\um$ (5\% missing) to $-5.71\um$ (45\% missing), with 95\% CI coverage collapsing from $94.1\%$ to $51.3\%$ (vs.\ $94.4\%$--$95.9\%$ under MCAR/MAR). Under localized BUE spikes (45\% of corners), a fixed $\pm 50\um$ neighbour envelope is violated $23.2\%$ of the time ($43.8\%$ at 80\% spikes), and forced linear interpolation injects $+20.95\um$ bias (RMSE $41.23\um$). At $20\%$ missingness and observed mean $12.0\um$, the pattern-mixture tipping point is only $+15.0\um$.
+
+For individual-corner labelling (E12, $N=100{,}000$/prior, Fig.~\ref{fig:e12}), proving \texttt{WITHIN\_TOLERANCE} at $\delta=15\um$ is \emph{mathematically impossible} whenever $\sigma_m \ge 7.653\um$ ($k=1.96$) or $9.119\um$ ($k=1.645$). At $\sigma_m=10.2\um$ (bimodal), naive thresholding gives $19.6\%$ FP, $23.2\%$ FN, and Brier $=0.212$. Guard-banding slashes definitive FP to $0.3\%$ and FN to $0.0\%$, leaving $93.2\%$ indeterminate (dropping them injects $+53.8\unit{pp}$ prevalence bias!). Repeat averaging ($k=1{\to}5$) lowers indeterminacy from $93.1\%$ to $44.8\%$; empirical Bayes shrinkage reduces Brier to $0.129$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/e10_mechanisms_bias_coverage.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/e12_naive_vs_guardband.png}
+  \caption{Left: Bias and 95\% CI coverage under MCAR, MAR, and MNAR missingness (E10). Right: Naive binary thresholding versus three-state JCGM~106 guard-band outcomes and empirical Bayes shrinkage across noise levels (E12).}
+  \label{fig:e12}\label{fig:e10}
+\end{figure}
+
+\subsection{Registration, Scale-Bar Pollution, and Public-Dataset Vision Audits (E04--E07)}
+On TUHH ExtraDrey v1.0 \citep{schibsdat2026extradrey} (\texttt{CT017\_1}, \texttt{CT018\_1}, \texttt{CT019\_1}, \texttt{CT002\_3}), E04 reproduced the baseline failure verdicts exactly: $0/11$ \texttt{CT017\_1} flank silhouette pairs passed ($0/11$ full datum transfer routes), and in missing-mate triplets $4/42$ texture selections accepted a wrong $-30\unit{s}$ frame ($0/12$ \texttt{CT018\_1}, $4/30$ \texttt{CT019\_1} across 3 distinct targets; plus $1/42$ geometry-only false accept). Root-cause diagnosis revealed that the \textbf{burned-in blue $100\um$ scale bar and annotation strip ($y\ge 1344$)} holds $8.0\%$--$13.3\%$ of all 6,000 SIFT keypoints and captures \textbf{100.0\% of RANSAC inliers} on all $6/6$ cross-edge wrong pairs and $3/3$ far-time ($0{\to}360\unit{s}$) pairs (Fig.~\ref{fig:e04}). Leaving it unmasked inflated geometry-only missing-mate false accepts $4\times$ ($4/42$ vs.\ $1/42$). Longitudinal wear destroys texture rapidly ($0/20$ usable \texttt{CT019\_1} $0{\to}t$ links), while same-time cross-magnification pairs stay strong ($433$--$967$ inliers). On synthetic known transforms, masked \texttt{SIFT+RANSAC (similarity)} achieved $\mathrm{TRE}=0.117\um$ ($100\%$ success $@5\um$, $1{,}109\unit{ms}$), outperforming \texttt{ORB} ($0.112\um$, $222\unit{ms}$, 67\% at blur $\sigma=4\unit{px}$), \texttt{ECC} Euclidean ($0.891\um$ rigid), and silhouette alignment ($\mathrm{TRE}=106.4\um$ with deposit).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/e04_scale_bar_pollution.jpg}
+  \caption{Burned-in annotation/scale-bar descriptor pollution on ExtraDrey turning images (E04): unmasked RANSAC locks 100\% of inliers onto the static $100\um$ blue bar across unrelated cutting edges, necessitating mandatory masking and spatial-coverage gates.}
+  \label{fig:e04}
+\end{figure}
+
+In E05, sub-pixel plateau-FWHM detection across all $316/316$ ExtraDrey images yielded $1.0021\um/\mathrm{px}$ at $150\times$ ($U_{\mathrm{rel}}=1.39\%$, image-bar only, not traceable to a stage micrometer) and $1.4877\um/\mathrm{px}$ at $100\times$ ($U_{\mathrm{rel}}=2.01\%$; ratio $0.6736$ vs.\ $0.6667$). Comparing E04's single-peak FWHM across $104$ FF/FFL frames ($1.00955/1.51232\um/\mathrm{px}$) gives $+0.74\%/+1.65\%$ differences, both within combined bar-only $U_{95}$ and both non-traceable proxies. Across $240$ synthetic profiles, $11$ stations proved accurate for uniform/low-waviness mean \VB\ ($\mathrm{RMSE}=0.14$--$3.03\um$) but underestimated $\VM$ by $>15\um$ in $62.5\%$ of narrow-notch and $75.0\%$ of chipped profiles, requiring continuous boundary scanning for $\VM$. On uncalibrated Zenodo~19239341 \citep{zenodo19239341}, the unit firewall blocked all $\mu\mathrm{m}$ conversions, abstained $174/277$ green-overlay images, and measured $103$ raw corners strictly in pixels (Spearman $\rho=0.742$ vs.\ CSV area; $28$--$29$ physical inserts behind $104$ corner IDs, only $2/87$ numeric $\VM\le 0.30\unit{mm}$).
+
+In E06, classical low-saturation thresholding bled into the dark thermal-oxidation zone on real ExtraDrey flank views ($\mathrm{Otsu\ RMSE}=190.2\um$); marker-based \texttt{Watershed} tracked best ($\mathrm{RMSE}=50.5\um$, $0\%$ fail), and tool-disjoint \texttt{rf\_weak\_loto} tracked mean wear rank ($\rho=0.831$) yet had $\VM\ \mathrm{RMSE}=150.88\um$ ($\rho_{\VM}=-0.040$). Controlled perturbation proved that \textbf{missing an $85\um$ narrow notch still scores $\mathrm{Dice}=0.9895, \mathrm{IoU}=0.9792, \mathrm{BF1}=0.9504$} while committing a $-85.0\um$ $\VM$ error ($5.7\times$ tolerance; Fig.~\ref{fig:e06}). In E07, exhaustive histogram audits confirmed \textbf{zero pixel-level \texttt{Adhesion=255} or \texttt{Flank\_Wear=85} masks} across all downloaded archives; image-level rotating-milling deposit detection (ELTE-TCM-46k \citep{elte_tcm_46k}, $n_{\mathrm{pos}}=2$ deposit tools) gave $\mathrm{AUROC}=0.297$ ($F_1=0.000$). Strong cross-domain feature shift ($\mathrm{KS}=0.734$--$0.842$; median Wasserstein-1 $=1.41$--$2.77$ even between turning datasets ExtraDrey and Zenodo) prohibits zero-shot transfer.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/e06_segmentation_mismatch.jpg}
+  \caption{Overlap versus metrology mismatch (E06): missing a narrow $85\um$ notch yields $\mathrm{IoU}=0.979$ and $\mathrm{Dice}=0.990$ while failing the $\pm 15\um$ tolerance by $5.7\times$, establishing why $\mu\mathrm{m}$-scale errors and abstention rates must accompany overlap metrics.}
+  \label{fig:e06}
+\end{figure}
+
+\subsection{Morphology Sensitivity, Signed Cancellation, Label Corruption, and Exploratory Rule Shift Collapse (E08, E09, E13, E14)}
+Using physics-informed Zone-B geometric simulation (E08: $6/6$ analytic rectangles verified $\le 0.05\um$ continuously; $1{,}840$ stress-test draws), a naive vertical-gradient detector failed even on \emph{interior} non-contacting deposits ($-29.09\um$ clean, $-39.00\um$ degraded) by locking onto the inner deposit edge. In E09 (equal area $24{,}040\um^2$, $9.6\%$ of Zone~B), deposit placement alone drove a \textbf{$48.1\um$ swing} ($-24.0$ to $+24.1\um$). Across $2{,}000$ synthetic corners, boundary contact acted as the gatekeeper (partial Spearman $\rho=0.693$ vs.\ area $0.231$; permutation importance $5.5\times$ larger), whereas conditional on contact, protruding area governed magnitude ($R^2=0.634$). Critically, \textbf{signed-effect cancellation} across $3{,}000$ mixed protruding/masking corners produced mean $\Delta W_{\mathrm{obs}}=-0.098\um$ (90\% CI $[-0.83,+0.64]\um$, passing TOST $\pm 5\um$!) while $78.1\%$ of individual corners exceeded $15\um$ error and $23.5\%$ flipped the $0.30\unit{mm}$ limit inside $250$--$350\um$ (Fig.~\ref{fig:e09}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/e09_equal_area_importance.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/e09_signed_cancellation.png}
+  \caption{Left: Equal-area ($24{,}040\um^2$) placement swing ($48.1\um$) and multivariate feature importance (E09). Right: Opposite-sign cancellation hides $78.1\%$ individual-corner errors ($>15\um$) behind a near-zero population mean ($-0.098\um$).}
+  \label{fig:e09}
+\end{figure}
+
+In E14 (Vicomtech turning sensor dataset \citep{vicomtech_wear}, 2,054 rows, 13 tools, strict leave-one-tool-out CV, unconfirmed native \texttt{Vb} units), zero-mean Gaussian noise was nearly benign (HGB RMSE $36.52{\to}36.01$), whereas systematic $+32.6$ bias inflated clean-test RMSE $+33\%$ ($48.74$) while appearing completely hidden ($36.52$) against corrupted test labels; proportional bias lowered calibration slope from $1.040$ to $0.891$ and nearly tripled P90 flips ($1.7\%{\to}5.0\%$).
+
+In E13 (\emph{exploratory only}; 60 in-domain and 30 shifted disjoint base inserts, 9 observable features), calibrated gradient boosting achieved $\mathrm{AUC}=0.963$, Brier $=0.0689$, and $10{:}1$ FN{:}FP cost $=0.199$ in-domain (vs.\ always-clean $0.740$). Under synthetic regime shift, \textbf{every unguarded classifier collapsed}: calibrated HGB fell to sensitivity $0.478$ (FNR $52.2\%$), Brier jumped $2.3\times$ ($0.1586$), intercept drifted $+1.645$, and $10{:}1$ cost rose to $0.902$---strictly \emph{worse} than always-clean ($0.623$; Fig.~\ref{fig:e13}). Training on naive noisy labels reduced sensitivity by $10.6$--$11.1\unit{pp}$ while masking error on noisy test labels. Enabling the five-state wrapper (\texttt{model\_validated=False} default) emitted $0/1{,}200$ skip calls and passed $16/16$ adversarial fault/OOD probes safely.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/e13_roc_calibration_cost.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/e13_risk_coverage.png}
+  \caption{Exploratory cleaning-rule benchmark under synthetic shift (E13). Left: ROC, calibration drift, and asymmetric FN{:}FP cost collapse vs.\ always-clean. Right: Risk--coverage Pareto front with State-3 abstention.}
+  \label{fig:e13}
+\end{figure}

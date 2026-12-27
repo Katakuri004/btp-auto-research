@@ -1,0 +1,67 @@
+\section{Narrowed Research Gap}
+Every individual element---chemical etching, before/after imaging, edge registration, uncertainty propagation, and guard-banded decision rules---already exists separately in manufacturing or metrology literature. Accordingly, novelty is \emph{not} claimed for any element in isolation. The defensible, narrowed research gap that survives adversarial prior-art screening is:
+
+\begin{callout}[safebg]{Narrowed Research Gap}
+While deposit removal prior to wear inspection is established in turning and milling practice, \textbf{zero public turning-image datasets provide paired before/after deposit-removal optical views of the same cutting edge}, and none of the verified WC--Co carbide-turning studies simultaneously integrates: (a)~signed, fixed-station mean flank-wear ($\VB$) before/after measurement; (b)~naturally worn, deposit-free or low-deposit controls gated by equivalence testing (TOST) to bound chemical and optical treatment side effects; (c)~a correlated paired-difference JCGM~100:2008 uncertainty budget separating deposit shifts from datum, reader, and remount variance; and (d)~a JCGM~106:2012 / ISO~14253-1:2017 three-state guard-banded framework treating data-driven cleaning rules as \emph{exploratory} unless externally powered per Riley et al.\ \citep{riley2020_bmj}.
+\end{callout}
+
+Note that this gap remains conditional on completing a dated Scopus/Web of Science search and legally inspecting the full texts of Bushlya et al.\ \citep{bushlya2024ageing}, Bertolini et al.\ \citep{bertolini2023uvat}, and ISO~3685:1993 \citep{iso3685_1993} prior to journal submission.
+
+\section{Research Questions and Hypotheses}
+Four distinct questions are separated by inferential tier, estimand, feasibility, and confirmatory status (Table~\ref{tab:rqs}) to prevent bundling an estimation task with an underpowered predictive-classification claim.
+
+\begin{table}[t]
+\centering
+\caption{Hierarchy of Research Questions (Confirmatory vs.\ Secondary vs.\ Exploratory)}
+\label{tab:rqs}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{0.9cm}P{4.2cm}P{2.8cm}P{2.5cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Operational Research Question} & \textbf{Primary Estimand} & \textbf{Data Unit / Status} & \textbf{Classification} \\
+\midrule
+\textbf{RQ1} & For one WC--Co grade/coating turning one steel family, what is the signed paired shift in fixed-station Zone-B mean \VB\ after verified stepwise removal vs.\ matched naturally worn controls? & $\DiD = \bar{\Delta}_1^{\mathrm{dep}} - \bar{\Delta}_1^{\mathrm{clr}}$ ($\mu\mathrm{m}$), 95\% insert-clustered CI, TOST 90\% CI vs.\ $\pm\delta$, $\hat{\sigma}_{\mathrm{exc}}$ & Physical inserts (zero measured yet) & \textbf{CONFIRMATORY (Primary)}, gated on pilot PASS \\
+\textbf{RQ2} & What are the Gauge R\&R variance components, correlated GUM uncertainties ($u_c, U$), noise floor, and MNAR sensitivity bounds for paired before/after optical \VB? & REML/ANOVA variances, ICC, $u(\Delta W)$, $u(W_{\mathrm{single}})$, 7-state counts, Manski bounds & Pilot/main repeats + simulation & \textbf{SECONDARY} (Methodological / characterization) \\
+\textbf{RQ3} & Can pre-cleaning optical features ($f_{\mathrm{dep}}$, boundary contact, $W_0$, readability) predict uncertainty-aware interference or $0.30\unit{mm}$ reversals on unseen inserts? & Out-of-insert sensitivity, spec., calibration slope, Brier, Clopper--Pearson 95\% LB & Requires $350$--$560+$ corners (Riley 2020) & \textbf{EXPLORATORY ONLY} (no shop-floor rule claim) \\
+\textbf{RQ4} & How do control-gate formulations, clustering, tolerance $\delta$, label error, MNAR missingness, and registration safeguards govern study validity? & OC curves, MC sample sizes, FP/FN/Brier, bias/coverage, ExtraDrey diagnostics & Simulation + public CC datasets & \textbf{SECONDARY} (Computational; \emph{completed preliminary}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Formal Hypotheses (Scoped to Their Valid Tier).}
+\begin{itemize}
+  \item \textbf{H1 (RQ1, equivalence/shift; conditional on pilot PASS):} $H_{0,\mathrm{eq}}: |\theta_{\mathrm{DiD}}| \ge \delta$ vs.\ $H_{1,\mathrm{eq}}: |\theta_{\mathrm{DiD}}| < \delta$ (provisional $\delta = 15\um$, sensitivity across $\{10,15,20,30\}\um$). Separately, excess dispersion is tested via $H_0: \sigma_{\mathrm{exc}}^2 = 0$ to detect opposite-sign cancellation between protruding and masking deposits.
+  \item \textbf{H2 (RQ1 control validity, TOST):} $H_{0,\mathrm{ctrl}}: |\mu_{\mathrm{clr}}| \ge \delta_{\mathrm{eq}}$ vs.\ $H_{1,\mathrm{ctrl}}: |\mu_{\mathrm{clr}}| < \delta_{\mathrm{eq}}$, ensuring that causal deposit attribution proceeds \emph{only} when equivalence of treatment effect on naturally worn controls is actively demonstrated.
+  \item \textbf{H3 (RQ2, metrological resolution):} Paired-difference uncertainty $u(\Delta W)$ is strictly smaller than uncorrelated RSS owing to shared calibration, magnification, distortion, and $p_j$-datum covariance, whereas single-state $0.30\unit{mm}$ threshold checking retains those shared terms.
+  \item \textbf{H4 (RQ4, computational verification):} Boundary-intersecting deposits dominate total area in driving \VB\ bias across mixed morphologies; structured measurement/missingness bias corrupts downstream sensor models while remaining hidden under corrupted-test evaluation.
+\end{itemize}
+
+\section{Scope, Track Selection, and Limitations}
+At the time of writing, \textbf{no laboratory access is confirmed} (no booked CNC lathe, carbide insert lot, steel bar stock, microscope, 3D/SEM-EDS slot, EHS approval, fume hood, vendor quote, or retired-insert shop supplier). Three execution tracks are therefore evaluated explicitly using completed computational evidence (Table~\ref{tab:tracks}).
+
+\begin{table}[t]
+\centering
+\caption{Track 1 / 2 / 3 Decision Matrix (Grounded in Completed Computational Verification E01--E14)}
+\label{tab:tracks}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}P{3.8cm}P{4.1cm}Y@{}}
+\toprule
+\textbf{Criterion} & \textbf{Track 1: Full Physical Campaign} & \textbf{Track 2: Comp.\ + Pilot} \textbf{(Conditional Target)} & \textbf{Track 3: Computational-Only} \textbf{(Fallback)} \\
+\midrule
+Footprint & E01--E14 + $54/36/8$ main (recruit $68/45/10$), $k{=}2$, $W_2{=}12$, 16 3D/EDS & E01--E14 + $10/10/4$ pilot (recruit $12/12/5$), $k{=}3$, $W_2{=}4$, opt.\ 2--4 EDS & E01--E14 only; zero physical turning experiments \\
+Scientific validity & Highest for RQ1 \emph{if} all 8 pilot gates pass; still cannot validate RQ3 & High for RQ2/RQ4; low RQ1 power ($\mathrm{SE}{=}7.21\um$, $\mathrm{HW}_{95}{=}\pm 19.90\um$) & High strictly for statistical, optical, and benchmark claims; zero causal $\DiD$ \\
+Data availability & 0\% secured (requires new private pairs) & Small new cohort + 3.28\,GB public archives & 100\% available locally today (6 audited archives) \\
+Novelty & Very high (full controlled turning metrology) & High (empirical MSA + full audit framework) & Moderate--high (methodological/data-hygiene niche) \\
+ME depth & Very high (tribology, Co-leach EDS, roughness) & High (real specimens, fixture, cleaning pilot) & Moderate (physics/optics theory; no lathe data) \\
+Est.\ cost (INR)* & INR~77,970--3,16,080 (A) / INR~44,275--2,04,000 (B) & INR~28,750--1,43,280 (internal low end $\sim$INR~29k--50k) & INR~0 physical lab spend (CPU-only Python) \\
+Completion risk & \textbf{Very high} without confirmed lab/EHS today & \textbf{Moderate} (compact 1-day trial; comp.\ backbone intact) & \textbf{Low} (zero hardware/EHS/supplier blockers) \\
+Venue fit & \textit{CIRP JMST}, \textit{Prec.\ Eng.}, \textit{Wear}, \textit{Measurement} & \textit{Meas.\ Sci.\ Technol.}, \textit{IJAMT}, \textit{Prec.\ Eng.} note & \textit{SoftwareX}, \textit{Data in Brief}, \textit{Measurement} note \\
+\bottomrule
+\end{tabularx}
+\par\smallskip{\scriptsize\textit{Note.} *INR ranges are \texttt{ESTIMATE (no vendor quote)} including 15\%--20\% contingency. If Track~3 is locked, all causal deposit-bias estimates, reagent-efficacy claims, and cleaning-rule claims are excluded and the title is reframed to \emph{``Measurement Uncertainty, Label Corruption, and Control-Gate Design for Optical Flank-Wear Assessment in CNC Turning.''} If Track~2 runs and Tier~1/2 controls fail, ``Controlled'' is softened to ``Paired.''}
+\end{table}
+
+\textbf{Provisional Recommendation.} Given zero confirmed laboratory access today, Track~1 cannot be committed safely. This proposal provisionally targets \textbf{Track~2 (Conditional)}---upgrading to Track~1 \emph{only if} all eight pilot gates pass and budget/time permit---with \textbf{Track~3 (Computational-Only)} as the hard guaranteed fallback if access remains unconfirmed past the supervisor's go/no-go date.
+
+\textbf{Key Scope Boundaries and Limitations.} (1)~Physical findings (if executed) apply strictly to \emph{one} carbide grade/coating turning \emph{one} steel alloy family under a single coolant regime; (2)~all planning SDs, ICCs, latent shift distributions, and BUE profiles are illustrative simulation assumptions pending empirical pilot variance estimation; (3)~no validated shop-floor cleaning-skip rule can be claimed at bachelor-thesis sample size; and (4)~public-dataset analyses (ExtraDrey, Zenodo~19239341, CTU~20696006, Vicomtech, ELTE-TCM-46k, Nonastreda) address methodology and hygiene, never causal deposit-removal bias.

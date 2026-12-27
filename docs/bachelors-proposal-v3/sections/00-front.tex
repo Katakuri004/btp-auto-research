@@ -1,0 +1,29 @@
+% Section 1: Title & Metadata; Section 2: Structured Abstract
+\begin{center}
+  {\LARGE\bfseries\color{accent}\ProjectTitle\par}
+  \vspace{4pt}
+  {\large\itshape\ProjectSubtitle\par}
+  \vspace{6pt}
+  \small
+  \ifx\StudentNames\empty\else\textbf{\StudentNames} \quad|\quad\fi
+  \DepartmentName
+  \ifx\Institution\empty\else \quad|\quad \Institution\fi
+  \ifx\SupervisorName\empty\else \quad|\quad Supervisor: \SupervisorName\fi
+  \par
+  \ReportDate \quad|\quad Repository: \href{\RepoURL}{\nolinkurl{github.com/Katakuri004/btp-auto-research}}
+  \par\vspace{6pt}
+  \hrule height 0.8pt
+\end{center}
+
+\vspace{4pt}
+\begin{callout}[tint]{Abstract}
+\textbf{Engineering Problem.} Optical flank-wear width (\VB) on cemented-carbide CNC turning inserts is routinely read in the presence of adhered workpiece material (built-up edge, smeared films, and built-up layers) that can protrude past, mask, or alter contrast along the wear-land boundary. Although ISO~3685:1993 treats $\VB = 0.30\unit{mm}$ as a baseline regular-wear test criterion for steel and cast iron, it is conditional rather than universal, and optical bias near this threshold risks both premature tool disposal and delayed replacement of worn inserts.
+
+\textbf{Unresolved Gap.} Chemical or mechanical deposit removal before microscopy is established practice, yet audited WC--Co carbide-turning studies rarely report signed, same-station mean \VB\ shifts before and after removal. None of the verified turning studies simultaneously integrates (i)~naturally worn, deposit-free or low-deposit controls gated by equivalence testing to isolate treatment side effects, (ii)~a correlated \textit{Guide to the Expression of Uncertainty in Measurement} (JCGM~100:2008) budget separating deposit shift from remount, reader, and datum errors, and (iii)~a guard-banded conformity framework (JCGM~106:2012; ISO~14253-1:2017) with a fail-safe operational default. Public turning-image archives contain zero paired before/after deposit-removal series.
+
+\textbf{Proposed Method.} This proposal specifies a controlled, blinded, fixed-station optical protocol (11 normal stations across ISO~3685 Zone~B) pairing pre- and post-removal imaging with a four-tier control hierarchy, a three-state two one-sided tests (TOST) equivalence control gate, a 16-component correlated uncertainty budget, a seven-state measurement outcome ledger, and a five-state operational rule whose default when no validated rule exists is to retain existing approved inspection practice.
+
+\textbf{Actual Preliminary Computational Results (Zero Physical Inserts Measured Yet).} Completed CPU-only simulations, uncertainty analyses, and public-dataset audits establish quantitative design constraints: (1)~an inverted outside-CI pilot control rule wrongly accepts a $+10\um$ harmful control shift $71.7\%$--$89.4\%$ of the time at $n_{\mathrm{clr}}=10$, whereas TOST bounds boundary Type~I error $\le 0.05$; (2)~for $24$ deposit and $12$ control corners ($\mathrm{SD}=10\um$), the clustered two-group difference-in-differences (DiD) 95\% half-width is $\pm 8.77\um$ normal ($\pm 10.90\um$ Welch insert-$t$), not $\pm 4.00\um$ from a single-mean check; (3)~Riley et al.\ (2020) sizing requires $350$ independent ($560$ clustered) corners to develop a confirmatory predictive cleaning rule ($p=3$--$5$), relegating predictive modeling to exploratory status; (4)~a gate-consistent ($\pm 5\um$) correlated GUM budget yields $U_{k=2}(\Delta W)=11.94\um$ ($\mathrm{TUR}=1.26$ at $\delta=15\um$; $22.19\um$ under a $12.5\um$ upper remount proxy); (5)~informative missingness biases complete-case estimates by $-0.89$ to $-5.71\um$ (95\% CI coverage collapsing to $51.3\%$); (6)~on ExtraDrey turning images, burned-in scale-bar annotations account for $100\%$ of unmasked cross-edge RANSAC inliers; and (7)~under synthetic regime shift, unguarded classifiers drop from $\mathrm{AUC}=0.963$ to sensitivity $0.478$ (worse than always-clean at $10{:}1$ FN{:}FP cost).
+
+\textbf{Planned/Conditional Physical Experiments \& Expected Contributions.} Physical machining, cleaning, optical imaging, and subset 3D/SEM-EDS verification remain conditional on institutional equipment, supplier, and EHS approvals (zero confirmed laboratory access at the time of writing). Provisionally, Track~2 (computational backbone plus a $10{+}10{+}4$ feasibility pilot) is targeted conditional on access confirmation, with Track~3 (computational-only) as the hard fallback. Expected contributions are strictly proportional to achieved evidence: a verified metrological protocol, uncertainty and sizing framework, public-dataset forensic audit, and---only if pilot gates pass---an unbiased estimate of deposit-removal \VB\ shift for one alloy--grade pair.
+\end{callout}

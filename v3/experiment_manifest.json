@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "project": "BTP V3 — Metrology, Statistical Design & Computational Audit for Optical Flank-Wear Measurement in Carbide CNC Turning",
+  "generated_date": "2026-12-27",
+  "baseline_tag": "proposal-2026-12-27",
+  "baseline_commit": "0f1c25cd4e53de23e03c685e95d075366522ed0e",
+  "wave_4_head_commit": "83a433b73f06645453cef74522438c583363abac",
+  "environment": {
+    "platform": "macOS-26.7.3-arm64",
+    "python": "3.12.16",
+    "compute": "CPU-only (no PyTorch / no GPU required)",
+    "venv_python": "../.venv/bin/python",
+    "requirements_file": "v3/requirements.txt",
+    "key_packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "opencv-python-headless": "5.1.0.95",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0",
+      "openpyxl": "3.1.5",
+      "pytest": "9.2.0"
+    }
+  },
+  "test_suite_summary": {
+    "runner": "bash v3/run_all_tests.sh",
+    "total_suites": 7,
+    "total_passed": 78,
+    "total_failed": 0,
+    "total_duration_s": 34.0,
+    "by_suite": {
+      "v3/stats": {"passed": 12, "duration_s": 3.88},
+      "v3/uncertainty": {"passed": 19, "duration_s": 0.96},
+      "v3/data": {"passed": 12, "duration_s": 0.12},
+      "v3/experiments/e04_registration": {"passed": 7, "duration_s": 6.19},
+      "v3/experiments/e05_e07_vision": {"passed": 11, "duration_s": 1.84},
+      "v3/experiments/e08_e09_e14_sim": {"passed": 10, "duration_s": 2.84},
+      "v3/experiments/e13_cleaning_rule": {"passed": 7, "duration_s": 16.80}
+    }
+  },
+  "summary": {
+    "total_experiments": 14,
+    "total_experiment_runtime_s": 1457.426,
+    "by_status": {
+      "positive": 2,
+      "negative": 4,
+      "diagnostic": 4,
+      "exploratory": 2,
+      "inconclusive": 2
+    },
+    "physical_lab_data_available": false,
+    "public_paired_cleaning_dataset_exists": false
+  },
+  "experiments": [
+    {
+      "experiment_id": "E01",
+      "title": "Inverted V2 Control Gate vs 3-State TOST Equivalence Gate (Blocker F)",
+      "path": "v3/stats/control_gate.py",
+      "report_path": "v3/stats/REPORT.md",
+      "test_file": "v3/stats/test_stats.py",
+      "test_count_suite": 12,
+      "git_commit_at_run": "af05fd38c1e2bd3eebf11393ada121250f66b7d1",
+      "git_commit_landed": "6e16760698f33a3e6d921a9bd4aaad90ef7bb2b4",
+      "dataset_version_or_source": "Synthetic / exact analytical Student-t & clustered Gaussian MC (10,000 draws/cell)",
+      "seed": 20261227,
+      "runtime_s": 35.597,
+      "status": "positive",
+      "headline_result": "Proved V2 gate inversion: at n_clr=10, SD=10.2–20.0 um, V2 accepts a +10 um harmful control shift 71.7%–89.4% of the time (and +15 um 21.2%–70.7%). 3-state TOST holds boundary Type I <=0.05 and routes underpowered pilots to inconclusive (94.0%–98.8% at theta=0); ignoring ICC=0.30 inflates naive Type I to 0.0961 (0.0432 insert-t). Needs n_clr=36 (indep) / 60 (ICC=0.30) at SD=10 um, +-5 um margin for 80% power.",
+      "output_files": [
+        "v3/stats/results/e01_control_gate.json"
+      ],
+      "figure_files": [
+        "v3/stats/figures/e01_v2_vs_tost_oc.png",
+        "v3/stats/figures/e01_tost_margins_nclr.png",
+        "v3/stats/figures/e01_stress_robustness.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/stats/control_gate.py"
+    },
+    {
+      "experiment_id": "E02",
+      "title": "Controlled-Contrast DiD Sample Size, Workload Decomposition & Riley 2020 Audit (Blocker E)",
+      "path": "v3/stats/sample_size.py",
+      "report_path": "v3/stats/REPORT.md",
+      "test_file": "v3/stats/test_stats.py",
+      "test_count_suite": 12,
+      "git_commit_at_run": "af05fd38c1e2bd3eebf11393ada121250f66b7d1",
+      "git_commit_landed": "6e16760698f33a3e6d921a9bd4aaad90ef7bb2b4",
+      "dataset_version_or_source": "Analytical Welch/Satterthwaite, CR1, Riley et al. (2020) quadrature & clustered MC (8,000 sims/cell)",
+      "seed": 20261228,
+      "runtime_s": 1.836,
+      "status": "positive",
+      "headline_result": "Confirmed V2's +-4.00 um single-mean bug understates true 24+12 DiD 95% HW by 1.73x indep (+-6.93 um), 2.19x clustered normal (+-8.77 um, DEFF=1.6), and 2.73x Welch insert-t (+-10.90 um, df=6.1). Primary recommended main cohort: 54 dep + 36 worn ctrl + 8 unused (18/12/3 inserts; recruited 68/45/10 for 20% attrition) yields HW95=+-6.83 um. Equal-n protocol savings = 2.28x–2.40x vs sample-size reduction = 2.47x. Riley 2020 demands 350 indep (560 clustered) corners for predictive ML (vs naive 10 EPV=86–143) -> BTP cohort cannot power confirmatory ML.",
+      "output_files": [
+        "v3/stats/results/e02_sample_size.json"
+      ],
+      "figure_files": [
+        "v3/stats/figures/e02_halfwidth_vs_n.png",
+        "v3/stats/figures/e02_riley_vs_epv.png",
+        "v3/stats/figures/e02_workload_decomposition.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/stats/sample_size.py"
+    },
+    {
+      "experiment_id": "E03",
+      "title": "16-Component Correlated JCGM 100:2008 GUM Budget & Registration-Gate Audit (Blocker H)",
+      "path": "v3/uncertainty/gum_budget.py",
+      "report_path": "v3/uncertainty/REPORT.md",
+      "test_file": "v3/uncertainty/test_uncertainty.py",
+      "test_count_suite": 19,
+      "git_commit_at_run": "0f1c25cd4e53de23e03c685e95d075366522ed0e",
+      "git_commit_landed": "ed138e684af65b80790a71a57c78947086448d88",
+      "dataset_version_or_source": "Analytical JCGM 100:2008 model + 250,000-draw Gaussian copula MC (pre-pilot planning proxies)",
+      "seed": 20261227,
+      "runtime_s": 1.257,
+      "status": "diagnostic",
+      "headline_result": "Gate-consistent +-5 um rectangular registration raises reg variance share from 2.67% to 23.38% and U(k=2) from 10.59 to 11.94 um (u_c=5.970 vs MC 5.962 um, Cov=4.588 vs MC 4.570 um^2, rho_eff=0.208). Under 12.5 um remount proxy, U=22.19 um. No optical scenario attains TUR>=4 even at delta=30 um (delta=5/10 um TUR<1 unresolvable; delta=15 um TUR=1.26 target / 0.68 upper proxy).",
+      "output_files": [
+        "v3/uncertainty/results/e03_gum_budget.json",
+        "v3/uncertainty/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/uncertainty/figures/e03_variance_contributions.png",
+        "v3/uncertainty/figures/e03_oat_sensitivity_tornado.png",
+        "v3/uncertainty/figures/e03_paired_vs_single_crossing.png",
+        "v3/uncertainty/figures/e03_mc_verification_and_tur.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/uncertainty/run_all.py"
+    },
+    {
+      "experiment_id": "E04",
+      "title": "Image Registration Benchmark, Baseline Reproduction & Scale-Bar Pollution Diagnosis",
+      "path": "v3/experiments/e04_registration/reproduce_baseline.py",
+      "report_path": "v3/experiments/e04_registration/REPORT.md",
+      "test_file": "v3/experiments/e04_registration/test_e04.py",
+      "test_count_suite": 7,
+      "git_commit_at_run": "be86634704f2ca91146c1e001593c339b5100791",
+      "git_commit_landed": "b6c0359ecf5dba22792e0d595562ebc1176e66b1",
+      "dataset_version_or_source": "extradrey-v1 (DOI 10.15480/882.17237, CC0): CT017_1.tar, CT018_1.tar, CT019_1.tar (SHA-256 verified, streamed read-only) + synthetic transforms",
+      "seed": 20261227,
+      "runtime_s": 1104.935,
+      "runtime_breakdown_s": {
+        "reproduce_baseline": 113.699,
+        "diagnosis": 197.212,
+        "real_longitudinal": 298.542,
+        "synthetic_benchmark": 495.482
+      },
+      "status": "diagnostic",
+      "headline_result": "100% verdict parity on V2 baseline failures: 0/11 silhouette, 0/11 datum transfer, 4/42 texture false selects (0/12 CT018_1 + 4/30 CT019_1, resolving V2's '4/30' subset misquote) and 1/42 geometry false select. Static burned-in 100 um blue scale bar strip (y>=1344) captured 100.0% of RANSAC inliers on 6/6 cross-edge & 3/3 far-time wrong pairs. FWHM bar-only cal (n=52+52): 150x 1.00955+-0.01717 um/px, 100x 1.51232+-0.03854 um/px (non-traceable). Masked SIFT+RANSAC (similarity) achieves TRE=0.117 um (100% @5 um, 0.632 um at blur sigma=4); ORB 5x faster (222 ms); direct FF0->FFt collapses longitudinally (1/14, 6/15, 0/20 usable).",
+      "output_files": [
+        "v3/experiments/e04_registration/results/baseline_reproduction.json",
+        "v3/experiments/e04_registration/results/diagnosis.json",
+        "v3/experiments/e04_registration/results/real_longitudinal.json",
+        "v3/experiments/e04_registration/results/synthetic_benchmark.json",
+        "v3/experiments/e04_registration/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e04_registration/figures/fig1_scale_bar_pollution.png",
+        "v3/experiments/e04_registration/figures/fig2_real_success_vs_failure.png",
+        "v3/experiments/e04_registration/figures/fig3_synthetic_error_curves.png",
+        "v3/experiments/e04_registration/figures/fig4_longitudinal_decay_and_roc.png",
+        "v3/experiments/e04_registration/figures/fig5_runtime_comparison.png"
+      ],
+      "reproduction_command": "../.venv/bin/python -u v3/experiments/e04_registration/reproduce_baseline.py && ../.venv/bin/python -u v3/experiments/e04_registration/diagnosis.py && ../.venv/bin/python -u v3/experiments/e04_registration/real_longitudinal.py && ../.venv/bin/python -u v3/experiments/e04_registration/synthetic_benchmark.py && ../.venv/bin/python -u v3/experiments/e04_registration/make_figures.py"
+    },
+    {
+      "experiment_id": "E05",
+      "title": "Calibrated Scale-Bar Engine, 11-Station Accuracy & Zenodo Unit Firewall",
+      "path": "v3/experiments/e05_e07_vision/measurement_engine.py",
+      "report_path": "v3/experiments/e05_e07_vision/REPORT.md",
+      "test_file": "v3/experiments/e05_e07_vision/test_e05_e07.py",
+      "test_count_suite": 11,
+      "git_commit_at_run": "cc691004bdebe08612e10bff041ac84ed73053b7",
+      "git_commit_landed": "be86634704f2ca91146c1e001593c339b5100791",
+      "dataset_version_or_source": "extradrey-v1 (316 images across CT002_3, CT017_1, CT018_1, CT019_1) + zenodo-19239341 (277 images, uncalibrated px-space) + 240 synthetic profiles",
+      "seed": 20261227,
+      "runtime_s": 32.229,
+      "status": "diagnostic",
+      "headline_result": "316/316 scale bars verified (92nd-pct plateau 50% crossing): 150x 99.79+-0.26 px (1.0021 um/px, U_rel=1.39%; CC box width 99.67 px); 100x 67.22+-0.21 px (1.4877 um/px, U_rel=2.01%; CC box width 66.95 px). k=11 stations justified for VB_B mean (RMSE 0.14–3.03 um) but NOT VB_Bmax (underestimates >15 um in 62.5% narrow-notch & 75.0% chipped profiles). Zenodo strictly kept in px-space (174/277 green-overlay variants abstained; bright_area_px vs CSV Area rho=0.742, n=86).",
+      "output_files": [
+        "v3/experiments/e05_e07_vision/results/e05_measurement_engine.json",
+        "v3/experiments/e05_e07_vision/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e05_e07_vision/figures/fig1_extradrey_scalebar_and_11station.png",
+        "v3/experiments/e05_e07_vision/figures/fig2_station_count_curves.png"
+      ],
+      "reproduction_command": "../.venv/bin/python -u v3/experiments/e05_e07_vision/run_all.py"
+    },
+    {
+      "experiment_id": "E06",
+      "title": "Classical Wear-Land Segmentation Baselines & IoU-vs-um Metric Mismatch",
+      "path": "v3/experiments/e05_e07_vision/segmentation.py",
+      "report_path": "v3/experiments/e05_e07_vision/REPORT.md",
+      "test_file": "v3/experiments/e05_e07_vision/test_e05_e07.py",
+      "test_count_suite": 11,
+      "git_commit_at_run": "cc691004bdebe08612e10bff041ac84ed73053b7",
+      "git_commit_landed": "be86634704f2ca91146c1e001593c339b5100791",
+      "dataset_version_or_source": "Synthetic Tier 1 (12/12 split) + CT002_3 masks (3 tool-area PNGs) + ExtraDrey CT017–CT019 FF (47 non-zero images, LOTO)",
+      "seed": 20261227,
+      "runtime_s": 23.858,
+      "status": "negative",
+      "headline_result": "On real TiAlN-coated ExtraDrey images (n=47), classical Otsu (RMSE=190.2 um) & Texture/Lab (RMSE=173.7 um, 25.5% fail) flood into the thermal-oxidation zone; marker Watershed tracks best (RMSE=50.5 um, bias +9.7 um, 0% fail) and LOTO rf_weak_loto leads VB_B rank (rho=0.831). Perturbation proof: missing an 85 um notch keeps Dice=0.9895, IoU=0.9792, BF1=0.9504 yet causes -85.0 um VB_Bmax error (5.7x delta=15 um!).",
+      "output_files": [
+        "v3/experiments/e05_e07_vision/results/e06_segmentation.json",
+        "v3/experiments/e05_e07_vision/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e05_e07_vision/figures/fig3_segmentation_and_mismatch.png",
+        "v3/experiments/e05_e07_vision/figures/fig4_real_extradrey_overlays.png"
+      ],
+      "reproduction_command": "../.venv/bin/python -u v3/experiments/e05_e07_vision/run_all.py"
+    },
+    {
+      "experiment_id": "E07",
+      "title": "Public Deposit-Label Audit, Baseline Recognition & Cross-Domain OOD Shift",
+      "path": "v3/experiments/e05_e07_vision/deposit_recognition.py",
+      "report_path": "v3/experiments/e05_e07_vision/REPORT.md",
+      "test_file": "v3/experiments/e05_e07_vision/test_e05_e07.py",
+      "test_count_suite": 11,
+      "git_commit_at_run": "cc691004bdebe08612e10bff041ac84ed73053b7",
+      "git_commit_landed": "be86634704f2ca91146c1e001593c339b5100791",
+      "dataset_version_or_source": "extradrey-v1 + zenodo-19239341 + ctu-20696006 + elte-tcm-46k preview JPGs (20 images, 10 tools, 2 deposit tools)",
+      "seed": 20261227,
+      "runtime_s": 6.767,
+      "status": "negative",
+      "headline_result": "ZERO pixel-level Adhesion=255 or Flank_Wear=85 masks exist in any downloaded archive (CT002_3 has Tool_Area=170 only). External ELTE-TCM-46k milling LogReg LOTO fails completely (AUROC=0.297, F1=0.000; n_pos_tools=2); synthetic blobs look deceptively easy (AUROC=0.984). Massive OOD shift vs ExtraDrey: Zenodo turning mean KS=0.842 / W1=2.772, ELTE milling KS=0.804 / W1=2.395, CTU pcBN KS=0.734 / W1=1.413. RGB alone cannot measure thickness or chemistry.",
+      "output_files": [
+        "v3/experiments/e05_e07_vision/results/e07_deposit_recognition.json",
+        "v3/experiments/e05_e07_vision/results/e07_extradrey_heuristic_pilot.csv",
+        "v3/experiments/e05_e07_vision/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e05_e07_vision/figures/fig5_ood_feature_shift.png"
+      ],
+      "reproduction_command": "../.venv/bin/python -u v3/experiments/e05_e07_vision/run_all.py"
+    },
+    {
+      "experiment_id": "E08",
+      "title": "Physics-Informed Geometric & Optical Deposit Interference Simulation",
+      "path": "v3/experiments/e08_e09_e14_sim/interference_sim.py",
+      "report_path": "v3/experiments/e08_e09_e14_sim/REPORT.md",
+      "test_file": "v3/experiments/e08_e09_e14_sim/test_e08_e09_e14.py",
+      "test_count_suite": 10,
+      "git_commit_at_run": "657e7c7073e25f3be385d0ea95fead500d0edcaa",
+      "git_commit_landed": "cc691004bdebe08612e10bff041ac84ed73053b7",
+      "dataset_version_or_source": "Analytic parametric WearLand + 9 streamed ExtraDrey FF (150x) base images (CT017/18/19 split) + 1,840 synthetic draws",
+      "seed": 20261227,
+      "runtime_s": 2.608,
+      "status": "diagnostic",
+      "headline_result": "6/6 analytic rectangle checks match exact +-b*h/L_B within <=0.050 um continuously. Across 1,840 provisional stress-grid draws: mean=-0.118 um, MAE=10.834 um, P(|DeltaW|>15 um)=21.79%, >30 um=5.00%. Naive 2D RGB gradient detector locks onto inner dark border of interior deposit (-29.09 um clean / -39.00 um degraded) even when geometric q_j bias is 0.00 um.",
+      "output_files": [
+        "v3/experiments/e08_e09_e14_sim/results/e08_interference_sim.json",
+        "v3/experiments/e08_e09_e14_sim/results/e08_synthetic_draws.csv",
+        "v3/experiments/e08_e09_e14_sim/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e08_e09_e14_sim/figures/e08_deposit_gallery.png",
+        "v3/experiments/e08_e09_e14_sim/figures/e08_stress_grid_heatmap.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/experiments/e08_e09_e14_sim/run_all.py"
+    },
+    {
+      "experiment_id": "E09",
+      "title": "Mechanical Morphology Sensitivity & Signed-Effect Cancellation",
+      "path": "v3/experiments/e08_e09_e14_sim/morphology_sensitivity.py",
+      "report_path": "v3/experiments/e08_e09_e14_sim/REPORT.md",
+      "test_file": "v3/experiments/e08_e09_e14_sim/test_e08_e09_e14.py",
+      "test_count_suite": 10,
+      "git_commit_at_run": "657e7c7073e25f3be385d0ea95fead500d0edcaa",
+      "git_commit_landed": "cc691004bdebe08612e10bff041ac84ed73053b7",
+      "dataset_version_or_source": "Geometric simulation only (8 equal-area configs + 2,000 multivariate + 3,000 mixed cancellation draws)",
+      "seed": 20261227,
+      "runtime_s": 8.352,
+      "status": "exploratory",
+      "headline_result": "Equal area (24,040 um^2) swings DeltaW_geom from -24.04 to +24.06 um (48.1 um range) purely by contact/placement (interior/8 um gap = 0.00 um). Boundary contact length perm imp (0.157) is 5.5x total area (0.029), though conditioned on contacting deposits area R^2=0.634 > contact R^2=0.230. Signed cancellation (n=3,000): mean=-0.098 um (passes TOST +-5/+-15 um; 91.3% pass at n=30!) yet MAE=22.71 um, 78.10% exceed |DeltaW|>15 um, and 0.30 mm flips reach 23.45% in 250–350 um band.",
+      "output_files": [
+        "v3/experiments/e08_e09_e14_sim/results/e09_morphology_sensitivity.json",
+        "v3/experiments/e08_e09_e14_sim/results/e09_equal_area.csv",
+        "v3/experiments/e08_e09_e14_sim/results/e09_cancellation_sweep.csv",
+        "v3/experiments/e08_e09_e14_sim/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e08_e09_e14_sim/figures/e09_equal_area_and_importance.png",
+        "v3/experiments/e08_e09_e14_sim/figures/e09_signed_cancellation.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/experiments/e08_e09_e14_sim/run_all.py"
+    },
+    {
+      "experiment_id": "E10",
+      "title": "MNAR Informative Missingness, 7-State Taxonomy & +-50 um Envelope Critique (Blocker G)",
+      "path": "v3/uncertainty/missingness.py",
+      "report_path": "v3/uncertainty/REPORT.md",
+      "test_file": "v3/uncertainty/test_uncertainty.py",
+      "test_count_suite": 19,
+      "git_commit_at_run": "0f1c25cd4e53de23e03c685e95d075366522ed0e",
+      "git_commit_landed": "ed138e684af65b80790a71a57c78947086448d88",
+      "dataset_version_or_source": "Synthetic 11-station MCAR/MAR/MNAR campaigns (1,500 campaigns x 60 corners) + BUE spike envelopes",
+      "seed": 20261229,
+      "runtime_s": 3.582,
+      "status": "negative",
+      "headline_result": "Under MNAR heavy-deposit exclusion, CCA bias worsens from -0.89 um (5% miss) to -5.71 um (45% miss) and 95% CI coverage collapses from 94.1% to 51.3% (MCAR/MAR stay 94.4–95.9%). V2's unsubstantiated +-50 um neighbour envelope is violated 23.24% (45% BUE spikes) to 43.77% (80% spikes); forced linear interpolation injects +20.95 to +39.29 um bias. Tipping point delta_tip=+15.0 um at 20% missingness.",
+      "output_files": [
+        "v3/uncertainty/results/e10_missingness.json",
+        "v3/uncertainty/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/uncertainty/figures/e10_mechanisms_bias_coverage.png",
+        "v3/uncertainty/figures/e10_neighbor_envelope_critique.png",
+        "v3/uncertainty/figures/e10_pattern_mixture_tipping.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/uncertainty/run_all.py"
+    },
+    {
+      "experiment_id": "E11",
+      "title": "Practical Tolerance Sensitivity Sweep (delta in {5, 10, 15, 20, 30} um)",
+      "path": "v3/stats/tolerance_sensitivity.py",
+      "report_path": "v3/stats/REPORT.md",
+      "test_file": "v3/stats/test_stats.py",
+      "test_count_suite": 12,
+      "git_commit_at_run": "ed138e684af65b80790a71a57c78947086448d88",
+      "git_commit_landed": "6e16760698f33a3e6d921a9bd4aaad90ef7bb2b4",
+      "dataset_version_or_source": "Deterministic 1D scipy.integrate.quad over illustrative planning latent shift priors",
+      "seed": null,
+      "runtime_s": 72.438,
+      "status": "inconclusive",
+      "headline_result": "Optical metrology fails at delta=5–10 um (TUR=0.42–0.84 under v3 U=11.94 um; n/grp=115–447). At provisional delta=15 um, n/grp=53 (HW<=7.5 um) / 30 (80% TOST), TUR=1.26 (v3) / 1.48 (V2), and guard-band indeterminate share jumps from 49.7% (sigma=5) to 95.4% (sigma=10.2). delta=20–30 um reaches TUR=1.68–2.51 at wider 0.30 mm ambiguity (23.1%–34.1%). Requires supervisor sign-off + pilot sigma_rem.",
+      "output_files": [
+        "v3/stats/results/e11_tolerance_sensitivity.json"
+      ],
+      "figure_files": [
+        "v3/stats/figures/e11_tolerance_dashboard.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/stats/tolerance_sensitivity.py"
+    },
+    {
+      "experiment_id": "E12",
+      "title": "Label Uncertainty & 3-State Guard-Band Framework (Blocker C)",
+      "path": "v3/uncertainty/label_uncertainty.py",
+      "report_path": "v3/uncertainty/REPORT.md",
+      "test_file": "v3/uncertainty/test_uncertainty.py",
+      "test_count_suite": 19,
+      "git_commit_at_run": "0f1c25cd4e53de23e03c685e95d075366522ed0e",
+      "git_commit_landed": "ed138e684af65b80790a71a57c78947086448d88",
+      "dataset_version_or_source": "Synthetic latent shift distributions (N=100,000 per dist) across noise SD 2–20 um & k=1..5 repeats",
+      "seed": 20261228,
+      "runtime_s": 1.261,
+      "status": "inconclusive",
+      "headline_result": "Demonstrating WITHIN_TOLERANCE (delta=15 um) is mathematically impossible once sigma_m >=7.653 um (k=1.96) or >=9.119 um (k=1.645). At sigma_m=10.2 um (bimodal), naive |DeltaW_obs|>15 yields 19.6% FP, 23.2% FN, Brier=0.212; 3-state guard-band cuts FP to 0.3% / FN to 0.0% but marks 93.2% indeterminate (dropping them causes +53.8 pp selection bias!). EB shrinkage cuts Brier to 0.129; k=3 repeats cut indet. to 66.1%.",
+      "output_files": [
+        "v3/uncertainty/results/e12_label_uncertainty.json",
+        "v3/uncertainty/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/uncertainty/figures/e12_naive_vs_guardband.png",
+        "v3/uncertainty/figures/e12_method_comparison.png",
+        "v3/uncertainty/figures/e12_selection_bias_and_treatment.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/uncertainty/run_all.py"
+    },
+    {
+      "experiment_id": "E13",
+      "title": "Exploratory Cleaning-Rule Benchmark & 5-State Safe Operational Wrapper (Blocker D)",
+      "path": "v3/experiments/e13_cleaning_rule/cleaning_rule_e13.py",
+      "report_path": "v3/experiments/e13_cleaning_rule/REPORT.md",
+      "test_file": "v3/experiments/e13_cleaning_rule/test_e13.py",
+      "test_count_suite": 7,
+      "git_commit_at_run": "be86634704f2ca91146c1e001593c339b5100791",
+      "git_commit_landed": "83a433b73f06645453cef74522438c583363abac",
+      "dataset_version_or_source": "Physics-informed synthetic cohorts via E08: 1,200 in-domain (60 base inserts) + 600 shifted OOD (30 disjoint inserts), GroupKFold(5)",
+      "seed": 20261301,
+      "runtime_s": 30.901,
+      "status": "exploratory",
+      "headline_result": "EXPLORATORY_ONLY (industrially_validated=false). Calibrated HGB scores AUC=0.963 / Brier=0.0689 in-domain yet collapses under synthetic shift (Brier 2.3x -> 0.1586, FNR 17.9%->52.2%, cost 10:1=0.902 worse than always-clean 0.623!). Contact-len collapses on narrow spikes (AUC 0.829->0.668). 5-state SafeCleaningRuleWrapper emits 0/1,200 skip calls in default exploratory mode and 16/16 safe outputs on adversarial probes (0/600 skips under shift).",
+      "output_files": [
+        "v3/experiments/e13_cleaning_rule/results/e13_cleaning_rule.json",
+        "v3/experiments/e13_cleaning_rule/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e13_cleaning_rule/figures/e13_roc_calibration_cost.png",
+        "v3/experiments/e13_cleaning_rule/figures/e13_risk_coverage.png",
+        "v3/experiments/e13_cleaning_rule/figures/e13_decision_boundary_shift.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/experiments/e13_cleaning_rule/cleaning_rule_e13.py"
+    },
+    {
+      "experiment_id": "E14",
+      "title": "Downstream Sensor-Based Label Corruption Audit (Vicomtech 13-Fold LOTO CV)",
+      "path": "v3/experiments/e08_e09_e14_sim/label_corruption_e14.py",
+      "report_path": "v3/experiments/e08_e09_e14_sim/REPORT.md",
+      "test_file": "v3/experiments/e08_e09_e14_sim/test_e08_e09_e14.py",
+      "test_count_suite": 10,
+      "git_commit_at_run": "657e7c7073e25f3be385d0ea95fead500d0edcaa",
+      "git_commit_landed": "cc691004bdebe08612e10bff041ac84ed73053b7",
+      "dataset_version_or_source": "vicomtech-wear (commit fa7941101847541cdd31339d6481ee61d152d80f, CC BY-SA 4.0): 2,054 rows x 152 features, 13 tools; native Vb units unconfirmed (si_conversion_applied=false)",
+      "seed": 20261227,
+      "runtime_s": 131.805,
+      "status": "negative",
+      "headline_result": "Zero-mean Gaussian label noise (MAE=22.76 native) barely affects HGB (RMSE 36.52->36.01), whereas systematic bias (+32.60/-31.52) raises clean-test RMSE +33% (48.74/48.34, Ridge P75 flip 14.2%) while being completely masked on corrupt test labels (36.52/35.58). Wear-dependent bias breaks slope (Ridge 0.938->0.791, HGB 1.040->0.891); speed-linked BUE/BUL mixture (mean +0.45) still degrades HGB RMSE 36.52->39.56 and P75 flips 6.5%->8.6%.",
+      "output_files": [
+        "v3/experiments/e08_e09_e14_sim/results/e14_label_corruption.json",
+        "v3/experiments/e08_e09_e14_sim/results/e14_severity_sweep.csv",
+        "v3/experiments/e08_e09_e14_sim/results/manifest.json"
+      ],
+      "figure_files": [
+        "v3/experiments/e08_e09_e14_sim/figures/e14_label_corruption_curves.png"
+      ],
+      "reproduction_command": "../.venv/bin/python v3/experiments/e08_e09_e14_sim/run_all.py"
+    }
+  ]
+}

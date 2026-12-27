@@ -1,0 +1,37 @@
+{
+  "track": "Wave 2 Track C (E08, E09, E14)",
+  "git_commit": "657e7c7073e25f3be385d0ea95fead500d0edcaa",
+  "seed": 20261227,
+  "total_runtime_s": 142.625,
+  "experiment_runtimes_s": {
+    "e08": 2.608,
+    "e09": 8.202,
+    "e14": 131.805
+  },
+  "software": {
+    "python": "3.12.16",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "opencv": "5.1.0",
+    "matplotlib": "3.11.2"
+  },
+  "outputs": {
+    "e08_json": "results/e08_interference_sim.json",
+    "e08_csv": "results/e08_synthetic_draws.csv",
+    "e09_json": "results/e09_morphology_sensitivity.json",
+    "e09_equal_area_csv": "results/e09_equal_area.csv",
+    "e09_cancel_sweep_csv": "results/e09_cancellation_sweep.csv",
+    "e14_json": "results/e14_label_corruption.json",
+    "e14_sweep_csv": "results/e14_severity_sweep.csv",
+    "figures": [
+      "figures/e08_deposit_gallery.png",
+      "figures/e08_stress_grid_heatmap.png",
+      "figures/e09_equal_area_and_importance.png",
+      "figures/e09_signed_cancellation.png",
+      "figures/e14_label_corruption_curves.png"
+    ]
+  }
+}

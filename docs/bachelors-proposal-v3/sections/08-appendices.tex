@@ -1,0 +1,46 @@
+\section{Printable Bench Templates (Forms P0--P6)}
+\label{app:forms}
+Printable, role-firewalled bench sheets and locked CSV equivalents reside in \texttt{v3/protocol/recording\_templates.md}: \textbf{P0}~(Pre-experiment EHS \& gate cover), \textbf{P1}~(Specimen provenance \& 4-tier control assignment), \textbf{P2}~(Calibration, micrometer drift \& check-landmark registration log), \textbf{P3}~(Non-reader dual deposit grading, never visible to readers), \textbf{P4}~(Blinded 11-station reading sheet with S1--S7 codes), \textbf{P5}~(Stepwise removal, soft-mech, 3D/SEM-EDS \& waste log), and \textbf{P6}~(Quarantine, failure \& missingness reconciliation ledger).
+
+\section{Audited Public Dataset Registry}
+Table~\ref{tab:datasets} summarizes the six open public datasets stored locally (3.28\,GB, read-only, SHA-256 verified) plus two restricted records audited for completeness. \textbf{None provides paired before/after deposit-removal optical views of the same turning cutting edge.}
+
+\begin{table}[h]
+\centering
+\caption{Summary of Audited Public Machining Datasets}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}P{1.9cm}P{1.5cm}P{1.8cm}Y@{}}
+\toprule
+\textbf{Dataset ID} & \textbf{Process / Count} & \textbf{Licence} & \textbf{Calibration} & \textbf{Role \& Key Quality Finding} \\
+\midrule
+\texttt{extradrey-v1} \citep{schibsdat2026extradrey} & Turning; 4 TARs (316 JPGs) & CC0 / PDM & Burned 100\um\ bar & E04--E08 optical benchmark; 0 \texttt{Adhesion=255} px; rainbow glare \\
+\texttt{zenodo-19239341} \citep{zenodo19239341} & Turning; 277 JPGs (28--29 ins.) & CC BY 4.0 & None (px only) & 174 green overlays; only 2/87 $\VM\le 0.30\unit{mm}$; 104 corners $\ne$ inserts \\
+\texttt{ctu-20696006} \citep{ctu20696006} & Turning; 16 PNGs & CC BY 4.0 & Low-res bar & 50\% exact dup.\ PNGs; heavy specular glare; qualitative only \\
+\texttt{vicomtech-wear} \citep{vicomtech_wear} & Turning; 2,054 rows, 13 tools & CC BY-SA 4.0 & Native unit unconf. & E14 LOTO label-corruption audit; no images/timestamps \\
+\texttt{elte-tcm-46k} \citep{elte_tcm_46k} & Milling/drill; 20 preview JPGs & CC BY 4.0 & Uncalibrated & 0 turning inserts; silhouette masks only; 4/115 deposit tools \\
+\texttt{nonastreda-hf} \citep{nonastreda2025} & Milling; 10 tools, 512 rows & CC BY 4.0 & Unit unconf. & External milling; 71 force-vs-visual label mismatches \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Data Schema \& Leakage Safeguards}
+The unified schema (\texttt{v3/data/schema.py}, \texttt{schema.md}) stores immutable \texttt{specimen\_id} (parent insert/tool), \texttt{corner\_id}, calibration metadata (\texttt{calibrated}, \texttt{um\_per\_px}, nullable SI fields preventing fabricated conversions), \texttt{control\_tier}, and seven-state outcome codes. Every train/validation/test split executes \texttt{assert\_no\_specimen\_leakage()} prior to model fitting.
+
+\section{Reproduction Commands}
+\begin{verbatim}
+PY=../.venv/bin/python
+$PY v3/stats/control_gate.py && $PY v3/stats/sample_size.py && $PY v3/stats/tolerance_sensitivity.py
+$PY v3/uncertainty/run_all.py
+$PY v3/experiments/e04_registration/reproduce_baseline.py
+$PY v3/experiments/e04_registration/diagnosis.py
+$PY v3/experiments/e04_registration/real_longitudinal.py
+$PY v3/experiments/e04_registration/synthetic_benchmark.py
+$PY v3/experiments/e04_registration/make_figures.py
+$PY v3/experiments/e05_e07_vision/run_all.py
+$PY v3/experiments/e08_e09_e14_sim/run_all.py
+$PY v3/experiments/e13_cleaning_rule/cleaning_rule_e13.py
+bash v3/run_all_tests.sh
+$PY v3/verify_artifacts.py --strict
+\end{verbatim}
