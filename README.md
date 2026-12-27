@@ -1,11 +1,13 @@
 # CNC turning tool-wear research
 
 > [!IMPORTANT]
-> **Version 3 overhaul (`v3/` & `docs/bachelors-proposal-v3/`):** See [v3/README.md](v3/README.md), [v3/RESULTS_SUMMARY.md](v3/RESULTS_SUMMARY.md), [Version 3 proposal PDF](docs/bachelors-proposal-v3/CNC-TURNING-PROPOSAL-V3.pdf) (HTML/Chrome render alongside editable LaTeX), and [Final Decision Memorandum](v3/review/FINAL_DECISION_MEMO.md). Version 2 below is preserved intact in `docs/bachelors-proposal/`.
+> **Version 3** · [19-page LaTeX PDF](output/pdf/CNC-TURNING-PROPOSAL-V3.pdf) · [Editable source ZIP](output/pdf/CNC-TURNING-PROPOSAL-V3-SOURCE.zip) · [Rebuild instructions](docs/bachelors-proposal-v3/README.md) · [Original Chrome edition](docs/bachelors-proposal-v3/CNC-TURNING-PROPOSAL-V3.pdf)
+>
+> The proposal asks how removing adhered material changes optical flank-wear readings in carbide CNC turning. The [14 computational studies](v3/RESULTS_SUMMARY.md) assess measurement error, uncertainty and feasibility. No physical insert pairs have been measured by the team. See the [reproduction guide](v3/README.md) and [decision memo](v3/review/FINAL_DECISION_MEMO.md).
 
-**[Bachelor’s proposal (V2) · 31-page PDF](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
+**[Bachelor’s proposal (V2) · 9-page archive](output/pdf/CNC-TURNING-PROPOSAL.pdf)** · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-SOURCE.zip) · [Edit and rebuild](docs/bachelors-proposal/README.md)
 
-The proposal asks how much workpiece metal stuck to a retired turning insert changes the measured width of its wear land. The review compares studies on pages 2–12. Turn to page 13 for the proposed experiment, page 18 for computational results and pages 25–26 for links to the 36 reports. Print A4, double sided, long-edge binding.
+The [earlier proposal](docs/bachelors-proposal/README.md) remains available for comparison. Use the Version 3 links above for current work.
 
 [![Shared queue counts and research coverage](docs/progress.svg)](PROGRESS.md)
 

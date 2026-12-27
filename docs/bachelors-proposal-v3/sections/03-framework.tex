@@ -5,7 +5,7 @@ Optical flank-wear reading operates on a complex tribological boundary where fiv
   \item \textbf{Adhesive transfer and microwelding:} Freshly sheared workpiece metal contacts the flank under high normal stress ($\sigma_n$) and temperature ($T_{\mathrm{int}}$), forming atomic junctions. Shear inside the workpiece produces transfer smear; sub-interface fracture pulls out coating islands or WC grains, masking cavities behind fresh metal.
   \item \textbf{Built-up edge (BUE) vs.\ built-up layer (BUL):} BUE is a cyclically nucleating, work-hardened, protruding metallic stack overhanging the cutting edge ($p_j$) and upper flank, causing severe positive protrusion, masking, or occlusion. BUL is a thin ($<1$--$10\um$), quasi-steady tribochemical/oxide/sulfide or smeared film across the wear land that shifts reflectance and boundary contrast at $q_j$ \citep{bushlya2024ageing,hoier2019transfer}.
   \item \textbf{Abrasive wear, diffusion, and plastic deformation:} Hard inclusions and detached BUE fragments plough directional grooves (defining regular Zone~B \VB\ while creating capillary etchant traps). Above grade-dependent temperatures, Fe/Ni/Cr diffuse into the Co binder while W/C migrate outward; thermal softening ($\sim 700$--$850\,^\circ\mathrm{C}$) induces edge sag that shifts the physical edge relative to $p_j$.
-  \item \textbf{Coating delamination and cobalt binder leaching:} Breached CVD ($\mathrm{TiCN}/\alpha\text{-}\mathrm{Al_2O_3}/\mathrm{TiN}$) or PVD ($\mathrm{TiAlN}/\mathrm{AlTiN}/\mathrm{AlCrN}$) coatings form irregular, feathered transition zones exposing metallic Co binder. In acid, $\mathrm{Co(s)} + 2\,\mathrm{HCl(aq)} \to \mathrm{CoCl_2(aq)} + \mathrm{H_2(g)}\uparrow$, dissolving the matrix and weakening WC grains while intact coatings on unused inserts remain shielded.
+  \item \textbf{Coating delamination and cobalt binder leaching:} Breached CVD ($\mathrm{TiCN}/\allowbreak \alpha\text{-}\mathrm{Al_2O_3}/\allowbreak \mathrm{TiN}$) or PVD ($\mathrm{TiAlN}/\allowbreak \mathrm{AlTiN}/\allowbreak \mathrm{AlCrN}$) coatings form irregular, feathered transition zones exposing metallic Co binder. In acid, $\mathrm{Co(s)} + 2\,\mathrm{HCl(aq)} \to \mathrm{CoCl_2(aq)} + \mathrm{H_2(g)}\uparrow$, dissolving the matrix and weakening WC grains while intact coatings on unused inserts remain shielded.
   \item \textbf{Speed--temperature coupling:} Low \Vc\ stabilizes protruding BUE; intermediate \Vc\ shifts deposits to thin BUL/smear; high \Vc\ promotes oxidation, diffusion, and low visible deposit---creating a partial \Vc\ confounding risk if deposit-free controls come exclusively from high \Vc.
 \end{enumerate}
 
@@ -19,7 +19,7 @@ On a view aligned normal to the flank plane (Fig.~\ref{fig:zoneb}), Zone~B spans
 \end{equation}
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\linewidth]{figures/fig_geometry_zoneb.png}
+  \includegraphics[trim=0 488bp 0 488bp,clip,width=0.98\linewidth]{figures/fig_geometry_zoneb.png}
   \caption{ISO~3685 Zone-B coordinate model showing fixed normal stations ($j=0,\dots,10$), original cutting-edge datum $p_j$, lower boundary $q_j$, guard margin $\pm g_q$, deposit zone classes (\texttt{Z1--Z4}), and unworn fiducial/check landmarks.}
   \label{fig:zoneb}
 \end{figure}
@@ -53,7 +53,7 @@ On an unused, coated corner, no wear land exists ($W_0 \equiv 0$, $W_1^* \ge 0$ 
 \end{table}
 
 \subsection{Seven Measurement Outcome States, 3-State Guard Band, and 5-State Safe Rule}
-Every recruited corner remains in the intake denominator and receives \emph{exactly one} of seven measurement outcome states: (S1)~\texttt{fully\_measurable\_wear\_land} (11/11 stations); (S2)~\texttt{partially\_obscured\_wear\_land} (1--10/11); (S3)~\texttt{completely\_unreadable\_boundary} (0/11); (S4)~\texttt{registration\_failure} (residual $>G$); (S5)~\texttt{incomplete\_deposit\_removal}; (S6)~\texttt{treatment\_damage}; and (S7)~\texttt{unresolved\_measurement\_state}.
+Every recruited corner remains in the intake denominator and receives \emph{exactly one} of seven measurement outcome states: (S1)~\texttt{fully\_\allowbreak measurable\_\allowbreak wear\_\allowbreak land} (11/11 stations); (S2)~\texttt{partially\_\allowbreak obscured\_\allowbreak wear\_\allowbreak land} (1--10/11); (S3)~\texttt{completely\_\allowbreak unreadable\_\allowbreak boundary} (0/11); (S4)~\texttt{registration\_\allowbreak failure} (residual $>G$); (S5)~\texttt{incomplete\_\allowbreak deposit\_\allowbreak removal}; (S6)~\texttt{treatment\_\allowbreak damage}; and (S7)~\texttt{unresolved\_\allowbreak measurement\_\allowbreak state}.
 
 Individual-corner interference labels follow JCGM~106:2012 guard-banding with $g = k_{\mathrm{cov}}\,u_{\mathrm{obs}}$ ($k_{\mathrm{cov}}=1.96$ two-sided 95\% or $1.645$ one-sided 95\%): \texttt{SIGNIFICANT} if $|\Delta W_{\mathrm{adj}}|-g > \delta$; \texttt{WITHIN\_TOLERANCE} if $|\Delta W_{\mathrm{adj}}|+g \le \delta$; and \texttt{INDETERMINATE} otherwise (retained explicitly, never dropped silently).
 

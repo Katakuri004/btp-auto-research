@@ -5,7 +5,7 @@ Printable, role-firewalled bench sheets and locked CSV equivalents reside in \te
 \section{Audited Public Dataset Registry}
 Table~\ref{tab:datasets} summarizes the six open public datasets stored locally (3.28\,GB, read-only, SHA-256 verified) plus two restricted records audited for completeness. \textbf{None provides paired before/after deposit-removal optical views of the same turning cutting edge.}
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{Summary of Audited Public Machining Datasets}
 \label{tab:datasets}
@@ -31,7 +31,9 @@ The unified schema (\texttt{v3/data/schema.py}, \texttt{schema.md}) stores immut
 \section{Reproduction Commands}
 \begin{verbatim}
 PY=../.venv/bin/python
-$PY v3/stats/control_gate.py && $PY v3/stats/sample_size.py && $PY v3/stats/tolerance_sensitivity.py
+$PY v3/stats/control_gate.py && \
+  $PY v3/stats/sample_size.py && \
+  $PY v3/stats/tolerance_sensitivity.py
 $PY v3/uncertainty/run_all.py
 $PY v3/experiments/e04_registration/reproduce_baseline.py
 $PY v3/experiments/e04_registration/diagnosis.py

@@ -5,12 +5,12 @@
   {\large\itshape\ProjectSubtitle\par}
   \vspace{6pt}
   \small
-  \ifx\StudentNames\empty\else\textbf{\StudentNames} \quad|\quad\fi
+  \ifdefempty{\StudentNames}{}{\textbf{\StudentNames} \quad\textbar\quad}
   \DepartmentName
-  \ifx\Institution\empty\else \quad|\quad \Institution\fi
-  \ifx\SupervisorName\empty\else \quad|\quad Supervisor: \SupervisorName\fi
+  \ifdefempty{\Institution}{}{\quad\textbar\quad \Institution}
+  \ifdefempty{\SupervisorName}{}{\quad\textbar\quad Supervisor: \SupervisorName}
   \par
-  \ReportDate \quad|\quad Repository: \href{\RepoURL}{\nolinkurl{github.com/Katakuri004/btp-auto-research}}
+  \ReportDate \quad\textbar\quad Repository: \href{\RepoURL}{\nolinkurl{github.com/Katakuri004/btp-auto-research}}
   \par\vspace{6pt}
   \hrule height 0.8pt
 \end{center}

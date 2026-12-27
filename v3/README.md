@@ -8,11 +8,13 @@ Independent, CPU-only metrology, statistical-design, public-dataset, and computa
 
 ## Quick Start (Cross-Platform)
 
+The [LaTeX build](../docs/bachelors-proposal-v3/README.md) needs no datasets. For tests, first restore the public inputs under `data/public/` and check the [registry](data/dataset_registry.csv) against the [audit](data/quality_audit.md). A clean Git checkout excludes those inputs. The vision tests need all four ExtraDrey TARs including `CT002_3.tar`, the label definition, both Zenodo datasets and ELTE metadata. E14 needs the pinned Vicomtech CSV.
+
 Run from the **repository root** (`btp-auto-research/`):
 
 - **macOS / Linux (project `.venv`):**
   ```bash
-  # 1. Run all 7 pytest suites (78 tests, ~34 s)
+  # 1. Run all 7 pytest suites (79 tests)
   bash v3/run_all_tests.sh
 
   # 2. Verify all JSONs, manifest paths, Markdown links, CSV/JSON parity, secrets & git hygiene
@@ -23,7 +25,13 @@ Run from the **repository root** (`btp-auto-research/`):
   # Adjust path if venv lives elsewhere (e.g. .venv\Scripts\python.exe)
   py -3.12 -m venv .venv
   .venv\Scripts\python -m pip install -r v3\requirements.txt
-  .venv\Scripts\pytest -q v3\stats v3\uncertainty v3\data v3\experiments\e04_registration v3\experiments\e05_e07_vision v3\experiments\e08_e09_e14_sim v3\experiments\e13_cleaning_rule
+  # Separate processes keep the two different common.py modules isolated.
+  foreach ($suite in @('stats', 'uncertainty', 'data', 'experiments/e04_registration',
+      'experiments/e05_e07_vision', 'experiments/e08_e09_e14_sim',
+      'experiments/e13_cleaning_rule')) {
+      .venv\Scripts\python -m pytest -q "v3/$suite"
+      if ($LASTEXITCODE -ne 0) { throw "Failed suite $suite" }
+  }
   .venv\Scripts\python v3\verify_artifacts.py
   ```
 
@@ -51,7 +59,7 @@ Exact package pins are in [requirements.txt](requirements.txt) (Python `3.12.16`
 | [experiments/e04_registration/](experiments/e04_registration/REPORT.md) | `E04`: exact baseline failure reproduction, scale-bar pollution diagnosis, synthetic & longitudinal benchmarks (`7` tests). |
 | [experiments/e05_e07_vision/](experiments/e05_e07_vision/REPORT.md) | `E05` scale/station engine, `E06` segmentation & IoU-vs-µm mismatch, `E07` deposit audit & OOD shift (`11` tests). |
 | [experiments/e08_e09_e14_sim/](experiments/e08_e09_e14_sim/REPORT.md) | `E08` optical/geometric sim, `E09` morphology & signed cancellation, `E14` Vicomtech label corruption (`10` tests). |
-| [experiments/e13_cleaning_rule/](experiments/e13_cleaning_rule/REPORT.md) | `E13` exploratory cleaning-rule benchmark & 5-state `SafeCleaningRuleWrapper` (`7` tests). |
+| [experiments/e13_cleaning_rule/](experiments/e13_cleaning_rule/REPORT.md) | `E13` exploratory cleaning-rule benchmark & 5-state `SafeCleaningRuleWrapper` (`8` tests). |
 
 ---
 
@@ -60,7 +68,7 @@ Exact package pins are in [requirements.txt](requirements.txt) (Python `3.12.16`
 Exact single-command invocations for every experiment (`E01`–`E14`) are listed in [experiment_manifest.json](experiment_manifest.json) and [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md). Runtime totals:
 - Fast CPU suites (`E01, E02, E03, E05–E09, E10–E14`): `~352 s` total (`~5.9 min`).
 - Full `E04` ExtraDrey benchmark (`reproduce_baseline` + `diagnosis` + `real_longitudinal` + `synthetic_benchmark`): `~1,105 s` (`~18.4 min`), streaming read-only from TAR archives without extracting `3.18 GB` to disk.
-- All 7 pytest suites: **`~34 s`** (`78 passed, 0 failed`).
+- The seven suites passed all 79 tests on Windows with Python 3.12.10 and the pinned dependencies on 28 December 2026. This checks the software and selected stored outputs. Full benchmark runs are separate.
 
 ---
 
