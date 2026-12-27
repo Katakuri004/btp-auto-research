@@ -1,0 +1,45 @@
+% Publication-grade A4 scientific proposal layout (IEEE numbering).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,left=18mm,right=18mm,top=18mm,bottom=18mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage{graphicx,microtype,array,tabularx,booktabs,longtable,ragged2e,etoolbox}
+\usepackage{xcolor,caption,titlesec,enumitem,indentfirst,csquotes,xurl}
+\usepackage[backend=biber,style=ieee,sorting=none,natbib=true,maxbibnames=6,minbibnames=1,doi=true,isbn=true,url=true]{biblatex}
+\addbibresource{refs_v3.bib}
+\usepackage[unicode,hidelinks,bookmarksnumbered,pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
+\urlstyle{same}
+\definecolor{accent}{RGB}{15,76,129}
+\definecolor{tint}{RGB}{238,243,248}
+\definecolor{warnbg}{RGB}{254,243,199}
+\definecolor{warnfg}{RGB}{146,64,14}
+\definecolor{safebg}{RGB}{224,242,254}
+\definecolor{safefg}{RGB}{12,74,110}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\linespread{1.05}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.4em,topsep=2pt,itemsep=1.5pt,parsep=0pt}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.5em}{}[\vspace{1pt}{\color{accent}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2.5pt}
+\renewcommand{\figurename}{Fig.}
+\captionsetup{font=small,skip=3pt}
+\captionsetup[figure]{labelfont=bf,labelsep=period,justification=justified}
+\captionsetup[table]{labelfont=bf,labelsep=newline,justification=centering,position=top}
+\newcommand{\um}{\ensuremath{\,\mu\mathrm{m}}}
+\newcommand{\VB}{\ensuremath{VB_{\mathrm{B}}}}
+\newcommand{\VM}{\ensuremath{VB_{\mathrm{Bmax}}}}
+\newcommand{\Vc}{\ensuremath{V_{\mathrm{c}}}}
+\newcommand{\DiD}{\ensuremath{\hat{\theta}_{\mathrm{DiD}}}}
+\newcommand{\unit}[1]{\ensuremath{\,\mathrm{#1}}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newenvironment{callout}[2][tint]{%
+  \par\smallskip\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  \small\textbf{#2.}\ }}%
+}{\par\smallskip}

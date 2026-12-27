@@ -1,0 +1,70 @@
+\section{Validation and Acceptance Criteria}
+\subsection{Eight Prespecified Pilot Stop/Go Gates}
+Pilot corners are excluded from confirmatory main-study estimates. Progression to the main campaign requires explicit supervisor sign-off across all eight dimensions (never auto-proceed): (1)~\textbf{worn-control yield} $\ge 8/10$ matched Tier~1/2 with $\kappa\ge 0.70$ (fail if $<5/10$ or $\kappa<0.50$); (2)~\textbf{removal completeness} $\ge 75\%$ clear after $\le 3$ cycles (fail if $<60\%$); (3)~\textbf{damage / TOST control gate} with insert-level 90\% CI wholly inside $[-\delta_{\mathrm{eq}},+\delta_{\mathrm{eq}}]$, $0/4$ Tier~4 coating damage, and no $>20\%$ Co/W drop (inconclusive if CI straddles; fail if outside or any coating/Co damage); (4)~\textbf{optical resolution} $\mathrm{TUR}=\delta/U_{k=2}\ge 1.5$ (inconclusive $1.0$--$1.5$; fail $<1.0$); (5)~\textbf{registration reliability} $\ge 80\%$ pairs passing gate $G$ (fail $<65\%$); (6)~\textbf{re-sizing cap} required main deposit corners $\le 150$ using one-sided upper 80\% SD limit; (7)~\textbf{workload realism} fitting approved hours; and (8)~\textbf{budget realism} within confirmed funds.
+
+\subsection{Independent Rule Validation (Exact Clopper--Pearson Bounds)}
+Any future claim of a shop-floor cleaning-skip rule requires proving a high \emph{lower 95\% confidence bound on sensitivity} on an \emph{independent validation cohort} (separate from development). Table~\ref{tab:cp} summarizes exact two-sided 95\% Clopper--Pearson requirements (zero clustering; multiply $N_{\mathrm{val}}$ by $\mathrm{DEFF}=1.6$ under insert clustering), illustrating why a 24--90 corner BTP cohort cannot validate a State-2 skip rule and must retain the conservative default.
+
+\begin{table}[t]
+\centering
+\caption{Minimum Independent Validation Positive Events ($n_{\mathrm{pos}}$) and Total Corners ($N_{\mathrm{val}}$, 30\% Prevalence)}
+\label{tab:cp}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Min.\ Lower 95\% Bound} & \textbf{Allowed FN} & \textbf{1-Sided 95\% LB} ($n_{\mathrm{pos}}$) & \textbf{2-Sided 95\% LB} ($n_{\mathrm{pos}}$) & \textbf{Unclustered $N_{\mathrm{val}}$} ($\times 1.6$ clustered) \\
+\midrule
+$\ge 90\%$ & 0 / 1 / 2 FN & 29 / 46 / 61 & 36 / 54 / 70 & 120 / 180 / 234 (192--375) \\
+$\ge 95\%$ & 0 / 1 / 2 FN & 59 / 93 / 124 & 72 / 110 / 142 & 240 / 367 / 474 (384--759) \\
+$\ge 99\%$ & 0 / 1 / 2 FN & 299 / 473 / 628 & 368 / 555 / 720 & 1,227 / 1,850 / 2,400 (1,964--3,840) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig_decision_flowchart.svg}
+  \caption{Conservative five-state ordered decision architecture governing study gates, unreadable/MNAR states, OOD rejection, technical failures, and the safe fallback default.}
+  \label{fig:flowchart}
+\end{figure}
+
+\section{Expected Contributions}
+Contributions remain strictly proportional to achieved evidence:
+\begin{enumerate}
+  \item \textbf{Already delivered (Track 3 foundation):} Verified statistical gate and DiD sizing framework (E01--E02, E11), 16-component correlated JCGM~100:2008 budget (E03), JCGM~106:2012 guard-band label-error and MNAR missingness analyses (E10, E12), forensic audit of six public machining datasets with leakage/scale-bar safeguards (E04--E07), physics-informed morphology/cancellation and downstream label-corruption benchmarks (E08--E09, E14), and a five-state safe operational wrapper (E13).
+  \item \textbf{Conditional on Track 2 pilot execution:} Empirical Gauge R\&R variance components, actual optical $\mathrm{TUR}$, verified worn-control yield and dual-grader $\kappa$, real-specimen registration pass rate, and cleaning-method feasibility data (or honest documented failure modes).
+  \item \textbf{Conditional on Track 1 full campaign (pilot PASS):} The first controlled, equivalence-gated, correlated-uncertainty estimate of signed Zone-B mean \VB\ shift before and after deposit removal for one WC--Co grade turning one steel alloy family.
+  \item \textbf{Explicitly NOT promised:} Universal cleaning rules across alloys/coatings, validated ML ``skip-clean'' classifiers, or generalized plant-floor cost savings.
+\end{enumerate}
+
+\section{Schedule, Resources, and Risk Management}
+Table~\ref{tab:schedule} presents an indicative 16-week bachelor-thesis schedule incorporating explicit go/no-go milestones (M1: Lab/EHS lock; M2: Pilot Gate Review; M3: Final synthesis).
+
+\begin{table}[t]
+\centering
+\caption{Indicative 16-Week Execution Schedule and Key Risks}
+\label{tab:schedule}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{1.4cm}P{3.6cm}P{2.5cm}Y@{}}
+\toprule
+\textbf{Weeks} & \textbf{Milestone / Activities} & \textbf{Track 2/1 Gate} & \textbf{Primary Risk \& Mitigation} \\
+\midrule
+1--2 & Literature library check (ISO~3685, Bushlya, Bertolini), Scopus/WoS search, local quotes, EHS submission & \textbf{M1:} Lab/EHS check & No lathe/EHS confirmation $\to$ pivot cleanly to Track~3 \\
+3--5 & Fixture fabrication, micrometer check, Track~A trial or Track~B intake ($\ge 40$ corners), blinding setup & Pilot readiness & Fixture tilt/glare $\to$ optimize illumination \& clamp torque \\
+6--8 & Execute $10{+}10{+}4$ pilot (soft-mech + EHS-gated cycles, blinded reading, opt.\ 3D/EDS), run 8 pilot gates & \textbf{M2:} Pilot Vote & Controls fail/inconclusive $\to$ fallback estimand or Track~2 close \\
+9--12 & Track~1 main campaign (only if M2 PASS + funded) \emph{or} Track~2 expanded MSA / Track~3 extension & Mid-campaign audit & Attrition/fatigue $\to$ 20\% buffer, block breaks, intra-reader checks \\
+13--14 & Unblinding, locked stats/GUM/MNAR pipeline, sensitivity sweeps, figures, code audit & Analysis freeze & High indeterminacy $\to$ report 3-state labels + conservative default \\
+15--16 & Thesis write-up, archive DOI bundle, presentation rehearsal & \textbf{M3:} Final freeze & Overclaiming $\to$ verify every claim matches achieved track \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Safety, Ethics, Reproducibility, and AI-Assistance Disclosure}
+\textbf{Safety.} All chemical handling is gated on signed EHS approval, bench-posted SDS, certified fume hood, full PPE, neutralization, and labeled hazardous-waste storage (zero drain disposal). HF is excluded; alkaline agents are excluded for Al-bearing PVD coatings. Mechanical machining requires workshop safety induction, guarding, eye protection, and lockout/tagout.
+
+\textbf{Ethics.} Reader and grader participation requires informed consent and anonymized IDs (\texttt{R1--R3}, \texttt{G1--G2}); reading logs evaluate the measurement protocol, never individual staff performance.
+
+\textbf{Reproducibility.} Every computational script records git commit SHA, fixed random seeds, runtime, software versions, and JSON manifests, backed by automated \texttt{pytest} suites (E01/E02/E11: 12/12; E03/E10/E12: 19/19; E04: 7/7; E05--E07: 11/11; E08/E09/E14: 10/10; E13: 7/7 --- all passing). Public datasets remain read-only with verified SHA-256 checksums and CC-compatible attribution.
+
+\textbf{AI-Assistance Disclosure.} Large language model and agentic software tools assisted with literature-screening scripts, statistical/uncertainty simulation code, unit tests, figure generation, and proposal drafting/editing. All mathematical formulas, citations, DOIs, software test results, and factual claims were cross-checked programmatically against primary records, official BIPM/DOI metadata, and repository outputs; no experimental data, micrographs, vendor quotes, or bibliographic references were fabricated. The human author(s) and supervisor bear full responsibility for final scientific verification, EHS compliance, and approval prior to submission.

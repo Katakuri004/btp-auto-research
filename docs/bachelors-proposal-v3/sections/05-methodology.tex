@@ -1,0 +1,60 @@
+\section{Experimental Methodology (Conditional Physical SOP)}
+\textbf{Laboratory-Access \& EHS Hard-Stop.} No physical laboratory equipment, supplier stream, chemical reagent, fume hood, or EHS risk assessment is confirmed today. \textbf{Zero chemical cleaning may proceed} until: (1)~a written institutional EHS risk assessment is signed by the supervisor and EHS officer; (2)~supplier safety data sheets (SDS) are posted at the bench; (3)~work is confined inside a certified fume hood; (4)~appropriate PPE (nitrile gloves, splash goggles, lab coat, face shield as indicated) is worn; (5)~neutralization and labeled hazardous-waste containers are active (zero drain disposal); and (6)~a qualified supervisor or technician is present. \textbf{Hydrofluoric acid (HF) is explicitly excluded} from the baseline scope due to severe systemic toxicity.
+
+\subsection{Cleaning-Method Validation Hierarchy}
+Table~\ref{tab:cleaning} summarizes candidate removal routes strictly at design level (exact bath concentrations, temperatures, and durations remain pending EHS and pilot approval). Visual cleanliness alone is \emph{insufficient} because sub-micron O-rich films can persist after etching \citep{hoier2019transfer}. Treatment success therefore requires: (i)~residual visible area $f_{\mathrm{dep,post}}\le 2\%$ of Zone~B; (ii)~$0/11$ stations intersecting $p_j{\pm}15\um$ or $q_j{\pm}15\um$; (iii)~median $|W_1^*-W_2|\le 5\um$ (or within repeat floor) on the $W_2$ subset; (iv)~$\ge 75\%$ cohort completion within $\le 3$ cycles; and (v)~where 3D/SEM-EDS are secured, $\ge 90\%$ reduction in workpiece-unique Fe/Cr/Ni counts and removal of macroscopic protrusions. Damage checks require $0/n_{\mathrm{T4}}$ coating blistering/delamination on Tier~4, passing TOST on Tier~1/2, zero unexplained $>15\%$ 3D wear-volume jump (screening against the Seid Ahmed et al.\ Fig.~6 anomaly \citep{seidahmed2017volume}), and no $>20\%$ relative Co/W ratio drop indicating cobalt leaching.
+
+\begin{table}[t]
+\centering
+\caption{Design-Level Evaluation of Candidate Deposit-Removal Methods}
+\label{tab:cleaning}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}P{2.3cm}P{2.2cm}P{1.4cm}Y@{}}
+\toprule
+\textbf{Method (Ref.)} & \textbf{Coating / WC Impact} & \textbf{Co Binder Risk} & \textbf{EHS Class} & \textbf{Protocol Status} \\
+\midrule
+Soft mech.\ stylus \citep{iso8688_2_1989} & Minimal if softer than coating & Zero leaching & Low & \textbf{Mandatory first-pass sub-block} (8--12 dep.\ corners) \\
+Dilute HCl (ambient, TBD) \citep{hoier2018topography,holmberg2024alloy} & CVD $\mathrm{Al_2O_3}$ robust; PVD edge undercut risk & \textbf{High} if hot/conc./long & High & Primary carbon/low-alloy steel candidate (EHS + Tier~1/2 gated) \\
+Aqueous $\mathrm{FeCl_3}$ (TBD) \citep{baskutis2026bue} & Milder on ceramics; salt-stain risk & Mod.--high (redox) & Mod.--high & Alternative for stainless steel (rinse/EDS gated) \\
+Alkaline / NaOH \citep{kretschmer2023stripping} & \textbf{Strips Al-PVD} (AlCrN/AlTiN) & Lower than strong acid & High & \textbf{Excluded for Al-bearing PVD coatings} \\
+40\% HF \citep{saketi2019ti64} & Aggressive oxide/grain attack & Unverified w/o ctrl & \textbf{Extreme} & \textbf{Explicitly excluded} from baseline scope \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Condensed 18-Step Blinded SOP}
+Strict separation of duties enforces a blinding firewall: \texttt{Coordinator} (roster, randomization, blinding keys; never reads \VB), \texttt{Machinist}, non-reader \texttt{Graders G1/G2} (deposit grading; never read \VB), EHS-authorized \texttt{Etcher}, blinded \texttt{Readers R1--R3}, and \texttt{SEM-Tech}. Full printable bench templates (Forms P0--P6) are referenced in Appendix~\ref{app:forms}.
+
+\begin{enumerate}
+  \item \textbf{ID assignment (Form P1):} Permanent \texttt{insert\_id} (cluster) and corner ID (\texttt{A--D}); verify ISO turning insert.
+  \item \textbf{Intake eligibility:} Confirm single alloy, grade/coating, coolant regime, regular wear ($0.10\le W_0\le 0.45\unit{mm}$), no notch intrusion, OOD screen.
+  \item \textbf{Cutting / intake:} Track~A photographs fresh corners (exact $p_j$), then turns MTC-verified bar lot at fixed $f, a_p$, logged \Vc; Track~B screens $\ge 40$ retired corners from one supplier.
+  \item \textbf{Optical calibration (Form P2):} Pre- and post-session certified stage micrometer scale check, tilt verification, lighting stability, fixture clamp torque.
+  \item \textbf{Zone~B definition:} Confirm ISO~3685 Zone~B boundaries post library check; define 11 stations + unworn fiducials + held-back check landmark outside Zone~B.
+  \item \textbf{Pre-treatment capture ($W_0$):} $k{=}3$ (pilot) or $k{=}2$ (main) independent kinematic remounts; anti-glare exposure check.
+  \item \textbf{Deposit grading (Form P3):} Non-reader \texttt{G1/G2} score $f_{\mathrm{dep}}$, zone (\texttt{Z1--Z4}), boundary hits ($p_j{\pm}15\um, q_j{\pm}15\um$), Tier~1/2/Dep/4; $\ge 20\%$ overlap ($\kappa$, ICC).
+  \item \textbf{Matching \& subsets:} Match Tier~1/2 to deposits within $\pm 0.05\unit{mm}$ $W_0$; randomly draw soft-mech sub-block, $W_2$ subset ($4$ pilot / $12$ main), and 3D/SEM-EDS subset ($4$--$8$ pilot / $12$--$16$ main).
+  \item \textbf{Soft-mechanical pre-pass:} Hardwood/plastic stylus wipe on subset; image $W_{\mathrm{mech}}$ prior to any chemical cycle.
+  \item \textbf{Stepwise chemical removal (EHS-gated, Form P5):} Interleave deposit, Tier~1/2, and Tier~4 trays through identical $\le 3$ cycles; neutralize/store waste.
+  \item \textbf{Post-cycle checks:} Stop at $f_{\mathrm{dep}}\le 2\%$ with $0/11$ boundary hits, stagnation over 2 cycles, cycle cap 3, or \emph{any} Tier~4/visible damage.
+  \item \textbf{Post-removal capture ($W_1^*, W_2$):} Identical optics and $k$ independent remounts; repeat extra cycle on $W_2$ subset.
+  \item \textbf{3D / SEM-EDS verification (subset):} Blinded run order for height, $\Delta S_a$, volume jump audit, Co/W ratio, and residual Fe/Cr/Ni/O.
+  \item \textbf{Registration \& manifest lock:} Register $W_0\leftrightarrow W_1^*$ on unworn features; reject residual $>G$ ($\pm 5.0\um$ provisional) as \texttt{registration\_failure}; compute SHA-256 hashes.
+  \item \textbf{Blinding firewall:} Strip metadata/timestamps, assign random \texttt{blind\_img\_id}, intermix all tiers/states/remounts into locked reading blocks; escrow \texttt{key\_file}.
+  \item \textbf{Blinded reading (Form P4):} \texttt{R1--R3} mark $p_j$ once per pair and click $q_j$ across 11 stations; log 7-state code, occlusion blanks (never interpolate), and perceived-cue flag ($\ge 10\%$ intra-reader dupes).
+  \item \textbf{Unblinding \& scripted analysis:} Unblind only after SHA-256 locking of all reader sheets; execute automated stats/GUM/MNAR pipeline.
+  \item \textbf{Quarantine \& outcome ledger (Form P6):} Zero silent deletions; every recruited corner retains exactly one of states S1--S7 in the denominator.
+\end{enumerate}
+
+\section{Computational Methodology}
+All computational verification runs strictly on CPU-only open-source software (Python~3.12.16, NumPy~2.5.5, SciPy~1.18.1, OpenCV~5.1.0, scikit-learn~1.10.0, pandas~3.1.2, Matplotlib~3.11.2, pytest~9.2.0; zero GPU required). Figure~\ref{fig:pipeline} depicts the modular pipeline separating: (1)~SHA-256 verified inputs and unit/scale firewall (refusing any $\mu\mathrm{m}$ conversion on uncalibrated imagery such as Zenodo~19239341); (2)~mandatory parent-specimen grouping (\texttt{assert\_no\_specimen\_leakage()}) and annotation/overlay masking ($y\ge 1344$ strip and green overlays); (3)~parallel verification modules (E01--E14); (4)~guard-band and OOD abstention wrapper defaulting to \texttt{model\_validated=False}; and (5)~deterministic JSON manifests, seven-state ledgers, and unit tests.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_pipeline_arch.svg}
+  \caption{Modular CPU-only computational pipeline enforcing unit-calibration firewalls, parent-specimen leakage prevention, and conservative five-state abstention.}
+  \label{fig:pipeline}
+\end{figure}
+
+Automated registration retains masked \texttt{SIFT+RANSAC (similarity/SE(2) rigid)} with foreground interior filtering, spatial-coverage gates ($\ge 3$ quadrants, hull $\ge 8\%$, span $\ge 600{\times}200\unit{px}$), and physical rotation/scale bounds for offline same-visit QC, banning unconstrained homography/affine warps for wear metrology and never relying on texture matching as a standalone completeness check.
