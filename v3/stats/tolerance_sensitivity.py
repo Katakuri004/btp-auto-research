@@ -73,10 +73,10 @@ def required_metrology_precision(delta_um: float) -> dict[str, float]:
         "u_c_max_tur3_um": round(delta_um / 6.0, 2),
         "U_max_tur2_um": round(delta_um / 2.0, 2),
         "u_c_max_tur2_um": round(delta_um / 4.0, 2),
-        # Compare against V2 GUM table values (10.13 target k=3, 11.66 target k=2, 21.76 upper k=3)
-        "tur_achieved_U10p13": round(delta_um / 10.13, 2),
-        "tur_achieved_U11p66": round(delta_um / 11.66, 2),
-        "tur_achieved_U21p76": round(delta_um / 21.76, 2),
+        # Compare against V3 gate-consistent E03 GUM budget values (11.94 target k=3, 13.26 target k=2, 22.19 upper k=3)
+        "tur_achieved_U11p94": round(delta_um / 11.94, 2),
+        "tur_achieved_U13p26": round(delta_um / 13.26, 2),
+        "tur_achieved_U22p19": round(delta_um / 22.19, 2),
     }
 
 
@@ -204,8 +204,8 @@ def _plot_dashboard(summary_rows: list[dict], prev_rows: dict, cls_rows: list[di
     ax.plot(dels, [r["metrology"]["U_max_tur2_um"] for r in summary_rows], lw=2.0, marker="o", color="#2d936c", label="Max U for TUR=2 (δ/2)")
     ax.plot(dels, [r["metrology"]["U_max_tur3_um"] for r in summary_rows], lw=2.0, marker="s", color="#1b6ca8", label="Max U for TUR=3 (δ/3)")
     ax.plot(dels, [r["metrology"]["U_max_tur4_um"] for r in summary_rows], lw=2.0, marker="^", color="#7c3aed", label="Max U for TUR=4 (δ/4)")
-    ax.axhline(10.13, color="#c0392b", ls="--", lw=1.6, label="Optical target U = 10.13 µm (k=3)")
-    ax.axhline(21.76, color="#7f1d1d", ls=":", lw=1.6, label="Optical upper U = 21.76 µm (k=3)")
+    ax.axhline(11.94, color="#c0392b", ls="--", lw=1.6, label="Optical target U = 11.94 µm (k=3, E03)")
+    ax.axhline(22.19, color="#7f1d1d", ls=":", lw=1.6, label="Optical upper U = 22.19 µm (k=3, E03)")
     ax.set_title("B. Metrology Feasibility: Required Expanded U vs Optical U", fontweight="bold", fontsize=10)
     ax.set_ylabel("Expanded uncertainty U (k=2, µm)")
     ax.set_xlabel("Practical tolerance δ (µm)")
@@ -321,9 +321,9 @@ def run_all() -> dict:
         "summary_by_tolerance": summary_rows,
         "classification_metrics": cls_rows,
         "recommendation": (
-            "δ=5 µm is metrologically infeasible with the planned optical workflow (target U=10.13 µm > 2×δ; "
-            "100% guard-band indeterminate at σ=5.0 or 10.2 µm; N>1,000/grp). δ=10 µm achieves only TUR≈1.0 at target U. "
-            "δ=15 µm (5% of 0.30 mm) is feasible only as a borderline target (TUR≈1.5 at target U=10.13 µm; high "
+            "δ=5 µm is metrologically infeasible with the planned optical workflow (target U=11.94 µm > 2×δ; "
+            "100% guard-band indeterminate at σ=5.0 or 10.2 µm; N>1,000/grp). δ=10 µm achieves only TUR=0.84 at target U. "
+            "δ=15 µm (5% of 0.30 mm) is feasible only as a borderline target (TUR=1.26 at target U=11.94 µm; high "
             "indeterminate rate at σ=10.2 µm) and requires tight remount control (σ_rem ≤ 5 µm, k≥2–3). "
             "δ=20–30 µm achieves TUR≥2.0–3.0 with target optical precision and modest N, so reporting results across "
             "sensitivity tolerances δ ∈ {10, 15, 20, 30} µm (with δ=15 µm provisional primary, contingent on pilot U) "

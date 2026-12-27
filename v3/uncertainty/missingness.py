@@ -255,7 +255,17 @@ def _simulate_campaigns_mechanism(
         # Depends on observed wear W0 (independent of latent deposit shift S given W0)
         b_w0 = 0.045  # per um of centered W0
         b_s = 0.0
-        a0 = math.log(target_miss_rate / (1.0 - target_miss_rate)) - 0.5
+        # Calibrate intercept via bisection so marginal missing rate matches target
+        w_cal = rng.normal(250.0, 45.0, size=20_000)
+        lo_a, hi_a = -12.0, 12.0
+        for _ in range(40):
+            mid = 0.5 * (lo_a + hi_a)
+            p_m = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(mid + b_w0 * (w_cal - 250.0), -25.0, 25.0)))))
+            if p_m < target_miss_rate:
+                lo_a = mid
+            else:
+                hi_a = mid
+        a0 = 0.5 * (lo_a + hi_a)
     elif mechanism == "MNAR":
         # Heavy deposit severity S drives BOTH true bias theta AND unreadability!
         b_s = 6.5
@@ -321,10 +331,8 @@ def _simulate_campaigns_mechanism(
         usable = is_complete | is_partial
         partial_vals = np.full(n_corners, np.nan, dtype=np.float64)
         partial_vals[is_complete] = obs_full[is_complete]
-        partial_vals[is_partial] = (
-            theta[is_partial] * (1.0 - 0.55 * (n_miss_st[is_partial] / N_STATIONS))
-            + eps[is_partial]
-        )
+        att = 0.55 * (n_miss_st[is_partial] / N_STATIONS) if mechanism == "MNAR" else 0.0
+        partial_vals[is_partial] = theta[is_partial] * (1.0 - att) + eps[is_partial]
         pm_mean = float(np.mean(partial_vals[usable])) if int(np.sum(usable)) > 0 else np.nan
         partial_means[c] = pm_mean
 

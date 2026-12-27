@@ -1,8 +1,8 @@
 {
   "manifest": {
     "experiment": "E11_tolerance_sensitivity",
-    "git_commit": "ed138e684af65b80790a71a57c78947086448d88",
-    "runtime_seconds": 72.438,
+    "git_commit": "85d151b6fb2728f16a9f4680c78275b02eee4022",
+    "runtime_seconds": 68.914,
     "python_version": "3.12.16",
     "numpy_version": "2.5.5",
     "note": "Latent shift distributions are illustrative planning priors, not observed insert data."
@@ -25,9 +25,9 @@
         "u_c_max_tur3_um": 0.83,
         "U_max_tur2_um": 2.5,
         "u_c_max_tur2_um": 1.25,
-        "tur_achieved_U10p13": 0.49,
-        "tur_achieved_U11p66": 0.43,
-        "tur_achieved_U21p76": 0.23
+        "tur_achieved_U11p94": 0.42,
+        "tur_achieved_U13p26": 0.38,
+        "tur_achieved_U22p19": 0.23
       },
       "control_eq_margin_strict_um": 1.67,
       "control_eq_margin_bal_um": 2.5,
@@ -62,9 +62,9 @@
         "u_c_max_tur3_um": 1.67,
         "U_max_tur2_um": 5.0,
         "u_c_max_tur2_um": 2.5,
-        "tur_achieved_U10p13": 0.99,
-        "tur_achieved_U11p66": 0.86,
-        "tur_achieved_U21p76": 0.46
+        "tur_achieved_U11p94": 0.84,
+        "tur_achieved_U13p26": 0.75,
+        "tur_achieved_U22p19": 0.45
       },
       "control_eq_margin_strict_um": 3.33,
       "control_eq_margin_bal_um": 5.0,
@@ -99,9 +99,9 @@
         "u_c_max_tur3_um": 2.5,
         "U_max_tur2_um": 7.5,
         "u_c_max_tur2_um": 3.75,
-        "tur_achieved_U10p13": 1.48,
-        "tur_achieved_U11p66": 1.29,
-        "tur_achieved_U21p76": 0.69
+        "tur_achieved_U11p94": 1.26,
+        "tur_achieved_U13p26": 1.13,
+        "tur_achieved_U22p19": 0.68
       },
       "control_eq_margin_strict_um": 5.0,
       "control_eq_margin_bal_um": 7.5,
@@ -136,9 +136,9 @@
         "u_c_max_tur3_um": 3.33,
         "U_max_tur2_um": 10.0,
         "u_c_max_tur2_um": 5.0,
-        "tur_achieved_U10p13": 1.97,
-        "tur_achieved_U11p66": 1.72,
-        "tur_achieved_U21p76": 0.92
+        "tur_achieved_U11p94": 1.68,
+        "tur_achieved_U13p26": 1.51,
+        "tur_achieved_U22p19": 0.9
       },
       "control_eq_margin_strict_um": 6.67,
       "control_eq_margin_bal_um": 10.0,
@@ -173,9 +173,9 @@
         "u_c_max_tur3_um": 5.0,
         "U_max_tur2_um": 15.0,
         "u_c_max_tur2_um": 7.5,
-        "tur_achieved_U10p13": 2.96,
-        "tur_achieved_U11p66": 2.57,
-        "tur_achieved_U21p76": 1.38
+        "tur_achieved_U11p94": 2.51,
+        "tur_achieved_U13p26": 2.26,
+        "tur_achieved_U22p19": 1.35
       },
       "control_eq_margin_strict_um": 10.0,
       "control_eq_margin_bal_um": 15.0,
@@ -623,5 +623,5 @@
       "gb_specificity_strict": 0.0
     }
   ],
-  "recommendation": "\u03b4=5 \u00b5m is metrologically infeasible with the planned optical workflow (target U=10.13 \u00b5m > 2\u00d7\u03b4; 100% guard-band indeterminate at \u03c3=5.0 or 10.2 \u00b5m; N>1,000/grp). \u03b4=10 \u00b5m achieves only TUR\u22481.0 at target U. \u03b4=15 \u00b5m (5% of 0.30 mm) is feasible only as a borderline target (TUR\u22481.5 at target U=10.13 \u00b5m; high indeterminate rate at \u03c3=10.2 \u00b5m) and requires tight remount control (\u03c3_rem \u2264 5 \u00b5m, k\u22652\u20133). \u03b4=20\u201330 \u00b5m achieves TUR\u22652.0\u20133.0 with target optical precision and modest N, so reporting results across sensitivity tolerances \u03b4 \u2208 {10, 15, 20, 30} \u00b5m (with \u03b4=15 \u00b5m provisional primary, contingent on pilot U) prevents brittle all-or-nothing conclusions."
+  "recommendation": "\u03b4=5 \u00b5m is metrologically infeasible with the planned optical workflow (target U=11.94 \u00b5m > 2\u00d7\u03b4; 100% guard-band indeterminate at \u03c3=5.0 or 10.2 \u00b5m; N>1,000/grp). \u03b4=10 \u00b5m achieves only TUR=0.84 at target U. \u03b4=15 \u00b5m (5% of 0.30 mm) is feasible only as a borderline target (TUR=1.26 at target U=11.94 \u00b5m; high indeterminate rate at \u03c3=10.2 \u00b5m) and requires tight remount control (\u03c3_rem \u2264 5 \u00b5m, k\u22652\u20133). \u03b4=20\u201330 \u00b5m achieves TUR\u22652.0\u20133.0 with target optical precision and modest N, so reporting results across sensitivity tolerances \u03b4 \u2208 {10, 15, 20, 30} \u00b5m (with \u03b4=15 \u00b5m provisional primary, contingent on pilot U) prevents brittle all-or-nothing conclusions."
 }
