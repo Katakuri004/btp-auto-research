@@ -1,9 +1,10 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "baseline_tag": "proposal-2026-12-27",
   "baseline_commit": "0f1c25cd4e53de23e03c685e95d075366522ed0e",
+  "reconciled_commit": "83a433b73f06645453cef74522438c583363abac",
   "audit_date": "2026-12-27",
-  "owner_track": "Wave 1 Track 3 (design-scope)",
+  "owner_track": "Wave 4 Track B (repro-integrator)",
   "status_enum": [
     "open",
     "in_progress",
@@ -11,18 +12,18 @@
     "externally_blocked"
   ],
   "summary": {
-    "total_issues": 34,
+    "total_issues": 36,
     "by_severity": {
       "P0": 5,
       "P1": 10,
-      "P2": 12,
+      "P2": 14,
       "P3": 7
     },
     "by_status": {
-      "open": 17,
-      "in_progress": 10,
-      "closed": 0,
-      "externally_blocked": 7
+      "open": 7,
+      "in_progress": 7,
+      "closed": 13,
+      "externally_blocked": 9
     }
   },
   "issues": [
@@ -30,11 +31,11 @@
       "id": "BLK-A",
       "severity": "P0",
       "category": "Design / Controls",
-      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:12-13; 00-front.tex:13; 01-background.tex:14; 07-conclusions.tex:60",
-      "why_problematic": "Unused inserts/corners have W=0, undefined q_j and Delta_1, and intact coating instead of exposed WC-Co wear land. Track B <=5% rule lacks critical-boundary-intersection exclusion and sensitivity sweep.",
-      "required_fix": "Adopt 4-tier control hierarchy (v3/design/blocker_A_controls.md), operational eligibility criteria with boundary-intersection exclusion and 0/2/5/10% sweep, and dedicated worn-control feasibility pilot gates.",
-      "owner_track": "Track 3 (design-scope) + Lab",
-      "verification_criterion": "V3 protocol embeds 4-tier hierarchy and pilot verifies worn-control yield with pass/fail/inconclusive gates.",
+      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:12-13",
+      "why_problematic": "Unused corners have W=0, undefined q_j/Delta_1, and intact coating vs exposed WC-Co. Track B <=5% lacked critical-boundary-intersection exclusion.",
+      "required_fix": "4-tier control hierarchy (v3/design/blocker_A_controls.md) + boundary-intersection exclusion & pilot gates (v3/protocol/physical_protocol.md). Physical worn-control yield unverified (no lab).",
+      "owner_track": "Track 3 + Lab",
+      "verification_criterion": "Design/protocol complete; awaiting physical pilot & lab access (RES-01).",
       "status": "in_progress"
     },
     {
@@ -42,10 +43,10 @@
       "severity": "P1",
       "category": "Design / Scope",
       "affected_file_or_claim": "docs/bachelors-proposal/metadata.tex:3; 00-front.tex:13; 01-background.tex:14,27",
-      "why_problematic": "Title ('When Must...') implies a validated prescriptive rule, whereas the powered core is single-alloy estimation. Compound RQ bundles estimation, robustness, and prediction without hierarchy.",
-      "required_fix": "Separate RQ1-RQ4 with estimand/metric/dataset/feasibility/design-level classifications (v3/design/blocker_B_rq_title.md), lock objective hierarchy, and select conservative title candidate pending Phase III/IV evidence.",
-      "owner_track": "Track 3 (design-scope) + Team",
-      "verification_criterion": "Approved title and separated RQ1-RQ4 integrated into V3 proposal and abstract.",
+      "why_problematic": "Prescriptive title ('When Must...') overclaims a single-alloy estimation study; compound RQ lacks hierarchy.",
+      "required_fix": "RQ1-RQ4 separated (v3/design/blocker_B_rq_title.md) and mapped to Tracks 1/2/3 (v3/protocol/track_comparison_framework.md). Final track/title lock awaits supervisor milestone M1.",
+      "owner_track": "Track 3 + Team",
+      "verification_criterion": "Framework complete; awaiting M1 final title lock.",
       "status": "in_progress"
     },
     {
@@ -53,109 +54,131 @@
       "severity": "P0",
       "category": "Metrology / Labels",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/01-background.tex:14,27; 05-methods.tex:55; README.md:17",
-      "why_problematic": "Naive binary thresholding (|Delta_1| > 15 um) ignores measurement error; pure noise yields 14.1%-45.3% false positives (Table V), corrupting training and evaluation labels.",
-      "required_fix": "Replace with uncertainty-aware 3-state guard-band framework (significant / within tolerance / indeterminate) and quantify selection bias if dropping indeterminates.",
+      "why_problematic": "Pure noise produces 14.1-45.3% |Delta_1| > 15 um, corrupting naive binary labels and classifiers.",
+      "required_fix": "Replaced with JCGM 106-style 3-state guard-band framework + EB shrinkage + selection-bias reporting in v3/uncertainty/label_uncertainty.py (E12) and v3/experiments/e13_cleaning_rule/ (E13).",
       "owner_track": "Track 2 (metrology-uncert)",
-      "verification_criterion": "v3/uncertainty/label_uncertainty.py and unit tests pass; V3 methods adopt 3-state label definition.",
-      "status": "in_progress"
+      "verification_criterion": "test_uncertainty.py (19/19) & test_e13.py (7/7) pass; v3/RESULTS_SUMMARY.md.",
+      "status": "closed"
     },
     {
       "id": "BLK-D",
       "severity": "P0",
       "category": "Safety / Decision",
-      "affected_file_or_claim": "docs/bachelors-proposal/figures/workflow_tikz.tex:32 (o5: 'else no-clean ok'); 05-methods.tex:55; 01-background.tex:10; 00-front.tex:13",
-      "why_problematic": "Unsafe default 'else no-clean ok' accepts skipping cleaning even after inconclusive CI or unvalidated rule, risking missed >=0.30 mm worn tools, scrap, fracture, and safety hazards.",
-      "required_fix": "Replace with conservative default ('No reliable rule established; retain existing approved inspection practice'), define 5 operational rule states, show Clopper-Pearson validation sample needs, and redraw flowchart (v3/design/blocker_D_safe_rule.md, decision_flowchart_v3.mmd).",
-      "owner_track": "Track 3 (design-scope)",
-      "verification_criterion": "Zero unsafe fallback paths remain in V3 flowchart or prose; 5 operational rule states and conservative default embedded.",
-      "status": "in_progress"
+      "affected_file_or_claim": "docs/bachelors-proposal/figures/workflow_tikz.tex:32 (o5: 'else no-clean ok'); 05-methods.tex:55",
+      "why_problematic": "Green 'else no-clean ok' exit is unsafe — inconclusive CI or unvalidated rule risks missing >=0.30 mm worn tools.",
+      "required_fix": "Removed all no-clean ok defaults; implemented 5-state SafeCleaningRuleWrapper (v3/design/blocker_D_safe_rule.md, decision_flowchart_v3.mmd, E13 with 16/16 safe adversarial probes).",
+      "owner_track": "Track 3 + E13",
+      "verification_criterion": "test_e13.py (7/7) pass; zero unsafe State-2 skips in exploratory mode (0/1,200).",
+      "status": "closed"
     },
     {
       "id": "BLK-E",
       "severity": "P0",
       "category": "Stats / Sizing",
-      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:12 (24 corners, +-4.00 um single-mean); 07-conclusions.tex:38-51,60; scripts/deposit_contrast.py:243",
-      "why_problematic": "Uses single-mean formula (+-4.00 um) instead of two-group DiD contrast (~6.93 um indep / ~8.77 um clustered for 24+12). Omits unequal allocation, heteroscedasticity, attrition, finite-t, and predictive-model sizing (Riley 2020).",
-      "required_fix": "Derive two-group DiD sizes analytically and via Monte Carlo, align Track A Table VI/VII, and size any predictive cleaning model separately with Riley et al. (2020) criteria.",
+      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:12; 07-conclusions.tex:38-51,60",
+      "why_problematic": "Uses single-mean formula (+-4.00 um) instead of two-group DiD contrast (+-6.93 indep / +-8.77 clust / +-10.90 Welch insert-t for 24+12); omits Riley (2020) sizing.",
+      "required_fix": "Verified E02 DiD sizing analytically + MC (v3/stats/sample_size.py), equal-n workload decomposition, revised pilot/main table (54/36/8), and Riley (2020) predictive audit (350/560).",
       "owner_track": "Track 1 (stats-design)",
-      "verification_criterion": "v3/stats/sample_size.py and test_stats.py pass; V3 sizing and workload tables reconciled.",
-      "status": "in_progress"
+      "verification_criterion": "test_stats.py (12/12) pass; mirrored in v3/protocol/physical_protocol.md.",
+      "status": "closed"
     },
     {
       "id": "BLK-F",
       "severity": "P0",
       "category": "Stats / Gates",
-      "affected_file_or_claim": "docs/bachelors-proposal/sections/06-results.tex:13; figures/workflow_tikz.tex:18; README.md:18",
-      "why_problematic": "Inverted 95% CI control gate pauses only if the entire 95% CI lies outside [-5,+5] um, wrongly accepting noisy pilots with harmful true shifts.",
-      "required_fix": "Replace with 3-state TOST equivalence control gate (90% CI wholly inside [-delta_eq, +delta_eq]: equivalent / unacceptable / inconclusive) with operating characteristic simulations.",
+      "affected_file_or_claim": "docs/bachelors-proposal/sections/06-results.tex:13; figures/workflow_tikz.tex:18",
+      "why_problematic": "Inverted burden of proof: noisy pilots with harmful +10 um shifts pass 71.7%-89.4% of the time.",
+      "required_fix": "Replaced with 3-state TOST equivalence gate on insert-level means (v3/stats/control_gate.py, E01) with clustering & outlier/skewness stress tests.",
       "owner_track": "Track 1 (stats-design)",
-      "verification_criterion": "v3/stats/control_gate.py and test_stats.py pass; V3 flowchart g1 and prose updated.",
-      "status": "in_progress"
+      "verification_criterion": "test_stats.py (12/12) pass; e01_control_gate.json.",
+      "status": "closed"
     },
     {
       "id": "BLK-G",
       "severity": "P1",
       "category": "Metrology / Missingness",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:83,107; scripts/deposit_contrast.py:337,491",
-      "why_problematic": "Heavy deposits cause MNAR informative missingness; unsubstantiated +-50 um neighbour envelope shrinks missingness bound 67x (+-18.0 to +-0.27 um) without empirical justification.",
-      "required_fix": "Model MCAR/MAR/MNAR, define 7 distinct outcome states, stress-test envelopes (+-10 to +-150 um) plus Manski worst-case and pattern-mixture bounds, and treat unreadability as an engineering outcome.",
+      "why_problematic": "Heavy deposits cause MNAR unreadability; unsubstantiated +-50 um envelope fails 23.2%-43.8% under BUE spikes.",
+      "required_fix": "Modeled MCAR/MAR/MNAR, 7-state outcome taxonomy, Manski bounds, pattern-mixture tipping points (v3/uncertainty/missingness.py, E10), and recording Forms P4/P6.",
       "owner_track": "Track 2 (metrology-uncert)",
-      "verification_criterion": "v3/uncertainty/missingness.py and tests pass; V3 protocol drops unsubstantiated +-50 um default.",
-      "status": "in_progress"
+      "verification_criterion": "test_uncertainty.py (19/19) pass; e10_missingness.json.",
+      "status": "closed"
     },
     {
       "id": "BLK-H",
       "severity": "P1",
       "category": "Metrology / GUM",
-      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:26,59-77,89; scripts/deposit_contrast.py:281,286",
-      "why_problematic": "5 um check-landmark gate implies 5/sqrt(3)=2.89 um vs 0.87 um used in Table IV. Budget omits explicit 2*Cov(W0,W1*), diffraction/DOF/distortion/segmentation/treatment terms, and confuses paired U with single-state 0.30 mm threshold uncertainty.",
-      "required_fix": "Rebuild correlated JCGM 100:2008 GUM budget verified with >=200,000 correlated MC draws; reconcile 1.5 vs 5 um registration gate; separate single-state u(W) from paired u(Delta_1).",
+      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:26 vs 05-methods.tex:68",
+      "why_problematic": "5 um rectangular gate implies 2.89 um (3.3x larger); omits explicit 2*Cov, optical/DOF/distortion/treatment terms, and single-state vs paired u.",
+      "required_fix": "Rebuilt 16-component correlated JCGM 100:2008 budget (v3/uncertainty/gum_budget.py, E03), verified vs 250k copula MC (u_c=5.970 vs 5.962 um), reconciled 1.5 vs 5 um gate.",
       "owner_track": "Track 2 (metrology-uncert)",
-      "verification_criterion": "v3/uncertainty/gum_budget.py and tests pass; Table IV and registration gate reconciled.",
-      "status": "in_progress"
+      "verification_criterion": "test_uncertainty.py (19/19) pass; e03_gum_budget.json.",
+      "status": "closed"
     },
     {
       "id": "DATA-01",
       "severity": "P1",
       "category": "Reporting / Benchmark",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/02-literature.tex:45 ('4 of 30 missing-mate trials')",
-      "why_problematic": "Quotes CT019_1-only subset denominator (30) instead of full benchmark denominator (42 = 12 CT018_1 + 30 CT019_1) and omits the 1/42 geometry false selection and 3-target count (R21).",
-      "required_fix": "Update prose to state 4 of 42 texture errors (0/12 CT018_1, 4/30 CT019_1 across 3 targets) and 1 of 42 geometry errors, citing 2026-12-12-05-missing-mate.",
-      "owner_track": "Track 3 / Writing",
-      "verification_criterion": "Text matches experiments/morphology-and-wear-label/runs/2026-12-12-05-missing-mate/result.json exactly.",
-      "status": "open"
+      "why_problematic": "Misquotes CT019_1-only subset (30) instead of full denominator (42 = 12 + 30); omits 1/42 geometry false select.",
+      "required_fix": "Exact reproduction in E04 (v3/experiments/e04_registration/reproduce_baseline.py) confirms 4/42 (0/12 CT018_1 + 4/30 CT019_1, 3 targets) & 1/42 geometry error; documented in v3/RESULTS_SUMMARY.md.",
+      "owner_track": "Wave 2 Track A + Track B",
+      "verification_criterion": "test_e04.py (7/7) pass; baseline_reproduction.json.",
+      "status": "closed"
     },
     {
       "id": "DATA-02",
       "severity": "P1",
       "category": "Data / External",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/02-literature.tex:45 (ExtraDrey R18-R21)",
-      "why_problematic": "Single edge (CT017) in R18/R19 and 2 reused parents (CT018_1, CT019_1) in R20/R21 cannot estimate field error rates or validate physical wear datums.",
-      "required_fix": "Explicitly qualify ExtraDrey findings as single/two-edge diagnostic falsifications, never field error rates.",
-      "owner_track": "Writing",
-      "verification_criterion": "V3 text cites exact edge/parent counts (n=1 CT017; n=2 CT018_1/CT019_1).",
-      "status": "open"
+      "why_problematic": "Single edge (CT017) and 2 reused parents (CT018_1, CT019_1) cannot estimate field error rates.",
+      "required_fix": "Explicitly qualified as diagnostic falsifications (n=1 edge / n=2 parents) in v3/experiments/e04_registration/REPORT.md, v3/data/quality_audit.md, and v3/RESULTS_SUMMARY.md.",
+      "owner_track": "Wave 2 Track A + Track B",
+      "verification_criterion": "Verified across all V3 reports & track_comparison_framework.md.",
+      "status": "closed"
     },
     {
       "id": "DATA-03",
       "severity": "P2",
       "category": "Data / Repo",
       "affected_file_or_claim": "experiments/deposit-boundary/hypothesis.json:10",
-      "why_problematic": "M05 next_action still references proposal-S-A3-v2.md (within-corner second-clean primary, 99 corners), out of sync with V2/V3 decisions.",
-      "required_fix": "Update M05 hypothesis.json and knowledge/DECISIONS.md after team approves V3 protocol.",
+      "why_problematic": "M05 next_action still points to superseded proposal-S-A3-v2.md.",
+      "required_fix": "Update legacy hypothesis.json and knowledge/DECISIONS.md once team approves V3 protocol (outside v3/ write scope).",
       "owner_track": "Team / Integrator",
-      "verification_criterion": "hypothesis.json and DECISIONS.md align with approved V3 protocol.",
+      "verification_criterion": "Pending repo-wide approval.",
       "status": "open"
+    },
+    {
+      "id": "DATA-04",
+      "severity": "P2",
+      "category": "Data / Access",
+      "affected_file_or_claim": "zenodo-22098899 (v3/data/dataset_registry.csv)",
+      "why_problematic": "Restricted-access Zenodo turning dataset cannot be downloaded without owner permission.",
+      "required_fix": "Logged in v3/data/dataset_registry.{csv,json} & rejected_datasets.md; no bypass attempted. Request access if needed for physical study.",
+      "owner_track": "Human / Dataset Owner",
+      "verification_criterion": "External approval required.",
+      "status": "externally_blocked"
+    },
+    {
+      "id": "DATA-05",
+      "severity": "P2",
+      "category": "Data / Access",
+      "affected_file_or_claim": "matwi-kuleuven (v3/data/dataset_registry.csv)",
+      "why_problematic": "MATWI KU Leuven repository requires institutional SSO login.",
+      "required_fix": "Logged in v3/data/dataset_registry.{csv,json} & rejected_datasets.md; no bypass attempted.",
+      "owner_track": "Human / Institutional SSO",
+      "verification_criterion": "Institutional SSO required.",
+      "status": "externally_blocked"
     },
     {
       "id": "LIT-01",
       "severity": "P1",
       "category": "Literature / Access",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/02-literature.tex:26; knowledge/cards/bushlya2024ageing.md",
-      "why_problematic": "OA PDF returned HTTP 403; Fig. 6b pre/post-etch magnitude remains UNKNOWN / TO-VERIFY-IN-LIBRARY.",
-      "required_fix": "Human opens legally via institutional library/browser and verifies Fig. 6b before citing magnitude.",
+      "why_problematic": "ScienceDirect/Lund OA PDF returned HTTP 403; Fig. 6b magnitude unverified (TO-VERIFY-IN-LIBRARY).",
+      "required_fix": "Human opens legally via institutional library/browser; verify Fig. 6b before citing magnitude.",
       "owner_track": "Human / Library",
-      "verification_criterion": "Verified full-text claim row updates C218.",
+      "verification_criterion": "Verified full-text claim row replaces C218.",
       "status": "externally_blocked"
     },
     {
@@ -163,21 +186,21 @@
       "severity": "P1",
       "category": "Literature / Access",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/02-literature.tex:39; knowledge/cards/bertolini2023uvat.md",
-      "why_problematic": "Padua OA PDF returned HTTP 403; etching procedure remains UNKNOWN / TO-VERIFY-IN-LIBRARY.",
-      "required_fix": "Human opens legally via institutional library/browser and verifies etching text before citing.",
+      "why_problematic": "Padua OA PDF returned HTTP 403; etching procedure unverified (TO-VERIFY-IN-LIBRARY).",
+      "required_fix": "Human opens legally via institutional library/browser; verify etching sentence before citing.",
       "owner_track": "Human / Library",
-      "verification_criterion": "Verified full-text claim row updates C219.",
+      "verification_criterion": "Verified full-text claim row replaces C219.",
       "status": "externally_blocked"
     },
     {
       "id": "LIT-03",
       "severity": "P1",
       "category": "Standards / Access",
-      "affected_file_or_claim": "docs/bachelors-proposal/sections/02-literature.tex:35; knowledge/CLAIMS.md (C220)",
-      "why_problematic": "Copyrighted ISO 3685:1993 unread; section 8.3 and Annex G zone-B, notch, and cleaning rules unverified.",
-      "required_fix": "Obtain legal library or licensed copy of ISO 3685:1993 and verify section 8.3 and Annex G prior to pilot.",
+      "affected_file_or_claim": "docs/bachelors-proposal/sections/02-literature.tex:35; knowledge/CLAIMS.md C220",
+      "why_problematic": "Copyrighted standard unread; section 8.3 and Annex G zone-B rules, notch exclusions, and cleaning clauses unverified.",
+      "required_fix": "Obtain legal library/licensed copy of ISO 3685:1993 and verify section 8.3 & Annex G before pilot.",
       "owner_track": "Human / Library",
-      "verification_criterion": "Dated verification entry signed in Table III; C220 upgraded.",
+      "verification_criterion": "Dated verification note signed; C220 upgraded.",
       "status": "externally_blocked"
     },
     {
@@ -185,43 +208,43 @@
       "severity": "P2",
       "category": "Literature / Search",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/02-literature.tex:15; knowledge/STATE.md:15",
-      "why_problematic": "No dated Scopus or Web of Science systematic search has been run.",
-      "required_fix": "Execute dated Scopus/WoS search with logged queries, hit counts, and screening flow before submission.",
+      "why_problematic": "No dated Scopus or Web of Science systematic search completed.",
+      "required_fix": "Run and log dated Scopus/WoS query strings, hit counts, and screening flow via library access.",
       "owner_track": "Human / Library",
-      "verification_criterion": "Dated search export logged in SOURCES.md and V3 literature section.",
+      "verification_criterion": "Dated Scopus/WoS export logged.",
       "status": "externally_blocked"
     },
     {
       "id": "LIT-05",
       "severity": "P2",
       "category": "Literature / Screening",
-      "affected_file_or_claim": "knowledge/SOURCES.md; knowledge/STATE.md:15 (6 maybe records)",
-      "why_problematic": "Six optical/adhesion records (ahmed2019structures, jurkovic2005ccd, holst2022pipeline, thakre2019vision, ercetin2024processing, mian2019sampling) remain untriaged.",
-      "required_fix": "Screen and mark include/exclude with documented rationale.",
+      "affected_file_or_claim": "knowledge/SOURCES.md; knowledge/STATE.md:15 (6 maybe items)",
+      "why_problematic": "6 optical/adhesion items remain untriaged.",
+      "required_fix": "Screen abstracts/full texts and assign include/exclude with rationale.",
       "owner_track": "Literature / Team",
-      "verification_criterion": "All 6 records resolved in SOURCES.md prior to pilot.",
+      "verification_criterion": "All 6 rows resolved in SOURCES.md.",
       "status": "open"
     },
     {
       "id": "LIT-06",
       "severity": "P2",
       "category": "Standards / Full Text",
-      "affected_file_or_claim": "knowledge/CLAIMS.md (C221-C226)",
-      "why_problematic": "Six standards/statistical foundations (iso8688_2_1989, jcgm100_2008, bland1986agreement, lakens2017equivalence, shrout1979intraclass, burdick2003msa) are VERIFIED-ABSTRACT only.",
-      "required_fix": "Inspect accessible full texts (especially free BIPM JCGM 100:2008 and OA Lakens 2017) and add exact section refs.",
+      "affected_file_or_claim": "knowledge/CLAIMS.md C221-C226",
+      "why_problematic": "6 foundational references were VERIFIED-ABSTRACT only; ISO 8688-2 URL bug (16085->16092) caught in Wave 1.",
+      "required_fix": "JCGM 100:2008 and JCGM 106:2012 full texts verified via BIPM PDFs (v3/lit/evidence_matrix.md); ISO 8688-2 (catalogue only) & remaining 4 stats refs still to upgrade in knowledge/CLAIMS.md.",
       "owner_track": "Literature / Writing",
-      "verification_criterion": "CLAIMS.md rows upgraded with exact clause/section citations.",
-      "status": "open"
+      "verification_criterion": "Partial — BIPM PDFs verified; remaining refs pending.",
+      "status": "in_progress"
     },
     {
       "id": "LIT-07",
       "severity": "P2",
       "category": "Literature / Completeness",
-      "affected_file_or_claim": "knowledge/reviews/campaign-2026-12-25/peer-review-S-A3.md:62 (Shabani 2017)",
-      "why_problematic": "Shabani 2017 (10.3390/coatings7100165, NaOH turning inspection) and forward cited-by chases from Seid Ahmed 2017 / Latifzada 2013 were flagged missing.",
-      "required_fix": "Screen Shabani 2017 and run forward cited-by chases for closest turning papers.",
+      "affected_file_or_claim": "peer-review-S-A3.md:62 (Shabani 2017) & cited-by chase",
+      "why_problematic": "Shabani 2017 (10.3390/coatings7100165) and forward cited-by chases remain unscreened.",
+      "required_fix": "Check & add Shabani 2017 if relevant; run forward cited-by chase.",
       "owner_track": "Literature",
-      "verification_criterion": "Screened and recorded in SOURCES.md and V3 Table II if included.",
+      "verification_criterion": "Screened & recorded in SOURCES.md.",
       "status": "open"
     },
     {
@@ -229,10 +252,10 @@
       "severity": "P3",
       "category": "Bib / Registry",
       "affected_file_or_claim": "knowledge/reviews/ref-check.md:9-10",
-      "why_problematic": "zhao2020specific (HTTP 404) and insperger2007delay (2006 vs 2007) remain in refs/library.bib (uncited in V2).",
-      "required_fix": "Annotate or clean metadata if entries remain in library.bib.",
+      "why_problematic": "zhao2020specific (HTTP 404) and insperger2007delay (year 2006 vs 2007) remain in legacy refs/library.bib.",
+      "required_fix": "Clean or annotate DOI/year in refs/library.bib (outside v3/ write scope).",
       "owner_track": "Literature",
-      "verification_criterion": "ref-check.md documents resolved disposition.",
+      "verification_criterion": "ref-check.md resolved cleanly.",
       "status": "open"
     },
     {
@@ -240,10 +263,10 @@
       "severity": "P1",
       "category": "Experiments / Pilot",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/06-results.tex:11; 05-methods.tex:12",
-      "why_problematic": "Pilot does not test whether naturally worn deposit-free/low-deposit controls can actually be generated at the chosen speeds/supplier stream.",
-      "required_fix": "Add worn-control feasibility test with pass/fail/inconclusive gates and fallback estimand (v3/design/blocker_A_controls.md).",
+      "why_problematic": "Pilot lacked explicit worn-control feasibility test & pass/fail/inconclusive gates.",
+      "required_fix": "Prespecified 8 Pilot Gates written in v3/protocol/physical_protocol.md section 4.2; execution awaits lab access (RES-01).",
       "owner_track": "Track 3 + Lab",
-      "verification_criterion": "Pilot gate sheet signed prior to main-campaign commitment.",
+      "verification_criterion": "Protocol complete; physical pilot unexecuted.",
       "status": "in_progress"
     },
     {
@@ -251,32 +274,32 @@
       "severity": "P1",
       "category": "Experiments / Protocol",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:26",
-      "why_problematic": "R18/R19 yielded 0/11 automated alignment/datum passes on CT017; V2 omits indexed physical fiducial outside zone B and separate p_j vs q_j contrast reporting.",
-      "required_fix": "Specify indexed fiducial/kinematic seating test on no-cut repeats and report p_j and q_j contrasts separately.",
-      "owner_track": "Track 2 + Lab",
-      "verification_criterion": "Pilot passes pre-specified registration residual and no-cut repeatability gate.",
-      "status": "open"
+      "why_problematic": "R18/R19 showed 0/11 automated silhouette/datum passes on CT017; lacked indexed physical fiducial outside zone B.",
+      "required_fix": "E04 diagnosed bar pollution & proved masked SIFT+RANSAC (TRE=0.117 um) for same-visit QC while 0->t collapses (0/11 reproduced). Physical indexed fiducial & no-cut repeat gate await lab access.",
+      "owner_track": "Wave 2 Track A + Lab",
+      "verification_criterion": "E04 complete; physical fiducial pending lab.",
+      "status": "in_progress"
     },
     {
       "id": "EXP-03",
       "severity": "P2",
       "category": "Experiments / Sheet",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/08-appendix.tex:30 (Table XII)",
-      "why_problematic": "Blank recording sheet omits boundary-intersection flag, 7 missingness outcome states, 5 operational rule states, and control-tier code (1-4).",
-      "required_fix": "Update V3 bench sheet to include all required eligibility, outcome, control-tier, and rule-state fields.",
-      "owner_track": "Writing / Track 3",
-      "verification_criterion": "Updated Table XII cross-checked against V3 protocol.",
-      "status": "open"
+      "why_problematic": "Lacked boundary-intersection flag, 7 missingness states, 5 rule states, and 4 control tiers.",
+      "required_fix": "Added complete printable Forms P0-P6 in v3/protocol/recording_templates.md covering all required fields.",
+      "owner_track": "Wave 2b (mech-protocol)",
+      "verification_criterion": "v3/protocol/recording_templates.md verified.",
+      "status": "closed"
     },
     {
       "id": "EXP-04",
       "severity": "P2",
       "category": "Experiments / Risks",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/07-conclusions.tex:98-112 (Table X)",
-      "why_problematic": "Risk register omits (a) inability to generate/find worn controls and (b) insufficient positive events for predictive cleaning-rule validation.",
-      "required_fix": "Add both risk rows with concrete mitigations and fallback deliverables.",
+      "why_problematic": "Legacy proposal risk register omits worn-control failure and insufficient positive events for ML cleaning rule.",
+      "required_fix": "Add both rows with concrete fallback deliverables when syncing V3 LaTeX proposal.",
       "owner_track": "Track 3 / Writing",
-      "verification_criterion": "Added to V3 Risk Register.",
+      "verification_criterion": "Pending docs/bachelors-proposal-v3/ integration.",
       "status": "open"
     },
     {
@@ -284,10 +307,10 @@
       "severity": "P2",
       "category": "Experiments / Tolerance",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/01-background.tex:10; knowledge/STATE.md:16",
-      "why_problematic": "Provisional delta = 15 um (5% of 0.30 mm) is unconfirmed by supervisor and lacks sensitivity sweep across 5, 10, 15, 20, 30 um.",
-      "required_fix": "Complete tolerance sensitivity sweep (Track 1 E11) and obtain supervisor sign-off on primary delta.",
-      "owner_track": "Track 1 (stats-design) + Supervisor",
-      "verification_criterion": "v3/stats/tolerance_sensitivity.py complete; supervisor signs delta.",
+      "why_problematic": "Provisional delta = 15 um unconfirmed by supervisor; sensitivity sweep absent in V2.",
+      "required_fix": "E11 sweep complete (v3/stats/tolerance_sensitivity.py, delta in {5,10,15,20,30} um); awaiting supervisor sign-off on primary delta.",
+      "owner_track": "Track 1 + Supervisor",
+      "verification_criterion": "test_stats.py (12/12) pass; supervisor sign-off pending.",
       "status": "in_progress"
     },
     {
@@ -295,10 +318,10 @@
       "severity": "P2",
       "category": "Experiments / Soft Removal",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:55",
-      "why_problematic": "Soft-mechanical subset (8-12 corners) is unsized, lacks order/blinding control, and omits post-stylus wear-damage check.",
-      "required_fix": "Specify exact subset protocol, optical recheck criteria, and label exploratory/feasibility.",
+      "why_problematic": "Unsized, lacks blinding/order control and post-stylus wear-damage check.",
+      "required_fix": "Outlined as exploratory option in v3/protocol/physical_protocol.md; blinding/order/stylus-damage empirical test pending lab access.",
       "owner_track": "Track 3 / Lab",
-      "verification_criterion": "Updated protocol section reviewed in V3.",
+      "verification_criterion": "Pending empirical protocol sign-off.",
       "status": "open"
     },
     {
@@ -306,21 +329,21 @@
       "severity": "P2",
       "category": "Consistency / Proposal",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/07-conclusions.tex:38-51 vs 60",
-      "why_problematic": "Table VII lists Track A as 24+12 (2:1 unbalanced), which does not appear in balanced-only Table VI.",
-      "required_fix": "Align Table VI, Table VII, and Track A/B prose to the single V3 design table from Track 1.",
-      "owner_track": "Track 1 + Writing",
-      "verification_criterion": "Zero sample-size mismatches across V3 text and tables.",
-      "status": "open"
+      "why_problematic": "Track A 24+12 absent from balanced-only Table VI; narrative blurs Track A & B.",
+      "required_fix": "Reconciled in v3/stats/REPORT.md, v3/protocol/physical_protocol.md, and v3/RESULTS_SUMMARY.md (54/36/8, recruited 68/45/10; +-4.00 retired).",
+      "owner_track": "Track 1 + Track B",
+      "verification_criterion": "Zero mismatches across V3 docs & JSONs.",
+      "status": "closed"
     },
     {
       "id": "WRITE-02",
       "severity": "P2",
       "category": "Consistency / Repo",
       "affected_file_or_claim": "docs/bachelors-proposal/README.md:46; knowledge/STATE.md:17",
-      "why_problematic": "Four unused legacy .tex files (02-process.tex, 02-monitoring.tex, 04-objectives.tex, 09-register.tex) remain on disk.",
-      "required_fix": "Human decides whether to retain, move to legacy/, or delete (do not delete without explicit approval per Rule 8).",
+      "why_problematic": "4 unused legacy .tex files remain on disk.",
+      "required_fix": "Human decides whether to archive/move/delete (do NOT delete without explicit approval).",
       "owner_track": "Human / Writing",
-      "verification_criterion": "Decision recorded in DECISIONS.md.",
+      "verification_criterion": "Decision logged in DECISIONS.md.",
       "status": "open"
     },
     {
@@ -328,21 +351,21 @@
       "severity": "P2",
       "category": "Presentation / Flowchart",
       "affected_file_or_claim": "docs/bachelors-proposal/figures/workflow_tikz.tex:16-46",
-      "why_problematic": "Contains inverted g1 gate, unsubstantiated +-50 um g2 bound, and unsafe o5 'else no-clean ok' exit.",
-      "required_fix": "Redraw V3 Fig. 3 from v3/design/decision_flowchart_v3.mmd.",
+      "why_problematic": "Old g1 inverted gate, g2 +-50 um bounds, and o5 unsafe 'else no-clean ok' appear in V2 Fig. 3.",
+      "required_fix": "Mermaid spec rebuilt in v3/design/decision_flowchart_v3.mmd; LaTeX/TikZ redraw pending in proposal build.",
       "owner_track": "Writing",
-      "verification_criterion": "Visual inspection matches blocker_D_safe_rule.md.",
-      "status": "open"
+      "verification_criterion": "Mermaid ready; TikZ redraw pending.",
+      "status": "in_progress"
     },
     {
       "id": "WRITE-04",
       "severity": "P3",
       "category": "Metadata",
       "affected_file_or_claim": "docs/bachelors-proposal/metadata.tex:5-7",
-      "why_problematic": "StudentNames, Institution, and SupervisorName are empty.",
-      "required_fix": "Populate before formal institutional submission.",
+      "why_problematic": "StudentNames, Institution, and SupervisorName are blank.",
+      "required_fix": "Populate prior to formal institutional submission.",
       "owner_track": "Human",
-      "verification_criterion": "Populated fields present in submission PDF.",
+      "verification_criterion": "Populated fields verified in submission build.",
       "status": "externally_blocked"
     },
     {
@@ -350,43 +373,43 @@
       "severity": "P3",
       "category": "Portability",
       "affected_file_or_claim": "docs/bachelors-proposal/README.md:50-52",
-      "why_problematic": "Documents Windows-only 'py -3.12' command syntax.",
-      "required_fix": "Add cross-platform python3 / venv commands.",
-      "owner_track": "Writing",
-      "verification_criterion": "Commands verified on macOS/Linux and documented for Windows.",
-      "status": "open"
+      "why_problematic": "Used Windows-only 'py -3.12' commands.",
+      "required_fix": "Documented & verified cross-platform macOS/Linux .venv/bin/python + Windows PowerShell commands in v3/README.md & v3/run_all_tests.sh.",
+      "owner_track": "Wave 4 Track B",
+      "verification_criterion": "bash v3/run_all_tests.sh verified (78/78 pass).",
+      "status": "closed"
     },
     {
       "id": "WRITE-06",
       "severity": "P3",
       "category": "Consistency / Code",
       "affected_file_or_claim": "scripts/deposit_contrast.py",
-      "why_problematic": "Legacy V2 script encodes inverted gate, single-mean check, +-50 um default, and 0.87 um registration term.",
-      "required_fix": "Supersede or update with verified v3/stats/ and v3/uncertainty/ modules during V3 integration wave.",
-      "owner_track": "Integrator (Wave 2+)",
-      "verification_criterion": "All V3 numbers reproduce from V3 codebase with passing pytest suite.",
-      "status": "open"
+      "why_problematic": "Legacy V2 script encodes inverted gate, single-mean bug, +-50 um default, and 0.87 um reg. term.",
+      "required_fix": "Superseded inside v3/ by verified modules (v3/stats/, v3/uncertainty/, v3/experiments/), master v3/experiment_manifest.json, and v3/verify_artifacts.py.",
+      "owner_track": "Wave 1-4 Integrator",
+      "verification_criterion": "78/78 tests pass & verify_artifacts.py PASS.",
+      "status": "closed"
     },
     {
       "id": "WRITE-07",
       "severity": "P3",
       "category": "Audit / AI Disclosure",
       "affected_file_or_claim": "docs/bachelors-proposal/sections/07-conclusions.tex:20",
-      "why_problematic": "General AI disclosure should cite exact V3 verification manifests and clarify non-equivalence to external peer review.",
-      "required_fix": "Update disclosure minimally for V3 outputs.",
-      "owner_track": "Writing",
-      "verification_criterion": "Present in V3 release.",
-      "status": "open"
+      "why_problematic": "General AI disclosure lacked manifest references & non-equivalence to peer review.",
+      "required_fix": "Expanded disclosure, provenance, license boundaries, and limitations in v3/RESEARCH_INTEGRITY.md.",
+      "owner_track": "Wave 4 Track B",
+      "verification_criterion": "Verified in v3/RESEARCH_INTEGRITY.md.",
+      "status": "closed"
     },
     {
       "id": "RES-01",
       "severity": "P3",
       "category": "Physical Resources",
-      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:34-50 (Table III); 07-conclusions.tex:69-77 (Table VIII)",
-      "why_problematic": "No lathe, bar stock, inserts, named supplier, microscope, fixture, EHS/SDS/fume hood, 3D/SEM-EDS bookings, or budget quotes secured.",
-      "required_fix": "Secure lab access, hardware specs, EHS sign-off, reader consent, and quotes prior to pilot start.",
+      "affected_file_or_claim": "docs/bachelors-proposal/sections/05-methods.tex:34-50; 07-conclusions.tex:69-77",
+      "why_problematic": "No lathe, bar stock, inserts, supplier, microscope, stage micrometer, fixture, EHS/SDS/fume hood, 3D/SEM-EDS bookings, or vendor quotes secured.",
+      "required_fix": "Secure lab access, hardware specs, EHS approval, reader consent, and local INR vendor quotes before pilot start.",
       "owner_track": "Human / Lab",
-      "verification_criterion": "Signed Table III and populated Table VIII.",
+      "verification_criterion": "Signed Table III & populated Table VIII.",
       "status": "externally_blocked"
     },
     {
@@ -394,10 +417,10 @@
       "severity": "P3",
       "category": "Schedule / Venue",
       "affected_file_or_claim": "knowledge/STATE.md:23; 07-conclusions.tex:83-93",
-      "why_problematic": "Human brief and target venue undecided (Machines special issue deadline 31 March 2027); 16-week schedule assumes immediate Week 1 approvals.",
-      "required_fix": "Confirm venue, realistic deadline, and lab calendar.",
+      "why_problematic": "Target venue & M1/M2/M3 calendar deadlines undecided (Machines special issue 31 Mar 2027).",
+      "required_fix": "Confirm human brief, submission deadline, and realistic lab-booking calendar.",
       "owner_track": "Human / Supervisor",
-      "verification_criterion": "Dated venue and schedule decision recorded in DECISIONS.md.",
+      "verification_criterion": "Dated schedule & venue decision logged.",
       "status": "externally_blocked"
     }
   ]
