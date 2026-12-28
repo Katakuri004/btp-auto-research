@@ -107,12 +107,15 @@ def main():
         for r in c + e:
             r["lo"], r["hi"] = r["mid"] - s * (r["mid"] - r["lo"]), r["mid"] + s * (r["hi"] - r["mid"])
             r["krig_lo"], r["krig_hi"] = r["krig"] - sk * r["krig_sd"], r["krig"] + sk * r["krig_sd"]
-        # widest band for which calibration error stays at the target
+        # widest band for which calibration error stays at the target, calibration inserts weighted equally
+        n = {q: sum(r["h"].sum() for r in c if r["parent"] == q) for q in ca}
         b = np.concatenate([(r["hi"] - r["lo"])[r["h"]] for r in c]) / 2
         d = np.concatenate([np.abs(r["mid"] - r["y"])[r["h"]] for r in c])
+        w = np.concatenate([np.full(r["h"].sum(), 1 / n[r["parent"]]) for r in c])
         i = b.argsort()
-        ok = np.where((d[i].cumsum() / np.arange(1, len(d) + 1) <= TARGET) & (np.arange(len(d)) >= .1 * len(d)))[0]
-        tau = float(b[i][ok[-1]]) if len(ok) else float(np.quantile(b, .1))
+        cw = w[i].cumsum()
+        ok = np.where(((d * w)[i].cumsum() / cw <= TARGET) & (cw >= .1 * cw[-1]))[0]
+        tau = float(b[i][ok[-1]]) if len(ok) else float(b[i][np.searchsorted(cw, .1 * cw[-1])])
         for r in e:
             r["ans"] = (r["hi"] - r["lo"]) / 2 <= tau
             r["fold"] = f
