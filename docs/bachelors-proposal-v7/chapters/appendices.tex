@@ -1,0 +1,143 @@
+\chapter{Laboratory Record for One Insert}\label{app:sheet}
+
+Use one record per insert. Leave an unavailable numerical entry blank and record its reason. The accompanying worksheet holds the three mounting records for one state. The original photographs remain linked to the insert by their file identifiers.
+
+\begin{tabblock}{Specimen and image record}{Fields to complete at the machine and microscope.}{tab:form}
+\renewcommand{\arraystretch}{1.48}
+\begin{tabularx}{\linewidth}{@{}L{53mm}Y@{}}
+\toprule
+Entry & Record\\
+\midrule
+Insert ID, corner, grade, lot & \hrulefill\\
+Workpiece heat, hardness, diameter & \hrulefill\\
+Machine, holder, overhang & \hrulefill\\
+$V_c$, $f$, $a_p$, coolant condition & \hrulefill\\
+Passes, time in cut, stop reason & \hrulefill\\
+Grader codes and classification & \hrulefill\\
+Calibration ID, $s$, span $L$ & \hrulefill\\
+Treatment record and exposure & \hrulefill\\
+Residue, surface damage, review & \hrulefill\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\begin{tabblock}{Mounting record for the paired inspection}{Summary after the individual readings. Enter widths and maximum local displacement in micrometres.}{tab:mount}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}L{30mm}YL{21mm}L{24mm}L{25mm}@{}}
+\toprule
+State & Image ID & Time & Max.\ $e_j$ & Mean $M_m$\\
+\midrule
+Untreated 1 & & & &\\\midrule
+Untreated 2 & & & &\\\midrule
+Untreated 3 & & & &\\\midrule
+Treated 1 & & & &\\\midrule
+Treated 2 & & & &\\\midrule
+Treated 3 & & & &\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+Station numbers lost and reason \enspace\hrulefill
+
+Reviewer \enspace\hrulefill\hspace{10mm} Date \enspace\rule{35mm}{0.4pt}
+
+\chapter{Uncertainty Calculation}\label{app:budget}
+
+Table~\ref{tab:terms} gives the standard uncertainties of the state means in the reference calculation. They are assumed values for planning. Each row contributes $u_0^2+u_1^2-2\rho u_0u_1$. The calculation treats separate rows as independent. A contribution entered in one column only acts once on the difference.
+
+\begin{tabblock}{Components used in the reference uncertainty calculation}{Standard uncertainties in $\mu$m and correlation between states, rounded. Source \sourceid{9}.}{tab:terms}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Contribution & $u_0$ & $u_1$ & $\rho$\\
+\midrule
+Pixel calibration & 0.8660 & 0.8660 & 0.95\\
+Shared calibration drift & 0.2887 & 0 & 0\\
+Optical diffraction & 0.3753 & 0.3753 & 0.25\\
+Magnification & 0.5196 & 0.5196 & 0.90\\
+Edge location & 0.8660 & 0.8660 & 0\\
+Wear boundary & 0.7348 & 0.4082 & 0\\
+Reader & 1.8227 & 1.8227 & 0.15\\
+Registration & 2.8868 & 0 & 0\\
+Remounting & 2.8868 & 2.8868 & 0\\
+Illumination & 0.3464 & 0.3464 & 0.20\\
+Focus and depth of field & 0.5657 & 0.5657 & 0\\
+Lens distortion & 0.2887 & 0.2887 & 0.90\\
+Common edge selection & 1.7321 & 1.7321 & 1.00\\
+Short-term repeatability & 0.4619 & 0.4619 & 0\\
+Treatment contribution & 0 & 1.0000 & 0\\
+Incomplete boundary & 0.2887 & 0 & 0\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The archived variances are 26.3432 and 18.4699\,$\mu\mathrm{m}^2$. The covariance is 4.5881\,$\mu\mathrm{m}^2$. Substitution in Eq.~\eqref{eq:gum} gives
+\[
+ u_\Delta=\sqrt{26.3432+18.4699-2(4.5881)}=5.970\um .
+\]
+The archived simulation of 250,000 draws gave $5.962\um$. This is an internal check on the calculation. The provisional incomplete-boundary term cannot be used to fill a missing station. The pilot will record missingness directly and revise the budget using only components supported by measurement.
+
+\chapter{Checks Before a Larger Trial}\label{app:questions}
+
+The questions below connect the design to the records needed at the semester review. They can be answered even if the observed difference between groups is small.
+
+\begin{tabblock}{Review questions and the record required for each}{Evidence to bring to the laboratory review.}{tab:checks}
+\begin{tabularx}{\linewidth}{@{}L{52mm}Y@{}}
+\toprule
+Question & Record required\\
+\midrule
+Was the same location recovered? & Grid and flank residuals at all eleven stations. Include the maximum, direction and failed attempts.\\
+How much did the reading move without cleaning? & The same-day $R$ values, all three mounting means and the reader range before treatment.\\
+Could the treatment have disturbed the tool? & The four unused controls, worn clear controls and any paired profiles or elemental maps.\\
+Which tools are missing from the final comparison? & Numbers screened, enrolled, complete, comparable and usable in each group. Record every loss.\\
+How much did the reading change? & The individual $\Delta_i$ and $A_i$, the contrast $D$, its interval where justified and the effect of removing one insert at a time.\\
+Does the answer depend on how the land was sampled? & Original station traces, midpoint calculation and locations of abrupt jumps.\\
+What would the next study require? & Actual machining and microscope time, insert and material cost, recovery and observed between-insert variation.\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\subhead{Records and access}
+Keep raw laboratory images and the link between insert and reader identifiers in the local project archive. A separate release can contain approved, de-identified results after review. The public inputs and code listed below allow the preliminary calculations to be checked without access to laboratory records.
+
+\chapter{Record for the Photograph Pairs}\label{app:pairs}
+
+The twelve pairs below were fixed before reading. All views are at $150\times$. The marked length is the part of the edge labelled as adhesion in the first view and readable in the second.
+
+\begin{tabblock}{Photograph pairs chosen for reading}{Cutting times in seconds and marked length in micrometres. Source \sourceid{12}.}{tab:twelve}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}rYrrr@{}}
+\toprule
+Pair & Edge & First view & Second view & Marked length\\
+\midrule
+1 & CT011\_1 & 90 & 120 & 110\\
+2 & CT011\_1 & 330 & 360 & 442\\
+3 & CT011\_1 & 420 & 450 & 140\\
+4 & CT012\_4 & 30 & 60 & 226\\
+5 & CT012\_4 & 150 & 180 & 162\\
+6 & CT012\_4 & 300 & 330 & 494\\
+7 & CT012\_4 & 360 & 390 & 314\\
+8 & CT012\_4 & 510 & 540 & 272\\
+9 & CT012\_4 & 600 & 630 & 130\\
+10 & CT012\_4 & 720 & 750 & 156\\
+11 & CT012\_4 & 780 & 810 & 160\\
+12 & CT013\_2 & 210 & 240 & 688\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\begin{tabblock}{Reading record for one photograph}{Complete one record for each of the 24 coded photographs. Do not consult the other view.}{tab:readsheet}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}L{62mm}Y@{}}
+\toprule
+Entry & Record\\
+\midrule
+Photograph code and reader code & \hrulefill\\
+Metal visible in the indicated stretch? & Yes \quad / \quad No \quad / \quad Cannot tell\\
+Trace of the visible upper edge & File \enspace\hrulefill\\
+Trace of the wear border & File \enspace\hrulefill\\
+Positions that cannot be read, and why & \hrulefill\\
+Start and finish time & \hrulefill\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}

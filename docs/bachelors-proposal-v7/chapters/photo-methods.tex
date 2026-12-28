@@ -1,0 +1,104 @@
+\section{Order of the work}
+
+The project has two parts. The photograph study uses public images and can begin at once. The laboratory pilot needs a lathe, inserts, a microscope and an approved treatment, and access to these is not yet confirmed. A completed test of an image network comes before both. Its result decided what the photograph study should ask.
+
+\begin{tabblock}{Parts of the project}{Material, question and present state of each part.}{tab:parts}
+\begin{tabularx}{\linewidth}{@{}L{25mm}YYL{31mm}@{}}
+\toprule
+Part & Material & Question & State\\
+\midrule
+Network test & Public photographs of nine worn inserts with simulated deposits & Can one photograph show where the border lies under a deposit? & Complete. See Chapter~\ref{ch:results}\\
+Photograph study & Twelve pairs of public photographs from three edges & How does a reading change when marked metal leaves the tool? & Supplied outlines examined. Readings to be made\\
+Laboratory pilot & Twenty worn and four unused inserts & How much does a reading change after controlled removal, and how often can it be repeated? & Proposed, subject to access\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The parts cannot replace one another. In the public photographs the metal leaves the tool during a further 30\,s of cutting, so the tool also wears between the two views. In the laboratory pilot the tool does not cut between them. The photograph study can show the direction of an effect and test the reading method. The pilot can measure the effect of removal by itself.
+
+If the laboratory remains unavailable, the project ends with the photograph study and the network test. The pilot then stands as a design ready for use.
+
+\clearpage
+\section{Pairs of photographs from a cutting history}
+
+ExtraDrey photographs the same edge after each cutting interval \cite{schibsdat2026extradrey}. Some of its photographs come with a mask which assigns each pixel to the background, the tool, flank wear or adhesion. Where adhesion is marked in one photograph and absent from the same stretch in the next, the two views form a natural pair.
+
+\begin{tabblock}{Selection of natural pairs}{Rules applied to the supplied $150\times$ masks. The counts were fixed before any reading by the group.}{tab:pairs}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}
+\toprule
+Step & Photographs\\
+\midrule
+Worn views with at least $30\um$ of marked adhesion & 35\\
+Next view aligned, with at least $100\um$ of the marked stretch readable and no longer marked & 22\\
+From edge CT011\_1 & 3\\
+From edge CT012\_4 & 18\\
+From edge CT013\_2 & 1\\
+\midrule
+Chosen for reading & 12\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The twelve are all four from CT011\_1 and CT013\_2 and eight from CT012\_4, spread evenly over its cutting time. Appendix~\ref{app:pairs} lists them. The other ten are kept in reserve. The pair in Fig.~\ref{fig:pair} is used for practice and is excluded from the count.
+
+The views are aligned by matching the surface texture of the flank in windows $400\um$ long. The match uses the area below the edge, most of which is unworn. A pair is rejected if fewer than two windows agree on the shift along the edge within $20\um$.
+
+A label may change although the metal has stayed. Two readers must therefore confirm each pair by eye. They report whether metal is visible in the marked stretch at each visit. A pair is confirmed if both see it in the first view and neither sees it in the second. If fewer than six of the twelve are confirmed, the group will report that count and stop this part of the work.
+
+\clearpage
+\section{Reading the pairs}
+
+Two members of the group who have not worked on the pair analysis will read the 24 photographs independently. The order is shuffled, and the names, cutting times and matching views are hidden. On each photograph a reader traces the visible upper edge and the lower border of the wear land. Time the first five readings and use them to plan the rest.
+
+Let $v(x)$ be the apparent width at position $x$, measured from the visible edge to the wear border. Let $v_0$ and $v_1$ refer to the first and second views. Write $M$ for the marked stretch and $C$ for the clear stretches of the same edge. The change on the marked stretch, less the change on the clear ones, is
+\begin{equation}\label{eq:natural}
+ G=\bigl(\overline{v_1}-\overline{v_0}\bigr)_{M}-\bigl(\overline{v_1}-\overline{v_0}\bigr)_{C}.
+\end{equation}
+The clear stretches have been through the same cutting interval, the same movement of the insert and the same change of lighting. A negative value means that the land looked wider while the metal was there.
+
+\begin{tabblock}{Quantities taken from each pair}{Each is averaged over the two readers and also reported for each reader.}{tab:natural}
+\begin{tabularx}{\linewidth}{@{}L{38mm}Y@{}}
+\toprule
+Quantity & Purpose\\
+\midrule
+$G$ from the visible edge & The change a reader would see without knowing where the original edge was.\\
+$G$ from a fitted edge & The same change after replacing the visible edge with a smooth line through the clear stretches. It shows whether a better reference removes the effect.\\
+Shift of each line & Separates movement of the upper edge from movement of the wear border.\\
+Difference between readers & Shows whether metal makes the reading less repeatable.\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+Show every pair and the average for each edge. Three edges are too few for an interval that describes other tools, and eight of the twelve pairs share one edge. The $15\um$ working spread used for the pilot serves here as a guide to practical size.
+
+\clearpage
+\section{Network test with simulated deposits}
+
+The test asked whether a photograph holds information about a covered border beyond its two visible ends. No public pair shows a turning insert before and after cleaning (Table~\ref{tab:data}). Patches of real worn texture were therefore pasted over borders that were known from the supplied masks.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\compact\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ box/.style={draw=black!75,line width=.65pt,align=center,inner sep=4pt,font=\fontsize{10.2}{12.2}\selectfont,minimum height=1.28cm,text width=4.15cm},
+ net/.style={box,fill=black!7},
+ link/.style={-{Stealth[length=2.1mm]},line width=.7pt}]
+\node[box] (a) at (0,0) {\textbf{Photograph}\\$150\times$ or $100\times$};
+\node[box] (b) at (5,0) {\textbf{Straighten the edge}\\$2\um$ per pixel};
+\node[box] (c) at (10,0) {\textbf{Cover part of it}\\simulated deposit};
+\node[net] (d) at (10,-2) {\textbf{First pass}\\read the visible border};
+\node[box] (e) at (5,-2) {\textbf{Straight line}\\across the covered part};
+\node[net] (f) at (0,-2) {\textbf{Second pass}\\same network, line added};
+\node[box] (g) at (0,-4) {\textbf{Border and 90\% band}\\at every position};
+\node[box] (h) at (5,-4) {\textbf{``Cannot tell''}\\where the band is too wide};
+\node[box] (i) at (10,-4) {\textbf{Score}\\against the supplied mask};
+\draw[link] (a)--(b);\draw[link] (b)--(c);\draw[link] (c)--(d);\draw[link] (d)--(e);\draw[link] (e)--(f);\draw[link] (f)--(g);\draw[link] (g)--(h);\draw[link] (h)--(i);
+\end{tikzpicture}
+\captionof{figure}[Processing steps in the network test]{Processing steps in the network test. Shaded boxes use the network. The straight line in the middle row is also the method to beat.}
+\label{fig:network}
+\end{minipage}
+\end{center}
+
+The network is a U-Net \cite{ronneberger2015unet} with a residual encoder of 18 layers \cite{he2016residual} trained beforehand on ordinary photographs. Extra layers pass information along the edge. It has 16.9 million parameters.
+
+Seven inserts were tested in turn. The network that scored an insert had not been trained on any photograph of it. Two further inserts, CT011 and CT012, were kept out of training and development and scored once at the end. Average the error within each photograph, then within each insert, and give the inserts equal weight. The plan, written before the run, required a gain of at least $2\um$ over the straight line, with the lower end of the 95\% interval at or above that value \sourceid{11}.

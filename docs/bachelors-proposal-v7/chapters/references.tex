@@ -1,0 +1,32 @@
+\frontpage{References}
+\begingroup
+\setlength{\parskip}{0pt}
+\printbibliography[heading=none]
+\endgroup
+
+\frontpage{Data Sources}
+\begingroup\compact\raggedright
+\datasource{1}{S. Schibsdat, \emph{ExtraDrey}, TU Hamburg, 2026 \cite{schibsdat2026extradrey}. \href{https://doi.org/10.15480/882.17237}{\underline{Dataset record}}. Flank views FF and FFL from CT017\_1, CT018\_1 and CT019\_1 for image matching. Views and supplied masks of CT001 to CT006 and CT011 to CT013 for the network test and the photograph study.}
+
+\datasource{2}{\emph{Microscopic Dataset of Cutting Tool Flank Wear}. Zenodo, record 19239342. \href{https://doi.org/10.5281/zenodo.19239342}{doi:10.5281/zenodo.19239342}. Single-state images and associated tabular observations.}
+
+\datasource{3}{CTU Prague, experimental machining and edge preparation data. Zenodo, \href{https://doi.org/10.5281/zenodo.20696006}{doi:10.5281/zenodo.20696006}. Tables and annotated views from the release examined.}
+
+\datasource{4}{Vicomtech, \href{https://github.com/Vicomtech/dataset-machine-tool-wear/tree/fa7941101847541cdd31339d6481ee61d152d80f}{\underline{Machine Tool Wear dataset}}, revision fa79411. Turning features and wear labels.}
+
+\datasource{5}{\href{https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k}{\underline{ELTE-TCM-46k}}, \href{https://doi.org/10.57967/hf/6145}{doi:10.57967/hf/6145}. Documentation, metadata and sample images only.}
+
+\datasource{6}{\href{https://huggingface.co/datasets/hubtru/nonastreda}{\underline{Nonastreda mirror}}, associated Mendeley release \href{https://doi.org/10.17632/m892d2wtzh.1}{doi:10.17632/m892d2wtzh.1}. Milling metadata and sample views. The \projectlink{data}{dataset register} records the scope of all six checks.}
+
+\datasource{7}{Project \projectlink{experiments/e04_registration}{image registration experiments}. The archive supplies the recorded matches, scale estimates and missing-file trial. The source package contains the paired repeat calculation, thresholds and both sets of numerical outputs.}
+
+\datasource{8}{Project \projectlink{experiments/e08_e09_e14_sim}{wear geometry calculations}. The equal-area examples are reproduced from the rectangular profiles. The midpoint comparison is calculated in the accompanying script.}
+
+\datasource{9}{Project \projectlink{uncertainty}{uncertainty calculations}. The reference case uses three mountings, a rectangular $5\um$ bound and a Monte Carlo check with seed 20261227.}
+
+\datasource{10}{Group \GroupID, accompanying \texttt{replication} folder. The script \texttt{report.py} reads \texttt{inputs.json} and \texttt{recheck.json}, recomputes the tabulated checks and generates the charts. The blank sheet and remount checker are supplied for proposed laboratory use.}
+
+\datasource{11}{Project \href{https://github.com/Katakuri004/btp-auto-research/tree/e97f37fe148655fe8e2e609e7990b423a8f40c18/experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits}{\underline{network test}}. Frozen plan, scores for every case and report. \href{https://github.com/Katakuri004/btp-auto-research/tree/e97f37fe148655fe8e2e609e7990b423a8f40c18/hidden_boundary}{\underline{Code and step log}}. The source package holds the extracted values in \texttt{network.json}.}
+
+\datasource{12}{Group \GroupID, scripts \texttt{natural.py} and \texttt{photos.py} in the \texttt{replication} folder. The first finds the pairs and calculates the contrast from the supplied masks. The second checks the quoted values and draws the charts.}
+\endgroup

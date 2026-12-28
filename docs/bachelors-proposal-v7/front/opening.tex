@@ -1,0 +1,55 @@
+\frontpage{Candidate Declaration}
+
+We, the students of Group \GroupID, submit the proposal entitled \emph{\StudyTitle} towards the degree of Bachelor of Technology in Mechanical Engineering at \Institution, under the supervision of \Supervisor.
+
+This proposal describes the published work on which the study is based, the preliminary analysis of public images, including a trained image network, and the calculations used to plan the experiment. The readings of paired photographs, the turning trials and the laboratory measurements described in Chapter~6 are proposed work. No result in this report is presented as a measurement made on an insert treated in our laboratory.
+
+By signing below, each candidate takes responsibility for checking the sources, calculations and description of the work submitted in the group's name.
+
+\vspace{10mm}
+{\renewcommand{\arraystretch}{1.85}
+\begin{tabularx}{\linewidth}{@{}YYL{39mm}@{}}
+\toprule
+\textbf{Name} & \textbf{Roll No.} & \textbf{Signature}\\
+\midrule
+\AuthorA & \rollA & \hrulefill \\
+\AuthorB & \rollB & \hrulefill \\
+\AuthorC & \rollC & \hrulefill \\
+\AuthorD & \rollD & \hrulefill \\
+\AuthorE & \rollE & \hrulefill \\
+\bottomrule
+\end{tabularx}}
+\vspace{10mm}
+
+Place \enspace Delhi \hfill Date \enspace\rule{40mm}{0.4pt}
+
+\frontpage{Acknowledgement}
+
+We thank our supervisor, \Supervisor, Department of Mechanical Engineering, \Institution, for supervising this bachelor's project.
+
+We acknowledge Sebastian Schibsdat and the Hamburg University of Technology for making the ExtraDrey turning experiments available. The photographs taken at two magnifications made it possible to compare two views of an edge at the same point in its cutting history. The supplied wear outlines made it possible to train and test an image network.
+
+We thank Y. Seid Ahmed and co-authors for making their microscopy study available under an open licence. Their photographs show the difficulty of distinguishing transferred steel from the tool surface underneath it.
+
+\vspace{8mm}
+\textbf{Use of computational tools}
+
+The image analysis used Python and OpenCV, and the network used PyTorch. The figures and numerical checks can be reproduced from the accompanying files. AI assistance was used to organise the literature, write, run and check the code, train and score the network, and draft and typeset the text. The candidates are responsible for the final interpretation and submission.
+
+\vspace{10mm}
+\begin{flushright}
+\AuthorA, \AuthorB, \AuthorC,\\
+\AuthorD\ and \AuthorE\\
+Group \GroupID
+\end{flushright}
+
+\frontpage{Abstract}
+
+Steel that adheres to a cutting tool can alter a reading of flank wear. It may cover the outer border of the wear land. It may also project past the cutting edge from which the width is measured. A single photograph cannot always separate the metal from the wear.
+
+This project asks how much a wear reading changes when adhered metal leaves the tool. The work has two parts. The first uses public photographs of turning inserts taken after successive cutting intervals. Two readers will compare the same edge before and after marked metal disappears, with clear stretches of that edge as the control. The second is a laboratory pilot on coated carbide inserts used to turn super-duplex stainless steel. Ten worn corners with deposits and ten visibly clear ones will receive the same treatment. It will start when access to the equipment is confirmed.
+
+An image network was first trained to find a border under simulated deposits. On seven inserts left out of its training its error was $20.1\um$, against $19.8\um$ for a straight line drawn in the same photograph. It gave no useful gain. The outlines supplied with the photographs point to a different effect. In 22 pairs from three edges the land appeared $17\um$ narrower, relative to clear stretches, once the metal was gone. Most of this came from the cutting edge. The proposed readings will test that finding.
+
+\vspace{4mm}
+\textbf{Keywords}\enspace CNC turning, flank wear, coated carbide, adhered material, optical measurement, image analysis.

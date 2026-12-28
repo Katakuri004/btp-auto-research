@@ -1,0 +1,35 @@
+\section{Sequence of the experiment}
+
+Each worn insert has one permanent identity from the first photograph to the last reading. The two worn groups follow the same operations. The four unused controls bypass cutting and the measurement of a wear land.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\compact\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ record/.style={draw=black!75,line width=.65pt,align=center,inner sep=5pt,
+ font=\fontsize{10.7}{12.8}\selectfont,minimum height=1.17cm,text width=5.7cm},
+ process/.style={record,fill=black!5,text width=10.1cm},
+ link/.style={-{Stealth[length=2.1mm]},line width=.7pt}]
+\node[process] (start) at (0,0) {\textbf{Record the unworn insert}\\Fix the reference edge and identify the corner.};
+\node[process] (cut) at (0,-1.8) {\textbf{Turn to the agreed endpoint}\\Record the cutting history and classify the terminal view.};
+\node[record] (dep) at (-3.5,-3.9) {\textbf{Visible deposit}\\Ten worn corners};
+\node[record] (clear) at (3.5,-3.9) {\textbf{Visibly clear}\\Ten worn corners};
+\node[process] (pre) at (0,-6) {\textbf{Measure without cleaning}\\Reseat three times. Check all eleven positions.};
+\node[process] (post) at (0,-7.9) {\textbf{Apply the same qualified treatment}\\Check for residue and damage. Repeat the three mountings.};
+\node[record] (frac) at (-3.5,-10) {\textbf{Every enrolled insert}\\Count usable pairs and record all reasons for loss.};
+\node[record] (shift) at (3.5,-10) {\textbf{Comparable pairs}\\Measure the signed shift and compare magnitudes.};
+\draw[link] (start)--(cut);
+\draw[link] (cut.south)--++(0,-.46)-|(dep);
+\draw[link] (cut.south)--++(0,-.46)-|(clear);
+\draw[link] (dep.south)--(dep.south |- pre.north);
+\draw[link] (clear.south)--(clear.south |- pre.north);
+\draw[link] (pre)--(post);
+\draw[link] (post.south)--++(0,-.39)-|(frac);
+\draw[link] (post.south)--++(0,-.39)-|(shift);
+\end{tikzpicture}
+\captionof{figure}[Sequence of the paired turning experiment]{The proposed experiment. Both groups contribute to the recovery count. A numerical change requires comparable readings in both states.}
+\label{fig:plan}
+\end{minipage}
+\end{center}
+
+If deposit-bearing tools are all read early and controls late, a change in focus or reader practice may appear as a difference between groups. Where both groups are available, interleave their imaging sessions. Keep the order within an insert fixed and randomise the order presented to readers. Retain the times of acquisition so that any remaining order effect can be examined.

@@ -1,0 +1,104 @@
+\clearpage
+\section{How repeatable are the supplied outlines?}
+
+The masks supplied with ExtraDrey are the reference for the network test, so their own precision limits what the test can show. Six inserts have visits outlined at both magnifications. After aligning the two views the outlines were compared position by position.
+
+\begin{tabblock}{Agreement between outlines at two magnifications}{Mean absolute difference between the wear borders supplied for the $150\times$ and $100\times$ views of one visit. It includes errors of alignment and scale. Source \sourceid{11}.}{tab:outline}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Insert & Visits & Difference ($\mu$m)\\
+\midrule
+CT002 & 7 & 15.9\\
+CT003 & 6 & 12.9\\
+CT004 & 12 & 7.8\\
+CT005 & 19 & 10.8\\
+CT006 & 5 & 9.0\\
+CT013 & 19 & 5.5\\
+\midrule
+Mean of six inserts & & 10.3\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+A method scored against such outlines cannot be shown to be much better than about $10\um$ at a single position. The error in a mean width can be smaller, since local differences partly cancel.
+
+The outlines show the border visible before cleaning. An earlier paper by the same group describes labels drawn in an image annotation program, with adhesion counted as part of the wear \cite{schibsdat2025greybox}. The present release has a separate label for adhesion. How its outlines were drawn is not stated in the material examined.
+
+\clearpage
+\section{Network under simulated deposits}
+
+The network did not improve on a straight line. At the covered positions its mean absolute error was $20.1\um$. A straight line between the visible ends, read by the same network in the same photograph, gave $19.8\um$. The gain was $-0.27\um$ with a 95\% Student interval from $-1.02$ to $0.47\um$. The plan required at least $2\um$.
+
+\plot{network.pdf}{Error of the network and of a straight line}{Error at positions covered by simulated deposits, for 128 photographs of seven inserts and 43 of two withheld inserts. The short bar shows a straight line that starts from the supplied outline. Source \sourceid{11}.}{fig:error}
+
+\begin{tabblock}{Main results of the network test}{Seven inserts with equal weight. Intervals resample the inserts.}{tab:net}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Measure & Network & Straight line\\
+\midrule
+Error at covered positions ($\mu$m) & 20.1 [16.4, 23.4] & 19.8 [16.2, 23.2]\\
+Error in mean width ($\mu$m) & 8.8 & 8.7\\
+Outline inside the 90\% band & 87\% & \\
+Error where it answers ($\mu$m) & 19 & \\
+Error where it cannot tell ($\mu$m) & 34 & \\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The withheld inserts agree. The network gave 16.4 and $11.8\um$ on CT011 and CT012, against 17.1 and $11.4\um$ for the line. Under the rule set in advance the outcome is inconclusive, and a useful gain is not supported. Four of the seven inserts had been seen while the method was being developed.
+
+\clearpage
+\section{What limits the network}
+
+A straight line that starts from the supplied outline has an error of $15.0\um$. Starting from the border read by the network raises this to $19.8\um$. Reading the visible part of the border therefore costs about $5\um$. It affects the network and the straight line alike, so it explains the size of the error and not the missing gain.
+
+\begin{tabblock}{Error for different lengths of covered border}{Mean absolute error in micrometres on the seven tested inserts. Source \sourceid{11}.}{tab:gap}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Covered length ($\mu$m) & Network & Line, same photograph & Line, supplied ends\\
+\midrule
+Under 100 & 18.7 & 18.8 & 13.0\\
+100 to 200 & 19.3 & 19.1 & 13.9\\
+200 to 300 & 18.3 & 18.2 & 13.9\\
+Over 300 & 23.4 & 22.5 & 18.6\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+Three explanations remain. The surface beside a deposit may say little about the border beneath it. Seven inserts may be too few to learn from. The outlines may be too rough. The test cannot separate them, and further tuning on simulated patches would not do so either.
+
+\subhead{An earlier photograph}
+A view taken before the deposit formed might supply the missing part. In an exploratory check the border read on the preceding visit was moved into the later photograph and averaged with the straight line. On 726 of the 1,024 cases with a usable earlier view the error fell by $0.66\um$. Four of the seven inserts improved \sourceid{12}. The gain is small beside the roughness of the outlines.
+
+\subhead{Consequence}
+A straight line will be the default wherever a border is covered. The project turns to the more basic question of how real metal alters a reading.
+
+\clearpage
+\section{Where real metal sits}
+
+The simulated patches covered the wear border. The adhesion marked in the public masks seldom does. The 35 worn views contain $11.6\mm$ of edge with marked adhesion. On $0.49\mm$ of this length, about 4\%, the metal forms the lower limit of the marked area. Elsewhere the outline continues beneath it as flank wear.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\compact\centering\includegraphics[width=\linewidth]{pair.jpg}
+\captionof{figure}[Metal at the cutting edge in two successive photographs]{Edge CT012\_4 at two successive visits, straightened and aligned. White line, wear border from the supplied mask. Bars above each view, stretches marked as adhesion at 540\,s. The large deposit near $350\um$ projects past the edge and is gone at the next visit. Photographs from ExtraDrey \sourceid{1}.}
+\label{fig:pair}
+\end{minipage}
+\end{center}
+
+Much of the marked metal lies at the cutting edge and projects beyond it. This changes the problem. A deposit on the border hides one end of the measurement. A deposit on the edge moves the other end, from which the width is taken.
+
+Two cautions apply. The person who drew the outline may have judged where the border ran under thin metal. The marked photographs come from three edges on three inserts, and other steels or cutting speeds may place the metal elsewhere.
+
+\clearpage
+\section{Change in the outline when the metal is gone}
+
+The contrast in Eq.~\eqref{eq:natural} was first calculated from the supplied masks of all 22 natural pairs. On every pair the land became narrower on the marked stretch relative to the clear stretches. The mean contrast was $-17.3\um$, with a range from $-35.9$ to $-6.6\um$.
+
+\plot[.93]{edges.pdf}{Change of the supplied outlines between two visits}{Change to the next visit on stretches where metal had been marked and on clear stretches of the same edge. Each row is one of 22 pairs. A positive value is a movement into the flank. Source \sourceid{12}.}{fig:edges}
+
+Most of the change came from the upper line. Relative to the clear stretches the visible edge moved $14.4\um$ into the flank, while the wear border moved $2.9\um$ the other way. The visible edge was also found from brightness alone, without the masks. It moved by $16.1\um$, again in the same direction on all 22 pairs.
+
+The averages by edge were $-20.5$, $-16.4$ and $-24.3\um$ for CT011\_1, CT012\_4 and CT013\_2. Eighteen pairs come from CT012\_4, so 22 agreeing pairs are far fewer than 22 independent tools. The pairs were also chosen because metal was marked in the first view and absent from the second, which favours a change in this direction.
+
+These figures come from outlines drawn for another purpose. They suggest that metal at the edge makes the land look wider and that a sound edge reference would remove most of the effect. Independent readings of the twelve chosen pairs will test this.

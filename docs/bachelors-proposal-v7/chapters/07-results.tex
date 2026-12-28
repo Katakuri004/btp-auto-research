@@ -1,0 +1,242 @@
+\chapter{Results and Discussion}\label{ch:results}
+
+\section{Preliminary findings}
+
+The results in this chapter come from public turning photographs, a trained image network, a calculation of the apparent wear boundary and a model of measurement uncertainty. No insert has yet been treated or measured for the laboratory pilot, and the group has not yet read the photograph pairs.
+
+\begin{enumerate}
+\item \textbf{The choice of reference image matters.} In the recorded analysis, 48 of 49 comparisons with the preceding view passed the matching test. Only 7 of the same 49 later views passed when compared directly with the initial view. A repeat calculation gave 48 and 6 respectively.
+\item \textbf{An image label can supply convincing but incorrect matches.} A pair of different edges passed the unmasked test in the repeat calculation. Neither run accepted any of the six wrong pairs after the annotation region was excluded and the fit was restricted to the tool interior.
+\item \textbf{Two patches of the same area can give different sampled widths.} Two model protrusions each increased the continuous mean by $24\um$. The eleven-position readings gave increases of $32.7\um$ and $25.5\um$.
+\item \textbf{The proposed tolerance leaves little room for error.} The reference calculation gives an expanded uncertainty of $11.94\um$ for an individual change. A less repeatable mounting raises the model value to $22.19\um$. Both are estimates from assumed inputs.
+\item \textbf{A network did not find a covered border better than a straight line.} Its error was $20.1\um$ against $19.8\um$ on seven inserts absent from its training data.
+\item \textbf{Metal may matter most at the cutting edge.} In 22 pairs of photographs from three edges, the supplied outlines gave a land $17.3\um$ narrower, relative to clear stretches, once marked metal had gone.
+\end{enumerate}
+
+\clearpage
+
+\begin{tabblock}{Evidence used in the preliminary analysis}{What each part of the analysis can establish.}{tab:basis}
+\begin{tabularx}{\linewidth}{@{}L{36mm}YY@{}}
+\toprule
+Evidence & Quantity available & Still to be measured\\
+\midrule
+Public images & Support for matching two photographs & Same-day error after reseating\\
+Geometric model & Width implied by a stated boundary & Where a reader traces a real deposit\\
+Uncertainty model & Precision under specified assumptions & Local repeatability and treatment shift\\
+Network test & Error under simulated deposits & Error under real deposits and against a cleaned surface\\
+Supplied outlines & Change of both lines between two visits & The same change traced by independent readers\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\section{Images from three turning histories}
+
+ExtraDrey records successive views of the flank during longitudinal turning \cite{schibsdat2026extradrey}. The three selected edges have 15, 16 and 21 visits, including the first view. Each visit contains a high- and a lower-magnification image. The comparison therefore uses 52 visits and 104 photographs. Excluding the initial view of each edge leaves 49 comparisons at each magnification.
+
+\begin{tabblock}{Image matching by edge and reference view}{Number of supported comparisons in the archived analysis \sourceid{7}. The first three columns compare different cutting times. The last uses two magnifications at one time.}{tab:compare}
+\begin{tabularx}{\linewidth}{@{}L{26mm}YYYY@{}}
+\toprule
+Edge & First view, $150\times$ & First view, $100\times$ & Previous, $150\times$ & Same visit, two scales\\
+\midrule
+CT017\_1 & 1/14 & 1/14 & 14/14 & 15/15\\
+CT018\_1 & 6/15 & 9/15 & 15/15 & 16/16\\
+CT019\_1 & 0/20 & 2/20 & 19/20 & 21/21\\
+\midrule
+Total & 7/49 & 12/49 & 48/49 & 52/52\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\plot{matches.pdf}{Comparison with the first and the preceding flank views}{Archived $150\times$ comparisons. A filled square meets the count and span requirements. An open square falls short. The two rows for each edge refer to the same later images. Source \sourceid{7}.}{fig:matches}
+
+The three edges give different results even under the same matching rule. Six of the seven supported comparisons with the first high-magnification view came from CT018\_1. The 49 comparisons contain repeated observations of three edges. Treating them as 49 independent cutting tools would give a misleading impression of precision.
+
+\clearpage
+\section{How the reference affects the match}
+
+Figure~\ref{fig:inliers} shows why a recent view is useful. Even at the same cutting time, the number of consistent features depends on the image chosen as the reference. The previous view usually supplies more features in common with the later photograph.
+
+\plot{inliers.pdf}{Consistent feature matches over cutting time}{Number of distinct source positions supporting the fitted transformation on each edge at $150\times$. Curves join observed visits. Count alone does not establish spatial coverage. Source \sourceid{7}.}{fig:inliers}
+
+A chain of short comparisons might seem to solve the problem. Each transformation, however, carries its own position error. If a small displacement is repeated in the same direction, the end of the chain may be a poor estimate of the original edge. A successful match at each step gives no bound on this accumulated displacement.
+
+The laboratory design therefore keeps the photograph of the unworn edge and locates the tool from stable features outside the wear land. The intermediate images document the cutting history. They will not replace the original edge as the reference for the final width.
+
+\clearpage
+\section{Repeat calculation from the public images}
+
+The three public archives were checked against their recorded SHA-256 values before the images were decoded. The original calculation used Python 3.12.16 on macOS. A second calculation used Python 3.12.10 on Windows. Both used OpenCV 5.1.0, NumPy 2.5.5 and the same fitting code and random seed \sourceid{7}.
+
+\begin{tabblock}{Repeat calculation of image support}{Comparisons meeting all three matching conditions. Decisions were compared for each pair, as well as in total.}{tab:rerun}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Comparison & Archive & Repeat & Changed\\
+\midrule
+First to later, $150\times$ & 7/49 & 6/49 & 1\\
+First to later, $100\times$ & 12/49 & 11/49 & 1\\
+Consecutive, $150\times$ & 48/49 & 48/49 & 0\\
+Two scales, same visit & 52/52 & 52/52 & 0\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+Both changed decisions concerned CT018\_1. At 90\,s the high-magnification fit retained 56 distinct positions in each run. In the repeat calculation those positions spanned only 464 pixels horizontally. At 180\,s the lower-magnification fit had 65 positions against 67 in the archive. The repeat horizontal span was 519 pixels.
+
+\begin{tabblock}{Spatial extent of the two changed fits}{Repeat fit on CT018\_1. A fit needs at least 12 positions, 600 pixels horizontally and 200 vertically.}{tab:spans}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+First view compared with & Positions & Span $x$ (px) & Span $y$ (px)\\
+\midrule
+90\,s, $150\times$ & 56 & 464 & 422\\
+180\,s, $100\times$ & 65 & 519 & 603\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The count and vertical extent passed in both cases. The horizontal extent failed. This identifies the reason for rejection in the repeat calculation. It does not identify which difference between the two software environments changed the fitted points.
+
+The conclusion rests on the large difference between the first and the preceding reference views. That difference persists in both runs. A precise success probability for a new tool cannot be inferred from either run.
+
+\clearpage
+\section{When the wrong tools appear to match}
+
+Two different cutting edges can carry identical scale bars and printed labels. To check their influence, the three pairs of different edges were compared at 150\,s at each magnification. The six comparisons were deliberately wrong. They were repeated with the annotation strip removed and the feature search restricted to the interior of the flank.
+
+\plot{annotation.pdf}{Matched features on photographs of different edges}{Archived comparisons of different edges. The numbers 17, 18 and 19 identify the three CT histories. Each bar gives the number of distinct fitted source positions. Source \sourceid{7}.}{fig:wrong}
+
+In the archive, the unmasked fits gave 36 to 42 distinct positions. All the accepted feature matches lay in the annotation strip. None passed the full span requirement. With the interior restriction there were at most two consistent positions on any wrong pair.
+
+The repeat calculation revealed a stronger failure. The unmasked $150\times$ views of CT017\_1 and CT019\_1 returned 37 distinct positions spanning 869 by 783 pixels. The pair passed even though the tools differed. Of the raw inlier matches, 98.2\% lay in the annotation strip. The percentage refers to matches before repeated positions are combined. After masking and restricting the search, only two distinct positions remained.
+
+The example shows why a wide span alone cannot prove that the correct metal surfaces have been registered. The laboratory record will link the insert, visit and image before any feature matching. Scale bars will remain outside the search region.
+
+\clearpage
+\section{Missing images and the scale of a pixel}
+
+A separate test examined what happens when a required image is absent. A texture rule was asked to select the high-magnification view corresponding to a lower-magnification target. First the correct file was present. It was then removed from the candidate set and the comparison repeated with alternatives from nearby times.
+
+\begin{tabblock}{Selection of a corresponding view when the file is missing}{Archived selection test on two edges. The last two columns partition the trials without a correct candidate. Source \sourceid{7}.}{tab:missing}
+\begin{tabularx}{\linewidth}{@{}L{26mm}YYYY@{}}
+\toprule
+Edge & Correct file present, selected & Tests with file absent & Wrong file selected & No file selected\\
+\midrule
+CT018\_1 & 7/7 & 12 & 0 & 12\\
+CT019\_1 & 16/16 & 30 & 4 & 26\\
+\midrule
+Total & 23/23 & 42 & 4 & 38\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+All 23 present targets were selected correctly. The four false selections when the file was missing concerned three target times on CT019\_1. Several candidate sets use the same target. The ratio $4/42$ describes these attempts only. A missing file in the proposed experiment will remain missing until the original observation can be recovered.
+
+\subhead{Scale check}
+The public photographs contain a $100\um$ scale bar. Measuring the width of its intensity profile at half maximum gave the following scale estimates.
+
+\begin{tabblock}{Scale inferred from the printed image bars}{Image-bar check on 104 photographs. Values are rounded. The laboratory requires a separate calibration.}{tab:bar}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+View & Frames & Mean bar length (px) & Scale ($\mu$m/px)\\
+\midrule
+$150\times$ & 52 & 99.055 & 1.00955\\
+$100\times$ & 52 & 66.124 & 1.51232\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+Both scale estimates reproduced to the precision shown. A printed reference can be used to check the scale encoded in an image. It says nothing about how accurately the tool returns to the fixture. This is why the pilot checks a calibrated grid first and the real insert afterwards.
+
+\clearpage
+\section{Deposit shape and apparent width}
+
+Consider a rectangular patch of width $b$ along the cutting edge and height $h$ normal to it. The patch extends the visible boundary over the whole of its width. For a regular land of length $L$ the increase in the continuous mean is the added area divided by the length,
+\begin{equation}\label{eq:area}
+ \delta_{\mathrm{continuous}}=\frac{bh}{L}.
+\end{equation}
+The discrete estimate changes by $r h/11$ if the patch covers $r$ of the eleven positions. There is no reason for $r/11$ to equal $b/L$ exactly.
+
+\plot{shapes.pdf}{Equal-area protrusions sampled at eleven positions}{Two model profiles on the same $250\um$ wear land. Dots mark the apparent widths at the eleven stations. The dark part of each profile adds the same area. Dimensions are in micrometres. Source \sourceid{8}.}{fig:shape}
+
+Both patches in Fig.~\ref{fig:shape} have nominal area $24{,}000\areaunit$. On the $1\mm$ model land each adds $24\um$ to the continuous mean. The narrower patch covers three stations, including its two ends. The wider one covers seven. Their respective contributions to the sampled mean are
+\begin{equation}
+ \frac{3(120)}{11}=32.73\um,\qquad
+ \frac{7(40)}{11}=25.45\um .
+\end{equation}
+
+The difference of $7.27\um$ follows from the sampling positions, before any reader or camera error is introduced. Both examples have sharp rectangular edges and count the endpoints as covered. A real deposit may have a gradual boundary.
+
+\clearpage
+\section{Masking and the position of the sampling lines}
+
+A deposit lying inside the land changes its appearance without changing the outside boundary in this model. If a film hides $80\um$ of the land at three stations, the sampled mean moves in the opposite direction to a protrusion. It falls by $3(80)/11=21.82\um$.
+
+\plot[.90]{changes.pdf}{Model width changes for five deposit locations and shapes}{Apparent mean width minus the known mean in five geometric examples. For the straddling case only half the patch height extends beyond the boundary. Source \sourceid{8}.}{fig:changes}
+
+The same two protrusions were sampled at the ten midpoints between the original lines. The narrow one then covered two positions and the wide one six. Both gave $24\um$. The agreement follows from the chosen widths and placement.
+
+\plot[.90]{spacing.pdf}{Effect of moving the sampling lines to the midpoints}{The two sets of samples describe the same pair of model profiles. The dashed line gives the continuous area calculation. Source \sourceid{8}.}{fig:spacing}
+
+Shifting each model patch by $1\um$ along the edge removes one endpoint from the count. Both changes then become $21.82\um$. A small position error can therefore produce a much larger width error. The pilot will compare both grids on each recorded trace.
+
+\clearpage
+\section{Uncertainty in an individual change}
+
+The preliminary uncertainty budget has sixteen contributions. Its purpose is to identify which measurements deserve attention in the pilot. The reference case assumes a remount standard deviation of $5\um$ and a rectangular registration error between $-5$ and $+5\um$. These are planning inputs. Appendix~\ref{app:budget} gives the components.
+
+\plot{budget.pdf}{Contributions to the variance of the measured difference}{Reference calculation with three mountings in each state. Shares are proportions of variance, not of standard deviation. Source \sourceid{9}.}{fig:budget}
+
+The model assigns 46.8\% of the variance to remounting and 23.4\% to registration. For example, two independent means of three mountings each contribute $2(5^2)/3=16.67\areaunit$ to the variance of the difference. The rectangular term contributes $5^2/3=8.33\areaunit$ once to the difference.
+
+\begin{tabblock}{Effect of remount variation on the uncertainty estimate}{Calculated expanded uncertainty with coverage factor two. The registration model is fixed. Source \sourceid{9}.}{tab:unc}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Mountings per state & Remount SD ($\mu$m) & $U$ ($\mu$m)\\
+\midrule
+3 & 5.0 & 11.94\\
+2 & 5.0 & 13.26\\
+3 & 12.5 & 22.19\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+At $U=11.94\um$ a measured change must have magnitude below $3.06\um$ for its full interval to lie inside $\pm15\um$. At $U=22.19\um$ even a reading of zero cannot meet that condition. This concerns one corner. The uncertainty of a group mean answers a different question.
+
+\clearpage
+\section{Can the two groups be filled?}
+
+The design needs ten corners of each kind. If most inserts carry a deposit, the difficulty is finding clear controls. If deposits are uncommon, the reverse is true. Let $p$ denote the probability of a visible deposit and $X$ the number of deposit-bearing corners in $N$ independent inspections. Under a two-category model, filling both groups requires $10\leq X\leq N-10$. The probability is
+\begin{equation}
+ P_{\mathrm{fill}}=\sum_{x=10}^{N-10}\binom{N}{x}p^x(1-p)^{N-x}.
+\end{equation}
+The calculation assumes a constant probability and a clear classification on every insert. Uncertain images and early fractures would consume some of the allowance.
+
+\plot{screen.pdf}{Chance of obtaining ten inserts of each kind}{Calculated probability of filling both groups for three screening limits. The deposit fraction is an assumption. Source \sourceid{10}.}{fig:quota}
+
+With the proposed cap of 40, an assumed deposit fraction of 0.20 gives a 26.8\% chance of reaching both quotas. At fractions of 0.30 and 0.50 the values are 80.4\% and 99.9\%. Even a project with ample microscope time could run short of one class of tool.
+
+Record the mix observed during setup and the cost of obtaining the less common group. If the cap is reached, keep the incomplete sample and report the precision available. Changing the cutting speed part way through to manufacture the missing group would make the deposit comparison inseparable from a change in cutting conditions.
+
+\clearpage
+\section{What eight usable pairs would establish}
+
+Eight usable pairs out of ten meet the proposed operating target. The estimate is 80\%, but its Wilson 95\% interval extends from 49.0\% to 94.3\%. Even ten successes give a lower limit of only 72.2\%. These examples concern possible pilot outcomes. They are not counts observed in the laboratory.
+
+\plot{yield.pdf}{Precision of a recovery fraction based on ten inserts}{Wilson 95\% intervals for five possible counts in one group. Each point is the observed proportion in that example. Source \sourceid{10}.}{fig:wilson}
+
+If each insert independently has an 80\% chance of yielding a usable pair, a group of ten meets the eight-pair target with probability 67.8\%. With two independent groups of the same quality the chance of both passing is 45.9\%. A shortfall should prompt examination of the failed stations before any decision to abandon the method.
+
+\begin{tabblock}{Precision required of the clear group}{Limiting sample standard deviation of signed clear-control changes for a 90\% interval inside $\pm5\um$. The observed value must be below the unrounded limit.}{tab:clear}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Comparable clear inserts & Mean $0\um$ & Mean $2\um$\\
+\midrule
+8 & $7.46\um$ & $4.48\um$\\
+9 & $8.07\um$ & $4.84\um$\\
+10 & $8.63\um$ & $5.18\um$\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The limits follow from $(5-|\overline\Delta_c|)\sqrt{m_c}/t_{0.95,m_c-1}$ with changes expressed in micrometres. For ten clear inserts, a mean of $2\um$ leaves only $3\um$ for the interval half-width. Good recovery and adequate precision therefore need separate checks.
+
+\input{chapters/photo-results}
