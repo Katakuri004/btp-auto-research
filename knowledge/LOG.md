@@ -269,3 +269,10 @@ Project scaffold created.
 - Prepared the GitHub release of the student proposals and source packages at the user's request.
 - Preserved the earlier design review in [v3-fixes.md](../v3-fixes.md) as historical notes.
 - Checked GitHub before publication. No pull requests were open and main had no incoming commits. No private experimental files were included.
+
+## 2026-12-29 — Hidden wear-boundary network
+
+- Built and trained [hidden_boundary/](../hidden_boundary/) at the user's request: selective ExtraDrey download, edge straightening, simulated deposits, a two-pass network, baselines and insert-held-out scoring. See the [results](../hidden_boundary/RESULTS.md) and [step log](../hidden_boundary/STEPS.md).
+- New hypothesis [hidden-wear-boundary](../experiments/hidden-wear-boundary/hypothesis.json), one attempt with independent design and result reviews. Outcome inconclusive: gain −0.27 µm over a straight line from the same photograph, with +2 µm needed. A useful gain is not supported (C254).
+- ExtraDrey does contain wear and adhesion pixel masks (C253). This corrects the 27 December [vision audit](../v3/experiments/e05_e07_vision/REPORT.md), which was limited to four archives and found none. That report is unchanged.
+- The first result review asked for corrections, including an adhesion policy wrongly carried over from an earlier paper (C41) and undisclosed adhesion labels on the withheld inserts. No score changed. The human-owned brief, manuscript and private data are unchanged. Token usage UNKNOWN.
