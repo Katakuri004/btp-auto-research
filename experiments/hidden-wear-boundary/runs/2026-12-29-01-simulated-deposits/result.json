@@ -1,0 +1,132 @@
+{
+  "plan_sha256": "c00eb734b91fef83581294a4a3e3e0c0ad8ccee1547b0df78c3145fd85a632f5",
+  "design_commit": "73ba9f5a02a61c22372838db9de46796239a2e8e",
+  "executor": "claude-hidden-1",
+  "outcome": "inconclusive",
+  "decision": "retest",
+  "ready": false,
+  "summary": "On seven turning inserts absent from their training folds, the network's error at boundary points under simulated deposits was 20.11 um against 19.84 um for straight-line interpolation of the boundary it read in the same photograph. The gain was -0.27 um (bootstrap 95% -0.82 to 0.22, t -1.02 to 0.47), below the 2 um needed. Two withheld inserts gave 0.67 and -0.44 um. The mean-width error of 8.75 um equals the photo-only line's 8.74. Error is larger where the model says cannot tell on all seven inserts.",
+  "limitations": "Simulated patches. Human labels count adhesion as wear and show the visible border, not the post-cleaning boundary. Seven inserts, four seen in development, one geometry, one seed per fold, shared calibration inserts. No reader comparison. Label repeatability across magnifications is 5.5 to 15.9 um.",
+  "next_action": "Stop tuning the hidden-part network on these data. Keep interpolation as the default. Retest only on real same-edge photographs before and after cleaning with two independent readers, after the M05 prerequisites are met.",
+  "resources_used": {
+    "software": "CPython 3.12.10, PyTorch 2.11.0+cu128, OpenCV 5.1.0, NumPy, SciPy and Matplotlib.",
+    "access": "Public ExtraDrey v1.0 files and ImageNet ResNet-18 weights.",
+    "compute": "One RTX 4070 Laptop GPU, 2.61 GB peak. 51 min training for seven folds, 8 min scoring.",
+    "implementation": "hidden_boundary/ unchanged from ae7165c. extra.py added after the run for descriptive figures."
+  },
+  "artifacts": [
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/cv.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/cv-cases.csv",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/locked.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/locked-cases.csv",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/label-check.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/extra.py",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/extra.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/error-per-insert.png",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/examples.jpg",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/training-curves.png"
+  ],
+  "claims": [
+    "C12",
+    "C38",
+    "C72",
+    "C235"
+  ],
+  "metrics": [
+    {
+      "name": "Gain over photo-only interpolation at hidden points",
+      "value": -0.273560440381623,
+      "unit": "um"
+    },
+    {
+      "name": "Gain bootstrap 95% lower",
+      "value": -0.8244357168624349,
+      "unit": "um"
+    },
+    {
+      "name": "Gain bootstrap 95% upper",
+      "value": 0.2164374729682078,
+      "unit": "um"
+    },
+    {
+      "name": "Gain t 95% lower",
+      "value": -1.0151867303926345,
+      "unit": "um"
+    },
+    {
+      "name": "Gain t 95% upper",
+      "value": 0.4680658496293884,
+      "unit": "um"
+    },
+    {
+      "name": "Network hidden-point MAE",
+      "value": 20.10873658316476,
+      "unit": "um"
+    },
+    {
+      "name": "Photo-only line hidden-point MAE",
+      "value": 19.835176142783137,
+      "unit": "um"
+    },
+    {
+      "name": "True-end line hidden-point MAE",
+      "value": 15.00942029080655,
+      "unit": "um"
+    },
+    {
+      "name": "Network visible-point MAE",
+      "value": 15.139537130083356,
+      "unit": "um"
+    },
+    {
+      "name": "90% band coverage",
+      "value": 0.8715925872665998,
+      "unit": "fraction"
+    },
+    {
+      "name": "Mean-width absolute error",
+      "value": 8.754940577915736,
+      "unit": "um"
+    },
+    {
+      "name": "Mean-width bias",
+      "value": -2.0498143450490067,
+      "unit": "um"
+    },
+    {
+      "name": "Cannot-tell share",
+      "value": 0.14023829767927123,
+      "unit": "fraction"
+    },
+    {
+      "name": "MAE where answered",
+      "value": 19.136974275816392,
+      "unit": "um"
+    },
+    {
+      "name": "MAE where cannot tell",
+      "value": 34.33519596886079,
+      "unit": "um"
+    },
+    {
+      "name": "Withheld CT011 gain over photo-only interpolation",
+      "value": 0.6746414389788811,
+      "unit": "um"
+    },
+    {
+      "name": "Withheld CT012 gain over photo-only interpolation",
+      "value": -0.44183321824626987,
+      "unit": "um"
+    }
+  ],
+  "usage": [
+    {
+      "stage": "whole-turn",
+      "source": "unavailable",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_input_tokens": null,
+      "reasoning_output_tokens": null
+    }
+  ]
+}

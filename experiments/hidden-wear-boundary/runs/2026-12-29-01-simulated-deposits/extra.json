@@ -1,0 +1,75 @@
+{
+ "t_interval_95": {
+  "gain_over_photo_linear": [
+   -0.273560440381623,
+   -1.0151867303926345,
+   0.4680658496293884
+  ],
+  "gain_over_photo_krig": [
+   -0.34858450586300627,
+   -1.207607921868328,
+   0.5104389101423155
+  ],
+  "gain_over_linear": [
+   -5.09931629235821,
+   -8.061718491640784,
+   -2.1369140930756347
+  ],
+  "hidden_mae_mid": [
+   20.10873658316476,
+   15.383700126125557,
+   24.833773040203962
+  ],
+  "coverage90": [
+   0.8715925872665998,
+   0.804918124601709,
+   0.9382670499314907
+  ],
+  "mean_width_abs_error": [
+   8.754940577915736,
+   6.102143964600716,
+   11.407737191230757
+  ]
+ },
+ "mean_width_abs_error_um": {
+  "network": 8.75,
+  "photo_only_line": 8.739999771118164
+ },
+ "hidden_error_um_by_gap_width": {
+  "under 100": {
+   "gaps": 542,
+   "inserts": 7,
+   "network": 18.719999313354492,
+   "photo_only_line": 18.790000915527344,
+   "line_with_true_ends": 13.029999732971191
+  },
+  "100-200": {
+   "gaps": 470,
+   "inserts": 7,
+   "network": 19.309999465942383,
+   "photo_only_line": 19.09000015258789,
+   "line_with_true_ends": 13.930000305175781
+  },
+  "200-300": {
+   "gaps": 323,
+   "inserts": 7,
+   "network": 18.309999465942383,
+   "photo_only_line": 18.18000030517578,
+   "line_with_true_ends": 13.869999885559082
+  },
+  "over 300": {
+   "gaps": 246,
+   "inserts": 7,
+   "network": 23.420000076293945,
+   "photo_only_line": 22.469999313354492,
+   "line_with_true_ends": 18.6299991607666
+  }
+ },
+ "hidden_share_of_labelled_points": 0.16,
+ "cases_with_some_cannot_tell": 271,
+ "latency_ms_per_photo": {
+  "straighten_cpu": 158.6,
+  "network_two_passes_gpu": 29.7
+ },
+ "parameters_million": 16.9
+}
