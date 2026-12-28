@@ -48,15 +48,19 @@ def edge_datum(img, iters=500, tol=10.0, seed=0):
     r = np.random.default_rng(seed)
     p = p[r.permutation(len(p))[:600]]
     # orientation from the best straight line, then a quadratic about it
-    i, j = r.integers(0, len(p), (2, 300))
+    i, j = r.integers(0, len(p), (2, 600))
     d = p[j] - p[i]
     L = np.hypot(*d.T)
     i, d, L = i[L > 200], d[L > 200], L[L > 200]
+    k = np.abs(d[:, 1]) > .35 * L         # the camera setup always shows the edge running top to bottom
+    i, d, L = i[k], d[k], L[k]
     if not len(L):
         return None
     d = d / L[:, None]
     dist = np.abs((p[None, :, 0] - p[i, 0][:, None]) * -d[:, 1:] + (p[None, :, 1] - p[i, 1][:, None]) * d[:, :1])
     t = d[(dist < 2 * tol).sum(1).argmax()]
+    q = p[i[(dist < 2 * tol).sum(1).argmax()]]
+    p = p[np.abs((p - q) @ np.array([-t[1], t[0]])) < 150]
     o = p.mean(0)
     yy, xx = np.nonzero(tool[::16, ::16])
     if (np.array([-t[1], t[0]]) @ (np.array([xx.mean(), yy.mean()]) * 16 - o)) < 0:

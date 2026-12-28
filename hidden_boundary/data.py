@@ -5,10 +5,13 @@ import cv2, numpy as np, torch
 
 sys.path.insert(0, str(Path(__file__).parent))
 import simulate as S
+from baselines import linear
 from strip import PAD, UM
 
 ROOT = Path(__file__).resolve().parents[1] / "data/public"
-ROWS, CROP, FOLDS = 256, 512, 5
+ROWS, CROP, FOLDS = 256, 512, 7
+HUMAN = ("CT001", "CT002", "CT003", "CT004", "CT005", "CT006", "CT013")   # inserts with author masks, cross-validated
+LOCKED = {"CT011", "CT012"}       # author masks too, but fetched after the design was fixed: final test only
 
 
 def workbook():
@@ -58,22 +61,36 @@ def gate(r):
 
 
 def folds(records, k, seed=20261228):
-    """(train, calibration, test) parent sets for fold k. Human-labelled parents are spread first."""
-    hum = sorted({r["parent"] for r in records if r["human"]})
-    rest = sorted({r["parent"] for r in records} - set(hum))
-    rng = np.random.default_rng(seed)
-    order = [hum[i] for i in rng.permutation(len(hum))] + [rest[i] for i in rng.permutation(len(rest))]
-    g = [set(order[i::FOLDS]) for i in range(FOLDS)]
-    te, ca = g[k], g[(k + 1) % FOLDS]
-    return set(order) - te - ca, ca, te
+    """(train, calibration, test) insert sets for fold k: one human-labelled insert tested, two for calibration."""
+    rest = sorted({r["parent"] for r in records} - set(HUMAN) - LOCKED)
+    order = [HUMAN[i] for i in np.random.default_rng(seed).permutation(FOLDS)]
+    ca = {order[(k + 1) % FOLDS], order[(k + 2) % FOLDS]}
+    return set(order) - {order[k]} - ca | set(rest), ca, {order[k]}
 
 
-def to_input(im):
-    """uint8 BGR ROWS x W -> 4 x ROWS x W float tensor (ImageNet-normalised RGB, depth coordinate)."""
-    x = im[..., ::-1].astype(np.float32) / 255
-    x = (x - np.array([.485, .456, .406], np.float32)) / np.array([.229, .224, .225], np.float32)
-    d = np.broadcast_to(((np.arange(ROWS) - PAD) / 120 - 1)[:, None].astype(np.float32), im.shape[:2])
-    return torch.from_numpy(np.concatenate([x.transpose(2, 0, 1), d[None]]).copy())
+def to_input(im, prior=None, augment=False):
+    """uint8 BGR batch B x ROWS x W x 3 -> B x 5 x ROWS x W on im's device.
+
+    Channels: normalised RGB, depth coordinate, first guess. `prior` (B x W rows, nan = none) is drawn as a soft line.
+    """
+    x = im.flip(-1).permute(0, 3, 1, 2).float() / 255
+    B, _, H, W = x.shape
+    u = lambda lo, hi, *s: torch.rand(B, *s, device=x.device) * (hi - lo) + lo
+    if augment:
+        x = x.clamp(min=1e-4) ** u(-.3, .3, 1, 1, 1).exp() * u(.75, 1.3, 3, 1, 1) * u(.8, 1.25, 1, 1, 1)
+        g = x.mean(1, keepdim=True)
+        k = torch.where(u(0, 1, 1, 1, 1) < .3, u(0, 1, 1, 1, 1), torch.ones(B, 1, 1, 1, device=x.device))
+        x = g + (x - g) * k
+        w = torch.where(u(0, 1, 1, 1, 1) < .3, u(0, 1, 1, 1, 1), torch.zeros(B, 1, 1, 1, device=x.device))
+        x = x * (1 - w) + torch.nn.functional.avg_pool2d(x, 3, 1, 1, count_include_pad=False) * w
+        x = (x + torch.randn_like(x) * u(0, .03, 1, 1, 1)).clamp(0, 1)
+    x = (x - x.new_tensor([.485, .456, .406])[:, None, None]) / x.new_tensor([.229, .224, .225])[:, None, None]
+    d = ((torch.arange(H, device=x.device) - PAD) / 120 - 1).float()[None, None, :, None].expand(B, 1, H, W)
+    g = torch.zeros(B, 1, H, W, device=x.device)
+    if prior is not None:
+        r = torch.arange(H, device=x.device).float()[None, :, None]
+        g = torch.nan_to_num(torch.exp(-(r - prior[:, None]) ** 2 / 18), nan=0.)[:, None]
+    return torch.cat([x, d, g], 1)
 
 
 class Stream(torch.utils.data.IterableDataset):
@@ -119,14 +136,12 @@ class Stream(torch.utils.data.IterableDataset):
         hid = S.hidden(cov, y, ok)
         q = np.clip(np.round(y).astype(int) + PAD, 0, ROWS - 1)
         near = cov[q, np.arange(CROP)] & ~hid                   # partly covered: visibility undefined
-        f = im.astype(np.float32) / 255
-        f = np.clip(f, 0, 1) ** np.exp(rng.uniform(-.3, .3)) * rng.uniform(.75, 1.3, 3) * rng.uniform(.8, 1.25)
-        if rng.random() < .3:
-            g = f.mean(2, keepdims=True)
-            f = g + (f - g) * rng.uniform(0, 1)
-        if rng.random() < .3:
-            f = cv2.GaussianBlur(f, (0, 0), rng.uniform(.4, 1.5))
-        f = f + rng.normal(0, rng.uniform(0, .03), f.shape)
-        im = (np.clip(f, 0, 1) * 255).astype(np.uint8)
-        return (to_input(im), torch.from_numpy(y.astype(np.float32).copy() + PAD), torch.from_numpy(ok.copy()),
+        # first guess: interpolation across the gap from a visible boundary read with realistic error
+        prior = np.full(CROP, np.nan, np.float32)
+        vis = ok & ~hid & ~near
+        if rng.random() < .65 and vis.sum() > 20:
+            read = y + rng.uniform(0, 5) * S._noise(CROP, rng.uniform(5, 40), rng)
+            gap = cov.any(0)
+            prior[gap] = linear(read, vis & ~gap)[gap] + PAD
+        return (torch.from_numpy(im.copy()), torch.from_numpy(prior), torch.from_numpy(y.astype(np.float32).copy() + PAD), torch.from_numpy(ok.copy()),
                 torch.from_numpy(hid.copy()), torch.from_numpy(ok & ~near), torch.tensor(1. if r["human"] else .5))

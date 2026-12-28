@@ -86,6 +86,6 @@ def from_mask(m, valid):
         r = np.where(m[:, x] == 85)[0]
         end = r[-1] + 1
         y[x] = end - PAD
-        ok[x] = (r[0] <= PAD + 25 and len(r) >= .8 * (end - r[0]) and end + 6 < H
+        ok[x] = (r[0] <= PAD + 40 and len(r) >= .8 * (end - r[0]) and end + 6 < H
                  and (m[end:end + 6, x] == 170).all() and valid[end + 5, x] and not adh[x])
     return y, ok, adh

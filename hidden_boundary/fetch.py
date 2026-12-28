@@ -4,7 +4,7 @@ The archives total 194 GB, mostly sensor files. Photographs and masks are the la
 members of each TAR, so each archive is read backwards in 4 MB HTTP ranges until a
 block holds no photograph or mask header. Only FF/FFL photographs and masks are kept.
 Source: https://doi.org/10.15480/882.17237 (public domain mark).
-Usage: python hidden_boundary/fetch.py [--workers 12] [--limit SECONDS]
+Usage: python hidden_boundary/fetch.py [--workers 12] [--limit SECONDS] [--only CT002_2 ...]
 Resumable per archive: finished archives are recorded in index/<archive>.json.
 """
 import argparse, concurrent.futures as cf, hashlib, http.client, json, re, time
@@ -22,7 +22,7 @@ class Client:
     def __init__(self):
         self.c = None
 
-    def get(self, path, rng=None, tries=5):
+    def get(self, path, rng=None, tries=10):
         for k in range(tries):
             try:
                 if self.c is None:
@@ -38,7 +38,7 @@ class Client:
                 self.c = None
                 if k == tries - 1:
                     raise
-                time.sleep(2 * (k + 1))
+                time.sleep(min(30, 3 * (k + 1)))
 
 
 def catalogue():
@@ -73,7 +73,10 @@ def archive(b, stop):
         if time.time() > stop:
             return name, "paused", 0
         new = max(0, lo - BLOCK)
-        chunk = c.get(url, (new, lo - 1))
+        part = ROOT / "part" / f"{name}-{new}-{lo}.bin"     # finished blocks survive a restart
+        chunk = part.read_bytes() if part.exists() else c.get(url, (new, lo - 1))
+        if not part.exists() and len(chunk) == lo - new:
+            part.write_bytes(chunk)
         if len(chunk) != lo - new:
             raise OSError("short read")
         lo, buf = new, chunk + buf
@@ -89,18 +92,21 @@ def archive(b, stop):
             files.append({"name": f.name, "bytes": n, "sha256": hashlib.sha256(data).hexdigest()})
     done.write_text(json.dumps({"archive": name, "archive_md5": md5, "archive_bytes": size,
                                 "bytes_read": size - lo, "members_seen": seen, "files": files}))
+    for part in (ROOT / "part").glob(f"{name}-*.bin"):
+        part.unlink()
     return name, "done", len(files)
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--workers", type=int, default=12)
+    a.add_argument("--only", nargs="*", help="archive names without .tar")
     a.add_argument("--limit", type=float, default=3600)
     a = a.parse_args()
-    for d in ("files", "index"):
+    for d in ("files", "index", "part"):
         (ROOT / d).mkdir(parents=True, exist_ok=True)
     t = time.time()
-    cat = catalogue()
+    cat = [b for b in catalogue() if not a.only or b[0][:-4] in a.only]
     with cf.ThreadPoolExecutor(a.workers) as ex:
         fut = [ex.submit(archive, b, t + a.limit) for b in cat]
         for i, f in enumerate(cf.as_completed(fut), 1):

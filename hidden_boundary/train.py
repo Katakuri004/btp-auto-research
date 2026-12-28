@@ -1,11 +1,15 @@
 """Train one fold. Usage: python hidden_boundary/train.py --fold 0 --steps 6000 [--no-along] [--tag main]"""
-import argparse, json, math, time
+import argparse, copy, json, math, time
 from pathlib import Path
 import numpy as np, torch, torch.nn.functional as F
-from data import Stream, folds, load, ROWS
+from data import Stream, folds, load, to_input, ROWS
+from baselines import linear
 from model import Net
 
 OUT = Path(__file__).resolve().parents[1] / "data/public/extradrey-flank/runs"
+
+
+NV = 192      # fixed simulated calibration crops for checkpoint choice
 
 
 def loss_fn(a, v, y, ok, hid, vis_ok, w, sigma=2.0):
@@ -25,6 +29,19 @@ def loss_fn(a, v, y, ok, hid, vis_ok, w, sigma=2.0):
 def median_row(a):
     c = a.float().softmax(1).cumsum(1)
     return (c < .5).sum(1).float()
+
+
+def two_pass(net, im, return_first=False):
+    """First pass reads the visible boundary. Second pass starts from its interpolation across hidden columns."""
+    o, v = net(to_input(im))
+    y, vis = (median_row(o)).cpu().numpy(), (v > 0).cpu().numpy() & (im[:, 26].amax(-1) > 0).cpu().numpy()
+    pr = np.full(y.shape, np.nan, np.float32)
+    for j in range(len(y)):
+        if vis[j].sum() > 20:
+            g = ~vis[j]
+            pr[j][g] = linear(y[j], vis[j])[g]
+    o2, _ = net(to_input(im, torch.from_numpy(pr).to(im.device)))
+    return (o2, v, o) if return_first else (o2, v)
 
 
 if __name__ == "__main__":
@@ -50,8 +67,10 @@ if __name__ == "__main__":
                                           pin_memory=True, persistent_workers=True))
     vs = Stream(Rv, 99, 1.)
     rng = np.random.default_rng(99)
-    V = [torch.stack(c) for c in zip(*[vs.sample(rng) for _ in range(96)])]
+    V = [torch.stack(c) for c in zip(*[vs.sample(rng) for _ in range(NV)])]
     net = Net(along=not a.no_along).cuda()
+    ema = copy.deepcopy(net).eval()
+    best = (math.inf, 0, None)
     enc = [q for q in net.e.parameters()]
     ids = {id(q) for q in enc}
     opt = torch.optim.AdamW([{"params": enc, "lr": a.lr * .3}, {"params": [q for q in net.parameters() if id(q) not in ids]}],
@@ -63,9 +82,9 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     name = f"{a.tag}-f{a.fold}-s{a.seed}"
     for s in range(1, a.steps + 1):
-        x, y, ok, hid, vo, w = [q.cuda(non_blocking=True) for q in next(dl)]
+        x, pr, y, ok, hid, vo, w = [q.cuda(non_blocking=True) for q in next(dl)]
         with torch.autocast("cuda", torch.float16):
-            o, v = net(x)
+            o, v = net(to_input(x, pr, augment=True))
         l, d, b = loss_fn(o.float(), v.float(), y, ok, hid, vo, w)
         opt.zero_grad(set_to_none=True)
         sc.scale(l).backward()
@@ -73,21 +92,25 @@ if __name__ == "__main__":
         torch.nn.utils.clip_grad_norm_(net.parameters(), 5.)
         sc.step(opt), sc.update(), sch.step()
         run.append(l.detach())
+        with torch.no_grad():                       # exponential moving average of the weights
+            m = min(.998, s / (s + 50))
+            for q, z in zip(ema.state_dict().values(), net.state_dict().values()):
+                q.lerp_(z, 1 - m) if q.dtype.is_floating_point else q.copy_(z)
         if s % 500 == 0 or s == a.steps:
-            net.eval()
             with torch.inference_mode(), torch.autocast("cuda", torch.float16):
-                q = [net(V[0][i:i + 16].cuda()) for i in range(0, 96, 16)]
+                q = [two_pass(ema, V[0][i:i + 16].cuda()) for i in range(0, NV, 16)]
             o, v = torch.cat([z[0] for z in q]).float(), torch.cat([z[1] for z in q]).float()
-            vl = loss_fn(o, v, *[z.cuda() for z in V[1:]])[0].item()
-            e = (median_row(o).cpu() - V[1]).abs() * 2
-            net.train()
+            vl = loss_fn(o, v, *[z.cuda() for z in V[2:]])[0].item()
+            e = (median_row(o).cpu() - V[2]).abs() * 2
             log.append({"step": s, "train_loss": torch.stack(run).mean().item(), "val_loss": vl,
-                        "val_hidden_mae_um": e[V[3]].mean().item(), "val_visible_mae_um": e[V[2] & ~V[3]].mean().item(),
+                        "val_hidden_mae_um": e[V[4]].mean().item(), "val_visible_mae_um": e[V[3] & ~V[4]].mean().item(),
                         "strips_per_s": s * a.batch / (time.time() - t0)})
             run = []
+            if log[-1]["val_hidden_mae_um"] < best[0]:
+                best = (log[-1]["val_hidden_mae_um"], s, {k: q.cpu().clone() for k, q in ema.state_dict().items()})
             print(json.dumps({k: round(z, 3) for k, z in log[-1].items()}), flush=True)
-    torch.save({"model": net.state_dict(), "along": not a.no_along, "args": vars(a), "log": log}, OUT / f"{name}.pt")
+    torch.save({"model": best[2], "best_step": best[1], "along": not a.no_along, "args": vars(a), "log": log}, OUT / f"{name}.pt")
     (OUT / f"{name}.json").write_text(json.dumps({
         "args": vars(a), "train": sorted(tr), "calibration": sorted(ca), "test": sorted(te),
         "train_photos": {"human": sum(r["human"] for r in Rt), "machine": sum(not r["human"] for r in Rt)},
-        "seconds": time.time() - t0, "peak_vram_gb": torch.cuda.max_memory_allocated() / 1e9, "log": log}, indent=1))
+        "best_step": best[1], "seconds": time.time() - t0, "peak_vram_gb": torch.cuda.max_memory_allocated() / 1e9, "log": log}, indent=1))
