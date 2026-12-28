@@ -1,4 +1,4 @@
-"""Descriptive extras computed after the frozen run: t intervals, fair mean width, error by gap width, latency.
+"""Descriptive extras computed after the frozen run: t intervals, fair mean width, error by gap width, adhesion labels, latency.
 
 None of these change the frozen decision. Usage: .venv/Scripts/python RUN_DIR/extra.py
 """
@@ -44,13 +44,35 @@ for r in R:
         if L < 20:
             continue
         k = "under 100" if L < 100 else "100-200" if L < 200 else "200-300" if L < 300 else "over 300"
-        g[k].append((r["parent"], r["name"], [np.abs(r[m] - r["y"])[a:b].mean() for m in ("mid", "photo_linear", "linear")]))
+        g[k].append((r["parent"], r["name"], [np.abs(r[m] - r["y"])[a:b].mean() for m in ("mid", "photo_linear", "linear", "first_pass")]))
 out["mean_width_abs_error_um"] = dict(zip(("network", "photo_only_line"), by_insert(w)))
-out["hidden_error_um_by_gap_width"] = {k: {"gaps": len(v), "inserts": len({q[0] for q in v}), **dict(zip(("network", "photo_only_line", "line_with_true_ends"), by_insert(v)))} for k, v in g.items()}
+out["hidden_error_um_by_gap_width"] = {k: {"gaps": len(v), "inserts": len({q[0] for q in v}), **dict(zip(("network", "photo_only_line", "line_with_true_ends", "network_first_pass"), by_insert(v)))} for k, v in g.items()}
 out["hidden_share_of_labelled_points"] = by_insert([(r["parent"], r["name"], [r["h"].sum() / r["ok"].sum()]) for r in R])[0]
-an = np.array([(np.abs(r["mid"] - r["y"])[r["h"] & r["ans"]].mean() if (r["h"] & r["ans"]).any() else np.nan) for r in R])
-nt = np.array([(np.abs(r["mid"] - r["y"])[r["h"] & ~r["ans"]].mean() if (r["h"] & ~r["ans"]).any() else np.nan) for r in R])
-out["cases_with_some_cannot_tell"] = int(np.isfinite(nt).sum())
+pool = {}
+for r in R:
+    h, d = r["h"], np.abs(r["mid"] - r["y"])
+    q = pool.setdefault(r["parent"], {"answered": [], "cannot_tell": [], "photos": set()})
+    q["answered"].append(d[h & r["ans"]]), q["cannot_tell"].append(d[h & ~r["ans"]])
+    if (h & ~r["ans"]).any():
+        q["photos"].add(r["name"])
+out["cannot_tell_pooled_points"] = {p: {"photos": len(q["photos"]), **{k: round(float(np.concatenate(q[k]).mean()), 1) for k in ("answered", "cannot_tell")}} for p, q in pool.items()}
+
+# adhesion class in the author masks: which photographs carry it and how much labelled edge it removes from scoring
+scored = {l.split(",")[1] for f in ("cv-cases.csv", "locked-cases.csv") for l in (HERE / f).read_text().splitlines()[1:]}
+A = {}
+for r in pickle.load(open(ROOT / "extradrey-flank/strips.pkl", "rb")):
+    if not r.get("has_mask") or "mask_adh" not in r:
+        continue
+    q = A.setdefault(r["parent"], {"masks": 0, "masks_with_adhesion": 0, "scored": 0, "scored_with_adhesion": 0, "share": []})
+    has = 255 in r["mask_classes"]
+    q["masks"] += 1
+    q["masks_with_adhesion"] += has
+    if r["name"] in scored:
+        q["scored"] += 1
+        q["scored_with_adhesion"] += has
+        worn = ((r["mask_strip"] == 85) | (r["mask_strip"] == 255)).any(0)
+        q["share"].append(float((worn & r["mask_adh"]).sum() / max(worn.sum(), 1)))
+out["adhesion_class"] = {p: {**{k: v for k, v in q.items() if k != "share"}, "mean_share_of_worn_edge_excluded": round(float(np.mean(q["share"] or [0])), 3)} for p, q in sorted(A.items())}
 
 net = Net(pretrained=False).cuda().eval()
 net.load_state_dict(torch.load(OUT / "main-f6-s0.pt", weights_only=False)["model"])
