@@ -1,6 +1,6 @@
-# Bibliography metadata check (2026-12-28)
+# Bibliography metadata check (2026-12-29)
 
-Checked 88 entries. MISMATCH 7, NOT FOUND 1, OK 80
+Checked 99 entries. MISMATCH 7, NOT FOUND 1, OK 91
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -94,13 +94,14 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | riley2020_bmj | OK | - | 10.1136/bmj.m441 | Crossref |
 | sutthiruangwong2003corrosion | OK | - | 10.1016/s0263-4368(03)00027-1 | Crossref |
 | guthrie2020nist | OK | - | 10.18434/m32189 | DataCite |
-
-## Manual checks for the December student editions
-
-The current library contains 88 records. Eight registry exceptions remain. The chapter edition cites 31 records, of which 25 passed automatically. The six-page preprint cites 25, of which 19 passed automatically. The same six exceptions occur in both.
-
-- [Chalmers](https://research.chalmers.se/publication/511696) confirms Hoier's 2019 thesis. [Uppsala DiVA](https://www.diva-portal.org/smash/get/diva2:665068/FULLTEXT01.pdf) confirms Latifzada's 2013 thesis. Reject registry title-search suggestions for unrelated articles.
-- [ISO 3685](https://www.iso.org/standard/9151.html) and [ISO 8688-2](https://www.iso.org/standard/16092.html) are cited by standard number and edition. See [the turning clause](../cards/iso3685_1993.md) and [the end-milling preview, clause 7.5](https://standards.iteh.ai/catalog/standards/iso/fcfc12ce-1d33-4e59-92a8-f45fcfecc6b4/iso-8688-2-1989). No DOI from a title search is used.
-- The missing registry surname for each organisational author is expected. Both identifiers match the official [BIPM list](https://www.bipm.org/en/committees/jc/jcgm/publications). Read [JCGM 100, §5.2](https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf) and [JCGM 106, Fig. 9](https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf) for the two methods.
-
-Insperger's year difference and the missing Zhao 2020 match are outside the student references. See [the earlier 17-item audit](proposal-v4.md) and the [current checks](proposal-v6.md).
+| ronneberger2015unet | OK | - | 10.1007/978-3-319-24574-4_28 | Crossref |
+| he2016residual | OK | - | 10.1109/cvpr.2016.90 | Crossref |
+| lutz2019segmentation | OK | - | 10.1109/icmla.2019.00321 | Crossref |
+| treiss2021uncertainty | OK | - | 10.1007/978-3-030-67670-4_6 | Crossref |
+| bilal2024annotation | OK | - | 10.3390/s24154777 | Crossref |
+| sousa2025algorithm | OK | - | 10.32604/cmc.2025.062133 | Crossref |
+| schibsdat2026heightmaps | OK | - | 10.1007/978-3-032-19524-1_58 | Crossref |
+| zangl2023quantification | OK | - | 10.17973/mmsj.2023_11_2023111 | Crossref |
+| saketi2019titanium | OK | - | 10.3390/ma12172822 | Crossref |
+| sun2018onmachine | OK | - | 10.3390/ma11101977 | Crossref |
+| pimenov2024review | OK | - | 10.1007/s00170-023-12679-1 | Crossref |

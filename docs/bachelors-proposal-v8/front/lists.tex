@@ -1,0 +1,58 @@
+\begingroup
+\compact
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+\makeatletter
+\renewcommand*{\l@chapter}[2]{\addvspace{3pt}\begingroup\bfseries\@dottedtocline{0}{0em}{1.7em}{#1}{#2}\endgroup}
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.7em}{2.6em}}
+\renewcommand*{\l@figure}{\addvspace{3pt}\@dottedtocline{1}{0pt}{2.1em}}
+\let\l@table\l@figure
+\makeatother
+\frontpage{Table of Contents}
+{\small\makeatletter\@starttoc{toc}\makeatother}
+\frontpage{List of Figures}
+{\small\makeatletter\@starttoc{lof}\makeatother}
+\vspace{7mm}
+\phantomsection\addcontentsline{toc}{chapter}{List of Tables}
+{\centering\bfseries\fontsize{16}{20}\selectfont LIST OF TABLES\par}\vspace{3mm}
+{\small\makeatletter\@starttoc{lot}\makeatother}
+\endgroup
+
+\frontpage{Abbreviations and Symbols}
+\begingroup
+\compact
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Abbreviation} & \textbf{Meaning}\\
+\midrule
+CNC & Computer numerical control\\
+EDS & Energy-dispersive X-ray spectroscopy\\
+ISO & International Organization for Standardization\\
+SD & Standard deviation\\
+SEM & Scanning electron microscopy\\
+\bottomrule
+\end{tabularx}\par
+
+\vspace{6mm}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Unit}\\
+\midrule
+$V_c$, $f$, $a_p$ & Cutting speed, feed and depth of cut & m/min, mm/rev, mm\\
+$\vb$, $\vmax$ & Mean and maximum flank wear in zone B & mm\\
+$x$ & Position along the cutting edge & $\mu$m\\
+$p(x)$, $o(x)$ & Visible edge and original edge, or the line that estimates it & $\mu$m\\
+$q(x)$ & Wear border & $\mu$m\\
+$v(x)$, $w(x)$ & Width from the visible edge and from the original edge & $\mu$m\\
+$E_{\rm mean}$, $E_{\rm max}$ & Effect of the metal on the mean and on the largest width & $\mu$m\\
+$G$ & Change on marked less change on clear stretches & $\mu$m\\
+$\Delta_i$ & Mean width after cleaning less mean width before, insert $i$ & $\mu$m\\
+$D$ & Mean $\Delta$ of covered inserts less that of clear inserts & $\mu$m\\
+$u_\Delta$, $U$ & Standard and expanded uncertainty of one change & $\mu$m\\
+$k$, $n$ & Number of usable and enrolled inserts & count\\
+\bottomrule
+\end{tabularx}\par
+\endgroup

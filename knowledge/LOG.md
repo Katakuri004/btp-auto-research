@@ -283,3 +283,17 @@ Project scaffold created.
 - Exploratory analysis of the supplied masks (C255 to C258), run after the reviewed network test and without an independent review. It corrected an earlier suggestion in this session: marked metal covers the wear border on only 4% of its length, so natural pairs do not reveal a hidden border. They show a change at the cutting edge.
 - Added two method sources (C259, C260), read as abstracts. No new hypothesis or attempt registered. No reader measurements made. Token usage UNKNOWN.
 - Pushed to the docs/proposal-v7 branch at the user's request. Not merged into main.
+
+## 2026-12-29 — Critical review of Version 7
+
+- Reviewed Version 7 at the user's request with a second AI reviewer that had no project notes. See the [scores, findings and five-hour plan](reviews/proposal-v7.md) and the [stress tests](reviews/proposal_v7_stress.py). Exploratory, public data only.
+- Main problems: the pilot's edge reference removes the main effect, the photograph study can hardly fail, the photographs lack machining details, and mean width hides an effect that appears in maximum width.
+- Possible missing sources were found but not all read. No change to Version 7, SOURCES or CLAIMS. Token usage UNKNOWN.
+
+## 2026-12-29 — Proposal Version 8
+
+- Prepared [Version 8](../output/pdf/CNC-TURNING-PROPOSAL-V8.pdf) at the user's request in [docs/bachelors-proposal-v8/](../docs/bachelors-proposal-v8/README.md), from the points of the Version 7 review that need no new measurements. 46 pages in place of 71, 36 sources. A new title and a literature review written by theme were tried. The user preferred the title and the paper-by-paper format of Version 7, so both were restored. Chapter 2 now has 30 entries, each with a finding and its relevance. Version 7 is unchanged.
+- Literature: 35 further queries, logged in [search-log](search-log.md). Nine sources carded (C261 to C269). Reading Lazar et al. (2024) again showed that the effect of adhered metal on maximum width was already measured on four turning images (C270). The gap in Version 7 and the novelty row of its review were wrong. Version 8 and the review are corrected.
+- Results, all exploratory on public masks: effect of marked metal on a whole reading with null tests and second outlines (C271, C272), pairs where metal goes, stays or appears (C273), published wear values (C274) and what the pilot could detect (C275).
+- Pilot plan changed: every width from both edges, signed change, clear stretches of the same insert as control. Proposed, not approved. The brief, manuscript, private data and the frozen network code are unchanged.
+- A second AI reviewer without project notes scored Version 8 and found twelve points, among them a reading rule that would have rejected valid pairs. See the [review](reviews/proposal-v8.md). No new hypothesis or attempt registered. Not committed. Token usage UNKNOWN.

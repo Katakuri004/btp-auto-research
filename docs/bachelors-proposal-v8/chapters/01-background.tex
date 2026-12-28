@@ -1,0 +1,52 @@
+\chapter{Introduction and Background}\label{ch:background}
+
+\section{Flank wear in turning}
+
+In a turning operation the workpiece rotates and the cutting tool advances along it. The flank of the tool faces the surface just produced. As the tool wears, a narrow strip called the wear land develops on the flank close to the cutting edge. Its width is one measure of the condition of the tool \cite{daicu2022methodology}.
+
+The land matters to the part as well as to the insert. In dry turning of AISI~4340 all three components of cutting force increased as the worn area grew \cite{sikdar2002area}. In turning mild steel the poorest finish came at the final stage of wear \cite{imran2025subsurface}. A tool withdrawn too early gives up cutting time. A tool left in use too long may spoil the next part.
+
+\section{Mean and maximum width}
+
+Wear varies along the cutting edge. For sintered carbide, ISO~3685 lists two criteria for the regular part of the edge, called zone B. They are a mean width of $0.30\mm$ if the wear is regular and a maximum width of $0.60\mm$ if it is not \cite[cl.~8.2.2]{iso3685_1993}. The two numbers respond differently to a local change. A patch of metal over one tenth of the edge can move the mean by only a tenth of its height. If it sits at the widest point it moves the maximum by its full height.
+
+\section{Adhered work material}
+
+During turning, work material can remain on the tool. Figure~\ref{fig:micro} shows a coated insert before and after transferred steel was removed. Detail that was covered in the first view can be seen in the second.
+
+\begin{center}
+\begin{minipage}{.8\linewidth}
+\centering\includegraphics[width=.86\linewidth]{steel.jpg}
+\captionof{figure}[Coated insert before and after removal of transferred steel]{The same insert before (a) and after (b) removal. Panels (c--e) show local features. Reproduced from Y. Seid Ahmed et al.\ \cite[fig.~7]{seidahmed2017volume}, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\label{fig:micro}
+\end{minipage}
+\end{center}
+
+Metal can disturb a width reading in two ways. Over the wear border it hides the far end of the measurement. At the cutting edge it projects past the tool and moves the near end, from which the width is taken. Figure~\ref{fig:edges2} shows the second case. The land then looks wider than it is although nothing has happened to the wear border.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\compact\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{10.2}{12.2}\selectfont,>={Stealth[length=2mm]}]
+\fill[black!8] (0,0) rectangle (11,-2.6);
+\fill[black!22] (0,0) -- (11,0) -- (11,-1.15) .. controls (8.5,-1.5) and (6.5,-1.25) .. (4.8,-1.4) .. controls (3,-1.55) and (1.5,-1.1) .. (0,-1.2) -- cycle;
+\fill[orange!55!black!55] (3.6,0) .. controls (3.8,.75) and (4.6,.95) .. (5.3,.8) .. controls (6,.7) and (6.3,.5) .. (6.6,0) -- (6.6,-.35) .. controls (5.5,-.6) and (4.5,-.55) .. (3.6,-.3) -- cycle;
+\draw[line width=.9pt,dashed] (0,0)--(11,0);
+\draw[line width=.7pt,<->] (5.05,.84)--(5.05,-1.36) node[pos=.63,right=1pt] {$v$};
+\draw[line width=.7pt,<->] (2.4,0)--(2.4,-1.42) node[midway,right=1pt] {$w$};
+\node[anchor=west] at (6.9,.62) {Adhered metal};\draw[line width=.5pt] (6.85,.6)--(6.05,.4);
+\node[anchor=west] at (9,.25) {Original edge $o$};
+\node at (9.2,-.62) {Wear land};
+\node[anchor=west] at (7.6,-1.75) {Wear border $q$};\draw[line width=.5pt] (7.55,-1.7)--(7.1,-1.36);
+\node at (1.5,-2.2) {Unworn flank};
+\end{tikzpicture}
+\captionof{figure}[Two widths read on the same wear land]{Two widths read on the same land. The width $v$ starts from the visible edge and includes metal that projects past the tool. The width $w$ starts from the original edge.}
+\label{fig:edges2}
+\end{minipage}
+\end{center}
+
+\section{Aim and organisation of the project}
+
+The project measures how much adhered metal changes the mean and the largest width read on a coated carbide insert. The first part uses public photographs and outlines, with clear stretches of the same edge as the control. The second is a laboratory pilot in which the same insert is read before and after cleaning. It will start when equipment is available.
+
+Chapters~2 and 3 review and compare the evidence. Chapters~4 and 5 state the gaps and objectives. Chapter~6 describes the methods. Chapter~7 gives the results so far and discusses them. Chapter~8 states what they do and do not support.

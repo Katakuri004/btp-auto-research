@@ -1,0 +1,32 @@
+\chapter{Summary of Literature Review}\label{ch:summary}
+
+Table~\ref{tab:lit} sets the closest studies side by side. The question asked of each is whether a reader could learn from it how much metal changes a width.
+
+\begin{tabblock}{Comparison of the closest studies}{What the closest studies report. ``Not found'' means not found in the part read. Reading: F, full text or its relevant sections. P, part of the text. A, abstract, with slides for \cite{lutz2019segmentation}.}{tab:lit}
+\fontsize{9.7}{11.6}\selectfont\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}L{33mm}L{21mm}YL{25mm}L{20mm}@{}}
+\toprule
+Study & Process & How metal was treated & Width with and without metal & Clear worn control\\
+\midrule
+Lazar et al.\ \cite{lazar2024registration} F & Turning, 316 & Left on. Edge taken from the unworn image & Maximum, four images & No\\
+Bertolini et al.\ \cite{bertolini2023uvat} F & Turning, Al composite & Etched at the end & Both repeated, change not found & Not found\\
+Seid Ahmed et al.\ \cite{seidahmed2017volume} F & Turning, S32750 & Etched & Volume only & Not found\\
+Hoier et al.\ \cite{hoier2018topography} F & Turning, Alloy 718 & Etched & One width & No\\
+Holmberg et al.\ \cite{holmberg2024alloy} F & Turning, Alloy 718 & Removed in stages & Not found & Not found\\
+Saketi et al.\ \cite{saketi2019titanium} F & Turning, Ti-6Al-4V & Etched before rake measurement & Not found & No\\
+Parsi et al.\ \cite{parsi2020duplex} F & Turning, S32750 & Etched after the tests & Not found & Not found\\
+Schibsdat et al.\ \cite{schibsdat2025greybox} F & Turning, stainless & Counted as wear & Not found & No\\
+Schibsdat, Dege \cite{schibsdat2026heightmaps} A & Turning, C45 and stainless & Not stated in abstract & Not stated & Not stated\\
+Lutz et al.\ \cite{lutz2019segmentation} A & Inserts & Own label & Not stated & Not stated\\
+Treiss et al.\ \cite{treiss2021uncertainty} P & Inserts & Own label & Not found & No\\
+Sousa et al.\ \cite{sousa2025algorithm} F & Milling & Can be read as wear & Not found & No\\
+Holst \cite{holst2025segmentation} F & Milling & Cleaned by hand & Agreement of two methods & No\\
+\midrule
+This project & Turning, C45 and S32750 & Own label, then removal & Mean and largest & Yes\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The studies agree that metal can be mistaken for wear and that cleaning exposes a hidden surface. Only one gives the size of the effect on a width, for the maximum and on four images. None of those read compares the change with a clear part of the same worn edge.
+
+This project therefore reports the mean and the largest width together, from the visible and from the original edge. Clear stretches of the same edge are the control.

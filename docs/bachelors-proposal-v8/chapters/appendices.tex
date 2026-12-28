@@ -1,0 +1,140 @@
+\chapter{Laboratory Record for One Insert}\label{app:sheet}
+
+Use one record per insert. Leave a missing entry blank and give the reason. The photographs stay linked to the insert by their file identifiers. Completed records remain in the local project archive.
+
+\begin{tabblock}{Specimen and image record}{Fields to complete at the machine and microscope.}{tab:form}
+\renewcommand{\arraystretch}{1.48}
+\begin{tabularx}{\linewidth}{@{}L{53mm}Y@{}}
+\toprule
+Entry & Record\\
+\midrule
+Insert ID, corner, grade, lot & \hrulefill\\
+Workpiece heat, hardness, diameter & \hrulefill\\
+Machine, holder, overhang & \hrulefill\\
+$V_c$, $f$, $a_p$, coolant condition & \hrulefill\\
+Passes, time in cut, stop reason & \hrulefill\\
+Grader codes and classification & \hrulefill\\
+Calibration ID, $s$, span $L$ & \hrulefill\\
+Treatment record and exposure & \hrulefill\\
+Residue, surface damage, review & \hrulefill\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\begin{tabblock}{Mounting record for the paired inspection}{Summary for the three mountings in each state, in micrometres.}{tab:mount}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}L{22mm}YL{30mm}L{31mm}L{31mm}@{}}
+\toprule
+State & Image ID & Largest position error & Mean width, visible edge & Mean width, original edge\\
+\midrule
+Before 1 & & & &\\\midrule
+Before 2 & & & &\\\midrule
+Before 3 & & & &\\\midrule
+After 1 & & & &\\\midrule
+After 2 & & & &\\\midrule
+After 3 & & & &\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+Station numbers lost and reason \enspace\hrulefill
+
+Reviewer \enspace\hrulefill\hspace{10mm} Date \enspace\rule{35mm}{0.4pt}
+
+\chapter{Planning Uncertainty}\label{app:budget}
+
+Table~\ref{tab:terms} gives the standard uncertainties of the state means in the reference calculation. They are assumed values for planning. Each row contributes $u_0^2+u_1^2-2\rho u_0u_1$. The calculation treats separate rows as independent. A contribution entered in one column only acts once on the difference.
+
+\begin{tabblock}{Components used in the reference uncertainty calculation}{Standard uncertainties in $\mu$m and correlation between states, rounded. Source \sourceid{9}.}{tab:terms}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Contribution & $u_0$ & $u_1$ & $\rho$\\
+\midrule
+Pixel calibration & 0.8660 & 0.8660 & 0.95\\
+Shared calibration drift & 0.2887 & 0 & 0\\
+Optical diffraction & 0.3753 & 0.3753 & 0.25\\
+Magnification & 0.5196 & 0.5196 & 0.90\\
+Edge location & 0.8660 & 0.8660 & 0\\
+Wear boundary & 0.7348 & 0.4082 & 0\\
+Reader & 1.8227 & 1.8227 & 0.15\\
+Registration & 2.8868 & 0 & 0\\
+Remounting & 2.8868 & 2.8868 & 0\\
+Illumination & 0.3464 & 0.3464 & 0.20\\
+Focus and depth of field & 0.5657 & 0.5657 & 0\\
+Lens distortion & 0.2887 & 0.2887 & 0.90\\
+Common edge selection & 1.7321 & 1.7321 & 1.00\\
+Short-term repeatability & 0.4619 & 0.4619 & 0\\
+Treatment contribution & 0 & 1.0000 & 0\\
+Incomplete boundary & 0.2887 & 0 & 0\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The archived variances are 26.3432 and 18.4699\,$\mu\mathrm{m}^2$. The covariance is 4.5881\,$\mu\mathrm{m}^2$. Substitution in Eq.~\eqref{eq:gum} gives
+\[
+ u_\Delta=\sqrt{26.3432+18.4699-2(4.5881)}=5.970\um .
+\]
+The expanded uncertainty with coverage factor two is $11.94\um$. A simulation of 250,000 draws gave $5.962\um$ for $u_\Delta$. If the insert returns to its seat less well, with a standard deviation of $12.5\um$ in place of $5\um$, the expanded value rises to $22.19\um$. Remounting supplies 47\% of the variance in the reference case, so the fixture is tested first. The budget will be revised with measured values.
+
+\chapter{Record for the Photograph Pairs}\label{app:pairs}
+
+The twelve pairs below were fixed before any reading. The practice pair is CT012\_4 at 90 and 120\,s. All views are at $150\times$. The length is the part of the edge marked as metal in the first view, clear in the second and readable in both. It usually consists of several stretches. Pieces shorter than $20\um$ are left out here, although they counted towards the $100\um$ needed to select a pair. Five of the second views carry metal elsewhere, which is ignored. Every stretch is listed in \texttt{readings.json} and is not shown to the readers.
+
+\begin{tabblock}{Photograph pairs chosen for reading}{Cutting times in seconds. Lengths and positions along the straightened first view in micrometres. Source \sourceid{13}.}{tab:twelve}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}rYrrrrr@{}}
+\toprule
+Pair & Edge & First & Second & Length & Longest stretch & Metal in second\\
+\midrule
+1 & CT011\_1 & 90 & 120 & 80 & 124--176 & 0\\
+2 & CT011\_1 & 330 & 360 & 430 & 186--288 & 0\\
+3 & CT011\_1 & 420 & 450 & 140 & 70--210 & 0\\
+4 & CT012\_4 & 30 & 60 & 212 & 498--554 & 82\\
+5 & CT012\_4 & 150 & 180 & 138 & 1584--1676 & 656\\
+6 & CT012\_4 & 300 & 330 & 476 & 820--1046 & 620\\
+7 & CT012\_4 & 360 & 390 & 286 & 620--790 & 0\\
+8 & CT012\_4 & 510 & 540 & 264 & 610--764 & 458\\
+9 & CT012\_4 & 600 & 630 & 130 & 1210--1280 & 0\\
+10 & CT012\_4 & 720 & 750 & 152 & 836--932 & 816\\
+11 & CT012\_4 & 780 & 810 & 228 & 1772--1874 & 0\\
+12 & CT013\_2 & 210 & 240 & 724 & 1588--2042 & 0\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\begin{tabblock}{Reading record for one photograph}{Complete one record for each of the 24 coded photographs. Do not consult the other view.}{tab:readsheet}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}L{62mm}Y@{}}
+\toprule
+Entry & Record\\
+\midrule
+Photograph code and reader code & \hrulefill\\
+Metal visible at the edge? & Yes \quad / \quad No \quad / \quad Cannot tell\\
+Stretches with metal, traced on the image & File \enspace\hrulefill\\
+Trace of the visible upper edge & File \enspace\hrulefill\\
+Trace of the wear border & File \enspace\hrulefill\\
+Positions that cannot be read, and why & \hrulefill\\
+Start and finish time & \hrulefill\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\chapter{Matching a Worn Edge to Earlier Photographs}\label{app:match}
+
+This work decided how the pilot will find the original edge. Photographs of three other edges from ExtraDrey, 52 visits in all, were matched by their surface features. A match needed at least 12 separate points spread over 600 by 200 pixels \sourceid{7}.
+
+\begin{tabblock}{Matching by choice of reference photograph}{Number of comparisons that passed at $150\times$, with the result of a repeat calculation on a second computer.}{tab:compare}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Reference photograph & CT017\_1 & CT018\_1 & CT019\_1 & Total & Repeat\\
+\midrule
+First, unworn view & 1/14 & 6/15 & 0/20 & 7/49 & 6/49\\
+Preceding view & 14/14 & 15/15 & 19/20 & 48/49 & 48/49\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+A recent view is easy to match and the unworn one is not, because wear removes the shared features. A chain of short matches is not a safe substitute, since small errors can add up along it. The pilot will therefore rely on fixed marks outside the wear area.
+
+Printed labels can mislead. In the repeat calculation two different edges appeared to match, because 98\% of the matching points lay on the printed strip. With the strip removed, none of six wrong pairs passed in either calculation. In a separate test the correct photograph was chosen in all 23 cases where it was present. When it was missing, a wrong one was chosen in 4 of 42 trials. Every photograph will therefore carry a written insert and visit code, and similarity will not be used as proof of identity.
