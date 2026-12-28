@@ -1,0 +1,9 @@
+# Reproducing the preliminary analysis
+
+Run `python figure.py` to recompute the counts and eleven-position shifts with Python 3. Add `--plot` to regenerate the vector chart with Matplotlib. The pre-rendered plot is included. The script checks the stored support flags in the 49 comparisons. It does not rerun image matching.
+
+The input extract retains the `from_0_ff` rows for each edge from [diagnosis.json](https://github.com/Katakuri004/btp-auto-research/blob/50491a1629ae5acc779dc3a378a24e069f17e356/v3/experiments/e04_registration/results/diagnosis.json) and `equal_area_experiment` from [the geometry results](https://github.com/Katakuri004/btp-auto-research/blob/50491a1629ae5acc779dc3a378a24e069f17e356/v3/experiments/e08_e09_e14_sim/results/e09_morphology_sensitivity.json). Parent directories contain the original scripts and environment notes. The [ExtraDrey release](https://doi.org/10.15480/882.17237) supplies the public images. No raw images or student readings are bundled as numerical inputs.
+
+## Same-day remount worksheet
+
+Keep the worksheet blank until an approved pilot. Copy remount.csv once per insert and state. Private completed copies stay local outside the deposited code. Record one row for each of three mountings and eleven stations. Enter signed offsets for the withheld check and the three readers' measured widths in micrometres. Preserve missing cells. Log clearance, damage, timestamps, calibration and insert ID separately. Use `python remount.py before.csv after.csv` on the two files for one insert. It reports local checks, mounting averages, within-state range and the before-minus-after shift if aligned. It does not decide whether the treatment is acceptable. Missing data block the calculation. Keep failures in the denominator. Run `python test_remount.py` for synthetic software tests only.

@@ -1,25 +1,25 @@
 # Research state
 
-**28 December 2026 · Writing and review.** [Current bachelor's proposal](../output/pdf/CNC-TURNING-PROPOSAL-V4.pdf) · [Source ZIP](../output/pdf/CNC-TURNING-PROPOSAL-V4-SOURCE.zip) · [Rebuild](../docs/bachelors-proposal-v4/README.md) · [Review and source checks](reviews/proposal-v4.md).
+**28 December 2026 · Writing and review.** [DTU proposal](../output/pdf/CNC-TURNING-PROPOSAL-V6.pdf) · [Editable source ZIP](../output/pdf/CNC-TURNING-PROPOSAL-V6-SOURCE.zip) · [Rebuild](../docs/bachelors-proposal-v6/README.md) · [Evidence checks](reviews/proposal-v6.md) · [Six-page preprint](../output/pdf/CNC-TURNING-PROPOSAL-V5.pdf)
 
-The pilot asks how often a deposit-bearing carbide turning corner yields a complete, repeatable measurement before and after deposit removal. The secondary prediction concerns boundary contact at comparable area and initial width. The team has no physical measurement pairs. The student copy contains names and roll numbers. Review disclosure before any publication or push.
+The proposed pilot asks how many pairs can be read reliably and how much the mean width changes after deposit removal compared with clear worn controls. No physical pairs have been collected. The group confirmed Delhi Technological University. Names and roll numbers are present. Keep the student releases local until authorised for publication.
 
 ## Completed
 
-- Created a separate six-page A4 preprint with the ten requested headings, a linked contents list, one working hypothesis, three objectives, a controlled 24-corner pilot and a 16-week laboratory plan. Preserved the [earlier report](../output/pdf/CNC-TURNING-PROPOSAL-V3.pdf), its source, the queue and experimental records.
-- Corrected the model, sample sizing and workload interpretations. [Evidence checks](../docs/bachelors-proposal-v4/evidence.py) verified archived E02, E03, E04, E06, E09 and E13 outputs. No original benchmark was rerun as a new experiment.
-- Read the [Bertolini full text](cards/bertolini2023uvat.md), checked Holst's Inconel 718 milling context, end-milling guidance and the limits of the proposed etchant. All 17 cited keys have supporting ledger rows. The ISO 3685 catalogue supports scope only.
-- The standalone ZIP reproduced layout text and all six rendered pages. The final pdfLaTeX and Biber logs were clean.
+- Prepared the short IEEE-style preprint and a 56-page proposal organised like the supplied departmental report. The eight chapters include 14 pages of methods and 11 pages of preliminary results. No acceptance or signature is claimed.
+- Checked ISO 3685 clause 8.2.2, Bertolini's reported adhesion concern and the Parsi cutting precedent. Added NIST and C241–252. [Source check](reviews/ref-check.md).
+- Repeated masked matching and annotation controls using 104 verified public photographs. Retained [the Windows outputs](../docs/bachelors-proposal-v6/replication/recheck.json) separately from the original. Two initial-reference decisions changed across 199 comparisons. All 48/49 consecutive and 52/52 cross-magnification results reproduced. One unmasked wrong-edge pair passed only in the repeat run.
+- Recomputed geometric, uncertainty and planning examples and checked the blank remount tool. Both standalone ZIPs produced identical rendered pages and layout text to the respective local PDFs. Strict archive, research, queue and progress checks passed.
 
 ## Resume here
 
-1. Read [AGENTS.md](../AGENTS.md), this state and the last three [log entries](LOG.md). Work from [the current sources](../docs/bachelors-proposal-v4/), not the separate HTML renderer. Do not publish the identified copy without authorization.
-2. Obtain a lawful copy of [Bushlya](cards/bushlya2024ageing.md) and inspect Fig. 6b before making any figure-level claim. The current text relies only on the abstract. An institution name has not been supplied.
-3. Confirm workshop and microscopy bookings, the steel and carbide specification, supervisor agreement on the tolerance and independent design review. Obtain institutional safety approval before any physical treatment. Verify local errors at all eleven stations and retain failed pairs.
-4. Use [the detailed protocol](../v3/protocol/physical_protocol.md) as background. Reconcile the proposed simplified pilot with the approved design before collecting data. Keep prediction exploratory. No change to the human-owned brief. M05 is on hold. All 12 queue assignments remain complete.
+1. Start with [the project rules](../AGENTS.md), this file and the last three entries of [LOG](LOG.md). Edit the [chapter sources](../docs/bachelors-proposal-v6/chapters/) for the report. Keep earlier editions separate.
+2. Obtain human review of the proposed S32750 condition, AlTiN grade, one corner per insert, screening cap, budget and optical tolerances. The [brief](../docs/research-brief.md) is unchanged. The proposed protocol supersedes neither workshop approval nor independent design review.
+3. Subject to approvals, qualify the fixture at all eleven stations and run the same-day remount check. Assess compatibility on sacrificial worn material before any treatment. Retain failed readings. Keep physical data local.
+4. [Bushlya](cards/bushlya2024ageing.md) remains abstract-only. Verify the full text before adding figure claims. The cause of the two cross-platform fit differences is unresolved. Preserve both records.
 
 ## Counts and limits
 
-- 212 [screened records](SOURCES.md) include 90 retained, 81 pending and 41 excluded. There are 83 cards and 240 [verified ledger rows](CLAIMS.md), including 188 full-text or checked calculations and 52 abstract or catalogue records. [Library metadata](reviews/ref-check.md) yielded 79/87 automatic matches. The preprint subset had 12/17 matches and 5 manual identifier checks.
+- 213 [screened records](SOURCES.md) include 91 retained, 81 pending and 41 excluded. There are 85 cards and 252 [verified ledger rows](CLAIMS.md), including 200 full-text or checked calculations and 52 abstract or catalogue records. [Library metadata](reviews/ref-check.md) yielded 80/88 automatic matches. All 31 report sources map to verified rows, with 25 automatic and 6 manual identifier checks.
 - Original archive of 36 hypotheses and 40 registered attempts. The later [14 computational studies](../v3/RESULTS_SUMMARY.md) are a separate archive. No active experiment or queue claim in this session.
 - The [venue list](../docs/venues.md) records 31 March 2027 for the Machines special issue, 93 days from this handoff. The team has not selected a venue. Desktop token count UNKNOWN.

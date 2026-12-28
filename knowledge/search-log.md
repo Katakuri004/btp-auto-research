@@ -760,3 +760,12 @@ This was an update of existing claims and specific source checks, outside a syst
 - `Holst flank wear segmentation dissertation 2.4668` and the [RWTH thesis](https://publications.rwth-aachen.de/record/1004409/files/1004409.pdf) resolve the alloy for milling. The [Coatings article](https://www.mdpi.com/2079-6412/7/8/127) text and Figs. 5–7 support the role of HCl and the reproduced illustration.
 - `"ISO 8688-2:1989" "etching" 7.5` returned an iTeh end-milling preview. ISO 3685 is cited for scope only. The BIPM guides are checked at §5.2 and Fig. 9.
 - `corrosion WC Co hydrochloric acid Sutthiruangwong Mori` retained the 2003 abstract as contextual materials evidence. `site:bmj.com m441 Riley precision 0.05` retained the statistical method for sample planning. Added these and JCGM 106 to the main source ledger. No new test or physical treatment.
+
+## 2026-12-28 · Verification for the short preprint and DTU draft
+
+Targeted passage checks. No systematic search or field-wide counts claimed. The 31 references come from the existing screened library plus one methodological handbook.
+
+- ISO 3685 sintered carbide 0.6 0.3 zone B. Retained one standard preview, clause 8.2.2, in addition to the catalogue. Excluded duplicate regional mirrors. C241.
+- Bertolini etching adhesion flank wear SiC. Checked the indexed Padua paper with the discussion by Fig. 6. Parsi S32750 CNMG 100 dry turning. Rechecked the publisher's article and operating conditions. Two existing papers, C242–243.
+- Bushlya ageing grey cast iron etching. No additional reliable full text was recovered. The paper remains limited to C218. No figure inference.
+- Wilson score and Welch degrees of freedom. Two NIST handbook sections, one new source, C244–245. The DataCite record confirms the title, creator, 2020 publication year and DOI. The first paired-observations section did not supply the independent-sample formula.

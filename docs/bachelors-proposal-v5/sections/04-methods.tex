@@ -1,0 +1,115 @@
+\section{Experimental/Research methods}\label{methods}
+
+\subsection{Specimens and cutting conditions}
+
+We propose one dry longitudinal turning condition drawn from Parsi et al.\ \cite{parsi2020duplex}. Using the same steel and coating class as a previous wear study makes the comparison easier to interpret. Table~\ref{tab:settings} is a starting design for workshop review. No stock, tool grade or machine booking has been confirmed.
+
+\begin{table}[htbp]
+\caption{Proposed setup for the pilot.}
+\label{tab:settings}\tablefont
+\begin{tabularx}{\linewidth}{@{}p{26mm}Y@{}}
+\toprule
+Item & Proposed specification\\
+\midrule
+Workpiece & UNS S32750 super-duplex stainless steel, one certified heat. Record hardness.\\
+Insert & AlTiN-coated cemented carbide, CNMG 12 04 08, one production lot.\\
+Machine & One CNC lathe and compatible rigid holder. Record model, overhang and runout.\\
+Dry turning & $V_c=100$\,m/min, $f=0.30$\,mm/rev, $a_p=2$\,mm.\\
+Optical imaging & Reflected light, nominal $45\times$, target scale $\leq 1\um$/pixel. Fix pose, exposure and illumination.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Before cutting, the workshop supervisor will verify capacity, workholding, insert limits and stop conditions. Excluded setup trials will establish one cutting duration and the inspection interval. Record passes, time in cut, chatter, chips and any early stop. End the trial at the agreed duration or sooner for damage, unsafe conditions or the applicable wear endpoint. No corner returns to cutting after its terminal inspection.
+
+\subsection{Enrolment and controls}
+
+We propose one corner per insert to keep the insert as the independent unit. Screen up to 40 consecutive worn inserts to obtain 10 with deposits and 10 visibly clear controls. Reserve four additional unused inserts for surface checks. The cap limits screening effort. Confirm the budget and time per insert in week 2. If the cap or booking runs out, report the shortfall.
+
+Two graders will inspect the final untreated images independently before seeing paired readings. A deposit must be visible on the measured strip. A clear control must show no visible transfer across the strip or within $15\um$ of either edge. A third grader will review disagreements. Log uncertain classifications and both full and unfilled groups. Use the first ten eligible inserts in each group. Do not replace an enrolled failure.
+
+The treatment and imaging sequence will be the same for both groups. Record initial width and cutting time to check overlap. Deposit formation is observational. Differences in wear history may persist even with identical settings.
+
+\subsection{Returning to the same positions}
+
+Image the unworn flank in a locating fixture. Calibrate the scale $s$ with a traceable stage micrometer at each session. Check resolution on a target before accepting the optical setup. On the straight part of zone B, excluding the nose and notch, fix a span $L$ and eleven stations $x_j=jL/10$ for $j=0,\ldots,10$. Align later images by translation and rotation using stable features outside the wear region.
+
+At each station measure along the normal to the original edge. Let $p_j$ and $q_j$ be the original edge and visible outer boundary coordinates in pixels along this line. For one image and one reader the mean is
+\begin{equation}\label{eq:width}
+ W=\frac{s}{11}\sum_{j=0}^{10}(q_j-p_j).
+\end{equation}
+Keep the local values and separately flag damage. An unreadable station stays missing. Interpolation could hide the very problem under investigation.
+
+\subsection{Same-day remount test without cleaning}
+
+First remove and reseat a calibrated grid three times. Use one set of marks to align the images and a separate row of eleven targets in the flank plane to check alignment. Repeat on a sacrificial worn tool and then on every enrolled worn insert. Use independent features near the stations, withheld from alignment. A single central check could miss a tilt at the far end.
+
+Before any treatment, photograph the worn corner on three independent mountings on the same day. Between views, unclamp and reseat it without cutting or cleaning. Log elapsed time and keep lighting fixed. Measure both displacement components relative to the reference. Require the two-dimensional distance at \emph{each} check to be at most $5\um$. Missing local features leave the check unverified. Repeat the checks after treatment against the same reference.
+
+Three readers will trace each image in random order with the labels and paired images hidden. Photographs may still reveal the deposit. Average the readers' values of $W$ for mounting $m$ to give $M_m$. The untreated remount difference is $R=M_1-M_2$. Plot $R$ against $(M_1+M_2)/2$ by group to inspect bias and spread \cite{bland1986agreement}. The third mounting checks whether the first two happen to agree. Retain all attempts.
+
+\subsection{Treatment and damage checks}
+
+A laboratory specialist will first assess a soft removal method on sacrificial worn surfaces. Hydrochloric acid is a possible alternative because of its use on steel transfer in earlier work \cite{seidahmed2017volume}. Exposed binder and the resistance of this steel make selectivity uncertain. Any chemical route requires separate institutional approval, a waste procedure and evidence of compatibility on the actual grade. Without those checks the chemical route stops.
+
+Freeze one qualified method, duration and sequence before enrolment. Give the clear and unused controls the same exposure. Examine registered images for residual transfer, pits, coating loss and edge recession. If resources permit, compare surface profiles and elemental maps on the first two corners in each worn group before and after treatment. Optical inspection alone establishes only apparent clearance. Suspected attack pauses treatment for review. A lack of wear on an unused insert means it can reveal surface damage but cannot estimate a worn width change.
+
+\subsection{When does a pair count?}
+
+For each state collect three readings on each of three mounts. A complete pair needs all 11 positions in all 18 traces, all local checks within tolerance, apparent clearance and no detected damage. To count as repeatable, the range of the nine $W$ values in \emph{each} state must also be at most $15\um$. This checks both reader and mounting variation. Report the worst local reader disagreement separately.
+
+The $15\um$ working tolerance equals 5\% of the 0.30\,mm reference width. We allocate one third of it to positioning. These choices require supervisor approval before collection. They are study targets. Passing them cannot certify the true width at every point.
+
+For each group report the usable count divided by all enrolled inserts, including unreadable first views. Also present changes for all complete, undamaged and apparently cleared pairs passing alignment, including those that fail repeatability. Compare these estimates with the repeatable subset to reveal selection effects.
+
+\subsection{Estimating the size of the change}
+
+Let $W_0$ and $W_1$ average the nine readings before and after treatment, respectively. For corner $i$ define
+\begin{equation}
+ \Delta_i=W_{0i}-W_{1i},\qquad A_i=|\Delta_i|.
+\end{equation}
+Positive $\Delta_i$ means the corner looked wider before removal. The comparison of interest is
+\begin{equation}
+ D=\overline A_{\mathrm{deposit}}-\overline A_{\mathrm{clear}}.
+\end{equation}
+Use the complete aligned pairs defined above for the main estimate. When both groups have at least eight usable pairs, calculate an approximate Welch 95\% interval for $D$ using one value per insert. Use $s_g$ and $n_g$ for each group's standard deviation of $A_i$ and insert count. The standard error is $\sqrt{s_1^2/n_1+s_2^2/n_2}$. An interval entirely above zero supports the prediction. One entirely below zero favours the opposite direction. An interval containing zero leaves the direction unresolved. With fewer pairs or no overlap in cutting histories, report descriptive differences only.
+
+Plot the individual changes and recompute $D$ leaving out each insert in turn. Compare $|M_1-M_2|$ before treatment with the absolute difference between the first untreated and first treated mountings. This uses equal numbers of readings on both sides. A similar change on reseating weakens a deposit-specific interpretation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/evidence.pdf}
+\caption{\textbf{A.} Each square represents a later view compared with the first image of that edge. Dark squares met the match criteria. Grey squares fell short. \textbf{B.} Calculated change in an eleven-position mean for five simulated patches of nearly equal area. Negative values indicate masking. The panels use different data and units.}
+\label{fig:evidence}
+\end{figure*}
+
+\subsection{Uncertainty and progression}
+
+For standard uncertainties $u_0$ and $u_1$ of the state means and correlation $\rho$, the common reference contributes to the uncertainty of a difference \cite{jcgm100_2008},
+\begin{equation}
+ u_\Delta^2=u_0^2+u_1^2-2\rho u_0u_1.
+\end{equation}
+Estimate reader, remount, calibration and local alignment contributions separately. Report the assumed correlation and sensitivity to it. Following the principle of allowing for uncertainty at a limit \cite{jcgm106_2012}, leave a corner's practical classification unresolved if $\Delta_i\pm 2u_\Delta$ touches either $-15$ or $+15\um$. Keep the observation in the analysis.
+
+For clear controls also calculate a two-sided 90\% Student interval for the mean \emph{signed} change \cite{lakens2017equivalence}. Require it to lie strictly within $\pm5\um$ before expansion. To guard against cancellation, also require every complete aligned clear pair to have $A_i\leq15\um$. A wide interval means more controls are needed. Even successful checks cannot exclude treatment effects specific to covered surfaces.
+
+\subsection{Semester plan}
+
+\begin{table}[htbp]
+\caption{Laboratory work and expected outputs over 16 weeks.}
+\label{tab:plan}\tablefont
+\begin{tabularx}{\linewidth}{@{}p{12mm}Y@{}}
+\toprule
+Weeks & Work and deliverable\\
+\midrule
+1--2 & Secure access, price inserts and stock, review safety, obtain approval and register the protocol.\\
+3--5 & Test the fixture and same-day remounts. Retain an eleven-position error map and treatment qualification record.\\
+6--9 & Turn and screen consecutive inserts. Record paired images, cutting histories and control inspections.\\
+10--12 & Complete masked readings and damage review. Account for every missing or rejected pair.\\
+13--15 & Estimate yield, changes, uncertainty and time per usable pair. Check sensitivity to individual inserts.\\
+16 & Decide whether to expand, collect more controls or revise the method. Archive results and the decision.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Store original images, scale, alignment coordinates, treatment records and coded readings by insert. If the fixture or treatment cannot be qualified, finish with the untreated repeatability study and document what prevented pairing.

@@ -256,3 +256,10 @@ Project scaffold created.
 - Reframed the proposed pilot around the usable-pair fraction, independent station checks, worn controls and a boundary-contact prediction. Retained negative evidence and separated simulation, public turning observations and future lab work.
 - Added [review notes](reviews/proposal-v4.md), three sources, C227–240 and a full-text update for Bertolini. Bushlya remains abstract-only pending a lawful copy. The human-owned brief and private data are unchanged.
 - Rebuilt the ZIP with identical page text and rendered pages, checked six result files plus arithmetic, and passed the strict V3, repository, progress and queue checks. No new hypothesis run. Token usage UNKNOWN.
+
+## 2026-12-28 — Short preprint and DTU chapter proposal
+
+- Prepared the [six-page two-column proposal](../output/pdf/CNC-TURNING-PROPOSAL-V5.pdf) and [56-page DTU proposal](../output/pdf/CNC-TURNING-PROPOSAL-V6.pdf) with separate portable archives. The user confirmed DTU. Kept all identified files local.
+- Extended the literature discussion, checked the grade and ISO criteria, and specified the same-day test, screened groups, controls and practical limits. No trial, booking or change to the human-owned brief. See the [response and verification](reviews/proposal-v6.md).
+- Rechecked matching on the three public ExtraDrey archives. Two of 199 masked comparisons changed and a wrong unmasked pair passed on the repeat. Preserved the numbers and [replication files](../docs/bachelors-proposal-v6/replication/README.md) alongside the original work.
+- Verified all 31 citations, both ZIP rebuilds and each rendered page. The 36 hypotheses and 40 attempts, progress files, queue and strict artifact checks pass. No queue assignments. Token usage UNKNOWN.

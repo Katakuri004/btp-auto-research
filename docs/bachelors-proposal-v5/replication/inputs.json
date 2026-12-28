@@ -1,0 +1,488 @@
+{
+  "edges": {
+    "CT017_1": [
+      {
+        "dt_s": 30,
+        "inliers": 36,
+        "supported": true,
+        "scale": 1.00801,
+        "rotation_deg": 0.6466
+      },
+      {
+        "dt_s": 60,
+        "inliers": 3,
+        "supported": false,
+        "scale": 1.00249,
+        "rotation_deg": -0.2769
+      },
+      {
+        "dt_s": 90,
+        "inliers": 2,
+        "supported": false,
+        "scale": 2.34974,
+        "rotation_deg": -39.4173
+      },
+      {
+        "dt_s": 120,
+        "inliers": 2,
+        "supported": false,
+        "scale": 2.49059,
+        "rotation_deg": -50.4737
+      },
+      {
+        "dt_s": 150,
+        "inliers": 2,
+        "supported": false,
+        "scale": 1.25848,
+        "rotation_deg": 87.1172
+      },
+      {
+        "dt_s": 180,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.88023,
+        "rotation_deg": -169.6025
+      },
+      {
+        "dt_s": 210,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.2541,
+        "rotation_deg": -168.8775
+      },
+      {
+        "dt_s": 240,
+        "inliers": 0,
+        "supported": false,
+        "scale": null,
+        "rotation_deg": null
+      },
+      {
+        "dt_s": 270,
+        "inliers": 2,
+        "supported": false,
+        "scale": 1.93194,
+        "rotation_deg": -150.0899
+      },
+      {
+        "dt_s": 300,
+        "inliers": 0,
+        "supported": false,
+        "scale": null,
+        "rotation_deg": null
+      },
+      {
+        "dt_s": 330,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.71535,
+        "rotation_deg": 127.3055
+      },
+      {
+        "dt_s": 360,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.32737,
+        "rotation_deg": -148.0245
+      },
+      {
+        "dt_s": 390,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.91974,
+        "rotation_deg": -22.1653
+      },
+      {
+        "dt_s": 420,
+        "inliers": 2,
+        "supported": false,
+        "scale": 2.07094,
+        "rotation_deg": -56.9091
+      }
+    ],
+    "CT018_1": [
+      {
+        "dt_s": 30,
+        "inliers": 133,
+        "supported": true,
+        "scale": 0.99839,
+        "rotation_deg": 0.2195
+      },
+      {
+        "dt_s": 60,
+        "inliers": 94,
+        "supported": true,
+        "scale": 1.00001,
+        "rotation_deg": 0.5809
+      },
+      {
+        "dt_s": 90,
+        "inliers": 56,
+        "supported": true,
+        "scale": 1.00076,
+        "rotation_deg": 0.3593
+      },
+      {
+        "dt_s": 120,
+        "inliers": 71,
+        "supported": true,
+        "scale": 0.99991,
+        "rotation_deg": 0.0339
+      },
+      {
+        "dt_s": 150,
+        "inliers": 80,
+        "supported": true,
+        "scale": 1.00061,
+        "rotation_deg": 0.3726
+      },
+      {
+        "dt_s": 180,
+        "inliers": 50,
+        "supported": false,
+        "scale": 1.00072,
+        "rotation_deg": 0.4201
+      },
+      {
+        "dt_s": 210,
+        "inliers": 49,
+        "supported": true,
+        "scale": 1.00024,
+        "rotation_deg": 0.1164
+      },
+      {
+        "dt_s": 240,
+        "inliers": 33,
+        "supported": false,
+        "scale": 0.99845,
+        "rotation_deg": 0.0748
+      },
+      {
+        "dt_s": 270,
+        "inliers": 36,
+        "supported": false,
+        "scale": 0.99971,
+        "rotation_deg": 0.4916
+      },
+      {
+        "dt_s": 300,
+        "inliers": 32,
+        "supported": false,
+        "scale": 0.99966,
+        "rotation_deg": 0.2872
+      },
+      {
+        "dt_s": 330,
+        "inliers": 26,
+        "supported": false,
+        "scale": 1.00029,
+        "rotation_deg": 0.6558
+      },
+      {
+        "dt_s": 360,
+        "inliers": 26,
+        "supported": false,
+        "scale": 1.00006,
+        "rotation_deg": 0.5931
+      },
+      {
+        "dt_s": 390,
+        "inliers": 23,
+        "supported": false,
+        "scale": 0.99228,
+        "rotation_deg": -0.3924
+      },
+      {
+        "dt_s": 420,
+        "inliers": 17,
+        "supported": false,
+        "scale": 0.99745,
+        "rotation_deg": -0.0211
+      },
+      {
+        "dt_s": 450,
+        "inliers": 19,
+        "supported": false,
+        "scale": 0.99372,
+        "rotation_deg": 0.3594
+      }
+    ],
+    "CT019_1": [
+      {
+        "dt_s": 30,
+        "inliers": 55,
+        "supported": false,
+        "scale": 0.99916,
+        "rotation_deg": 0.4408
+      },
+      {
+        "dt_s": 60,
+        "inliers": 48,
+        "supported": false,
+        "scale": 1.00148,
+        "rotation_deg": 0.4703
+      },
+      {
+        "dt_s": 90,
+        "inliers": 9,
+        "supported": false,
+        "scale": 0.99665,
+        "rotation_deg": 0.8423
+      },
+      {
+        "dt_s": 120,
+        "inliers": 3,
+        "supported": false,
+        "scale": 0.99355,
+        "rotation_deg": 0.3366
+      },
+      {
+        "dt_s": 150,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.97109,
+        "rotation_deg": 27.8526
+      },
+      {
+        "dt_s": 180,
+        "inliers": 2,
+        "supported": false,
+        "scale": 2.00235,
+        "rotation_deg": 55.9164
+      },
+      {
+        "dt_s": 210,
+        "inliers": 2,
+        "supported": false,
+        "scale": 1.21126,
+        "rotation_deg": -4.5527
+      },
+      {
+        "dt_s": 240,
+        "inliers": 3,
+        "supported": false,
+        "scale": 1.00859,
+        "rotation_deg": -0.0597
+      },
+      {
+        "dt_s": 270,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.87324,
+        "rotation_deg": 99.6077
+      },
+      {
+        "dt_s": 300,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.34208,
+        "rotation_deg": 120.7587
+      },
+      {
+        "dt_s": 330,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.13004,
+        "rotation_deg": 87.6321
+      },
+      {
+        "dt_s": 360,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.3625,
+        "rotation_deg": -116.6796
+      },
+      {
+        "dt_s": 390,
+        "inliers": 2,
+        "supported": false,
+        "scale": 1.19341,
+        "rotation_deg": 34.4107
+      },
+      {
+        "dt_s": 420,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.25064,
+        "rotation_deg": -93.7283
+      },
+      {
+        "dt_s": 450,
+        "inliers": 2,
+        "supported": false,
+        "scale": 2.11951,
+        "rotation_deg": 106.3261
+      },
+      {
+        "dt_s": 480,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.99352,
+        "rotation_deg": 63.9276
+      },
+      {
+        "dt_s": 510,
+        "inliers": 2,
+        "supported": false,
+        "scale": 6.75574,
+        "rotation_deg": 135.8097
+      },
+      {
+        "dt_s": 540,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.99543,
+        "rotation_deg": -61.2105
+      },
+      {
+        "dt_s": 570,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.93061,
+        "rotation_deg": -82.1037
+      },
+      {
+        "dt_s": 600,
+        "inliers": 2,
+        "supported": false,
+        "scale": 0.12302,
+        "rotation_deg": 15.5965
+      }
+    ]
+  },
+  "geometry": {
+    "target_area_um2": 24000.0,
+    "w_true_um": 250.0,
+    "max_area_rel_err": 0.0025,
+    "cases": [
+      {
+        "label": "Interior (no contact)",
+        "mode": "interior",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 0.0,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 0,
+        "delta_w_geom_cont_um": 0.0,
+        "delta_w_geom_st11_um": 0.0,
+        "abs_delta_w_cont_um": 0.0,
+        "location_class": "interior"
+      },
+      {
+        "label": "Near $q_j$ (8 $\\mu m$ gap)",
+        "mode": "near_qj_no_touch",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 0.0,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 0,
+        "delta_w_geom_cont_um": 0.0,
+        "delta_w_geom_st11_um": 0.0,
+        "abs_delta_w_cont_um": 0.0,
+        "location_class": "interior"
+      },
+      {
+        "label": "Tall narrow ($q_j$ protrude)",
+        "mode": "qj_protruding",
+        "width_um": 200.0,
+        "height_um": 120.0,
+        "area_um2": 24060.0,
+        "area_rel_err": 0.0025,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 200.5,
+        "aspect_ratio": 1.67,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 24.06,
+        "delta_w_geom_st11_um": 32.727,
+        "abs_delta_w_cont_um": 24.06,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Wide thin ($q_j$ protrude)",
+        "mode": "qj_protruding",
+        "width_um": 600.0,
+        "height_um": 40.0,
+        "area_um2": 24020.0,
+        "area_rel_err": 0.000833,
+        "area_fraction": 0.0961,
+        "boundary_contact_len_um": 600.5,
+        "aspect_ratio": 15.0,
+        "n_obscured_stations": 7,
+        "delta_w_geom_cont_um": 24.02,
+        "delta_w_geom_st11_um": 25.455,
+        "abs_delta_w_cont_um": 24.02,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Mid width ($q_j$ straddle)",
+        "mode": "qj_straddle_half",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 12.02,
+        "delta_w_geom_st11_um": 10.909,
+        "abs_delta_w_cont_um": 12.02,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Mid width ($q_j$ masking)",
+        "mode": "qj_masking",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": -24.04,
+        "delta_w_geom_st11_um": -21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Edge $p_j$ (outward overhang)",
+        "mode": "pj_occlude_outward",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 24.04,
+        "delta_w_geom_st11_um": 21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "pj_cutting_edge"
+      },
+      {
+        "label": "Edge $p_j$ (inward masking)",
+        "mode": "pj_occlude_inward",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": -24.04,
+        "delta_w_geom_st11_um": -21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "pj_cutting_edge"
+      }
+    ]
+  }
+}

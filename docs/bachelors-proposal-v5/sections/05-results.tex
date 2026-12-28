@@ -1,0 +1,24 @@
+\section{Results and discussions}\label{results}
+
+\textbf{Preliminary evidence.} The two checks below use existing turning images and a geometric simulation. The proposed laboratory pilot has yet to start. Neither check measures the effect of cleaning.
+
+
+
+\subsection{Can the same edge be located again?}
+
+We compared each later flank image with the first view of its edge in three ExtraDrey turning histories \cite{schibsdat2026extradrey}. In Python and OpenCV we excluded annotation regions, found distinctive image features with SIFT and fitted a transformation using RANSAC to reject inconsistent matches. We required at least 12 consistent matches spanning 600 pixels horizontally and 200 vertically. The span rule prevents a tight cluster of matches from representing the whole flank.
+
+The archived run accepted 7 of 49 comparisons (Fig.~\ref{fig:evidence}A). A repeat run on the same images accepted 6. On CT018 at 90\,s, 56 positions spanned only 464 pixels horizontally in the repeat fit. Both runs accepted 48 of 49 comparisons with the preceding image. These are repeated visits to three tools with cutting in between. The proposed same-day test checks local errors without cutting.
+
+\subsection{How much can a local patch move the mean?}
+
+We modelled a $250\um$ wear land and placed rectangular deposits of approximately $24{,}000\,\mu\mathrm{m}^2$ at different positions. Figure~\ref{fig:evidence}B shows five cases. The model assigns a visible boundary to each shape and samples it at eleven positions. A patch inside the land leaves the sampled boundary unchanged by construction.
+
+A protrusion $200\um$ wide and $120\um$ high reaches three stations, adding $3(120)/11=32.7\um$ to the mean. A $600\um$ by $40\um$ protrusion reaches seven and adds $7(40)/11=25.5\um$. Masking $80\um$ at three stations instead gives $-21.8\um$. These calculations show sensitivity to station placement. They cannot predict the frequency or size of real deposits. We will retain the traces and repeat the calculation at the ten intervening midpoints as a sampling check.
+
+\subsection{What remains unknown}
+
+A simulation cannot tell us where people will trace the line. The pilot covers one cutting condition. Losing the most heavily obscured corners may bias the group comparison.
+
+\subhead{Data and code availability}
+The \resource{https://github.com/Katakuri004/btp-auto-research/tree/50491a1629ae5acc779dc3a378a24e069f17e356/v3/experiments/e04_registration}{image-matching code and results}, \resource{https://github.com/Katakuri004/btp-auto-research/tree/50491a1629ae5acc779dc3a378a24e069f17e356/v3/experiments/e08_e09_e14_sim}{geometric simulation} and \resource{https://github.com/Katakuri004/btp-auto-research/blob/50491a1629ae5acc779dc3a378a24e069f17e356/v3/data/dataset_registry.csv}{dataset register} are linked here. The original images are available via \cite{schibsdat2026extradrey}. The archive includes inputs, plotting code and a remount worksheet.

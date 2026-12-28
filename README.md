@@ -1,8 +1,10 @@
 # CNC turning tool-wear research
 
-**Current bachelor’s proposal** · [Two-column PDF](output/pdf/CNC-TURNING-PROPOSAL-V4.pdf) · [Editable LaTeX ZIP](output/pdf/CNC-TURNING-PROPOSAL-V4-SOURCE.zip) · [Rebuild guide](docs/bachelors-proposal-v4/README.md) · [Review and evidence checks](knowledge/reviews/proposal-v4.md)
+**Current bachelor’s proposal** · [DTU report, 56 pages](output/pdf/CNC-TURNING-PROPOSAL-V6.pdf) · [Editable LaTeX and replication files](output/pdf/CNC-TURNING-PROPOSAL-V6-SOURCE.zip) · [Rebuild guide](docs/bachelors-proposal-v6/README.md) · [Evidence and checks](knowledge/reviews/proposal-v6.md)
 
-The pilot asks how often readers can measure the same worn turning corner before and after deposit removal. The six-page proposal includes a 16-week plan for collecting laboratory data. The student copy contains the group’s names and roll numbers.
+The proposed turning pilot measures how often a worn corner can be read twice and how much its apparent width changes relative to a clear worn control. Chapter 7 distinguishes public images, a repeat calculation and simulation from the 16-week laboratory plan in Chapter 6. The student copies include names and roll numbers.
+
+[Six-page two-column preprint](output/pdf/CNC-TURNING-PROPOSAL-V5.pdf) · [Preprint source ZIP](output/pdf/CNC-TURNING-PROPOSAL-V5-SOURCE.zip) · [Earlier proposal](output/pdf/CNC-TURNING-PROPOSAL-V4.pdf) · [Earlier evidence review](knowledge/reviews/proposal-v4.md)
 
 ### Earlier technical proposal and analysis
 

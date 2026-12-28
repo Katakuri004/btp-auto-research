@@ -1,0 +1,79 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[a4paper,left=37mm,right=25mm,top=25mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage{graphicx,microtype,booktabs,tabularx,ragged2e,enumitem,caption,xcolor,csquotes,xurl}
+\usepackage{titlesec,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=6,maxcitenames=2,doi=true,isbn=false]{biblatex}
+\addbibresource{sources.bib}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={\StudyTitle},pdfsubject={Bachelor of Technology project proposal, Mechanical Engineering, \Institution},
+ pdfauthor={\AuthorA, \AuthorB, \AuthorC, \AuthorD, \AuthorE}}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+\renewcommand{\figurename}{Fig.}
+\addto\captionsbritish{\renewcommand{\figurename}{Fig.}}
+\graphicspath{{figures/}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.31}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\titleformat{\chapter}[display]{\centering\bfseries\fontsize{16}{20}\selectfont}
+  {\MakeUppercase{\chaptertitlename} \thechapter}{0pt}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]{\centering\bfseries\fontsize{16}{20}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-16pt}{14pt}
+\titleformat{\section}{\bfseries\fontsize{14}{17}\selectfont}{\thesection}{.55em}{}
+\titlespacing*{\section}{0pt}{8pt plus 1pt minus 2pt}{3pt}
+\setlist{leftmargin=1.8em,topsep=3pt,itemsep=6pt,parsep=0pt}
+\newcommand{\um}{\ensuremath{\,\mu\mathrm{m}}}
+\newcommand{\mm}{\ensuremath{\,\mathrm{mm}}}
+\newcommand{\areaunit}{\ensuremath{\,\mu\mathrm{m}^{2}}}
+\newcommand{\vb}{\ensuremath{VB_{\mathrm B}}}
+\newcommand{\vmax}{\ensuremath{VB_{\mathrm{B,max}}}}
+\newcommand{\subhead}[1]{\par\smallskip\textbf{#1.}\enspace}
+\newcommand{\frontpage}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\compact}{\linespread{1.04}\selectfont\setlength{\parskip}{3pt}}
+\newcommand{\tablefont}{\fontsize{10.7}{12.9}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\captionsetup{hypcap=false,font={small,stretch=1.05},labelfont=bf,labelsep=period,justification=centering,skip=5pt}
+\captionsetup[table]{position=above}
+\newenvironment{tabblock}[3]{\par\noindent\begin{minipage}{\linewidth}\compact\captionof{table}[#1]{#2}\label{#3}\tablefont}{\end{minipage}\par}
+\newcommand{\plot}[5][1]{\par\noindent\begin{minipage}{\linewidth}\compact\centering
+  \includegraphics[width=#1\linewidth]{#2}\captionof{figure}[#3]{#4}\label{#5}\end{minipage}\par}
+\urlstyle{same}
+\DeclareFieldFormat{postnote}{#1}
+\DeclareFieldFormat{titlecase}{#1}
+\DeclareFieldFormat[article]{pages}{\ifinteger{#1}{Art.~no.~#1}{\mkpageprefix[bookpagination]{#1}}}
+\DeclareFieldFormat{doi}{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\DeclareFieldFormat{citetitle}{#1}
+\DeclareFieldFormat[article,thesis,misc]{citetitle}{#1}
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
+\setlength{\bibitemsep}{7.5pt}
+\renewcommand*{\bibfont}{\linespread{1.05}\fontsize{11.3}{14.2}\selectfont}
+\AtBeginBibliography{\raggedright}
+\newcommand{\study}[5]{\par\medskip
+\begin{minipage}{\linewidth}\compact
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{.305\linewidth}@{}}
+\toprule
+{\fontsize{11.3}{13.2}\selectfont\bfseries\cite{#1} \citetitle{#1}} &
+{\small #2 (\citeyear{#1})\newline\textit{#3}}\\
+\end{tabularx}\par
+\end{minipage}\par\nobreak
+\textbf{Finding.} #4\par
+\textbf{Relevance.} #5\par}
+\newcommand{\projectlink}[2]{\href{https://github.com/Katakuri004/btp-auto-research/tree/50491a1629ae5acc779dc3a378a24e069f17e356/v3/#1}{\underline{#2}}}
+\newcommand{\sourceid}[1]{\hyperref[data:#1]{[D#1]}}
+\newcommand{\datasource}[2]{\par\noindent\phantomsection\label{data:#1}\hangindent=13mm\makebox[13mm][l]{\textbf{[D#1]}}#2\par}
+\newcommand{\rollA}{23/ME/067}
+\newcommand{\rollB}{23/ME/075}
+\newcommand{\rollC}{23/ME/069}
+\newcommand{\rollD}{23/ME/076}
+\newcommand{\rollE}{23/ME/077}

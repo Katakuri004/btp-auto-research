@@ -1,6 +1,6 @@
 # Bibliography metadata check (2026-12-28)
 
-Checked 87 entries. MISMATCH 7, NOT FOUND 1, OK 79
+Checked 88 entries. MISMATCH 7, NOT FOUND 1, OK 80
 
 Claim verification is recorded separately in knowledge/CLAIMS.md.
 
@@ -93,13 +93,14 @@ Claim verification is recorded separately in knowledge/CLAIMS.md.
 | burdick2003msa | OK | - | 10.1080/00224065.2003.11980232 | Crossref |
 | riley2020_bmj | OK | - | 10.1136/bmj.m441 | Crossref |
 | sutthiruangwong2003corrosion | OK | - | 10.1016/s0263-4368(03)00027-1 | Crossref |
+| guthrie2020nist | OK | - | 10.18434/m32189 | DataCite |
 
-## Manual checks for the 28 December preprint
+## Manual checks for the December student editions
 
-The project library now contains 87 entries. Of the eight registry exceptions, the following five occur in the preprint.
+The current library contains 88 records. Eight registry exceptions remain. The chapter edition cites 31 records, of which 25 passed automatically. The six-page preprint cites 25, of which 19 passed automatically. The same six exceptions occur in both.
 
-- The [Chalmers record](https://research.chalmers.se/publication/511696) confirms Hoier's 2019 thesis. The DOI suggested by title similarity is unrelated.
-- [ISO 3685:1993](https://www.iso.org/standard/9151.html) and [ISO 8688-2:1989](https://www.iso.org/standard/16092.html) were matched by their ISO identifiers. The title-search DOIs in the table are not part of the citations. The first supports scope only. The end-milling guidance is from the [clause 7.5 preview](https://standards.iteh.ai/catalog/standards/iso/fcfc12ce-1d33-4e59-92a8-f45fcfecc6b4/iso-8688-2-1989).
-- The registry lacks first-author surnames for the two organizational guides. Both DOI strings match the official [BIPM list](https://www.bipm.org/en/committees/jc/jcgm/publications). Read [JCGM 100, §5.2](https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf) and [JCGM 106, Fig. 9](https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf).
+- [Chalmers](https://research.chalmers.se/publication/511696) confirms Hoier's 2019 thesis. [Uppsala DiVA](https://www.diva-portal.org/smash/get/diva2:665068/FULLTEXT01.pdf) confirms Latifzada's 2013 thesis. Reject registry title-search suggestions for unrelated articles.
+- [ISO 3685](https://www.iso.org/standard/9151.html) and [ISO 8688-2](https://www.iso.org/standard/16092.html) are cited by standard number and edition. See [the turning clause](../cards/iso3685_1993.md) and [the end-milling preview, clause 7.5](https://standards.iteh.ai/catalog/standards/iso/fcfc12ce-1d33-4e59-92a8-f45fcfecc6b4/iso-8688-2-1989). No DOI from a title search is used.
+- The missing registry surname for each organisational author is expected. Both identifiers match the official [BIPM list](https://www.bipm.org/en/committees/jc/jcgm/publications). Read [JCGM 100, §5.2](https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf) and [JCGM 106, Fig. 9](https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf) for the two methods.
 
-The remaining three exceptions are outside this paper. Insperger uses a 2007 issue year and 2006 online year. The Zhao lookup returned HTTP 404. Latifzada is an [Uppsala thesis](https://www.diva-portal.org/smash/get/diva2:665068/FULLTEXT01.pdf) with an unrelated automatic DOI suggestion. See the [preprint audit](proposal-v4.md) for the exact 17-item subset.
+Insperger's year difference and the missing Zhao 2020 match are outside the student references. See [the earlier 17-item audit](proposal-v4.md) and the [current checks](proposal-v6.md).

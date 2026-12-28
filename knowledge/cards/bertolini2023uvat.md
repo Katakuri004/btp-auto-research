@@ -13,3 +13,7 @@ R. Bertolini, A. Ghiotti, N. Tamil Alagan and S. Bruschi. *Tool wear reduction i
 ## Relevance
 
 Direct precedent for before/after remeasurement in turning. Do not claim the first use of terminal etching or paired measurements. The proposed comparison asks how often fixed-station pairs can be recovered on steel-turning inserts, with a worn clear control. The composite reagent is not transferred to steel. Number of independent inserts available for the proposed comparison and signed changes at eleven fixed stations are UNKNOWN. No predictive split applies.
+
+## Additional result checked on 28 December
+
+In the results accompanying Fig. 6 the reported trend with removed volume was inconsistent in some vibration-assisted trials. The authors suggested adhesion as a possible influence on the measurements. This supports C242 and the reason for a paired check. It supplies no numerical steel-turning correction.

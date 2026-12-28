@@ -1,0 +1,62 @@
+\section{Summary of L.R.}\label{summary}
+
+\begin{table}[htbp]
+\caption{How earlier work shapes the proposed turning pilot.}
+\label{tab:review}\tablefont
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{22mm}YY@{}}
+\toprule
+Study & Observation & Design choice\\
+\midrule
+Seid Ahmed et al.\ \cite{seidahmed2017volume} & Deposit and wear volumes differ & Save both optical views.\\
+Hoier \cite{hoier2019transfer} & Film can survive etching & Check clearance locally.\\
+Bushlya et al.\ \cite{bushlya2024ageing} & A layer can protect the cutting tool & Treat only after the last cut.\\
+Parsi et al.\ \cite{parsi2020duplex} & Periodic readings and terminal images & Record the final cutting history.\\
+Bertolini et al.\ \cite{bertolini2023uvat} & Repeated widths after etching & Add clear worn controls.\\
+Holmberg et al.\ \cite{holmberg2024alloy} & Staged inspection of maximum width & Keep local and mean readings.\\
+Lazar et al.\ \cite{lazar2024registration} & Unworn reference edge & Record a baseline image.\\
+Xiang et al.\ \cite{xiang2026optical} & Profiles at fixed spacing & Test each location after remounting.\\
+Holst \cite{holst2025segmentation} & Reader and algorithm agreement in milling & Separate agreement from width change.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The studies support terminal remeasurement. They leave a practical question for our steel and insert combination. If the line moves, how much of that movement also occurs on a visibly clear worn surface put through the same procedure?
+
+\section{Research Gaps}\label{gap}
+
+A corner with a heavy deposit may be the hardest to read twice. Discarding it without recording the failure could make the method appear more reliable and change the estimated effect. We therefore need both a count of failed pairs and a control comparison among readable pairs.
+
+\begin{table}[htbp]
+\caption{Six public resources screened for the required pair. Dataset names link to the releases or mirrors examined.}
+\label{tab:data}\tablefont
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{30mm}Y@{}}
+\toprule
+Resource & What prevents a direct comparison\\
+\midrule
+\resource{https://doi.org/10.15480/882.17237}{ExtraDrey} \cite{schibsdat2026extradrey} & Turning visits include further cutting between images.\\
+\resource{https://doi.org/10.5281/zenodo.19239342}{Microscopic Flank Wear (Zenodo)} & Single-state turning views have no matched post-removal image.\\
+\resource{https://doi.org/10.5281/zenodo.20696006}{CTU Prague Edge Preparation} & Turning tables and annotated views lack a linked treatment sequence.\\
+\resource{https://github.com/Vicomtech/dataset-machine-tool-wear}{Vicomtech Machine Tool Wear} & Turning sensor features lack paired optical views.\\
+\resource{https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k}{ELTE-TCM-46k} & Other operations. Tool silhouettes do not identify deposits.\\
+\resource{https://huggingface.co/datasets/hubtru/nonastreda}{Nonastreda} & Milling images and wear labels belong to a different process.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We found no verified before-and-after removal pair in the material examined (Table~\ref{tab:data}). The last two checks used documentation and image samples. This finding is limited to the releases and files inspected.
+
+\subsection{Research question}
+
+After CNC turning of UNS~S32750, what fraction of deposit-bearing corners yield repeatable readings at the same eleven positions before and after removal? How large is the change in mean width compared with that on visibly clear worn controls?
+
+\subsection{Testable hypothesis}
+
+We expect a larger average \emph{absolute} change on deposit-bearing corners than on clear controls. Masking and protrusion can move the boundary in opposite directions. Using magnitudes lets both count. The clear group could change just as much if repositioning or the treatment dominates the reading. A zero or negative group difference would run against our prediction.
+
+\section{Research objectives}\label{obj}
+
+\begin{enumerate}
+\item \textbf{Recover paired readings.} Aim for at least 8 usable pairs from 10 enrolled corners in each worn group. Report both fractions and the reason for every failure.
+\item \textbf{Measure repeatability.} Map local error at 11 positions across 3 mountings per state. Test a $5\um$ position limit and a $15\um$ spread in width readings. Record surface changes on 4 unused controls.
+\item \textbf{Estimate the shift.} Report each signed change in $\mu\mathrm{m}$, the difference in mean absolute changes between groups and its 95\% interval. Compare it with the change on remounting alone.
+\end{enumerate}
