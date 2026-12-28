@@ -6,7 +6,7 @@ Usage: python hidden_boundary/evaluate.py --tag main --seed 0 --out results.json
 """
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "2")      # small solves run faster without a large thread pool
-import argparse, json, zlib
+import argparse, csv, json, pickle, zlib
 from pathlib import Path
 import cv2, numpy as np, torch
 import simulate as S
@@ -118,12 +118,21 @@ def main():
             r["fold"] = f
         allr += e
         info.append({"fold": f, "test": sorted(te), "calibration": sorted(ca), "kriging": kp, "constant_um": const, "band_factor": s, "halfwidth_limit_um": tau})
-    M = metrics(allr)
+    M, ph = metrics(allr)
     M["folds"] = info
     Path(a.out).write_text(json.dumps(M, indent=1))
     print(json.dumps({k: v for k, v in M.items() if k not in ("folds", "per_insert")}, indent=1))
-    import pickle
-    pickle.dump(allr, open(OUT / f"pred-{Path(a.out).stem}.pkl", "wb"))
+    with open(Path(a.out).with_name(Path(a.out).stem + "-cases.csv"), "w", newline="") as fh:      # one row per pasted case
+        w = csv.writer(fh)
+        k = list(next(iter(next(iter(ph.values())).values()))[0])
+        w.writerow(["insert", "photo", "case", *k])
+        for q, v in ph.items():
+            for n, ds in v.items():
+                w.writerows([q, n, i, *(f"{float(d[z]):.4f}" for z in k)] for i, d in enumerate(ds))
+    if not a.locked:
+        for r in allr:
+            r.update({k: v.astype(np.float32) for k, v in r.items() if isinstance(v, np.ndarray) and v.dtype == np.float64})
+        pickle.dump(allr, open(OUT / f"pred-{Path(a.out).stem}.pkl", "wb"))
 
 
 def stations(r, n=11):
@@ -167,11 +176,12 @@ def metrics(allr, boot=2000, seed=0):
     keys += [f"gain_over_{b}" for b in base]
     rng = np.random.default_rng(seed)
     B = np.array([np.nanmean(X[rng.integers(0, len(X), len(X))], 0) for _ in range(boot)])
-    return {"inserts": len(ins), "photos": sum(len(v) for v in ph.values()), "pasted_cases": len(allr),
+    M = {"inserts": len(ins), "photos": sum(len(v) for v in ph.values()), "pasted_cases": len(allr),
             "hidden_points": int(sum(r["h"].sum() for r in allr)),
             "summary": {k: {"mean": float(np.nanmean(X[:, i])), "ci95": [float(q) for q in np.nanpercentile(B[:, i], [2.5, 97.5])]} for i, k in enumerate(keys)},
             "per_insert": {p: dict(zip(keys, map(float, X[i]))) for i, p in enumerate(ins)},
             "photos_per_insert": {p: len(v) for p, v in ph.items()}}
+    return M, ph
 
 
 if __name__ == "__main__":

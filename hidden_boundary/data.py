@@ -54,18 +54,24 @@ def load(silver=True):
 
 def gate(r):
     """Machine traces are used for training only, and only when consistent with the published VB_Max."""
-    if not r["vb"] or r["trace_ok"].mean() < .35:
+    if r["parent"] < "CT013" or not r["vb"] or r["trace_ok"].mean() < .35:   # traces fail on the earlier photo types
         return False
     top = UM * np.percentile(r["trace_y"][r["trace_ok"]], 98)
     return .6 * r["vb"] <= top <= 1.1 * r["vb"] + 10
 
 
-def folds(records, k, seed=20261228):
-    """(train, calibration, test) insert sets for fold k: one human-labelled insert tested, two for calibration."""
-    rest = sorted({r["parent"] for r in records} - set(HUMAN) - LOCKED)
-    order = [HUMAN[i] for i in np.random.default_rng(seed).permutation(FOLDS)]
-    ca = {order[(k + 1) % FOLDS], order[(k + 2) % FOLDS]}
-    return set(order) - {order[k]} - ca | set(rest), ca, {order[k]}
+# Test insert -> two calibration inserts. There are three photograph types: CT001-003, CT004-006 and CT013 onwards.
+# Where possible one calibration insert shares the type of the test insert, and at least one insert of every type
+# stays in training (for the third type through machine-traced CT015, CT017, CT018 and CT033).
+SPLIT = {"CT001": ("CT002", "CT013"), "CT002": ("CT003", "CT013"), "CT003": ("CT002", "CT013"), "CT004": ("CT005", "CT013"),
+         "CT005": ("CT006", "CT013"), "CT006": ("CT005", "CT013"), "CT013": ("CT006", "CT003")}
+
+
+def folds(records, k):
+    """(train, calibration, test) insert sets for fold k. Each human-labelled insert is tested once."""
+    te = HUMAN[k]
+    ca = set(SPLIT[te])
+    return {r["parent"] for r in records} - {te} - ca - LOCKED, ca, {te}
 
 
 def to_input(im, prior=None, augment=False):
