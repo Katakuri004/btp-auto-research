@@ -4,7 +4,7 @@
 
 **12 queue items** · 0 waiting · 0 in progress · 12 completed · 0 need help
 
-**26 of 36 hypotheses have results** across 36 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
+**27 of 37 hypotheses have results** across 37 attempts. **10 on hold** awaiting prerequisites. Earlier research is included below.
 
 [Queue](#shared-queue) · [Results](#results-by-hypothesis) · [Other ideas](#untested-outside-the-queue) · [Agents](#who-did-the-work) · [Timeline](#progress-by-day)
 
@@ -31,14 +31,15 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 
 ## Results by hypothesis
 
-**17 positive** · **11 negative** · **7 inconclusive** · **1 invalid**
+**17 positive** · **11 negative** · **8 inconclusive** · **1 invalid**
 
-**33 of 36 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
+**34 of 37 tests** have an independent result review. Totals include repeat tests. Each row shows the latest test for one hypothesis. A positive test supports a specific check. It does not authorize a lab trial.
 
 **Elapsed** runs from the approved design commit to the result commit and includes pauses. Open the time to see the resource log. **Held** measures the final queue assignment through closure. Neither measures active work. Historical runs predate independent review.
 
 | Hypothesis and report | Finding · decision | Tested by | Checked by | Elapsed |
 |---|---|---|---|---:|
+| [Can a network place the flank-wear boundary under a deposit better than interpolation from the same turning photograph?](experiments/hidden-wear-boundary/hypothesis.json)<br>[2026-12-29 · public-data · simulated-deposits](experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/REPORT.md) | 🟠 Inconclusive · retest | claude-hidden-1 | [claude-result-reviewer-1](experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/result-review.json) | [1h 8m 6s](experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/result.json) |
 | [Does structured flank-wear label error change ranking, replacement and transfer conclusions more than iid error of equal energy?](experiments/label-structure-flip/hypothesis.json)<br>[2026-12-25 · synthetic · structure](experiments/label-structure-flip/runs/2026-12-25-05-structure/REPORT.md) | 🟠 Inconclusive · retest | claude-campaign-25 | [result-review-label-25](experiments/label-structure-flip/runs/2026-12-25-05-structure/result-review.json) | [29m 37s](experiments/label-structure-flip/runs/2026-12-25-05-structure/result.json) |
 | [Does layer-by-layer coupon shrinkage rival the designed shoulder contrast in the geometry-aware turning proposal?](experiments/coupon-layer-compliance/hypothesis.json)<br>[2026-12-25 · analytic · layers](experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/REPORT.md) | 🔴 Negative · drop | claude-geometry-25 | [result-review-25](experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/result-review.json) | [2m 1s](experiments/coupon-layer-compliance/runs/2026-12-25-01-layers/result.json) |
 | [Can two observation windows separate a reversible pause response from permanent wear in turning?](experiments/pause-wear-separation/hypothesis.json)<br>[2026-12-22 · synthetic · cooling](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/REPORT.md) | 🔴 Negative · drop | codex-cool-22 | [codex-turning-19](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/result-review.json) | [2m 36s](experiments/pause-wear-separation/runs/2026-12-22-01-cooling/result.json) |
@@ -117,6 +118,8 @@ All queue times use IST. Check [how to claim work](docs/parallel-queue-guide.md)
 | availability-review | 0 | 0 | 0 | 0 | 1 |
 | claude-campaign-25 | 0 | 0 | 0 | 1 | 0 |
 | claude-geometry-25 | 0 | 0 | 0 | 1 | 0 |
+| claude-hidden-1 | 0 | 0 | 0 | 1 | 0 |
+| claude-result-reviewer-1 | 0 | 0 | 0 | 0 | 1 |
 | delay-reviewer | 0 | 0 | 0 | 0 | 1 |
 | flow-review | 0 | 0 | 0 | 0 | 1 |
 | grid-reviewer | 0 | 0 | 0 | 0 | 1 |
@@ -144,6 +147,7 @@ The first three columns count queue items. The last two count attempts. These ar
 | 2026-12-21 | 3 | 3 | 20 |
 | 2026-12-22 | 0 | 5 | 24 |
 | 2026-12-25 | 0 | 2 | 26 |
+| 2026-12-29 | 0 | 1 | 27 |
 
 Tests use the date on the attempt folder. A repeat counts as a test, but adds no new hypothesis to the last column.
 

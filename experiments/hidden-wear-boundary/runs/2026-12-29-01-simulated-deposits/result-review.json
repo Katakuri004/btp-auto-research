@@ -1,0 +1,39 @@
+{
+  "reviewer": "claude-result-reviewer-1",
+  "mode": "independent-loop",
+  "status": "approved",
+  "conclusion": "inconclusive",
+  "result_sha256": "aafd0f6b41c180898523c8b84d05594ac7b041b6394a9d7e90e365a22a32218c",
+  "result_commit": "7b1b7893d9edab6b43438ed2706ad4faf2f8c78d",
+  "method": "Recomputed the primary metric with my own short script, without evaluate.py's aggregation, from cv-cases.csv and separately from the local raw predictions pred-cv.pkl. Recomputed per-insert means, a 200,000-draw insert bootstrap, a t interval, leave-one-insert-out gains, coverage, cannot-tell errors, error by deposit width and the withheld-insert means. Recounted masks, exclusions and adhesion columns from the cached strips. Compared REPORT.md and RESULTS.md with the JSON files, training logs and figures. No model was trained or run, so checkpoints, inference and latency were not reproduced. The first round on commits 1bbbe2c and 9790f75 asked for six corrections. I checked them in 7b1b789.",
+  "next_action": "Stop tuning the hidden-part network on these data and keep interpolation as the default. Resolve the question only with real same-edge photographs before and after cleaning, read by two independent readers, on inserts not used here.",
+  "evidence": [
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/plan.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/design-review.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/result.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/REPORT.md",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/cv.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/cv-cases.csv",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/locked.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/locked-cases.csv",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/label-check.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/extra.py",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/extra.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/error-per-insert.png",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/examples.jpg",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/training-curves.png",
+    "hidden_boundary/evaluate.py",
+    "hidden_boundary/data.py",
+    "hidden_boundary/train.py",
+    "hidden_boundary/trace.py",
+    "hidden_boundary/RESULTS.md",
+    "hidden_boundary/STEPS.md",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "provenance": "git diff shows no change to hidden_boundary/*.py between ae7165c and 7b1b789, none to plan.json or design-review.json since 73ba9f5, and none to the score files since the first result commit 1bbbe2c. Checkpoints date from after the design commit. Training, calibration and test inserts differ in all seven recorded folds, and CT011 and CT012 appear in none. The strips file has the reported SHA-256 prefix and holds 547 photographs of 17 inserts, 328 with masks. Of 153 masked 150x photographs on the seven inserts, 128 are scored, 20 are at time zero and 5 fail edge fit or label coverage. The adhesion class occurs in 72 masks: CT012 44, CT011 19 and CT013 9. The annotation method of this release is unknown. I had no copy of the earlier setup paper, so its MATLAB Image Labeler detail is unchecked. C41 supports only its adhesion policy.",
+    "reproduction": "This recomputes the same saved predictions. It is not a rerun or a replication on fresh data. CSV and raw predictions both give network 20.109 um, photo-only line 19.835 um and gain -0.2736 um over 1,024 cases and 136,243 points. Per-insert gains for CT001 to CT006 and CT013 are -0.76, -1.69, -0.19, 0.84, -0.38, 0.19 and 0.07 um. The t interval is -1.015 to 0.468. My bootstrap gives -0.850 to 0.246, against -0.824 to 0.216 from the registered 2,000 draws. Withheld gains are 0.675 (CT011) and -0.442 um (CT012). Per-insert values in cv.json and locked.json match the case files within 0.00003. The adhesion columns are 17.6% (CT012), 4.4% (CT011) and 3.7% (CT013) of the worn edge on average, and none is scored. Error by width and pooled cannot-tell errors also match extra.json.",
+    "criteria": "Positive needs a lower bound of at least 2 um and negative an upper bound of at most 0. Both intervals contain 0 and lie below 2 um, so the registered outcome is inconclusive and a useful gain of 2 um is not supported. Leaving out any one insert keeps the mean gain between -0.46 and -0.04 um, so no single insert drives this. The hidden-error target is missed. Coverage is met on average but not on four of seven inserts. The mean-width target is met without advantage over the line. The cannot-tell target is met by the frozen averaging, with no real difference on CT004.",
+    "limitations": "Deposits are simulated and labels show the border before cleaning. Columns marked as real adhesion are not scored. Seven inserts, one geometry, one seed per fold, and four inserts were seen in development. The intervals ignore training-seed variation and overlap between folds, and the insert bootstrap is too narrow. Checkpoint, band scale and cannot-tell limit share two calibration inserts. The cannot-tell comparison on CT004 rests on one photograph and on CT006 on two. The run cannot separate lack of visible evidence, too few labelled inserts and label noise. It supports no claim about real deposits, cleaned wear or human readers."
+  }
+}

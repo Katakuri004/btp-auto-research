@@ -1,0 +1,32 @@
+{
+  "reviewer": "claude-design-reviewer-1",
+  "mode": "independent-loop",
+  "status": "approved",
+  "plan_sha256": "c00eb734b91fef83581294a4a3e3e0c0ad8ccee1547b0df78c3145fd85a632f5",
+  "method": "Read the plan, hypothesis, step log and pinned code at ae7165c (no working-tree difference). Ran short CPU checks without training or running any model: rebuilt all seven folds from the cached records and asserted that training, calibration, test and locked inserts are disjoint; pasted 150 identical simulated patches over training-type strips and over their inverted copies to look for picture content showing through at hidden points; counted exclusions and mask classes on the non-locked inserts; reran check_labels.py without writing output; recomputed the primary gain from the two saved development prediction files; simulated the coverage of a percentile bootstrap with seven units; checked for old checkpoints that run.py could reuse; compared file times with the plan's account of the locked inserts. CT011 and CT012 were not scored, plotted or summarised beyond photograph counts and file times. The saved development scores for CT005, CT006 and CT013 were read.",
+  "evidence": [
+    "docs/independent-validation.md",
+    "experiments/hidden-wear-boundary/hypothesis.json",
+    "experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits/plan.json",
+    "hidden_boundary/STEPS.md",
+    "hidden_boundary/strip.py",
+    "hidden_boundary/trace.py",
+    "hidden_boundary/build.py",
+    "hidden_boundary/data.py",
+    "hidden_boundary/simulate.py",
+    "hidden_boundary/model.py",
+    "hidden_boundary/train.py",
+    "hidden_boundary/baselines.py",
+    "hidden_boundary/evaluate.py",
+    "hidden_boundary/check_labels.py",
+    "hidden_boundary/figures.py",
+    "hidden_boundary/run.py",
+    "knowledge/CLAIMS.md"
+  ],
+  "checks": {
+    "problem": "Most credible rival explanation of a gain: the second pass smooths the network's own noisy first reading, or uses the patch outline as a limit on depth, without reading any surface evidence. Hidden points must lie above the patch's lower edge, and in the paste check that edge correlated 0.27 with the hidden boundary depth. photo_linear cannot use this information. photo_krig tests the smoothing rival, but no planned comparator tests the outline rival. A positive result therefore supports 'lower error on simulated patches', not the hypothesis mechanism (wear land, tint or scratches), and should be read together with the gain over photo_krig. The plan is honest that labels show the visible outer border of wear plus adhesion, not a cleaned border, and that no real pair exists. It omits that nine CT013 masks have a separate adhesion class, whose columns trace.from_mask excludes. The cited C72 is milling evidence and must be tagged as such.",
+    "method": "Splits are disjoint by parent insert in all seven folds, CT011 and CT012 are in none, and the texture bank for scoring excludes training inserts. That bank includes the test insert's own worn land, cut using its labels. This carries no boundary position, but patches may match their surroundings better than real deposits do. Hidden pixels matched within 3 grey levels at 99.0% of 81,445 checked values; I attribute the rest to soft patch sides, which is not separately tested. Position and outline ignore the boundary, but evaluate.draws redraws until at least ten points are hidden, so case selection does depend on it. photo_linear is a fair deployable comparator with one impurity: about 5% of hidden columns in the development files were called visible, and there it equals the first-pass reading. The stricter true-end line and kriging are computed and reported. Checkpoint choice, band factor and cannot-tell limit use calibration inserts only, but the same two inserts serve all three, so coverage may be optimistic. Scoring filters to human labels and FF photographs. CORRECTION REQUIRED IN THE REPORT: the plan says CT011 and CT012 were fetched after the design was fixed. Their files date from 00:05 to 00:11 on 29 December, before the fold 3 development run ended at 00:22 and before the step count and cannot-tell limit were set. The code excluded them from training, so I found no leak, but the accurate wording is 'withheld while the design was finished'.",
+    "criteria": "The metric code follows the plan: hidden labelled points, then case, photograph, insert, and equal inserts. My recomputation from saved predictions reproduced the development gains of +0.31 and -0.30 um. With seven inserts a nominal 95% percentile bootstrap covered the true mean in about 89% of simulated normal samples, so a lower bound just above 2 um is weak evidence. Report a t interval and all per-insert gains beside it. The interval ignores training-seed variation (one seed). The two locked inserts cannot support a meaningful interval; report them individually. A true gain of zero will almost always come out inconclusive because the negative rule needs an upper bound at or below 0. If the upper bound is below 2 um, say that a useful gain was not supported at the planned threshold, without relabelling the outcome. Four of the seven test inserts (CT004, CT005, CT006, CT013) were scored during development, so cross-validation is not fully untouched. The 5.5 to 15.9 um label repeatability was reproduced for six inserts; CT001 has no paired view, and the figure also contains alignment and magnification differences.",
+    "resources": "Only public data and one laptop GPU are needed. The runs folder holds smoke, d2 and d3 files but no main-* checkpoint, so run.py will train all seven folds; it would silently reuse any main-* file left by an interrupted or altered run. evaluate.py does not write exclusions, so the report must state them: of 153 masked FF photographs on the seven inserts, 128 are scored, 20 are excluded at time zero and 5 for poor edge fit or too few usable label columns. Photograph counts are uneven (5 for CT006, 47 for CT001), which the equal insert weighting handles in the mean but not in per-insert precision."
+  }
+}
