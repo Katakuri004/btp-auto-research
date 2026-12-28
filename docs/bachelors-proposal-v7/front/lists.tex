@@ -1,0 +1,66 @@
+\begingroup
+\compact
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+\makeatletter
+\renewcommand*{\l@chapter}[2]{\addvspace{3pt}\begingroup\bfseries\@dottedtocline{0}{0em}{1.7em}{#1}{#2}\endgroup}
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.7em}{2.6em}}
+\renewcommand*{\l@figure}{\addvspace{3pt}\@dottedtocline{1}{0pt}{2.1em}}
+\let\l@table\l@figure
+\makeatother
+\frontpage{Table of Contents}
+{\small\makeatletter\@starttoc{toc}\makeatother}
+\frontpage{List of Figures}
+{\makeatletter\@starttoc{lof}\makeatother}
+\frontpage{List of Tables}
+{\makeatletter\@starttoc{lot}\makeatother}
+\endgroup
+
+\frontpage{Abbreviations and Symbols}
+\begingroup
+\compact
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Abbreviation} & \textbf{Meaning}\\
+\midrule
+AlTiN & Aluminium titanium nitride\\
+CNC & Computer numerical control\\
+EDS & Energy-dispersive X-ray spectroscopy\\
+FF, FFL & ExtraDrey flank photographs at $150\times$ and $100\times$\\
+ISO & International Organization for Standardization\\
+JCGM & Joint Committee for Guides in Metrology\\
+MQL & Minimum quantity lubrication\\
+PVD & Physical vapour deposition\\
+RANSAC & Random sample consensus\\
+SEM & Scanning electron microscopy\\
+SIFT & Scale-invariant feature transform\\
+WC--Co & Tungsten carbide with a cobalt binder\\
+\bottomrule
+\end{tabularx}\par
+
+\vspace{6mm}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Unit}\\
+\midrule
+$V_c$, $f$, $a_p$ & Cutting speed, feed and depth of cut & m/min, mm/rev, mm\\
+$\vb$, $\vmax$ & Mean and maximum flank wear in zone B & mm\\
+$L$, $x_j$ & Length examined and station coordinate & $\mu$m\\
+$s$ & Image scale & $\mu$m/pixel\\
+$p_j$, $q_j$ & Original edge and outer wear boundary & pixel\\
+$w_j$, $W$ & Local width and eleven-position mean & $\mu$m\\
+$M_m$ & Mean across readers on mounting $m$ & $\mu$m\\
+$R$ & First minus second untreated mounting mean & $\mu$m\\
+$W_0$, $W_1$ & Mean width before and after treatment & $\mu$m\\
+$\Delta_i$, $A_i$ & Signed change and its magnitude on insert $i$ & $\mu$m\\
+$D$ & Group difference in mean absolute change & $\mu$m\\
+$u_\Delta$, $U$ & Standard and expanded uncertainty of a change & $\mu$m\\
+$v_0$, $v_1$ & Apparent width in the first and second photograph & $\mu$m\\
+$G$ & Change on marked less change on clear stretches & $\mu$m\\
+$k$, $n$ & Number of usable and enrolled pairs & count\\
+\bottomrule
+\end{tabularx}\par
+\endgroup

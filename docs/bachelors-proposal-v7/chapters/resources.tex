@@ -1,0 +1,29 @@
+\section{Material and machine time}
+
+The stock requirement depends on the time needed to produce a readable land. It should be checked before ordering the full set of inserts. For a cylindrical bar of initial diameter $d$, one longitudinal pass of length $\ell$ removes an annulus. With radial depth of cut $a_p$, the volume and time in cut are
+\begin{equation}
+ V_{\rm pass}=\frac{\pi\ell}{4}\{d^2-(d-2a_p)^2\}
+             =\pi\ell a_p(d-a_p),\qquad
+ t_{\rm pass}=\frac{\ell}{fN}.
+\end{equation}
+Diameters and lengths are in millimetres and time is in minutes. The volume expression allows for the reduction in diameter. The time refers to steady cutting at a fixed spindle speed during that pass.
+
+\begin{tabblock}{Worked estimate for one longitudinal pass}{Illustration for a 50\,mm diameter bar and 100\,mm cut at the settings in Table~\ref{tab:setup}. The example is for estimating stock and excludes approach, return and inspection.}{tab:stock}
+\begin{tabularx}{\linewidth}{@{}Yrl@{}}
+\toprule
+Quantity & Value & Unit\\
+\midrule
+Starting diameter & 50 & mm\\
+Diameter after one pass & 46 & mm\\
+Spindle speed at starting diameter & 637 & rev/min\\
+Axial feed rate & 191 & mm/min\\
+Time in cut & 31.4 & s\\
+Volume removed & 30.16 & cm$^3$\\
+Mean removal rate during the pass & 57.6 & cm$^3$/min\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+At this diameter, one minute of cutting on each of forty inserts would remove about $2.30$ litres of steel. This estimate assumes the same diameter and removal rate throughout. The actual calculation must use the diameter and time of each pass. The example is not a forecast of tool life.
+
+Record the trial time needed to reach a measurable condition. Add tool changes, loading, travel and inspection to the time in cut when requesting machine hours. Price the bar, inserts, fixture, approved treatment and microscopy separately. If the stock or time exceeds the available budget, reduce the scope before enrolment and record the revised precision.

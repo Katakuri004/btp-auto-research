@@ -276,3 +276,10 @@ Project scaffold created.
 - New hypothesis [hidden-wear-boundary](../experiments/hidden-wear-boundary/hypothesis.json), one attempt with independent design and result reviews. Outcome inconclusive: gain −0.27 µm over a straight line from the same photograph, with +2 µm needed. A useful gain is not supported (C254).
 - ExtraDrey does contain wear and adhesion pixel masks (C253). This corrects the 27 December [vision audit](../v3/experiments/e05_e07_vision/REPORT.md), which was limited to four archives and found none. That report is unchanged.
 - The first result review asked for corrections, including an adhesion policy wrongly carried over from an earlier paper (C41) and undisclosed adhesion labels on the withheld inserts. No score changed. The human-owned brief, manuscript and private data are unchanged. Token usage UNKNOWN.
+
+## 2026-12-29 — Proposal Version 7
+
+- Updated the DTU proposal at the user's request as [Version 7](../output/pdf/CNC-TURNING-PROPOSAL-V7.pdf) in [docs/bachelors-proposal-v7/](../docs/bachelors-proposal-v7/README.md). Same eight chapters. Version 6 is untouched. Added the network test, a photograph study of twelve natural pairs, a literature section on outlines and networks, and a reading record. The user reports no access to physical measurements and at most five hours of work.
+- Exploratory analysis of the supplied masks (C255 to C258), run after the reviewed network test and without an independent review. It corrected an earlier suggestion in this session: marked metal covers the wear border on only 4% of its length, so natural pairs do not reveal a hidden border. They show a change at the cutting edge.
+- Added two method sources (C259, C260), read as abstracts. No new hypothesis or attempt registered. No reader measurements made. Token usage UNKNOWN.
+- Pushed to the docs/proposal-v7 branch at the user's request. Not merged into main.
