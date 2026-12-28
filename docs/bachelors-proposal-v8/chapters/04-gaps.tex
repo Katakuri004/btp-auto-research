@@ -1,0 +1,26 @@
+\chapter{Research Gaps}\label{ch:gaps}
+
+That metal at the edge can raise a maximum reading has been shown \cite{lazar2024registration}. We do not claim that result as new. The gaps below concern its size, its control and its presence in public data. They describe the sources we found, and an earlier answer may exist outside them.
+
+\begin{enumerate}
+\item \textbf{Mean against maximum.} ISO~3685 uses both widths. The effect of metal at the edge has been given for the maximum on four images. Bertolini et al.\ read both widths again after etching, but we found no figure for the change \cite{bertolini2023uvat}. No source found follows the effect on both widths through repeated visits to one edge.
+\item \textbf{A control on the same edge.} Tools have been measured again after cleaning \cite{bertolini2023uvat,seidahmed2017volume}. The reports found do not show how much a clear part of the same worn edge changes between the two readings.
+\item \textbf{Public outlines and wear values.} Networks are trained on outlines that may include metal \cite{schibsdat2025greybox}. The size of the resulting error in a width is not stated in the sources found.
+\item \textbf{Return to the same position.} Moving a sensor and reseating an insert are different operations \cite{xiang2026optical}. A comparison that counts only the readable inserts could also favour the easy cases \cite{latifzada2013estimation,hoier2019transfer}.
+\item \textbf{Paired images.} None of the six public resources in Table~\ref{tab:data} supplies two views of one turning edge separated by cleaning alone.
+\end{enumerate}
+
+\begin{tabblock}{Public datasets and the missing comparison}{Public resources checked for two views of the same turning edge separated by cleaning alone. The last two were checked from documentation and samples.}{tab:data}
+\begin{tabularx}{\linewidth}{@{}L{48mm}Y@{}}
+\toprule
+Resource & Limitation\\
+\midrule
+ExtraDrey \sourceid{1} & Turning. The edge cuts again between visits. Metal has its own label and disappears between some visits. Height maps exist for some views.\\
+Microscopic Dataset of Cutting Tool Flank Wear \sourceid{2} & One state for each tool.\\
+CTU Prague, edge preparation \sourceid{3} & Turning images with no removal step.\\
+Vicomtech \sourceid{4} & Turning signals and widths without paired images.\\
+ELTE-TCM-46k \sourceid{5} & Other processes, whole-tool outlines.\\
+Nonastreda \sourceid{6} & Milling.\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}

@@ -1,0 +1,175 @@
+\chapter{Results and Discussion}\label{ch:results}
+
+\section{Main results so far}
+
+Everything in this chapter comes from public photographs, calculation or simulation. No insert has been cleaned or measured in our laboratory, and the independent readings have not been made. The analysis of the outlines was exploratory. It was planned after the data had been seen.
+
+\begin{enumerate}
+\item On 34 photographs from three edges, marked metal raised the mean width by $2.8\um$ and the largest width by $8.5\um$ on average.
+\item In ten of the 34 the largest width was more than $15\um$ too high. The mean never was.
+\item Where metal went, the land became $17\um$ narrower than on clear stretches. Where metal appeared, mostly in the same photographs, it became $17\um$ wider. Where it stayed there was little change.
+\item The published wear values of the dataset never fall between visits, although the outlines do.
+\item A trained network did not find a hidden wear border better than a straight line.
+\end{enumerate}
+
+\section{The photographs}
+
+Table~\ref{tab:cond} describes the three edges. Each comes from a different insert of the same shape. They cut the same steel at different speeds, feeds and depths, so the effect of the edge cannot be separated from that of the cutting condition. Eighteen of the 22 natural pairs come from CT012\_4.
+
+\begin{tabblock}{Cutting conditions and material available for each edge}{The three edges, from the dataset workbook and masks \sourceid{1}. The workbook does not state the cutting fluid. Mean width is from the visible edge on photographs with metal.}{tab:cond}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+ & CT011\_1 & CT012\_4 & CT013\_2\\
+\midrule
+Work material & C45 & C45 & C45\\
+Coated carbide insert & \multicolumn{3}{c}{CNMG160608-MM5}\\
+Cutting speed (m/min) & 130 & 180 & 230\\
+Feed (mm/rev) & 0.15 & 0.15 & 0.25\\
+Depth of cut (mm) & 1.2 & 1.6 & 1.6\\
+Time in cut at the last visit (min) & 7.5 & 14 & 8\\
+Worn views outlined at $150\times$ & 15 & 28 & 10\\
+Of these, with at least $30\um$ of metal & 8 & 22 & 5\\
+Mean width of the land ($\mu$m) & 58 & 71 & 83\\
+Natural pairs & 3 & 18 & 1\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\section{Where the metal sits}
+
+The 35 views contain $11.6\mm$ of edge marked as adhesion. On about 4\% of this length the metal forms the lower limit of the marked area. On the rest the outline continues beneath it as wear. The common case is therefore metal at the cutting edge and not over the wear border. Figure~\ref{fig:pair} shows an example.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\compact\centering\includegraphics[width=.97\linewidth]{pair.jpg}
+\captionof{figure}[Metal at the cutting edge in two successive photographs]{Edge CT012\_4 at two successive visits, straightened and aligned. White line, supplied wear border. Orange bars, stretches marked as adhesion at 90\,s. The metal near $1000\um$ projects past the edge and is gone at the next visit. This is the practice pair. Photographs from ExtraDrey \sourceid{1}.}
+\label{fig:pair}
+\end{minipage}
+\end{center}
+
+The person who drew the outline may have judged where the border ran under thin metal. The marked photographs cover one steel and three inserts, and other conditions may place the metal elsewhere.
+
+\section{Effect on a whole reading}
+
+One of the 35 views had too little clear edge for a line. On the other 34 the metal covered 15\% of the edge at the median and stood $16\um$ beyond the fitted line. Figure~\ref{fig:whole} and Table~\ref{tab:whole} give the effect on the two widths.
+
+\plot[.98]{whole.pdf}{Effect of marked metal on the mean and the largest width}{Effect of the metal on each of 34 photographs, Eq.~\eqref{eq:effect}. Solid line, average. Dashed line, $15\um$. A value of zero for the largest width means that taking the metal away left it unchanged. Source \sourceid{13}.}{fig:whole}
+
+\begin{tabblock}{Effect of metal on a whole reading and its checks}{Effect of marked metal, in micrometres. Positive values mean that the land looks wider. Source \sourceid{13}.}{tab:whole}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Case & Cases & Mean width & Largest width & Largest, over 15\\
+\midrule
+All photographs, $150\times$ & 34 & 2.8 & 8.5 & 10\\
+\quad CT011\_1 & 8 & 1.8 & 5.0 & 1\\
+\quad CT012\_4 & 22 & 3.0 & 8.8 & 7\\
+\quad CT013\_2 & 4 & 3.3 & 13.5 & 2\\
+\midrule
+Curve in place of the straight line & 34 & 2.8 & 8.1 & 9\\
+Second outlines, $100\times$ & 34 & 3.0 & 8.7 & 9\\
+\quad CT011\_1 & 9 & 2.0 & 10.7 & 3\\
+\quad CT012\_4 & 22 & 3.4 & 7.7 & 5\\
+\quad CT013\_2 & 3 & 2.7 & 10.0 & 1\\
+Metal pattern on photographs without metal & 204 & 0.0 & $-1.1$ & 2\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The mean width was at most $12\um$ too high and the largest width at most $34\um$. On average the effect is 4\% of the mean width and 8\% of the largest, taken relative to the width without the metal. The widest point lay on marked metal in 21 of the 34 photographs. The averages from the second outlines agree with the first. Single edges do not always. On CT011\_1 the effect on the largest width was $5.0\um$ at $150\times$ and $10.7\um$ at $100\times$, with views that are not all from the same visits. The cause was not examined. When metal patterns were laid over 18 photographs without metal, the average effect was close to zero, so the line itself does not create the result. Single cases still ranged from $-48$ to $22\um$ for the largest width, which shows how poorly a line can predict a worn edge at one place.
+
+\section{Change where metal goes, stays or appears}
+
+Table~\ref{tab:controls} and Fig.~\ref{fig:controls} compare two successive visits.
+
+\begin{tabblock}{Change between two visits on marked and clear stretches}{Mean change on marked stretches less that on clear stretches, with the standard deviation in brackets, in micrometres. A positive edge or border moves into the flank. Source \sourceid{13}.}{tab:controls}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Metal between the visits & Pairs & Visible edge & Wear border & Width $G$ & Narrower\\
+\midrule
+Goes & 22 & 14.2 (8.5) & $-2.8$ (6.2) & $-17.0$ (8.2) & 22\\
+Stays & 7 & $-2.4$ (10.5) & $-0.6$ (4.2) & 1.8 (8.0) & 3\\
+Appears & 23 & $-14.3$ (7.9) & 2.6 (7.8) & 16.9 (13.1) & 2\\
+\midrule
+Random clear stretch & 21 & & & $-0.6$ & \\
+\quad 95\% range of the average & & & & $-4.0$ to 2.5 & \\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\plot[.93]{controls.pdf}{Change in width where metal goes, stays or appears}{Change in width $G$ for each pair of visits. Orange bars, averages. Shaded band, 95\% range of the average when a random clear stretch replaces the marked one. Source \sourceid{13}.}{fig:controls}
+
+The sign reverses when the metal appears, and the average stays small where it remains. This is a check of consistency and not a second sample, because 20 of the 23 pairs in which metal appears share their marked photograph with a pair in which it goes. None of 2,000 averages over random clear stretches came near $-17\um$. The lowest was $-7\um$. Most of the change came from the visible edge and little from the wear border.
+
+Part of this result follows from the definitions. The masks count metal as part of the visible outline, so its loss has to move that outline. What the pairs add is the size of the movement and the evidence that other changes between visits are smaller. The visible edge was also found from brightness alone, without the masks. It moved $16\um$ in the same direction, on all 22 pairs.
+
+\subhead{Sensitivity}
+With equal weight for each edge the mean is $-20\um$. The clear stretches are not steady. They became narrower in 10 of the 22 pairs, although a land cannot shrink. In one pair, CT011\_1 at 90 and 120\,s, they narrowed by $29\um$. This shows errors in the outlines or the alignment. Without that pair the mean is still $-17\um$.
+
+\section{How far two outlines agree}
+
+On the three edges 52 visits were outlined at both magnifications. The two outlines differed by $9.1\um$ at one position, $3.9\um$ in the mean width and $12.8\um$ in the largest width, on average and ignoring sign. The effect of the metal is smaller than these last two figures. With the sign kept, however, the outlines differed by only $1.6$ and $-2.2\um$ on average, while the metal nearly always adds width. Averaging many readings therefore reduces the first error and leaves the second. On all eight inserts outlined at both magnifications the average for the largest width was $-6.4\um$, so a fixed difference between magnifications is possible.
+
+\section{Published wear values}
+
+The dataset workbook gives a maximum wear value for each visit. These 627 values never fall in 569 steps between visits on 58 edges. The largest width in the outlines fell in 27 of 60 steps on four edges, the three above and CT013\_1, by more than $10\um$ in 13. Outlines are noisy and metal comes and goes, so such falls are expected. The published values therefore appear to be smoothed, accumulated or read in another way. The files and the paper examined do not say which.
+
+We also looked for the metal in the published values. On CT011\_1 the largest outlined width exceeded the published value by $46\um$ with metal and $4\um$ without. Most of this cannot be metal, since the effect calculated on that edge is $5\um$. On the other two edges no such pattern was found.
+
+\section{Network test}
+
+At positions covered by simulated deposits the network had a mean absolute error of $20.1\um$, against $19.8\um$ for a straight line in the same photograph (Table~\ref{tab:net}). The gain was $-0.27\um$ with a 95\% interval from $-1.02$ to $0.47\um$. The rule set in advance calls this inconclusive because the interval contains zero. The interval does exclude the $2\um$ gain that was required, so on these patches the network missed its target.
+
+\begin{tabblock}{Main results of the network test}{Error of the network and of a straight line in micrometres. Seven inserts with equal weight. Source \sourceid{11}.}{tab:net}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Measure & Network & Straight line\\
+\midrule
+Covered positions, seven inserts & 20.1 & 19.8\\
+Covered positions, line with the supplied border at both ends & & 15.0\\
+Covered positions, withheld CT011 and CT012 & 16.4 and 11.8 & 17.1 and 11.4\\
+Mean width & 8.8 & 8.7\\
+Visible border, not covered & 15.1 & Not used\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The network misread even the visible border by $15.1\um$. With the supplied border at both ends the error of the line falls to $15.0\um$, so about a quarter of it comes from finding the visible border. The outlines used to train it differ from each other by about $10\um$ between magnifications on six inserts, which limits what any method can show. The seven inserts mix two steels. The simulated patches covered the wear border, a position that real metal took on only 4\% of the marked length. A straight line stays the default for a covered border, and no larger network is planned.
+
+\section{What the pilot could detect}\label{sec:detect}
+
+The planning budget in Appendix~\ref{app:budget} gives a standard uncertainty of $5.97\um$ for the change on one insert. Table~\ref{tab:power} shows what follows for the group contrast $D$. The contrast within one insert has not been simulated, because its spread is unknown until the setup trial. The simulation assumes that inserts differ only through this uncertainty. Real inserts will vary more, so the chances are upper guides.
+
+\begin{tabblock}{Chances of success under the planning uncertainty}{Simulated outcomes of the pilot. Source \sourceid{14}.}{tab:power}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Quantity & 8 per group & 10 per group\\
+\midrule
+Chance of finding a true $5\um$ change & 33\% & 42\%\\
+Chance of finding a true $10\um$ change & 87\% & 94\%\\
+Change found eight times in ten & $9.1\um$ & $7.9\um$\\
+False effect if covered inserts are read twice as poorly, signed change & 2\% & Not run\\
+The same with unsigned change & 28\% & Not run\\
+A harmless treatment keeps clear inserts inside $\pm5\um$ & 40\% & 56\%\\
+\midrule
+Nine readings within $15\um$ before and after cleaning & \multicolumn{2}{c}{39\% of inserts}\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+The group contrast compares whole inserts. A change of $17\um$ on 15\% of the edge moves the mean of an insert by only about $3\um$, and ten inserts in each group would find that in 18\% of pilots. This is why the contrast between covered and clear stretches of one insert comes first.
+
+If one insert in five carries metal, 40 inserts supply both groups with a chance of 27\%. At three in ten it is 80\% \sourceid{10}. If four in five then stay readable, the chance that both groups keep eight falls to 12\% and 37\%, and is never more than about 46\%.
+
+\section{Discussion}
+
+\subhead{Agreement with earlier work}
+Lazar et al.\ found errors of 15\% to 988\% in a maximum width when no edge line was used and metal was present \cite{lazar2024registration}. Our average of 8\%, on the same basis, is smaller. The studies differ in steel, coating and outlining. Their images reach severe deposits. Ours include every view with $30\um$ or more marked.
+
+\subhead{Which width is affected}
+A mean spreads a local deposit over the whole edge. A maximum picks the worst place, and the metal is often there. On CT012\_4 the published wear grew by $0.15\um$ for each second in cut. An error of $8.8\um$ on that edge corresponds to about one minute of cutting out of fourteen.
+
+\subhead{What the two edges mean}
+The visible edge shows what a camera sees. The original edge shows what was lost from the tool. Using the original edge for both states would hide most of the effect found here, since the visible edge moved $14\um$ and the border only $3\um$. The pilot therefore records both.
+
+\subhead{How far the evidence goes}
+In the study of Lazar et al.\ a straight line still left errors of 10\% to 23\%, so our fitted line is an estimate and not a reference. The unworn photograph of each edge and height maps of some views are public. Either could supply an independent edge, but aligning them is difficult (Appendix~\ref{app:match}).

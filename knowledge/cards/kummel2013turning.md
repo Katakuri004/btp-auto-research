@@ -6,7 +6,7 @@
 
 ## Extraction
 
-The authors observed flank, crater and notch wear along with adhered material and built-up edge in experiments on uncoated carbide turning normalized SAE 1045. See §3.1 and Figs. 1–3 (C26).
+The authors observed flank, crater and notch wear along with adhered material and built-up edge in experiments on uncoated carbide turning normalized SAE 1045. See §3.1 and Figs. 1–3 (C26). No built-up edge formed on the TiN coating. Where it had worn through, steel adhered strongly to the carbide (C276).
 
 ## Assessment
 

@@ -1,0 +1,55 @@
+\frontpage{Candidate Declaration}
+
+We, the students of Group \GroupID, submit the proposal entitled \emph{\StudyTitle} towards the degree of Bachelor of Technology in Mechanical Engineering at \Institution, under the supervision of \Supervisor.
+
+This proposal describes the published work on which the study is based, the preliminary analysis of public images, including a trained image network, and the calculations used to plan the experiment. The readings of paired photographs, the turning trials and the laboratory measurements described in Chapter~6 are proposed work. No result in this report is presented as a measurement made on an insert treated in our laboratory.
+
+By signing below, each candidate takes responsibility for checking the sources, calculations and description of the work submitted in the group's name.
+
+\vspace{10mm}
+{\renewcommand{\arraystretch}{1.85}
+\begin{tabularx}{\linewidth}{@{}YYL{39mm}@{}}
+\toprule
+\textbf{Name} & \textbf{Roll No.} & \textbf{Signature}\\
+\midrule
+\AuthorA & \rollA & \hrulefill \\
+\AuthorB & \rollB & \hrulefill \\
+\AuthorC & \rollC & \hrulefill \\
+\AuthorD & \rollD & \hrulefill \\
+\AuthorE & \rollE & \hrulefill \\
+\bottomrule
+\end{tabularx}}
+\vspace{10mm}
+
+Place \enspace Delhi \hfill Date \enspace\rule{40mm}{0.4pt}
+
+\frontpage{Acknowledgement}
+
+We thank our supervisor, \Supervisor, Department of Mechanical Engineering, \Institution, for supervising this bachelor's project.
+
+We acknowledge Sebastian Schibsdat and the Hamburg University of Technology for making the ExtraDrey turning experiments available. The photographs taken at two magnifications made it possible to compare two views of an edge at the same point in its cutting history. The supplied wear outlines made it possible to train and test an image network.
+
+We thank Y. Seid Ahmed and co-authors for making their microscopy study available under an open licence. Their photographs show the difficulty of distinguishing transferred steel from the tool surface underneath it.
+
+\vspace{8mm}
+\textbf{Use of computational tools}
+
+The image analysis used Python and OpenCV, and the network used PyTorch. The figures and numerical checks can be reproduced from the accompanying files. AI assistance was used to organise the literature, write, run and check the code, train and score the network, and draft and typeset the text. The candidates are responsible for the final interpretation and submission.
+
+\vspace{10mm}
+\begin{flushright}
+\AuthorA, \AuthorB, \AuthorC,\\
+\AuthorD\ and \AuthorE\\
+Group \GroupID
+\end{flushright}
+
+\frontpage{Abstract}
+
+Work material that adheres to a cutting tool can alter a reading of flank wear. It may hide the wear border. It may also project past the cutting edge, where the measurement starts. That such metal can raise a maximum reading is already known from a few images. How much it changes the mean and the largest width over the life of an edge, and how much of that change a control would also show, has not been reported in the sources we found.
+
+This project has two parts. The first uses public photographs of three coated carbide edges that turned C45 steel. In 34 photographs with marked metal, the supplied outlines gave a mean width $2.8\um$ too high and a largest width $8.5\um$ too high, on lands averaging $70\um$. In ten of the 34 the largest width was more than $15\um$ too high. A second set of outlines gave nearly the same averages. In 22 pairs chosen because marked metal had gone by the next visit, the land became $17\um$ narrower there than on clear stretches of the same edge. The width rose by a similar amount where metal appeared, mostly in the same photographs, and hardly changed where it stayed. These figures rest on outlines drawn by others and on an edge line fitted from the same outlines. Two readers from outside the group will repeat the reading.
+
+The second part is a proposed laboratory pilot on inserts used to turn super-duplex steel. Each width will be read before and after cleaning, from the visible edge and from the original edge. It depends on access to a lathe, a microscope and an approved treatment, which is not yet confirmed. A separate network test, reported here, found no gain over a straight line where simulated deposits hid the wear border.
+
+\vspace{4mm}
+\textbf{Keywords}\enspace CNC turning, flank wear, coated carbide, adhered material, built-up edge, optical measurement.

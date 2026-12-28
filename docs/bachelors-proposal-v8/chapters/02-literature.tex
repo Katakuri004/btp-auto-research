@@ -1,0 +1,117 @@
+\chapter{Literature Review}\label{ch:lit}
+
+The review begins with the purpose of a wear reading and ends with the safe removal of adhered metal. Each paper has its own entry, with the finding used here and its bearing on this project. Chapter~3 compares the closest papers in one table.
+
+\section{How the literature was searched}
+
+The search was exploratory. It was not a formal systematic review. Table~\ref{tab:search} gives the rounds that bear on the present question. The queries joined terms for the tool (flank wear, wear land, turning, insert), the metal (adhered material, adhesion, built-up edge) and the reading (width, error, reference line, before and after, etching, segmentation, repeatability). They were run with the web search tool of an AI assistant, which returned up to ten results for each. Scopus and Web of Science were not searched. The total number of matching records is unknown.
+
+\begin{tabblock}{Search rounds on adhered metal and wear readings}{Search rounds on the effect of adhered metal. Every query is recorded in the project search log \sourceid{13}.}{tab:search}
+\begin{tabularx}{\linewidth}{@{}L{31mm}L{16mm}Y@{}}
+\toprule
+Date & Queries & Purpose\\
+\midrule
+27 Dec 2026 & 8 & Width before and after cleaning, standards, repeat readings\\
+28--29 Dec 2026 & 11 & Borders hidden by metal, public images with metal labels\\
+29 Dec 2026 & 11 & Error caused by metal, reference edge, separate labels, height maps\\
+29 Dec 2026 & 13 & The same themes with new wording, label quality, reviews, built-up edge\\
+29 Dec 2026 & 1 list & Eight papers citing \cite{lazar2024registration}, screened by title\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+A source was kept if it measured flank wear from images, removed adhered metal before or between readings, described how the edge or the border was located, or supplied turning images with outlines. Work on other processes was kept only for its method, and the process is named each time. Sources available only as an abstract are used only for what the abstract states. The project register holds 224 screened items, of which 102 are included, 41 excluded and 81 undecided. Most were collected for wider questions on tool wear. The entries below are those that bear on this one.
+
+\clearpage
+\section{Wear, force and surface finish}
+
+These two studies show why the width of the wear land is worth measuring correctly.
+
+\study{sikdar2002area}{S. K. Sikdar and M.~Chen}{J. Mater. Process. Technol.}{The authors measured the worn flank area and the three components of force in dry turning of AISI~4340. All three components increased as the worn area grew.}{The width of the land stands in for the state of the tool. If metal makes the land look wider, the reading suggests more wear than the tool really has.}
+
+\study{imran2025subsurface}{M. Imran et al.}{J. Mater. Res. Technol.}{In wet and dry turning of mild steel with coated carbide, the authors examined surface quality at different stages of tool life. The finish was poorest at the final stage.}{A wrong end of tool life has a practical consequence for the part. This project concerns the reading itself and does not estimate the roughness.}
+
+\section{The shape of the wear land}
+
+A single width describes a regular strip well. It says less when a notch cuts across the strip or a layer of metal covers part of it.
+
+\study{kummel2013turning}{J. Kümmel et al.}{Advances in Tribology}{In dry turning of normalised SAE~1045 with uncoated carbide, the authors observed flank, crater and notch wear together with adhered material and a built-up edge. TiN-coated tools showed no built-up edge at the setting compared. Where the coating had worn through, the steel adhered strongly again.}{A worn coated insert can carry metal at exactly the place where its width is read. This steel is close to the C45 in the public photographs, although the tools there have a different coating.}
+
+\study{sirtuli2025notch}{L. J. Sirtuli et al.}{Wear}{The authors compared the early development of notch wear in two stainless steels and AISI~1045. After a cutting length of 0.3\,m they observed a notch in both stainless grades. At that length they saw none on AISI~1045.}{A notch can form early and give a large local width that has nothing to do with metal. The measured span in the pilot will stay away from the depth-of-cut line.}
+
+\study{hrechuk2023shape}{A. Hrechuk and V.~Bushlya}{Wear}{The authors used a triangulated description of the wear scar in machining 316L. Irregularity, curvature and asymmetry in the scar could be seen where a maximum width or an area missed them.}{Two edges can have the same mean width and quite different profiles. The width is therefore kept as a profile along the edge, from which both the mean and the largest value are taken.}
+
+\section{Metal on the tool during cutting}
+
+Metal on the edge comes and goes, and it can protect the surface beneath it. Both facts affect when it should be removed.
+
+\study{sun2018onmachine}{W.-H. Sun and S.-S. Yeh}{Materials}{The authors built a camera system for a CNC lathe that sorts inserts into fracture, built-up edge, chipping and flank wear. They describe built-up edge as metal that collects on the cutting edge and can break away.}{Metal that can break away makes two readings of the same edge differ even when the wear has hardly changed. The photograph study uses this natural loss of metal between visits. The part of the paper that was read gives no effect on a width.}
+
+\study{bushlya2024ageing}{V. Bushlya et al.}{CIRP Annals}{In machining grey cast iron with polycrystalline cubic boron nitride, the authors linked cutting speed to the development of a protective layer. A difference in the layer affected the protection available to the cutting tool.}{Cleaning a tool between cuts could change how it wears afterwards. The pilot therefore removes metal only after the last cut. The tool and work materials differ from ours, so no value is taken from this study.}
+
+\study{parsi2020duplex}{P. K. Parsi et al.}{SN Applied Sciences}{In dry turning of UNS~S32750, the authors compared coated and uncoated carbide inserts. They measured flank wear with a $45\times$ microscope every two passes and used an average width of $0.30\mm$ as the life criterion. They examined treated surfaces after the cutting trials.}{This study supplies the cutting condition proposed for the pilot. It gives no width of the same insert before and after treatment in the text read.}
+
+\section{Readings before and after removal}
+
+Several groups have cleaned a tool in order to study it. The question for each is whether it shows how much the metal had changed the width.
+
+\study{seidahmed2017volume}{Y. Seid Ahmed et al.}{Coatings}{The authors studied wet turning of UNS~S32750. They compared volumes before and after the removal of built-up material with acid. Electron micrographs and local elemental spectra showed a change in the exposed surface of the same AlTiN-coated tool. Figure~\ref{fig:micro} reproduces their comparison.}{The volume of a deposit and the width read across it answer different questions. Removal can expose the worn surface, but the change in width was not found.}
+
+\study{hoier2018topography}{P. Hoier et al.}{Procedia CIRP}{After face turning Alloy~718 with uncoated carbide, the authors removed most of the transferred material and examined the flank surface before and after. They gave one width, $185\um$.}{The study shows how much surface detail metal can hide. A single width cannot show the size of the change, so the pilot reads the same positions in both states.}
+
+\study{saketi2019titanium}{S. Saketi et al.}{Materials}{After turning Ti-6Al-4V, the authors etched the inserts so that adhered metal would not influence their three-dimensional measurement of the rake face. They measured flank wear with an electron microscope.}{The authors regarded adhered metal as a source of error that had to be removed. The size of that error for the flank width was not found.}
+
+\study{bertolini2023uvat}{R. Bertolini et al.}{Wear}{The authors compared conventional and vibration-assisted turning of an aluminium composite reinforced with silicon carbide. Wear did not increase consistently with removed volume in several tests, and they suspected adhesion. After removing $660\,\mathrm{mm}^3$ they etched the tools and repeated the maximum and a five-point mean width.}{This is the closest precedent for reading a width again after cleaning. We found no figure for the change caused by the metal, and no matching result for a worn tool without it. Such a control is needed because handling and etching can change a reading too.}
+
+\study{holmberg2024alloy}{J. Holmberg et al.}{Int. J. Adv. Manuf. Technol.}{The authors finish turned additively manufactured Alloy~718 with coated carbide and flood coolant. They inspected the tool during staged removal of transferred material and reported maximum flank wear.}{Staged inspection records what remains on a tool. A maximum can move to a different position after cleaning, so this project reports the mean beside it. No pair of widths with and without the metal was found.}
+
+\study{hoier2019transfer}{P. Hoier}{Chalmers University of Technology}{In a comparison of 316L from two suppliers, an oxygen-rich layer remained at the transition between worn and unworn material after etching for one supplier.}{A cleaner appearance does not prove complete removal. Any metal that remains on a measured stretch will be recorded.}
+
+\study{latifzada2013estimation}{M. A. Latifzada}{Uppsala University}{In orthogonal turning of Ovako 825 B steel, transferred material obscured part of the worn surface of a coated insert. It was difficult to decide where the coating had been breached. The thesis proposed etching as further work.}{A position that cannot be read will be recorded as unreadable and counted. Dropping it without a count would favour the easy cases.}
+
+\section{Where the width starts}
+
+Metal at the cutting edge moves the line from which the width is taken. These two studies deal with that line.
+
+\study{lazar2024registration}{E. Lazar et al.}{Sensors}{The authors turned AISI~316 with uncoated carbide and read the maximum flank wear on four images with metal at the edge. Two experts measured the same tools on a digital microscope. With no edge line, the image processing read 15\%, 34\%, 68\% and 988\% too high. A straight line detected in the same image reduced the error to between 10\% and 23\%. An edge taken from the unworn image and aligned to the later one reduced it to between 1\% and 3.5\%.}{This is the closest study to ours. It shows that the effect of metal on a maximum width is already known and can be large. It also shows that a straight line through a worn edge helps but is not a true reference, and that the unworn image is better. It does not give the effect on the mean width or follow an edge as metal comes and goes.}
+
+\study{zangl2023quantification}{K. Zangl et al.}{MM Science Journal}{The authors align three-dimensional focus variation scans of a tool taken at different times. They calculate the wear from the difference between the worn profile and the unworn one.}{In three dimensions, too, the unworn edge serves as the reference. The paper does not mention adhered metal, which would stand above the original surface.}
+
+\section{Image methods and their labels}
+
+Image methods deal with metal in two ways. Some give it a label of its own and others count it as wear. A width taken from the image depends on which rule was used.
+
+\study{pimenov2024review}{D. Y. Pimenov et al.}{Int. J. Adv. Manuf. Technol.}{The authors review image processing for monitoring tools in turning, milling, drilling and grinding.}{The review places this project among the direct optical methods. Only its abstract was read, so it is cited for its scope and not for any result on adhered metal.}
+
+\study{lutz2019segmentation}{B. Lutz et al.}{IEEE ICMLA}{The authors trained a network on images of 100 inserts. It told flank wear, grooves and built-up edge apart with over 91\% of pixels correct and gave a maximum width.}{Built-up edge can be labelled apart from wear. The abstract and slides that were read do not state how much the built-up edge changes the width.}
+
+\study{treiss2021uncertainty}{A. Treiss et al.}{ECML PKDD}{Using 213 images, the authors trained a network to mark flank wear, chipping and built-up edge. On a scale where 1 is a perfect overlap, it scored 0.70 for flank wear and 0.60 for built-up edge. Uncertain images were passed to a person.}{Built-up edge was harder for the network to outline than wear. An error in its outline becomes an error in the edge from which the width is read.}
+
+\study{schibsdat2025greybox}{S. Schibsdat et al.}{Wear}{The authors describe a turning setup with flank photographs at two magnifications. The extra $100\times$ view helps to find the original edge after wear. Pixels were labelled as tool or flank wear, and the wear label included metal on the flank and the edge.}{An outline can contain metal that is not wear. ExtraDrey, the dataset used here, is a later release from the same group and gives adhesion its own label. That label makes the present analysis possible.}
+
+\study{schibsdat2026heightmaps}{S. Schibsdat and J.~H.~Dege}{Production at the Leading Edge of Technology}{The authors added height maps to photographs of inserts used to turn C45 and a stainless steel. The networks that used height detected flank wear better.}{Height can in principle separate metal that stands above the tool from wear cut into it. The abstract, which is the part read, does not mention this use.}
+
+\study{sousa2025algorithm}{V. F. C. Sousa et al.}{Computers, Materials \& Continua}{The authors measured flank wear on coated end mills from electron microscope images. They noted that adhered metal can be read as flank wear and that some cases needed a person to decide.}{The same mistake is possible in turning. The process here is milling, so the paper supports the concern but supplies no value.}
+
+\study{bilal2024annotation}{M. Bilal et al.}{Sensors}{Three annotators with different experience outlined wear on milling cutters. The networks trained on their outlines differed significantly in quality.}{The result depends on who draws the outline. The public outlines were drawn by others, so two readers from outside the group will trace the photographs again.}
+
+\study{kamratowski2026masks}{M. Kamratowski et al.}{Procedia CIRP}{For gear cutting tools, the authors took the longest vertical run of wear pixels in each column of a network mask. Scaling the largest of these gave the maximum width.}{The calculation shows how a width depends on both ends of the marked area. Metal above the edge would lengthen the run if it carried the same label. The process is gear cutting, so its error figures are not used.}
+
+\study{ronneberger2015unet}{O. Ronneberger et al.}{MICCAI}{The authors present a network with a contracting and an expanding path. They report that it can be trained from few annotated images when these are strongly augmented.}{Few worn inserts have outlines, so this design was chosen for the network test in Chapter~6. The original application was biomedical microscopy.}
+
+\section{Repeating a reading}
+
+A change after cleaning means little unless it is larger than the change found when nothing was done.
+
+\study{daicu2022methodology}{R. Daicu and G.~Oancea}{Symmetry}{Six trained operators measured the same wear land on the same microscope. The largest difference at one position was $68\um$. The largest difference between the averages of the operators was $8\um$ \cite[fig.~17]{daicu2022methodology}.}{A mean width is much more repeatable than a local one, and a maximum is a local reading. This is a further reason to report the two together.}
+
+\study{holst2025segmentation}{C. Holst}{RWTH Aachen University}{In ball-end milling of Inconel~718, the mean absolute difference between an automated and a manual reading of maximum flank wear was $30\um$ without cleaning and $12\um$ after manual cleaning.}{Metal affects how well two methods agree. The difference between the two figures is not the change in width caused by cleaning. The process is milling.}
+
+\study{xiang2026optical}{J. Xiang et al.}{Production Engineering}{In dry turning of 42CrMo4, the authors used three parallel confocal profiles $100\um$ apart. They repositioned the sensor while the insert remained clamped.}{An insert that is cleaned has to leave its holder and be found again. A clamped test misses that error, so the pilot mounts each insert three times.}
+
+\section{Removing the metal safely}
+
+\study{sutthiruangwong2003corrosion}{S. Sutthiruangwong and G.~Mori}{Int. J. Refract. Met. Hard Mater.}{The authors used electrochemical tests to study the corrosion of cobalt-bonded cemented carbides in hydrochloric and sulphuric acids.}{Hydrochloric acid has been used to remove steel from carbide \cite{seidahmed2017volume}, but an acid may also attack the binder of the tool. Any treatment is first tried on other worn inserts.}
+
+\subhead{Applicable standards}
+ISO~3685 concerns single-point turning and supplies the criteria for mean and maximum width \cite{iso3685_1993}. The separate end-milling standard ISO~8688-2 allows soft tools for cleaning. It limits etching to tools and work materials that differ greatly, and asks for the method to be reported \cite[cl.~7.5]{iso8688_2_1989}. We follow this advice by analogy.

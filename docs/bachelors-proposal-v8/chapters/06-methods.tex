@@ -1,0 +1,167 @@
+\chapter{Experimental and Research Methods}\label{ch:methods}
+
+\section{Order of the work}
+
+Table~\ref{tab:parts} lists the parts of the project. The public photographs show metal leaving the tool during a further 30\,s of cutting, so the tool also wears between two views. The pilot removes the metal without cutting. If no laboratory is available, the project ends with the photograph study and the pilot remains a design.
+
+\begin{tabblock}{Parts of the project}{Material, question and present state of each part.}{tab:parts}
+\begin{tabularx}{\linewidth}{@{}L{25mm}YL{37mm}@{}}
+\toprule
+Part & Question & State\\
+\midrule
+Outlines of public photographs & How much does marked metal change the mean and the largest width? & Complete, exploratory\\
+Independent readings & Do people reading the photographs see the same change? & To be done\\
+Network test & Can one photograph show a border hidden by a deposit? & Complete, no gain\\
+Laboratory pilot & How much does the width change after cleaning alone? & Proposed, subject to access\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\section{Two widths from one land}
+
+Let $x$ be the position along the cutting edge, $p(x)$ the visible edge, $o(x)$ the original edge and $q(x)$ the wear border, all measured into the flank. The two widths in Fig.~\ref{fig:edges2} are
+\begin{equation}\label{eq:widths}
+ v(x)=q(x)-p(x),\qquad w(x)=q(x)-o(x).
+\end{equation}
+The effect of the metal on a whole reading is the difference between them,
+\begin{equation}\label{eq:effect}
+ E_{\rm mean}=\overline{v}-\overline{w},\qquad E_{\rm max}=\max_x v-\max_x w .
+\end{equation}
+Both are positive when metal makes the land look wider. The largest width here is taken over the whole outlined part of the edge. The outlines do not separate zone~B from the nose and the notch, so it is not strictly the $\vmax$ of ISO~3685.
+
+\section{Analysis of the public outlines}
+
+ExtraDrey supplies photographs of an edge after each cutting interval \cite{schibsdat2026extradrey}. Some come with a mask that marks each pixel as background, tool, flank wear or adhesion. The visible edge is the first pixel of tool, wear or metal in each column. The wear border is the last pixel of wear or metal.
+
+\subhead{One photograph}
+The original edge was not recorded on the worn photographs. It is estimated by a straight line fitted through the clear stretches, leaving out $10\um$ on each side of marked metal and any point far from the line. The straightened images have a scale of $2\um$ per pixel. In the marked stretches $w$ is taken from this line. Elsewhere $w=v$. The calculation covers every worn $150\times$ view with at least $30\um$ of marked metal.
+
+Three checks were made. The metal pattern of one photograph was laid at a random position over photographs of the same edge that had no metal, where the true effect is zero. The line was replaced by a curve. The whole calculation was repeated on the $100\times$ views of the same edges, which had been outlined separately.
+
+\subhead{Two visits}
+Where metal is marked at one visit and absent from the same stretch at the next, the views form a natural pair. Write $M$ for the marked stretch, $C$ for the clear stretches, and $v_0$ and $v_1$ for the first and second view. The change on the marked stretch less that on the clear ones is
+\begin{equation}\label{eq:natural}
+ G=\bigl(\overline{v_1}-\overline{v_0}\bigr)_{M}-\bigl(\overline{v_1}-\overline{v_0}\bigr)_{C}.
+\end{equation}
+The clear stretches have had the same cutting, handling and lighting. A negative $G$ means that the land looked wider while the metal was there. Views were aligned on the surface texture below the edge. A pair needs at least $100\um$ of readable marked edge. This leaves 22 pairs \sourceid{12}, of which 3, 18 and 1 come from edges CT011\_1, CT012\_4 and CT013\_2.
+
+The pairs were chosen because metal disappeared, which favours a negative $G$. Three controls address this. The same rule was applied where metal appears between two visits and where it stays. A random clear stretch of the same length was also put in place of the marked one, and the average over the pairs was recalculated 2,000 times. One pair had too little clear edge for this last test.
+
+\section{Independent readings}
+
+The outlines were drawn by other people for another purpose. Two readers from outside the group will therefore trace the photographs themselves. Members of the group know the expected result and will not read. Twelve of the 22 pairs were chosen before any reading, all four from CT011\_1 and CT013\_2 and eight spread over the life of CT012\_4 (Appendix~\ref{app:pairs}).
+
+The 24 photographs are shuffled and coded. Names, times and matching views are hidden. On each one the reader marks any metal at the edge, then traces the visible edge and the wear border. The pair in Fig.~\ref{fig:pair} is used for practice. Neither of its photographs belongs to the twelve pairs.
+
+The following rules are fixed before the first reading.
+\begin{enumerate}
+\item Each pair has listed stretches, where the outlines show metal in the first view and none in the second. Pieces shorter than $20\um$ are left out. The pair is confirmed if both readers mark metal on at least half of the listed length, taken together, in the first view and on no more than a quarter in the second. Metal elsewhere is ignored, and ``cannot tell'' counts as not confirmed. Fewer than six confirmed pairs end this part, since five cannot reach $p=0.05$ in a two-sided sign test.
+\item $G$ is calculated from each reader's own traces, on the listed stretches against those that neither reader marked in either view.
+\item Only confirmed pairs are tested. The effect is supported if the mean $G$ of each reader lies below the limit and the sign test on the average of the two readers gives $p<0.05$. For $n$ pairs the limit is $-(0.6+1.96\times 8/\sqrt n)\um$, the lower end of the range expected for random clear stretches. It is $-5\um$ for twelve pairs and $-7\um$ for six.
+\item Every pair, both readers and each edge are shown. No interval is given for tools in general, since there are three edges.
+\end{enumerate}
+
+These readings test whether people see the change in the outlines. They cannot test the fitted edge line, because the line replaces the very part that moves. That needs a separate reference, either the photograph of the unworn edge or a height map. The fitted line will be recommended only if, against such a reference, its mean absolute error is $5\um$ or less and its average signed error is within $\pm1\um$. The second limit matters most, because the effect on a mean width is only about $3\um$.
+
+\section{Network test with simulated deposits}
+
+This test concerned metal over the wear border. Patches of real worn texture were pasted over borders known from the supplied masks. A U-Net \cite{ronneberger2015unet} with an 18-layer residual encoder \cite{he2016residual} read the border, first from the photograph and then again with a straight line across the covered part as an extra input. It had 16.9 million parameters. The method to beat was a straight line between the borders that the network itself read on each side of the covered part.
+
+Seven inserts supplied 128 photographs and 1,024 simulated cases. Each insert was scored by a network that had not seen any photograph of it. Six had cut X5CrNi18-10 and one C45. Two more inserts, both used on C45, were scored once at the end. The plan written before the run required a gain of at least $2\um$ over the straight line \sourceid{11}.
+
+\section{Laboratory pilot}
+
+The pilot reads each worn insert before and after cleaning, with no cutting in between. Figure~\ref{fig:plan} gives the order. Ten inserts carry visible metal at the cutting edge and ten look clear. Four unused inserts go through the treatment to show any damage to the coating. Each insert supplies one corner, so the insert is the unit of comparison.
+
+\input{chapters/flow}
+
+\subhead{Machine and material}
+Table~\ref{tab:setup} follows a published condition for dry turning of super-duplex steel \cite[table~6]{parsi2020duplex}. This steel differs from the C45 in the photographs. If the workshop can supply C45, using it would join the two parts of the project, and the group will ask the supervisor to decide before stock is ordered.
+
+\begin{tabblock}{Proposed cutting condition}{Starting condition for the workshop trial, from Parsi et al.\ \cite{parsi2020duplex}.}{tab:setup}
+\begin{tabularx}{\linewidth}{@{}L{35mm}L{47mm}Y@{}}
+\toprule
+Quantity & Proposed value & Record before use\\
+\midrule
+Workpiece & UNS~S32750 bar & Heat number, hardness, diameter\\
+Tool & AlTiN-coated carbide, CNMG 12 04 08 & Grade, chipbreaker and batch\\
+Cutting speed $V_c$ & 100\,m/min & Actual speed and spindle limit\\
+Feed $f$, depth $a_p$ & 0.30\,mm/rev, 2.0\,mm & Diameter before and after the pass\\
+Cutting fluid & None & Unchanged for all inserts\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\subhead{Choice of inserts}
+Inserts are examined in the order they are cut, up to 40. Two people classify each from the untreated image, before any change is known. An insert is covered if metal is visible at the cutting edge on the measured span. It is clear if no metal lies on the span or within $15\um$ of either boundary. Disputed cases and broken edges are logged and left out. An insert that turns out to be unreadable after enrolment stays in the count.
+
+\subhead{Reading the land}
+Photograph the unworn flank first. Its edge is the original edge $o$ for both later states \cite{lazar2024registration}. In the public images only 7 of 49 later views could be matched directly to the first (Appendix~\ref{app:match}). The fixture therefore needs fixed marks outside the wear area, and the match has to be proved on a sacrificial insert before any enrolment.
+
+Eleven equally spaced stations are fixed on a straight span away from the nose and the notch. The full trace is kept, because the result can depend on where the stations fall. In a model, two patches of equal area each raised the true mean by $24\um$, but the eleven-station mean by $32.7$ and $25.5\um$ \sourceid{8}. Mean widths will therefore also be taken from the whole trace.
+
+Mount the insert three times in each state. Three readers trace each of the 120 coded photographs. This makes 360 traces and 3,960 station readings. A turn of $0.3^\circ$ about one end moves the far end of a $1\mm$ span by $5.24\um$, so alignment is checked at every station.
+
+\subhead{Removing the metal}
+A laboratory specialist first tries soft removal on worn inserts that are not enrolled. Hydrochloric acid has been used for steel on carbide \cite{seidahmed2017volume} but may attack cobalt \cite{sutthiruangwong2003corrosion}. Any chemical trial needs an approved institutional procedure, supervision and waste handling. One procedure is fixed before enrolment, and all groups receive the same exposure. New pits, coating loss or a moved edge on any control stops the series. Where possible, two inserts from each group are also examined by profilometry and by SEM with EDS.
+
+\section{Analysis of the pilot}
+
+For insert $i$ let $\overline W_{0i}$ and $\overline W_{1i}$ be the mean widths before and after cleaning, averaged over mountings and readers. The signed change is
+\begin{equation}\label{eq:change}
+ \Delta_i=\overline W_{1i}-\overline W_{0i}.
+\end{equation}
+As in Eq.~\eqref{eq:natural}, a negative value means that the land looked wider before cleaning. The main outcomes are fixed in this order.
+\begin{enumerate}
+\item The contrast $G$ on each covered insert, from the visible edge. The clear stretches of the same insert are the control, so differences in wear and cutting time between inserts cancel. Its mean over the covered inserts is given with a 95\% $t$ interval.
+\item The same contrast from the original edge. The difference between the two is the part caused by metal beyond the original edge.
+\item The group contrast $D=\overline\Delta_{\rm covered}-\overline\Delta_{\rm clear}$, with a 95\% Welch interval \cite[sec.~1.3.5.3]{guthrie2020nist}.
+\item The same results for the largest width.
+\end{enumerate}
+
+The signed change is used because a change without its sign cannot be zero on average. If the covered inserts were simply harder to read, their unsigned changes would be larger even if cleaning did nothing (Section~\ref{sec:detect}).
+
+An insert is usable if all stations are read in both states, no damage is found, and the positions and repeat readings meet agreed limits. Working limits are $5\um$ for position and $15\um$ for the range of the nine mean widths in each state. They are provisional. A setup trial on five inserts will show whether they can be met, and the final limits will be fixed before enrolment. Report the number usable out of the number enrolled with a Wilson interval \cite[sec.~7.2.4.1]{guthrie2020nist}, and every reason for loss.
+
+The uncertainty of one change follows from the uncertainty of the two means and their correlation $\rho$ \cite[sec.~5.2]{jcgm100_2008},
+\begin{equation}\label{eq:gum}
+ u_\Delta^2=u_0^2+u_1^2-2\rho u_0u_1 .
+\end{equation}
+
+\section{Programme and resources}
+
+Table~\ref{tab:semester} gives the programme once access is confirmed.
+
+\begin{tabblock}{Sixteen-week programme}{Proposed programme, counted from confirmed access. The readings of photographs can start earlier.}{tab:semester}
+\begin{tabularx}{\linewidth}{@{}L{16mm}YY@{}}
+\toprule
+Weeks & Work & Record\\
+\midrule
+1--2 & Check the fitted edge against the unworn view. Read the twelve pairs. Confirm steel, access, funds and approvals. & Error of the fitted edge, traces, time per reading, quotations\\
+3--4 & Fixture, microscope scale and return to position. & Error at every station\\
+4--6 & Removal trials and setup trial on five inserts. & Damage record, final limits, time to a readable land\\
+7--10 & Turn, classify and photograph. Clean and photograph again. & Cutting and screening logs, coded images\\
+11--13 & Independent readings. & Traces and reasons for loss\\
+14--16 & Analysis and review with the supervisor. & Changes with intervals, decision\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+Table~\ref{tab:cost} lists what has to be bought or booked. No price has been obtained, so the group cannot yet say whether the pilot is affordable. Steel is the largest uncertainty. At the condition in Table~\ref{tab:setup} a $50\mm$ bar loses $57.6\,\mathrm{cm}^3$ each minute. One minute on each of forty inserts removes 2.30 litres, about 18\,kg. If a readable land needs five minutes, the figure is about 90\,kg.
+
+\begin{tabblock}{Resources that need a quotation or a booking}{Quantities to be priced. Steel mass assumes a density of $7.8\,\mathrm{g/cm^3}$.}{tab:cost}
+\begin{tabularx}{\linewidth}{@{}L{36mm}Yl@{}}
+\toprule
+Item & Quantity & Price\\
+\midrule
+Steel bar & 18\,kg removed for each minute of cutting per insert, plus the unused core & Not quoted\\
+Coated inserts & Up to 49, one corner each: 40 screened, 4 unused, 5 for setup & Not quoted\\
+Lathe time & Time in cut, plus tool changes and transfer to the microscope & Not booked\\
+Microscope time & 120 photographs of worn inserts, plus the unworn edges and the four controls & Not booked\\
+Fixture and removal & One fixture with marks. Approved treatment and waste handling & Not quoted\\
+Reading time & 360 traces. Time per trace to be measured in weeks 1--2 & Not known\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+If steel, time or money falls short, the group will reduce the number of inserts before enrolment and state the shift that can still be detected.

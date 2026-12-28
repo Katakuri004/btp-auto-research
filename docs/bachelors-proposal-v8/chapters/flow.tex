@@ -1,0 +1,26 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\compact\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ record/.style={draw=black!75,line width=.65pt,align=center,inner sep=4pt,font=\fontsize{10}{12}\selectfont,minimum height=1cm,text width=5.6cm},
+ process/.style={record,fill=black!6,text width=10.4cm},
+ link/.style={-{Stealth[length=2mm]},line width=.7pt}]
+\node[process] (a) at (0,0) {\textbf{Photograph the unworn insert}\\Its edge is the original edge for every later width};
+\node[process] (b) at (0,-1.5) {\textbf{Turn to the agreed end point, then stop cutting}};
+\node[record] (c) at (-3.4,-3) {\textbf{Metal at the edge}\\Ten inserts};
+\node[record] (d) at (3.4,-3) {\textbf{Visibly clear}\\Ten inserts};
+\node[process] (e) at (0,-4.5) {\textbf{Read before cleaning}\\Three mountings, visible edge and original edge};
+\node[process] (f) at (0,-6) {\textbf{Same approved cleaning, check for damage}};
+\node[process] (g) at (0,-7.5) {\textbf{Read after cleaning}\\Three mountings, visible edge and original edge};
+\node[record] (h) at (-3.4,-9) {\textbf{Every enrolled insert}\\Count usable readings and losses};
+\node[record] (i) at (3.4,-9) {\textbf{Signed change}\\Covered against clear stretches};
+\draw[link] (a)--(b);
+\draw[link] (b.south)--++(0,-.25)-|(c);\draw[link] (b.south)--++(0,-.25)-|(d);
+\draw[link] (c.south)--(c.south |- e.north);\draw[link] (d.south)--(d.south |- e.north);
+\draw[link] (e)--(f);\draw[link] (f)--(g);
+\draw[link] (g.south)--++(0,-.25)-|(h);\draw[link] (g.south)--++(0,-.25)-|(i);
+\end{tikzpicture}
+\captionof{figure}[Sequence of the laboratory pilot]{Sequence of the laboratory pilot. The tool does not cut between the two readings.}
+\label{fig:plan}
+\end{minipage}
+\end{center}

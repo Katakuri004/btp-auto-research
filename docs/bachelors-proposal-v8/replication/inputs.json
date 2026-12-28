@@ -1,0 +1,2322 @@
+{
+  "edges": {
+    "CT017_1": {
+      "from_0_ff": [
+        {
+          "dt_s": 30,
+          "inliers": 36,
+          "supported": true,
+          "scale": 1.00801,
+          "rotation_deg": 0.6466
+        },
+        {
+          "dt_s": 60,
+          "inliers": 3,
+          "supported": false,
+          "scale": 1.00249,
+          "rotation_deg": -0.2769
+        },
+        {
+          "dt_s": 90,
+          "inliers": 2,
+          "supported": false,
+          "scale": 2.34974,
+          "rotation_deg": -39.4173
+        },
+        {
+          "dt_s": 120,
+          "inliers": 2,
+          "supported": false,
+          "scale": 2.49059,
+          "rotation_deg": -50.4737
+        },
+        {
+          "dt_s": 150,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.25848,
+          "rotation_deg": 87.1172
+        },
+        {
+          "dt_s": 180,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.88023,
+          "rotation_deg": -169.6025
+        },
+        {
+          "dt_s": 210,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.2541,
+          "rotation_deg": -168.8775
+        },
+        {
+          "dt_s": 240,
+          "inliers": 0,
+          "supported": false,
+          "scale": null,
+          "rotation_deg": null
+        },
+        {
+          "dt_s": 270,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.93194,
+          "rotation_deg": -150.0899
+        },
+        {
+          "dt_s": 300,
+          "inliers": 0,
+          "supported": false,
+          "scale": null,
+          "rotation_deg": null
+        },
+        {
+          "dt_s": 330,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.71535,
+          "rotation_deg": 127.3055
+        },
+        {
+          "dt_s": 360,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.32737,
+          "rotation_deg": -148.0245
+        },
+        {
+          "dt_s": 390,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.91974,
+          "rotation_deg": -22.1653
+        },
+        {
+          "dt_s": 420,
+          "inliers": 2,
+          "supported": false,
+          "scale": 2.07094,
+          "rotation_deg": -56.9091
+        }
+      ],
+      "from_0_ffl": [
+        {
+          "dt_s": 30,
+          "inliers": 156,
+          "supported": false,
+          "scale": 1.00345,
+          "rotation_deg": 1.0038
+        },
+        {
+          "dt_s": 60,
+          "inliers": 66,
+          "supported": false,
+          "scale": 1.00249,
+          "rotation_deg": -0.2494
+        },
+        {
+          "dt_s": 90,
+          "inliers": 47,
+          "supported": false,
+          "scale": 1.00952,
+          "rotation_deg": 0.0996
+        },
+        {
+          "dt_s": 120,
+          "inliers": 48,
+          "supported": true,
+          "scale": 1.0084,
+          "rotation_deg": -0.1815
+        },
+        {
+          "dt_s": 150,
+          "inliers": 23,
+          "supported": false,
+          "scale": 1.00804,
+          "rotation_deg": -0.2996
+        },
+        {
+          "dt_s": 180,
+          "inliers": 21,
+          "supported": false,
+          "scale": 1.00364,
+          "rotation_deg": -0.2118
+        },
+        {
+          "dt_s": 210,
+          "inliers": 9,
+          "supported": false,
+          "scale": 1.00256,
+          "rotation_deg": 0.4198
+        },
+        {
+          "dt_s": 240,
+          "inliers": 10,
+          "supported": false,
+          "scale": 1.00476,
+          "rotation_deg": -0.2276
+        },
+        {
+          "dt_s": 270,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.38291,
+          "rotation_deg": -7.4388
+        },
+        {
+          "dt_s": 300,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.00566,
+          "rotation_deg": -1.0452
+        },
+        {
+          "dt_s": 330,
+          "inliers": 3,
+          "supported": false,
+          "scale": 1.00004,
+          "rotation_deg": -1.3578
+        },
+        {
+          "dt_s": 360,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.52391,
+          "rotation_deg": -108.426
+        },
+        {
+          "dt_s": 390,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.76758,
+          "rotation_deg": -110.9244
+        },
+        {
+          "dt_s": 420,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.12013,
+          "rotation_deg": 119.1084
+        }
+      ],
+      "consecutive_ff": [
+        {
+          "pair": "0->30",
+          "inliers": 36,
+          "supported": true,
+          "dx_px": 401.43,
+          "dy_px": 272.26,
+          "rot_deg": 0.6466,
+          "scale": 1.00801
+        },
+        {
+          "pair": "30->60",
+          "inliers": 519,
+          "supported": true,
+          "dx_px": -96.35,
+          "dy_px": -40.64,
+          "rot_deg": -0.8706,
+          "scale": 1.00068
+        },
+        {
+          "pair": "60->90",
+          "inliers": 316,
+          "supported": true,
+          "dx_px": 213.85,
+          "dy_px": 159.78,
+          "rot_deg": 0.3443,
+          "scale": 0.99489
+        },
+        {
+          "pair": "90->120",
+          "inliers": 441,
+          "supported": true,
+          "dx_px": -27.14,
+          "dy_px": 1.41,
+          "rot_deg": -0.1148,
+          "scale": 1.00541
+        },
+        {
+          "pair": "120->150",
+          "inliers": 503,
+          "supported": true,
+          "dx_px": -39.61,
+          "dy_px": 9.77,
+          "rot_deg": -0.0429,
+          "scale": 1.00056
+        },
+        {
+          "pair": "150->180",
+          "inliers": 308,
+          "supported": true,
+          "dx_px": -160.36,
+          "dy_px": -256.67,
+          "rot_deg": -0.2561,
+          "scale": 0.99943
+        },
+        {
+          "pair": "180->210",
+          "inliers": 355,
+          "supported": true,
+          "dx_px": 169.17,
+          "dy_px": 190.43,
+          "rot_deg": 0.5725,
+          "scale": 0.9998
+        },
+        {
+          "pair": "210->240",
+          "inliers": 363,
+          "supported": true,
+          "dx_px": 46.7,
+          "dy_px": 107.51,
+          "rot_deg": -0.4045,
+          "scale": 1.00036
+        },
+        {
+          "pair": "240->270",
+          "inliers": 243,
+          "supported": true,
+          "dx_px": -60.74,
+          "dy_px": -156.51,
+          "rot_deg": -1.2248,
+          "scale": 1.00192
+        },
+        {
+          "pair": "270->300",
+          "inliers": 213,
+          "supported": true,
+          "dx_px": 45.1,
+          "dy_px": 70.89,
+          "rot_deg": 0.326,
+          "scale": 0.99924
+        },
+        {
+          "pair": "300->330",
+          "inliers": 222,
+          "supported": true,
+          "dx_px": -216.06,
+          "dy_px": -82.03,
+          "rot_deg": -0.2767,
+          "scale": 0.99732
+        },
+        {
+          "pair": "330->360",
+          "inliers": 270,
+          "supported": true,
+          "dx_px": 84.47,
+          "dy_px": 75.77,
+          "rot_deg": 0.3008,
+          "scale": 0.99977
+        },
+        {
+          "pair": "360->390",
+          "inliers": 178,
+          "supported": true,
+          "dx_px": 37.1,
+          "dy_px": -34.96,
+          "rot_deg": 0.3064,
+          "scale": 1.00114
+        },
+        {
+          "pair": "390->420",
+          "inliers": 241,
+          "supported": true,
+          "dx_px": 60.17,
+          "dy_px": -23.77,
+          "rot_deg": -0.2456,
+          "scale": 0.99924
+        }
+      ],
+      "same_time_ff_to_ffl": [
+        {
+          "t_s": 0,
+          "inliers": 534,
+          "supported": true,
+          "scale": 0.66432,
+          "rotation_deg": -0.0105
+        },
+        {
+          "t_s": 30,
+          "inliers": 471,
+          "supported": true,
+          "scale": 0.66063,
+          "rotation_deg": 0.3408
+        },
+        {
+          "t_s": 60,
+          "inliers": 644,
+          "supported": true,
+          "scale": 0.66027,
+          "rotation_deg": -0.0145
+        },
+        {
+          "t_s": 90,
+          "inliers": 535,
+          "supported": true,
+          "scale": 0.66728,
+          "rotation_deg": -0.0084
+        },
+        {
+          "t_s": 120,
+          "inliers": 556,
+          "supported": true,
+          "scale": 0.66332,
+          "rotation_deg": -0.2216
+        },
+        {
+          "t_s": 150,
+          "inliers": 696,
+          "supported": true,
+          "scale": 0.66326,
+          "rotation_deg": -0.3415
+        },
+        {
+          "t_s": 180,
+          "inliers": 602,
+          "supported": true,
+          "scale": 0.66038,
+          "rotation_deg": 0.0011
+        },
+        {
+          "t_s": 210,
+          "inliers": 717,
+          "supported": true,
+          "scale": 0.66013,
+          "rotation_deg": -0.0115
+        },
+        {
+          "t_s": 240,
+          "inliers": 754,
+          "supported": true,
+          "scale": 0.65933,
+          "rotation_deg": -0.0202
+        },
+        {
+          "t_s": 270,
+          "inliers": 733,
+          "supported": true,
+          "scale": 0.65892,
+          "rotation_deg": -0.0005
+        },
+        {
+          "t_s": 300,
+          "inliers": 829,
+          "supported": true,
+          "scale": 0.65978,
+          "rotation_deg": -0.016
+        },
+        {
+          "t_s": 330,
+          "inliers": 578,
+          "supported": true,
+          "scale": 0.65854,
+          "rotation_deg": 0.0413
+        },
+        {
+          "t_s": 360,
+          "inliers": 645,
+          "supported": true,
+          "scale": 0.66033,
+          "rotation_deg": -0.0064
+        },
+        {
+          "t_s": 390,
+          "inliers": 718,
+          "supported": true,
+          "scale": 0.65825,
+          "rotation_deg": -0.0018
+        },
+        {
+          "t_s": 420,
+          "inliers": 715,
+          "supported": true,
+          "scale": 0.66024,
+          "rotation_deg": 0.0036
+        }
+      ]
+    },
+    "CT018_1": {
+      "from_0_ff": [
+        {
+          "dt_s": 30,
+          "inliers": 133,
+          "supported": true,
+          "scale": 0.99839,
+          "rotation_deg": 0.2195
+        },
+        {
+          "dt_s": 60,
+          "inliers": 94,
+          "supported": true,
+          "scale": 1.00001,
+          "rotation_deg": 0.5809
+        },
+        {
+          "dt_s": 90,
+          "inliers": 56,
+          "supported": true,
+          "scale": 1.00076,
+          "rotation_deg": 0.3593
+        },
+        {
+          "dt_s": 120,
+          "inliers": 71,
+          "supported": true,
+          "scale": 0.99991,
+          "rotation_deg": 0.0339
+        },
+        {
+          "dt_s": 150,
+          "inliers": 80,
+          "supported": true,
+          "scale": 1.00061,
+          "rotation_deg": 0.3726
+        },
+        {
+          "dt_s": 180,
+          "inliers": 50,
+          "supported": false,
+          "scale": 1.00072,
+          "rotation_deg": 0.4201
+        },
+        {
+          "dt_s": 210,
+          "inliers": 49,
+          "supported": true,
+          "scale": 1.00024,
+          "rotation_deg": 0.1164
+        },
+        {
+          "dt_s": 240,
+          "inliers": 33,
+          "supported": false,
+          "scale": 0.99845,
+          "rotation_deg": 0.0748
+        },
+        {
+          "dt_s": 270,
+          "inliers": 36,
+          "supported": false,
+          "scale": 0.99971,
+          "rotation_deg": 0.4916
+        },
+        {
+          "dt_s": 300,
+          "inliers": 32,
+          "supported": false,
+          "scale": 0.99966,
+          "rotation_deg": 0.2872
+        },
+        {
+          "dt_s": 330,
+          "inliers": 26,
+          "supported": false,
+          "scale": 1.00029,
+          "rotation_deg": 0.6558
+        },
+        {
+          "dt_s": 360,
+          "inliers": 26,
+          "supported": false,
+          "scale": 1.00006,
+          "rotation_deg": 0.5931
+        },
+        {
+          "dt_s": 390,
+          "inliers": 23,
+          "supported": false,
+          "scale": 0.99228,
+          "rotation_deg": -0.3924
+        },
+        {
+          "dt_s": 420,
+          "inliers": 17,
+          "supported": false,
+          "scale": 0.99745,
+          "rotation_deg": -0.0211
+        },
+        {
+          "dt_s": 450,
+          "inliers": 19,
+          "supported": false,
+          "scale": 0.99372,
+          "rotation_deg": 0.3594
+        }
+      ],
+      "from_0_ffl": [
+        {
+          "dt_s": 30,
+          "inliers": 300,
+          "supported": true,
+          "scale": 0.99943,
+          "rotation_deg": 0.2091
+        },
+        {
+          "dt_s": 60,
+          "inliers": 173,
+          "supported": true,
+          "scale": 0.99963,
+          "rotation_deg": 0.6093
+        },
+        {
+          "dt_s": 90,
+          "inliers": 115,
+          "supported": true,
+          "scale": 1.00205,
+          "rotation_deg": 0.2799
+        },
+        {
+          "dt_s": 120,
+          "inliers": 107,
+          "supported": false,
+          "scale": 1.00027,
+          "rotation_deg": 0.0086
+        },
+        {
+          "dt_s": 150,
+          "inliers": 81,
+          "supported": true,
+          "scale": 0.99707,
+          "rotation_deg": 0.3393
+        },
+        {
+          "dt_s": 180,
+          "inliers": 67,
+          "supported": true,
+          "scale": 0.99973,
+          "rotation_deg": 0.3038
+        },
+        {
+          "dt_s": 210,
+          "inliers": 71,
+          "supported": true,
+          "scale": 1.00164,
+          "rotation_deg": 0.0961
+        },
+        {
+          "dt_s": 240,
+          "inliers": 76,
+          "supported": true,
+          "scale": 1.00151,
+          "rotation_deg": 0.0681
+        },
+        {
+          "dt_s": 270,
+          "inliers": 38,
+          "supported": true,
+          "scale": 1.0008,
+          "rotation_deg": 0.403
+        },
+        {
+          "dt_s": 300,
+          "inliers": 48,
+          "supported": false,
+          "scale": 1.00732,
+          "rotation_deg": 0.3236
+        },
+        {
+          "dt_s": 330,
+          "inliers": 17,
+          "supported": false,
+          "scale": 1.00372,
+          "rotation_deg": 0.857
+        },
+        {
+          "dt_s": 360,
+          "inliers": 22,
+          "supported": false,
+          "scale": 1.00505,
+          "rotation_deg": 0.7018
+        },
+        {
+          "dt_s": 390,
+          "inliers": 16,
+          "supported": false,
+          "scale": 1.00274,
+          "rotation_deg": -0.3895
+        },
+        {
+          "dt_s": 420,
+          "inliers": 19,
+          "supported": true,
+          "scale": 1.00152,
+          "rotation_deg": 0.1053
+        },
+        {
+          "dt_s": 450,
+          "inliers": 14,
+          "supported": false,
+          "scale": 1.00222,
+          "rotation_deg": 0.4432
+        }
+      ],
+      "consecutive_ff": [
+        {
+          "pair": "0->30",
+          "inliers": 133,
+          "supported": true,
+          "dx_px": 168.52,
+          "dy_px": 92.37,
+          "rot_deg": 0.2195,
+          "scale": 0.99839
+        },
+        {
+          "pair": "30->60",
+          "inliers": 550,
+          "supported": true,
+          "dx_px": 158.05,
+          "dy_px": 26.9,
+          "rot_deg": 0.3535,
+          "scale": 1.0013
+        },
+        {
+          "pair": "60->90",
+          "inliers": 352,
+          "supported": true,
+          "dx_px": -19.98,
+          "dy_px": 18.24,
+          "rot_deg": -0.1135,
+          "scale": 1.00417
+        },
+        {
+          "pair": "90->120",
+          "inliers": 394,
+          "supported": true,
+          "dx_px": -306.55,
+          "dy_px": -112.48,
+          "rot_deg": -0.3578,
+          "scale": 0.99713
+        },
+        {
+          "pair": "120->150",
+          "inliers": 537,
+          "supported": true,
+          "dx_px": 51.83,
+          "dy_px": 22.16,
+          "rot_deg": 0.3985,
+          "scale": 0.99998
+        },
+        {
+          "pair": "150->180",
+          "inliers": 431,
+          "supported": true,
+          "dx_px": 114.56,
+          "dy_px": 46.15,
+          "rot_deg": -0.0372,
+          "scale": 1.0004
+        },
+        {
+          "pair": "180->210",
+          "inliers": 398,
+          "supported": true,
+          "dx_px": -27.75,
+          "dy_px": -32.51,
+          "rot_deg": -0.2897,
+          "scale": 0.99945
+        },
+        {
+          "pair": "210->240",
+          "inliers": 430,
+          "supported": true,
+          "dx_px": -94.08,
+          "dy_px": 14.2,
+          "rot_deg": 0.0201,
+          "scale": 1.00044
+        },
+        {
+          "pair": "240->270",
+          "inliers": 459,
+          "supported": true,
+          "dx_px": 19.78,
+          "dy_px": -45.02,
+          "rot_deg": 0.3746,
+          "scale": 0.99931
+        },
+        {
+          "pair": "270->300",
+          "inliers": 387,
+          "supported": true,
+          "dx_px": 12.88,
+          "dy_px": 50.84,
+          "rot_deg": -0.1993,
+          "scale": 0.9998
+        },
+        {
+          "pair": "300->330",
+          "inliers": 347,
+          "supported": true,
+          "dx_px": -14.05,
+          "dy_px": -29.99,
+          "rot_deg": 0.4269,
+          "scale": 0.99916
+        },
+        {
+          "pair": "330->360",
+          "inliers": 361,
+          "supported": true,
+          "dx_px": 11.51,
+          "dy_px": -13.79,
+          "rot_deg": -0.1072,
+          "scale": 0.99988
+        },
+        {
+          "pair": "360->390",
+          "inliers": 313,
+          "supported": true,
+          "dx_px": -73.48,
+          "dy_px": -65.41,
+          "rot_deg": -0.95,
+          "scale": 0.99325
+        },
+        {
+          "pair": "390->420",
+          "inliers": 340,
+          "supported": true,
+          "dx_px": 10.12,
+          "dy_px": -20.72,
+          "rot_deg": 0.4194,
+          "scale": 1.00741
+        },
+        {
+          "pair": "420->450",
+          "inliers": 311,
+          "supported": true,
+          "dx_px": 22.57,
+          "dy_px": 52.22,
+          "rot_deg": 0.2707,
+          "scale": 0.99252
+        }
+      ],
+      "same_time_ff_to_ffl": [
+        {
+          "t_s": 0,
+          "inliers": 606,
+          "supported": true,
+          "scale": 0.66014,
+          "rotation_deg": -0.0367
+        },
+        {
+          "t_s": 30,
+          "inliers": 447,
+          "supported": true,
+          "scale": 0.66113,
+          "rotation_deg": 0.0339
+        },
+        {
+          "t_s": 60,
+          "inliers": 448,
+          "supported": true,
+          "scale": 0.65992,
+          "rotation_deg": 0.0037
+        },
+        {
+          "t_s": 90,
+          "inliers": 680,
+          "supported": true,
+          "scale": 0.65993,
+          "rotation_deg": 0.0221
+        },
+        {
+          "t_s": 120,
+          "inliers": 526,
+          "supported": true,
+          "scale": 0.66073,
+          "rotation_deg": 0.0246
+        },
+        {
+          "t_s": 150,
+          "inliers": 509,
+          "supported": true,
+          "scale": 0.65827,
+          "rotation_deg": 0.0302
+        },
+        {
+          "t_s": 180,
+          "inliers": 573,
+          "supported": true,
+          "scale": 0.66026,
+          "rotation_deg": -0.0028
+        },
+        {
+          "t_s": 210,
+          "inliers": 566,
+          "supported": true,
+          "scale": 0.66037,
+          "rotation_deg": 0.003
+        },
+        {
+          "t_s": 240,
+          "inliers": 545,
+          "supported": true,
+          "scale": 0.65951,
+          "rotation_deg": 0.0007
+        },
+        {
+          "t_s": 270,
+          "inliers": 433,
+          "supported": true,
+          "scale": 0.65949,
+          "rotation_deg": 0.0179
+        },
+        {
+          "t_s": 300,
+          "inliers": 535,
+          "supported": true,
+          "scale": 0.66323,
+          "rotation_deg": 0.0082
+        },
+        {
+          "t_s": 330,
+          "inliers": 476,
+          "supported": true,
+          "scale": 0.66022,
+          "rotation_deg": 0.0015
+        },
+        {
+          "t_s": 360,
+          "inliers": 539,
+          "supported": true,
+          "scale": 0.66071,
+          "rotation_deg": 0.0074
+        },
+        {
+          "t_s": 390,
+          "inliers": 516,
+          "supported": true,
+          "scale": 0.66387,
+          "rotation_deg": 0.032
+        },
+        {
+          "t_s": 420,
+          "inliers": 550,
+          "supported": true,
+          "scale": 0.65973,
+          "rotation_deg": 0.0197
+        },
+        {
+          "t_s": 450,
+          "inliers": 694,
+          "supported": true,
+          "scale": 0.66532,
+          "rotation_deg": 0.0004
+        }
+      ]
+    },
+    "CT019_1": {
+      "from_0_ff": [
+        {
+          "dt_s": 30,
+          "inliers": 55,
+          "supported": false,
+          "scale": 0.99916,
+          "rotation_deg": 0.4408
+        },
+        {
+          "dt_s": 60,
+          "inliers": 48,
+          "supported": false,
+          "scale": 1.00148,
+          "rotation_deg": 0.4703
+        },
+        {
+          "dt_s": 90,
+          "inliers": 9,
+          "supported": false,
+          "scale": 0.99665,
+          "rotation_deg": 0.8423
+        },
+        {
+          "dt_s": 120,
+          "inliers": 3,
+          "supported": false,
+          "scale": 0.99355,
+          "rotation_deg": 0.3366
+        },
+        {
+          "dt_s": 150,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.97109,
+          "rotation_deg": 27.8526
+        },
+        {
+          "dt_s": 180,
+          "inliers": 2,
+          "supported": false,
+          "scale": 2.00235,
+          "rotation_deg": 55.9164
+        },
+        {
+          "dt_s": 210,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.21126,
+          "rotation_deg": -4.5527
+        },
+        {
+          "dt_s": 240,
+          "inliers": 3,
+          "supported": false,
+          "scale": 1.00859,
+          "rotation_deg": -0.0597
+        },
+        {
+          "dt_s": 270,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.87324,
+          "rotation_deg": 99.6077
+        },
+        {
+          "dt_s": 300,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.34208,
+          "rotation_deg": 120.7587
+        },
+        {
+          "dt_s": 330,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.13004,
+          "rotation_deg": 87.6321
+        },
+        {
+          "dt_s": 360,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.3625,
+          "rotation_deg": -116.6796
+        },
+        {
+          "dt_s": 390,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.19341,
+          "rotation_deg": 34.4107
+        },
+        {
+          "dt_s": 420,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.25064,
+          "rotation_deg": -93.7283
+        },
+        {
+          "dt_s": 450,
+          "inliers": 2,
+          "supported": false,
+          "scale": 2.11951,
+          "rotation_deg": 106.3261
+        },
+        {
+          "dt_s": 480,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.99352,
+          "rotation_deg": 63.9276
+        },
+        {
+          "dt_s": 510,
+          "inliers": 2,
+          "supported": false,
+          "scale": 6.75574,
+          "rotation_deg": 135.8097
+        },
+        {
+          "dt_s": 540,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.99543,
+          "rotation_deg": -61.2105
+        },
+        {
+          "dt_s": 570,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.93061,
+          "rotation_deg": -82.1037
+        },
+        {
+          "dt_s": 600,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.12302,
+          "rotation_deg": 15.5965
+        }
+      ],
+      "from_0_ffl": [
+        {
+          "dt_s": 30,
+          "inliers": 114,
+          "supported": true,
+          "scale": 0.99988,
+          "rotation_deg": 0.4398
+        },
+        {
+          "dt_s": 60,
+          "inliers": 99,
+          "supported": true,
+          "scale": 0.99909,
+          "rotation_deg": 0.5216
+        },
+        {
+          "dt_s": 90,
+          "inliers": 34,
+          "supported": false,
+          "scale": 1.00081,
+          "rotation_deg": 0.8505
+        },
+        {
+          "dt_s": 120,
+          "inliers": 26,
+          "supported": false,
+          "scale": 1.00069,
+          "rotation_deg": 0.5784
+        },
+        {
+          "dt_s": 150,
+          "inliers": 25,
+          "supported": false,
+          "scale": 1.00074,
+          "rotation_deg": 0.6208
+        },
+        {
+          "dt_s": 180,
+          "inliers": 10,
+          "supported": false,
+          "scale": 1.00012,
+          "rotation_deg": 1.1799
+        },
+        {
+          "dt_s": 210,
+          "inliers": 19,
+          "supported": false,
+          "scale": 0.99978,
+          "rotation_deg": 0.9236
+        },
+        {
+          "dt_s": 240,
+          "inliers": 4,
+          "supported": false,
+          "scale": 0.99844,
+          "rotation_deg": 0.1258
+        },
+        {
+          "dt_s": 270,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.51512,
+          "rotation_deg": -81.35
+        },
+        {
+          "dt_s": 300,
+          "inliers": 3,
+          "supported": false,
+          "scale": 0.99999,
+          "rotation_deg": 0.6663
+        },
+        {
+          "dt_s": 330,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.35964,
+          "rotation_deg": 163.7085
+        },
+        {
+          "dt_s": 360,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.80864,
+          "rotation_deg": 8.1252
+        },
+        {
+          "dt_s": 390,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.60095,
+          "rotation_deg": 71.9761
+        },
+        {
+          "dt_s": 420,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.38707,
+          "rotation_deg": 114.4006
+        },
+        {
+          "dt_s": 450,
+          "inliers": 2,
+          "supported": false,
+          "scale": 1.55543,
+          "rotation_deg": 104.1106
+        },
+        {
+          "dt_s": 480,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.13004,
+          "rotation_deg": -74.3595
+        },
+        {
+          "dt_s": 510,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.23612,
+          "rotation_deg": -123.1323
+        },
+        {
+          "dt_s": 540,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.83579,
+          "rotation_deg": 93.1549
+        },
+        {
+          "dt_s": 570,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.29566,
+          "rotation_deg": 90.2545
+        },
+        {
+          "dt_s": 600,
+          "inliers": 2,
+          "supported": false,
+          "scale": 0.58368,
+          "rotation_deg": -112.1619
+        }
+      ],
+      "consecutive_ff": [
+        {
+          "pair": "0->30",
+          "inliers": 55,
+          "supported": false,
+          "dx_px": 21.59,
+          "dy_px": -58.69,
+          "rot_deg": 0.4408,
+          "scale": 0.99916
+        },
+        {
+          "pair": "30->60",
+          "inliers": 561,
+          "supported": true,
+          "dx_px": 39.86,
+          "dy_px": 9.62,
+          "rot_deg": 0.162,
+          "scale": 0.99948
+        },
+        {
+          "pair": "60->90",
+          "inliers": 456,
+          "supported": true,
+          "dx_px": 272.32,
+          "dy_px": 229.3,
+          "rot_deg": 0.2428,
+          "scale": 0.99796
+        },
+        {
+          "pair": "90->120",
+          "inliers": 566,
+          "supported": true,
+          "dx_px": -166.91,
+          "dy_px": -173.25,
+          "rot_deg": -0.2745,
+          "scale": 0.99985
+        },
+        {
+          "pair": "120->150",
+          "inliers": 528,
+          "supported": true,
+          "dx_px": -3.59,
+          "dy_px": 110.71,
+          "rot_deg": 0.0001,
+          "scale": 1.00082
+        },
+        {
+          "pair": "150->180",
+          "inliers": 303,
+          "supported": true,
+          "dx_px": 90.41,
+          "dy_px": -39.47,
+          "rot_deg": 0.5442,
+          "scale": 0.99874
+        },
+        {
+          "pair": "180->210",
+          "inliers": 573,
+          "supported": true,
+          "dx_px": 28.35,
+          "dy_px": 13.15,
+          "rot_deg": -0.2854,
+          "scale": 0.99992
+        },
+        {
+          "pair": "210->240",
+          "inliers": 150,
+          "supported": true,
+          "dx_px": -287.48,
+          "dy_px": -138.53,
+          "rot_deg": -0.8734,
+          "scale": 1.00247
+        },
+        {
+          "pair": "240->270",
+          "inliers": 99,
+          "supported": true,
+          "dx_px": 313.69,
+          "dy_px": 198.78,
+          "rot_deg": 0.6251,
+          "scale": 0.99879
+        },
+        {
+          "pair": "270->300",
+          "inliers": 149,
+          "supported": true,
+          "dx_px": -96.86,
+          "dy_px": -120.88,
+          "rot_deg": -0.0173,
+          "scale": 1.00143
+        },
+        {
+          "pair": "300->330",
+          "inliers": 282,
+          "supported": true,
+          "dx_px": 59.38,
+          "dy_px": 75.77,
+          "rot_deg": 0.2338,
+          "scale": 0.99846
+        },
+        {
+          "pair": "330->360",
+          "inliers": 170,
+          "supported": true,
+          "dx_px": -334.46,
+          "dy_px": -148.34,
+          "rot_deg": -1.3828,
+          "scale": 1.00277
+        },
+        {
+          "pair": "360->390",
+          "inliers": 360,
+          "supported": true,
+          "dx_px": 54.23,
+          "dy_px": -18.31,
+          "rot_deg": -0.0633,
+          "scale": 1.00225
+        },
+        {
+          "pair": "390->420",
+          "inliers": 286,
+          "supported": true,
+          "dx_px": 53.92,
+          "dy_px": 29.74,
+          "rot_deg": 0.2477,
+          "scale": 0.99976
+        },
+        {
+          "pair": "420->450",
+          "inliers": 301,
+          "supported": true,
+          "dx_px": 54.04,
+          "dy_px": -20.82,
+          "rot_deg": -0.0853,
+          "scale": 1.00146
+        },
+        {
+          "pair": "450->480",
+          "inliers": 294,
+          "supported": true,
+          "dx_px": -65.04,
+          "dy_px": -29.05,
+          "rot_deg": -0.1647,
+          "scale": 0.99223
+        },
+        {
+          "pair": "480->510",
+          "inliers": 329,
+          "supported": true,
+          "dx_px": -66.09,
+          "dy_px": 19.11,
+          "rot_deg": -0.0311,
+          "scale": 1.00056
+        },
+        {
+          "pair": "510->540",
+          "inliers": 77,
+          "supported": true,
+          "dx_px": 123.8,
+          "dy_px": 32.79,
+          "rot_deg": 0.6951,
+          "scale": 1.00523
+        },
+        {
+          "pair": "540->570",
+          "inliers": 79,
+          "supported": true,
+          "dx_px": -25.6,
+          "dy_px": 29.83,
+          "rot_deg": -0.1677,
+          "scale": 0.9997
+        },
+        {
+          "pair": "570->600",
+          "inliers": 39,
+          "supported": true,
+          "dx_px": -14.95,
+          "dy_px": 21.86,
+          "rot_deg": -0.053,
+          "scale": 1.00014
+        }
+      ],
+      "same_time_ff_to_ffl": [
+        {
+          "t_s": 0,
+          "inliers": 594,
+          "supported": true,
+          "scale": 0.66015,
+          "rotation_deg": -0.025
+        },
+        {
+          "t_s": 30,
+          "inliers": 473,
+          "supported": true,
+          "scale": 0.65871,
+          "rotation_deg": 0.0188
+        },
+        {
+          "t_s": 60,
+          "inliers": 536,
+          "supported": true,
+          "scale": 0.65839,
+          "rotation_deg": -0.0965
+        },
+        {
+          "t_s": 90,
+          "inliers": 710,
+          "supported": true,
+          "scale": 0.65987,
+          "rotation_deg": -0.0007
+        },
+        {
+          "t_s": 120,
+          "inliers": 798,
+          "supported": true,
+          "scale": 0.66016,
+          "rotation_deg": -0.0108
+        },
+        {
+          "t_s": 150,
+          "inliers": 857,
+          "supported": true,
+          "scale": 0.66016,
+          "rotation_deg": -0.0013
+        },
+        {
+          "t_s": 180,
+          "inliers": 737,
+          "supported": true,
+          "scale": 0.65975,
+          "rotation_deg": 0.008
+        },
+        {
+          "t_s": 210,
+          "inliers": 967,
+          "supported": true,
+          "scale": 0.66009,
+          "rotation_deg": 0.0197
+        },
+        {
+          "t_s": 240,
+          "inliers": 757,
+          "supported": true,
+          "scale": 0.65931,
+          "rotation_deg": -0.0128
+        },
+        {
+          "t_s": 270,
+          "inliers": 740,
+          "supported": true,
+          "scale": 0.66016,
+          "rotation_deg": 0.0045
+        },
+        {
+          "t_s": 300,
+          "inliers": 750,
+          "supported": true,
+          "scale": 0.6598,
+          "rotation_deg": 0.0214
+        },
+        {
+          "t_s": 330,
+          "inliers": 741,
+          "supported": true,
+          "scale": 0.65911,
+          "rotation_deg": 0.0215
+        },
+        {
+          "t_s": 360,
+          "inliers": 716,
+          "supported": true,
+          "scale": 0.66177,
+          "rotation_deg": -0.0251
+        },
+        {
+          "t_s": 390,
+          "inliers": 661,
+          "supported": true,
+          "scale": 0.65961,
+          "rotation_deg": -0.022
+        },
+        {
+          "t_s": 420,
+          "inliers": 814,
+          "supported": true,
+          "scale": 0.66006,
+          "rotation_deg": 0.0006
+        },
+        {
+          "t_s": 450,
+          "inliers": 824,
+          "supported": true,
+          "scale": 0.66004,
+          "rotation_deg": -0.0186
+        },
+        {
+          "t_s": 480,
+          "inliers": 681,
+          "supported": true,
+          "scale": 0.66398,
+          "rotation_deg": 0.0171
+        },
+        {
+          "t_s": 510,
+          "inliers": 547,
+          "supported": true,
+          "scale": 0.66358,
+          "rotation_deg": -0.0115
+        },
+        {
+          "t_s": 540,
+          "inliers": 586,
+          "supported": true,
+          "scale": 0.66015,
+          "rotation_deg": 0.0081
+        },
+        {
+          "t_s": 570,
+          "inliers": 508,
+          "supported": true,
+          "scale": 0.66088,
+          "rotation_deg": 0.0085
+        },
+        {
+          "t_s": 600,
+          "inliers": 664,
+          "supported": true,
+          "scale": 0.65869,
+          "rotation_deg": -0.0001
+        }
+      ]
+    }
+  },
+  "wrong": [
+    {
+      "pair": "CT017_1_150s_FF vs CT018_1_150s_FF",
+      "raw_full": {
+        "n_kp_src": 6000,
+        "n_mutual": 83,
+        "inliers": 39,
+        "inlier_ratio": 0.7108,
+        "bar_inlier_frac": 1.0,
+        "scale": 0.99966,
+        "rotation_deg": 0.0209,
+        "supported": false,
+        "span_xy_px": [
+          93,
+          31
+        ]
+      },
+      "cropped_only": {
+        "n_kp_src": 6000,
+        "n_mutual": 20,
+        "inliers": 2,
+        "inlier_ratio": 0.1,
+        "bar_inlier_frac": 0.0,
+        "scale": 6.2835,
+        "rotation_deg": -76.5135,
+        "supported": false,
+        "span_xy_px": [
+          37,
+          64
+        ]
+      },
+      "cropped_interior": {
+        "n_kp_src": 4011,
+        "n_mutual": 6,
+        "inliers": 2,
+        "inlier_ratio": 0.3333,
+        "bar_inlier_frac": 0.0,
+        "scale": 3.3401,
+        "rotation_deg": -87.5933,
+        "supported": false,
+        "span_xy_px": [
+          42,
+          16
+        ]
+      }
+    },
+    {
+      "pair": "CT017_1_150s_FF vs CT019_1_150s_FF",
+      "raw_full": {
+        "n_kp_src": 6000,
+        "n_mutual": 72,
+        "inliers": 36,
+        "inlier_ratio": 0.7639,
+        "bar_inlier_frac": 1.0,
+        "scale": 1.00005,
+        "rotation_deg": 0.0613,
+        "supported": false,
+        "span_xy_px": [
+          88,
+          34
+        ]
+      },
+      "cropped_only": {
+        "n_kp_src": 6000,
+        "n_mutual": 18,
+        "inliers": 2,
+        "inlier_ratio": 0.1111,
+        "bar_inlier_frac": 0.0,
+        "scale": 1.86239,
+        "rotation_deg": 25.9262,
+        "supported": false,
+        "span_xy_px": [
+          722,
+          231
+        ]
+      },
+      "cropped_interior": {
+        "n_kp_src": 4011,
+        "n_mutual": 8,
+        "inliers": 2,
+        "inlier_ratio": 0.25,
+        "bar_inlier_frac": 0.0,
+        "scale": 8.54383,
+        "rotation_deg": -135.4512,
+        "supported": false,
+        "span_xy_px": [
+          14,
+          38
+        ]
+      }
+    },
+    {
+      "pair": "CT018_1_150s_FF vs CT019_1_150s_FF",
+      "raw_full": {
+        "n_kp_src": 6000,
+        "n_mutual": 73,
+        "inliers": 37,
+        "inlier_ratio": 0.7808,
+        "bar_inlier_frac": 1.0,
+        "scale": 1.0001,
+        "rotation_deg": 0.0085,
+        "supported": false,
+        "span_xy_px": [
+          93,
+          30
+        ]
+      },
+      "cropped_only": {
+        "n_kp_src": 6000,
+        "n_mutual": 15,
+        "inliers": 2,
+        "inlier_ratio": 0.1333,
+        "bar_inlier_frac": 0.0,
+        "scale": 0.07776,
+        "rotation_deg": -55.0056,
+        "supported": false,
+        "span_xy_px": [
+          1112,
+          333
+        ]
+      },
+      "cropped_interior": {
+        "n_kp_src": 3783,
+        "n_mutual": 4,
+        "inliers": 2,
+        "inlier_ratio": 0.5,
+        "bar_inlier_frac": 0.0,
+        "scale": 1.16032,
+        "rotation_deg": -24.4808,
+        "supported": false,
+        "span_xy_px": [
+          92,
+          532
+        ]
+      }
+    },
+    {
+      "pair": "CT017_1_150s_FFL vs CT018_1_150s_FFL",
+      "raw_full": {
+        "n_kp_src": 6001,
+        "n_mutual": 85,
+        "inliers": 42,
+        "inlier_ratio": 0.7765,
+        "bar_inlier_frac": 1.0,
+        "scale": 0.99975,
+        "rotation_deg": -0.029,
+        "supported": false,
+        "span_xy_px": [
+          102,
+          30
+        ]
+      },
+      "cropped_only": {
+        "n_kp_src": 6000,
+        "n_mutual": 15,
+        "inliers": 2,
+        "inlier_ratio": 0.1333,
+        "bar_inlier_frac": 0.0,
+        "scale": 0.25043,
+        "rotation_deg": 177.5545,
+        "supported": false,
+        "span_xy_px": [
+          1173,
+          901
+        ]
+      },
+      "cropped_interior": {
+        "n_kp_src": 3798,
+        "n_mutual": 2,
+        "inliers": 0,
+        "inlier_ratio": 0.0,
+        "bar_inlier_frac": 0.0,
+        "scale": null,
+        "rotation_deg": null,
+        "supported": false,
+        "span_xy_px": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pair": "CT017_1_150s_FFL vs CT019_1_150s_FFL",
+      "raw_full": {
+        "n_kp_src": 6001,
+        "n_mutual": 94,
+        "inliers": 41,
+        "inlier_ratio": 0.6915,
+        "bar_inlier_frac": 1.0,
+        "scale": 1.00096,
+        "rotation_deg": -0.02,
+        "supported": false,
+        "span_xy_px": [
+          92,
+          28
+        ]
+      },
+      "cropped_only": {
+        "n_kp_src": 6000,
+        "n_mutual": 26,
+        "inliers": 2,
+        "inlier_ratio": 0.1154,
+        "bar_inlier_frac": 0.0,
+        "scale": 2.62529,
+        "rotation_deg": 149.8785,
+        "supported": false,
+        "span_xy_px": [
+          211,
+          283
+        ]
+      },
+      "cropped_interior": {
+        "n_kp_src": 3798,
+        "n_mutual": 7,
+        "inliers": 2,
+        "inlier_ratio": 0.2857,
+        "bar_inlier_frac": 0.0,
+        "scale": 2.6425,
+        "rotation_deg": -58.7111,
+        "supported": false,
+        "span_xy_px": [
+          219,
+          94
+        ]
+      }
+    },
+    {
+      "pair": "CT018_1_150s_FFL vs CT019_1_150s_FFL",
+      "raw_full": {
+        "n_kp_src": 6000,
+        "n_mutual": 81,
+        "inliers": 40,
+        "inlier_ratio": 0.8025,
+        "bar_inlier_frac": 1.0,
+        "scale": 0.99942,
+        "rotation_deg": 0.0131,
+        "supported": false,
+        "span_xy_px": [
+          95,
+          30
+        ]
+      },
+      "cropped_only": {
+        "n_kp_src": 6000,
+        "n_mutual": 13,
+        "inliers": 2,
+        "inlier_ratio": 0.1538,
+        "bar_inlier_frac": 0.0,
+        "scale": 0.6393,
+        "rotation_deg": -139.34,
+        "supported": false,
+        "span_xy_px": [
+          1175,
+          614
+        ]
+      },
+      "cropped_interior": {
+        "n_kp_src": 3838,
+        "n_mutual": 6,
+        "inliers": 2,
+        "inlier_ratio": 0.3333,
+        "bar_inlier_frac": 0.0,
+        "scale": 3.93185,
+        "rotation_deg": 103.8095,
+        "supported": false,
+        "span_xy_px": [
+          101,
+          58
+        ]
+      }
+    }
+  ],
+  "scales": {
+    "FF_150x": {
+      "n_frames": 52,
+      "int_span_mean_px": 100.788,
+      "int_span_min_max_px": [
+        99,
+        101
+      ],
+      "fwhm_span_mean_px": 99.055,
+      "fwhm_span_sd_px": 0.207,
+      "fwhm_span_min_max_px": [
+        98.494,
+        99.525
+      ],
+      "um_per_px_int_mean": 0.9922,
+      "um_per_px_fwhm_mean": 1.00955,
+      "u_endpoint_px_type_b": 0.816,
+      "u_combined_bar_px": 0.842,
+      "u_combined_um_per_px_bar_only": 0.00858,
+      "u_relative_pct_bar_only": 0.85,
+      "U95_um_per_px_bar_only": 0.01717,
+      "label_corr_min": 0.99974,
+      "note": "Image-bar calibration only (NOT NIST/ISO-traceable stage micrometer calibration)."
+    },
+    "FFL_100x": {
+      "n_frames": 52,
+      "int_span_mean_px": 67.981,
+      "int_span_min_max_px": [
+        67,
+        68
+      ],
+      "fwhm_span_mean_px": 66.124,
+      "fwhm_span_sd_px": 0.208,
+      "fwhm_span_min_max_px": [
+        65.561,
+        66.469
+      ],
+      "um_per_px_int_mean": 1.47101,
+      "um_per_px_fwhm_mean": 1.51232,
+      "u_endpoint_px_type_b": 0.816,
+      "u_combined_bar_px": 0.843,
+      "u_combined_um_per_px_bar_only": 0.01927,
+      "u_relative_pct_bar_only": 1.274,
+      "U95_um_per_px_bar_only": 0.03854,
+      "label_corr_min": 0.99975,
+      "note": "Image-bar calibration only (NOT NIST/ISO-traceable stage micrometer calibration)."
+    }
+  },
+  "missing": {
+    "CT018_1": {
+      "present_targets": 7,
+      "present_correct": 7,
+      "absent_triplets": 12,
+      "texture_false_selections": 0,
+      "texture_abstentions": 12,
+      "geometry_false_selections": 0
+    },
+    "CT019_1": {
+      "present_targets": 16,
+      "present_correct": 16,
+      "absent_triplets": 30,
+      "texture_false_selections": 4,
+      "texture_abstentions": 26,
+      "geometry_false_selections": 1
+    }
+  },
+  "geometry": {
+    "target_area_um2": 24000.0,
+    "w_true_um": 250.0,
+    "max_area_rel_err": 0.0025,
+    "cases": [
+      {
+        "label": "Interior (no contact)",
+        "mode": "interior",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 0.0,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 0,
+        "delta_w_geom_cont_um": 0.0,
+        "delta_w_geom_st11_um": 0.0,
+        "abs_delta_w_cont_um": 0.0,
+        "location_class": "interior"
+      },
+      {
+        "label": "Near $q_j$ (8 $\\mu m$ gap)",
+        "mode": "near_qj_no_touch",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 0.0,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 0,
+        "delta_w_geom_cont_um": 0.0,
+        "delta_w_geom_st11_um": 0.0,
+        "abs_delta_w_cont_um": 0.0,
+        "location_class": "interior"
+      },
+      {
+        "label": "Tall narrow ($q_j$ protrude)",
+        "mode": "qj_protruding",
+        "width_um": 200.0,
+        "height_um": 120.0,
+        "area_um2": 24060.0,
+        "area_rel_err": 0.0025,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 200.5,
+        "aspect_ratio": 1.67,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 24.06,
+        "delta_w_geom_st11_um": 32.727,
+        "abs_delta_w_cont_um": 24.06,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Wide thin ($q_j$ protrude)",
+        "mode": "qj_protruding",
+        "width_um": 600.0,
+        "height_um": 40.0,
+        "area_um2": 24020.0,
+        "area_rel_err": 0.000833,
+        "area_fraction": 0.0961,
+        "boundary_contact_len_um": 600.5,
+        "aspect_ratio": 15.0,
+        "n_obscured_stations": 7,
+        "delta_w_geom_cont_um": 24.02,
+        "delta_w_geom_st11_um": 25.455,
+        "abs_delta_w_cont_um": 24.02,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Mid width ($q_j$ straddle)",
+        "mode": "qj_straddle_half",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 12.02,
+        "delta_w_geom_st11_um": 10.909,
+        "abs_delta_w_cont_um": 12.02,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Mid width ($q_j$ masking)",
+        "mode": "qj_masking",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": -24.04,
+        "delta_w_geom_st11_um": -21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "qj_boundary"
+      },
+      {
+        "label": "Edge $p_j$ (outward overhang)",
+        "mode": "pj_occlude_outward",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": 24.04,
+        "delta_w_geom_st11_um": 21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "pj_cutting_edge"
+      },
+      {
+        "label": "Edge $p_j$ (inward masking)",
+        "mode": "pj_occlude_inward",
+        "width_um": 300.0,
+        "height_um": 80.0,
+        "area_um2": 24040.0,
+        "area_rel_err": 0.001667,
+        "area_fraction": 0.0962,
+        "boundary_contact_len_um": 300.5,
+        "aspect_ratio": 3.75,
+        "n_obscured_stations": 3,
+        "delta_w_geom_cont_um": -24.04,
+        "delta_w_geom_st11_um": -21.818,
+        "abs_delta_w_cont_um": 24.04,
+        "location_class": "pj_cutting_edge"
+      }
+    ]
+  },
+  "budget": {
+    "u_before_um": 5.1326,
+    "u_after_um": 4.2977,
+    "var_before_um2": 26.3432,
+    "var_after_um2": 18.4699,
+    "cov_01_um2": 4.5881,
+    "rho_eff_01": 0.208,
+    "var_diff_um2": 35.6369,
+    "u_c_diff_um": 5.9697,
+    "U_k2_before_um": 10.2651,
+    "U_k2_after_um": 8.5953,
+    "U_k2_diff_um": 11.9393,
+    "k_cov": 2.0,
+    "components": [
+      {
+        "name": "pixel_calibration",
+        "short_label": "Pixel calibration (scale)",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 1.5,
+        "raw_after_um": 1.5,
+        "divisor": 1.7321,
+        "rho_01": 0.95,
+        "u_before_um": 0.866,
+        "u_after_um": 0.866,
+        "cov_01_um2": 0.7125,
+        "var_diff_um2": 0.075,
+        "u_diff_um": 0.2739,
+        "var_share_diff_pct": 0.21,
+        "var_share_before_pct": 2.85,
+        "rationale": "Stage-micrometer scale error (+/-0.50% of 300 um); shared micrometer gives rho=0.95."
+      },
+      {
+        "name": "shared_calibration_drift",
+        "short_label": "Calibration drift",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 0.5,
+        "raw_after_um": 0.0,
+        "divisor": 1.7321,
+        "rho_01": 0.0,
+        "u_before_um": 0.2887,
+        "u_after_um": 0.0,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 0.0833,
+        "u_diff_um": 0.2887,
+        "var_share_diff_pct": 0.23,
+        "var_share_before_pct": 0.32,
+        "rationale": "Residual inter-session scale/thermal drift between before and after calibrations."
+      },
+      {
+        "name": "optical_diffraction",
+        "short_label": "Optical diffraction",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 0.65,
+        "raw_after_um": 0.65,
+        "divisor": 1.7321,
+        "rho_01": 0.25,
+        "u_before_um": 0.3753,
+        "u_after_um": 0.3753,
+        "cov_01_um2": 0.0352,
+        "var_diff_um2": 0.2112,
+        "u_diff_um": 0.4596,
+        "var_share_diff_pct": 0.59,
+        "var_share_before_pct": 0.53,
+        "rationale": "Finite Rayleigh/Abbe resolution (~0.61*lambda/NA); partially shared across identical objective."
+      },
+      {
+        "name": "magnification_error",
+        "short_label": "Magnification / telecent.",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 0.9,
+        "raw_after_um": 0.9,
+        "divisor": 1.7321,
+        "rho_01": 0.9,
+        "u_before_um": 0.5196,
+        "u_after_um": 0.5196,
+        "cov_01_um2": 0.243,
+        "var_diff_um2": 0.054,
+        "u_diff_um": 0.2324,
+        "var_share_diff_pct": 0.15,
+        "var_share_before_pct": 1.02,
+        "rationale": "Objective magnification/telecentricity (+/-0.30% of 300 um); cancels strongly if optics fixed."
+      },
+      {
+        "name": "edge_localization",
+        "short_label": "Edge localization (px)",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 1.5,
+        "raw_after_um": 1.5,
+        "divisor": 1.7321,
+        "rho_01": 0.0,
+        "u_before_um": 0.866,
+        "u_after_um": 0.866,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 1.5,
+        "u_diff_um": 1.2247,
+        "var_share_diff_pct": 4.21,
+        "var_share_before_pct": 2.85,
+        "rationale": "Sub-pixel quantization and edge-gradient localization bound per state."
+      },
+      {
+        "name": "wear_boundary_segmentation",
+        "short_label": "Boundary segmentation",
+        "type": "B",
+        "distribution": "triangular",
+        "raw_before_um": 1.8,
+        "raw_after_um": 1.0,
+        "divisor": 2.4495,
+        "rho_01": 0.0,
+        "u_before_um": 0.7348,
+        "u_after_um": 0.4082,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 0.7067,
+        "u_diff_um": 0.8406,
+        "var_share_diff_pct": 1.98,
+        "var_share_before_pct": 2.05,
+        "rationale": "Ambiguous wear-land boundary q_j; wider before cleaning due to deposit edge clutter."
+      },
+      {
+        "name": "operator_variability",
+        "short_label": "Operator / reader (r=3)",
+        "type": "A",
+        "distribution": "normal",
+        "raw_before_um": 3.1571,
+        "raw_after_um": 3.1571,
+        "divisor": 1.7321,
+        "rho_01": 0.15,
+        "u_before_um": 1.8227,
+        "u_after_um": 1.8227,
+        "cov_01_um2": 0.4984,
+        "var_diff_um2": 5.648,
+        "u_diff_um": 2.3766,
+        "var_share_diff_pct": 15.85,
+        "var_share_before_pct": 12.61,
+        "rationale": "Inter-reader SD (3.16 um proxy, Daicu & Oancea 2022) across r=3 readers; mild shared criterion bias rho=0.15."
+      },
+      {
+        "name": "registration_error",
+        "short_label": "Registration (5.0 um rect)",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 5.0,
+        "raw_after_um": 0.0,
+        "divisor": 1.7321,
+        "rho_01": 0.0,
+        "u_before_um": 2.8868,
+        "u_after_um": 0.0,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 8.3333,
+        "u_diff_um": 2.8868,
+        "var_share_diff_pct": 23.38,
+        "var_share_before_pct": 31.63,
+        "rationale": "Inter-image check-landmark residual bounded by gate G=5.0 um (rectangular); enters Delta_W directly."
+      },
+      {
+        "name": "remounting_error",
+        "short_label": "Remounting (k=3)",
+        "type": "A",
+        "distribution": "normal",
+        "raw_before_um": 5.0,
+        "raw_after_um": 5.0,
+        "divisor": 1.7321,
+        "rho_01": 0.0,
+        "u_before_um": 2.8868,
+        "u_after_um": 2.8868,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 16.6667,
+        "u_diff_um": 4.0825,
+        "var_share_diff_pct": 46.77,
+        "var_share_before_pct": 31.63,
+        "rationale": "Kinematic fixture reseating repeatability (sigma_rem=5.0 um, k=3 remounts/state)."
+      },
+      {
+        "name": "illumination",
+        "short_label": "Illumination variation",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 0.6,
+        "raw_after_um": 0.6,
+        "divisor": 1.7321,
+        "rho_01": 0.2,
+        "u_before_um": 0.3464,
+        "u_after_um": 0.3464,
+        "cov_01_um2": 0.024,
+        "var_diff_um2": 0.192,
+        "u_diff_um": 0.4382,
+        "var_share_diff_pct": 0.54,
+        "var_share_before_pct": 0.46,
+        "rationale": "Ring-light intensity/angle variation shifting apparent edge threshold."
+      },
+      {
+        "name": "focus_dof",
+        "short_label": "Focus / depth-of-field",
+        "type": "B",
+        "distribution": "ushaped",
+        "raw_before_um": 0.8,
+        "raw_after_um": 0.8,
+        "divisor": 1.4142,
+        "rho_01": 0.0,
+        "u_before_um": 0.5657,
+        "u_after_um": 0.5657,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 0.64,
+        "u_diff_um": 0.8,
+        "var_share_diff_pct": 1.8,
+        "var_share_before_pct": 1.21,
+        "rationale": "Axial defocus / limited DOF around tilted flank shifting edge laterally (U-shaped extremal bound)."
+      },
+      {
+        "name": "lens_distortion",
+        "short_label": "Lens distortion",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 0.5,
+        "raw_after_um": 0.5,
+        "divisor": 1.7321,
+        "rho_01": 0.9,
+        "u_before_um": 0.2887,
+        "u_after_um": 0.2887,
+        "cov_01_um2": 0.075,
+        "var_diff_um2": 0.0167,
+        "u_diff_um": 0.1291,
+        "var_share_diff_pct": 0.05,
+        "var_share_before_pct": 0.32,
+        "rationale": "Residual radial distortion across ROI; cancels strongly at fixed FOV position."
+      },
+      {
+        "name": "datum_selection",
+        "short_label": "Original-edge datum p_j",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 3.0,
+        "raw_after_um": 3.0,
+        "divisor": 1.7321,
+        "rho_01": 1.0,
+        "u_before_um": 1.7321,
+        "u_after_um": 1.7321,
+        "cov_01_um2": 3.0,
+        "var_diff_um2": 0.0,
+        "u_diff_um": 0.0,
+        "var_share_diff_pct": 0.0,
+        "var_share_before_pct": 11.39,
+        "rationale": "Absolute p_j datum error; rho=1 (cancels in Delta_W) if registered, rho=0 if unregistered. ALWAYS enters single-state 0.30 mm check."
+      },
+      {
+        "name": "short_term_repeatability",
+        "short_label": "Static repeatability (k=3)",
+        "type": "A",
+        "distribution": "normal",
+        "raw_before_um": 0.8,
+        "raw_after_um": 0.8,
+        "divisor": 1.7321,
+        "rho_01": 0.0,
+        "u_before_um": 0.4619,
+        "u_after_um": 0.4619,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 0.4267,
+        "u_diff_um": 0.6532,
+        "var_share_diff_pct": 1.2,
+        "var_share_before_pct": 0.81,
+        "rationale": "Same-mount camera shot noise & vibration repeatability across k captures."
+      },
+      {
+        "name": "treatment_induced_change",
+        "short_label": "Treatment-induced shift",
+        "type": "B",
+        "distribution": "normal",
+        "raw_before_um": 0.0,
+        "raw_after_um": 1.0,
+        "divisor": 1.0,
+        "rho_01": 0.0,
+        "u_before_um": 0.0,
+        "u_after_um": 1.0,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 1.0,
+        "u_diff_um": 1.0,
+        "var_share_diff_pct": 2.81,
+        "var_share_before_pct": 0.0,
+        "rationale": "Residual uncompensated chemical/mechanical effect on W1* (e.g., Co-leaching/edge rounding)."
+      },
+      {
+        "name": "missing_boundary_segments",
+        "short_label": "Missing boundary segments",
+        "type": "B",
+        "distribution": "rectangular",
+        "raw_before_um": 0.5,
+        "raw_after_um": 0.0,
+        "divisor": 1.7321,
+        "rho_01": 0.0,
+        "u_before_um": 0.2887,
+        "u_after_um": 0.0,
+        "cov_01_um2": 0.0,
+        "var_diff_um2": 0.0833,
+        "u_diff_um": 0.2887,
+        "var_share_diff_pct": 0.23,
+        "var_share_before_pct": 0.32,
+        "rationale": "Residual bias from partially obscured stations in W0 (complete-map ideal = 0; mild partial = 0.5 um)."
+      }
+    ]
+  },
+  "mc": {
+    "n_draws": 250000,
+    "seed": 20261227,
+    "mc_u_before_um": 5.1183,
+    "mc_u_after_um": 4.2992,
+    "mc_cov_01_um2": 4.5703,
+    "mc_rho_eff_01": 0.2077,
+    "mc_u_diff_um": 5.9615,
+    "mc_U_95_quantile_half_width_um": 11.6481,
+    "mc_U_9545_quantile_half_width_um": 11.8898,
+    "mc_q025_um": -11.6275,
+    "mc_q975_um": 11.6688,
+    "excess_kurtosis_diff": -0.0649
+  },
+  "other_U": [
+    11.2197,
+    11.9393,
+    13.262,
+    22.1934
+  ]
+}
