@@ -5,11 +5,13 @@
 **Public turning photographs with simulated deposits · 29 December 2026.** Plain-language summary: [RESULTS.md](../../../../hidden_boundary/RESULTS.md). Every step, including failures: [STEPS.md](../../../../hidden_boundary/STEPS.md).
 
 - Input: ExtraDrey v1.0 (DOI 10.15480/882.17237, public domain mark), CNC longitudinal turning, one insert geometry (C12, C38). 547 flank photographs of 17 inserts were straightened. The cached input has SHA-256 `1e0f56db…a88fc`. Per-file hashes stay in the local fetch index.
-- Reference: the release authors' pixel masks. Their setup paper states that people drew them in MATLAB Image Labeler and that adhered material was included in flank wear. The reference is therefore the visible outer border of wear plus adhesion, not a post-cleaning boundary.
+- Reference: the pixel masks supplied with the release (`LabelDefinition.txt`: 85 flank wear, 170 tool, 255 adhesion). They show the border visible in an uncleaned photograph, not a post-cleaning boundary. An earlier setup paper by the same group describes annotation in MATLAB Image Labeler that counted adhesion as wear (C41).
+
+> UNCERTAIN: whether that annotation method and policy apply to this release. It has a separate adhesion class, used in nine CT013 masks. "Human label" below rests on the earlier paper.
 - No matched turning photographs before and after deposit removal were found in the audited public data (C235). C72 reports a cleaning effect in **milling** and is context only.
 - Code pinned at `ae7165c`, [plan](plan.json), [independent design approval](design-review.json) and preflight at `73ba9f5`. Command: `.venv/Scripts/python hidden_boundary/run.py --steps 2000 --out <this folder>`.
 
-**Corrections to the plan's wording.** The plan says CT011 and CT012 were fetched after the design was fixed. They arrived while it was being finished, before the step count and the cannot-tell limit were set. They were excluded from training, calibration and every development score, so "withheld while the design was finished" is accurate. The plan also omits that nine CT013 masks have a separate adhesion class. Columns touching it are excluded.
+**Corrections to the plan's wording.** The plan says CT011 and CT012 were fetched after the design was fixed. They arrived while it was being finished, before the step count and the cannot-tell limit were set. They were excluded from training, calibration and every development score, so "withheld while the design was finished" is accurate. The plan also states the earlier paper's adhesion policy as if it covered these masks, and omits that nine CT013 masks have a separate adhesion class. Columns touching that class are excluded.
 
 ## Method and quality checks
 
@@ -72,4 +74,4 @@ Seven inserts are each tested once. Two others choose the checkpoint, scale the 
 
 Do not tune the hidden-part network further on these data. Use interpolation as the default under deposits. Improve the visible-boundary reading, and collect a small set of real same-edge photographs before and after cleaning with two readers. Only those can test the post-cleaning boundary or a comparison with people.
 
-Limits: simulated patches, labels that count adhesion as wear, one insert geometry, seven tested inserts, one training seed per fold, and the same calibration inserts for three choices.
+Limits: simulated patches, labels from uncleaned photographs that may count adhesion as wear, one insert geometry, seven tested inserts, one training seed per fold, and the same calibration inserts for three choices.

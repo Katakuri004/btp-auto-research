@@ -6,7 +6,7 @@
   "decision": "retest",
   "ready": false,
   "summary": "On seven turning inserts absent from their training folds, the network's error at boundary points under simulated deposits was 20.11 um against 19.84 um for straight-line interpolation of the boundary it read in the same photograph. The gain was -0.27 um (bootstrap 95% -0.82 to 0.22, t -1.02 to 0.47), below the 2 um needed. Two withheld inserts gave 0.67 and -0.44 um. The mean-width error of 8.75 um equals the photo-only line's 8.74. Error is larger where the model says cannot tell on all seven inserts.",
-  "limitations": "Simulated patches. Human labels count adhesion as wear and show the visible border, not the post-cleaning boundary. Seven inserts, four seen in development, one geometry, one seed per fold, shared calibration inserts. No reader comparison. Label repeatability across magnifications is 5.5 to 15.9 um.",
+  "limitations": "Simulated patches. The labels show the border visible before cleaning and may count adhesion as wear. Their annotation method is inferred from an earlier paper by the same group. Seven inserts, four seen in development, one geometry, one seed per fold, shared calibration inserts. No reader comparison. Label repeatability across magnifications is 5.5 to 15.9 um.",
   "next_action": "Stop tuning the hidden-part network on these data. Keep interpolation as the default. Retest only on real same-edge photographs before and after cleaning with two independent readers, after the M05 prerequisites are met.",
   "resources_used": {
     "software": "CPython 3.12.10, PyTorch 2.11.0+cu128, OpenCV 5.1.0, NumPy, SciPy and Matplotlib.",
@@ -29,6 +29,7 @@
   "claims": [
     "C12",
     "C38",
+    "C41",
     "C72",
     "C235"
   ],

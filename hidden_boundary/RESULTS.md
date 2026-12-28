@@ -41,7 +41,7 @@ Seven inserts, each tested by a model that never saw it: 128 photographs, 1,024 
 
 1. **Reading the visible edge is the weak link.** Even where nothing is hidden, the network differs from the human outline by 15 µm. A straight line that starts from the *true* visible boundary misses by only 15.0 µm under the deposit, against 19.8 µm when it starts from the network's reading.
 2. **The human outlines limit what can be shown.** The same edges were outlined at two magnifications. The two outlines differ by 5.5 to 15.9 µm depending on the insert, about 10 µm on average.
-3. **Wider deposits did not help the network.** Its error matches the straight line at every deposit width.
+3. **Deposit width made no difference to the comparison.** The network stays within 1 µm of the straight line at every width.
 
 | Hidden width | Network | Straight line, same photograph | Straight line, true ends |
 |---|---:|---:|---:|
@@ -57,7 +57,8 @@ Typical cases, one per insert, each with that insert's median error:
 ## What this does and does not show
 
 - The deposits are **simulated**: real metal texture pasted in made-up shapes. A real deposit may look different.
-- The labels were drawn by the dataset's authors, who **counted stuck material as wear**. They show the visible outer border, not the boundary after cleaning.
+- The labels come with the dataset and show the border **visible in an uncleaned photograph**, not the boundary after cleaning. The dataset has a separate label for stuck material, but only nine masks of one insert (CT013) use it. In an earlier paper the same group counted stuck material as wear. Whether they did so here is unknown.
+- That people drew these outlines is taken from that earlier paper. The label file of this release does not say how they were made.
 - Only seven inserts were tested, plus two withheld ones. Four of the seven were seen during development.
 - One training run per fold. Repeating with other random starts could shift the numbers slightly.
 
@@ -65,7 +66,7 @@ Typical cases, one per insert, each with that insert's median error:
 
 - A pipeline from raw photograph to wear profile, tested on inserts it never saw. Its mean-width error is 8.8 µm.
 - A "cannot tell" signal that does point to the worse cases.
-- Human wear outlines for nine inserts in ExtraDrey, which the project had not found before.
+- Wear outlines for nine inserts in ExtraDrey, and nine masks that mark stuck material. The project's earlier check had found no pixels of either kind in the archives it opened.
 
 ## Recommendation
 
