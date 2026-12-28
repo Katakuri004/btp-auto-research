@@ -1,0 +1,56 @@
+{
+  "hypothesis_id": "hidden-wear-boundary",
+  "run_id": "2026-12-29-01-simulated-deposits",
+  "origin": "prospective",
+  "mode": "public-data",
+  "data_access": "public",
+  "proposed_by": "claude-hidden-1",
+  "input_provenance": "ExtraDrey v1.0 (DOI 10.15480/882.17237, public domain mark), CNC longitudinal turning of C45 and X5CrNi18-10, one insert geometry. Flank photographs FF (150x) and FFL (100x) with the release authors' pixel masks where they exist. fetch.py stores sha256 for every file under data/public/extradrey-flank/index. The masks were drawn by people in MATLAB Image Labeler and count adhered material as flank wear, so the reference is the visible outer border of wear plus adhesion. It is not a post-cleaning border. Deposits are simulated: real worn-land texture in procedural outlines drawn without reference to the boundary. No real before-and-after pair exists (C235).",
+  "command": ".venv/Scripts/python hidden_boundary/run.py --steps 2000 --out experiments/hidden-wear-boundary/runs/2026-12-29-01-simulated-deposits",
+  "baseline": "Straight-line interpolation across each gap between boundary points the network itself reads as visible in the same photograph (photo_linear). It uses the same image and no true labels. It isolates what the image model adds inside the covered part.",
+  "comparator": "Primary: photo_linear. Reported alongside: straight line and exponential-covariance kriging given the TRUE boundary at visible points (stricter than any deployable method), kriging on the network's own visible points, the network's first pass, and a constant equal to the mean training depth. Kriging parameters are chosen on training inserts.",
+  "independent_unit": "Parent insert. Photographs, edges, visits, pasted cases and boundary points within an insert are dependent. Seven inserts with author masks (CT001-CT006, CT013) are each tested once, with two other inserts for checkpoint choice, band calibration and the cannot-tell limit. CT011 and CT012 are locked: they were fetched after the design was fixed and are scored once with all seven fold models averaged by insert.",
+  "metric": "Gain in micrometres = photo_linear mean absolute error minus network mean absolute error at hidden labelled points. Average points within a pasted case, eight fixed cases within a photograph, photographs within an insert, then inserts equally. 95% interval from 2000 bootstrap draws of inserts.",
+  "positive_if": "Cross-validated gain has a 95% lower bound of at least 2 micrometres.",
+  "negative_if": "Cross-validated gain has a 95% upper bound of at most 0 micrometres. Anything else is inconclusive. Secondary targets fixed in advance: hidden error at most 15 um, 90% band coverage between 85% and 95%, mean-width absolute error at most 15 um, larger error where the model says cannot tell than where it answers. Missing a secondary target is reported and does not change the primary outcome.",
+  "validity_checks": "No insert appears in more than one of training, calibration and test (asserted in train.py). Patch outline and position never use the boundary (simulate.patch_alpha takes no label). Textures for scoring come from inserts outside training. Eight pasted cases per photograph are fixed by a checksum seed. Scoring uses human labels on FF photographs only. Machine traces enter training at reduced weight, only from CT013 onwards and only when consistent with VB_Max. Report exclusions, label agreement with VB_Max, per-insert results and the locked inserts whatever the outcome. Known exposure: a 500-step smoke model was scored once on CT004 as a test insert before this plan, and calibration inserts of development folds are test inserts of other folds.",
+  "method_basis": "U-Net decoder on an ImageNet ResNet-18 encoder with along-edge dilated convolutions, a distribution over 256 depths per column and a visibility output. The second pass receives the interpolation of the first pass as an extra channel, so the network must improve on the baseline to gain. Measured before this plan on the seven inserts without any network: a straight line with true ends misses by 7.7, 9.4, 14.5 and 16.0 um for gaps of 50, 100, 200 and 300 um. A gain below 2 um would be small against the 2 um pixel and against label repeatability: the same visits outlined by people at 150x and 100x differ by 5.5 to 15.9 um per insert (check_labels.py). Development on calibration inserts (folds 0 and 3) gave gains of +0.3 and -0.3 um, so an inconclusive or negative result is expected. The step count was chosen from those two runs.",
+  "literature": [
+    "C12",
+    "C38",
+    "C72",
+    "C235"
+  ],
+  "resources": {
+    "software": "CPython 3.12.10, PyTorch 2.11.0+cu128, torchvision, OpenCV 5.1.0, NumPy, Matplotlib.",
+    "access": "Public dataset only. ImageNet weights from download.pytorch.org.",
+    "compute": "One RTX 4070 Laptop GPU (8 GB), under 4 GB used. Seven folds of 2000 steps at batch 16, estimated 6 to 8 min each, about 50 min in total plus 15 min scoring.",
+    "implementation": "hidden_boundary/ (about 900 lines), committed before this plan."
+  },
+  "criterion": {
+    "type": "numeric",
+    "metric": "Gain over photo-only interpolation at hidden points",
+    "unit": "um",
+    "direction": "higher",
+    "positive": 2.0,
+    "negative": 0.0
+  },
+  "execution_snapshot": {
+    "commit": "ae7165cb3df40fcbbaefe9f585fe5238668b887f",
+    "paths": [
+      "hidden_boundary/baselines.py",
+      "hidden_boundary/build.py",
+      "hidden_boundary/check_labels.py",
+      "hidden_boundary/data.py",
+      "hidden_boundary/evaluate.py",
+      "hidden_boundary/figures.py",
+      "hidden_boundary/model.py",
+      "hidden_boundary/run.py",
+      "hidden_boundary/simulate.py",
+      "hidden_boundary/strip.py",
+      "hidden_boundary/trace.py",
+      "hidden_boundary/train.py",
+      "hidden_boundary/fetch.py"
+    ]
+  }
+}
