@@ -1,0 +1,13 @@
+{
+  "id": "hidden-wear-boundary",
+  "title": "Can a network place the flank-wear boundary under a deposit better than interpolation from the same turning photograph?",
+  "topic": "M05",
+  "prediction": "On inserts absent from training, a two-pass image network has a lower mean absolute error at boundary points covered by simulated adhered metal than straight-line interpolation between the visible boundary read from the same photograph.",
+  "mechanism": "Wear land, heat tint and scratches next to a deposit may carry information about the covered boundary beyond its two visible ends. The rival is that the hand-drawn boundary is locally jagged, so interpolation is already close to the achievable limit.",
+  "baseline": "knowledge/reviews/wear-boundary.md",
+  "priority": 52,
+  "ready": true,
+  "next_action": "Complete the approved public-data run, then decide whether collecting real before-and-after cleaning pairs is justified.",
+  "rival": "A gain could come from patch shape, texture shortcuts, shared inserts or a weak baseline rather than from surface evidence.",
+  "proposal_change": "A positive result supports collecting a small set of real pre-clean and post-clean pairs. A negative or inconclusive result keeps interpolation as the default and moves effort to reader and cleaning protocol work."
+}
