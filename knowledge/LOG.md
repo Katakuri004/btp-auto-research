@@ -263,3 +263,9 @@ Project scaffold created.
 - Extended the literature discussion, checked the grade and ISO criteria, and specified the same-day test, screened groups, controls and practical limits. No trial, booking or change to the human-owned brief. See the [response and verification](reviews/proposal-v6.md).
 - Rechecked matching on the three public ExtraDrey archives. Two of 199 masked comparisons changed and a wrong unmasked pair passed on the repeat. Preserved the numbers and [replication files](../docs/bachelors-proposal-v6/replication/README.md) alongside the original work.
 - Verified all 31 citations, both ZIP rebuilds and each rendered page. The 36 hypotheses and 40 attempts, progress files, queue and strict artifact checks pass. No queue assignments. Token usage UNKNOWN.
+
+## 2026-12-28
+
+- Prepared the GitHub release of the student proposals and source packages at the user's request.
+- Preserved the earlier design review in [v3-fixes.md](../v3-fixes.md) as historical notes.
+- Checked GitHub before publication. No pull requests were open and main had no incoming commits. No private experimental files were included.

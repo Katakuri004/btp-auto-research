@@ -2,7 +2,7 @@
 
 **28 December 2026 · Writing and review.** [DTU proposal](../output/pdf/CNC-TURNING-PROPOSAL-V6.pdf) · [Editable source ZIP](../output/pdf/CNC-TURNING-PROPOSAL-V6-SOURCE.zip) · [Rebuild](../docs/bachelors-proposal-v6/README.md) · [Evidence checks](reviews/proposal-v6.md) · [Six-page preprint](../output/pdf/CNC-TURNING-PROPOSAL-V5.pdf)
 
-The proposed pilot asks how many pairs can be read reliably and how much the mean width changes after deposit removal compared with clear worn controls. No physical pairs have been collected. The group confirmed Delhi Technological University. Names and roll numbers are present. Keep the student releases local until authorised for publication.
+The proposed pilot asks how many pairs can be read reliably and how much the mean width changes after deposit removal compared with clear worn controls. No physical pairs have been collected. The group confirmed Delhi Technological University. The user authorised the GitHub release of the proposals and sources with student names and roll numbers on 28 December 2026. Keep experimental data local.
 
 ## Completed
 
