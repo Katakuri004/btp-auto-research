@@ -1,0 +1,506 @@
+{
+"note": "Run stopped early: two of five photographs are complete.",
+"rows": {
+"CT012_4_120s_FF": {
+"auto": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 608,
+"mae_um": 6.8,
+"cols": 907
+},
+"meanUm": 51.81457901855442,
+"widthUmNull": false
+},
+"auto, scale unknown": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 608,
+"mae_um": 6.8,
+"cols": 907
+},
+"meanUm": null,
+"widthUmNull": true
+},
+"2 points": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 608,
+"mae_um": 4.4,
+"cols": 717
+},
+"meanUm": 24.31369284606126,
+"widthUmNull": false
+},
+"2 points reversed": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 608,
+"mae_um": 4.4,
+"cols": 717
+},
+"meanUm": 24.31369284606126,
+"widthUmNull": false
+},
+"2 points and tool side": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 608,
+"mae_um": 4.4,
+"cols": 717
+},
+"meanUm": 24.31369284606126,
+"widthUmNull": false
+},
+"3 points": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 610,
+"mae_um": 5.5,
+"cols": 717
+},
+"meanUm": 39.94520290149751,
+"widthUmNull": false
+},
+"3 points out of order": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 610,
+"mae_um": 5.5,
+"cols": 717
+},
+"meanUm": 39.94520290149751,
+"widthUmNull": false
+},
+"2 points, 8 px hand error": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 608,
+"mae_um": 5.2,
+"cols": 709
+},
+"meanUm": 28.183381720400035,
+"widthUmNull": false
+},
+"3 points, 8 px hand error": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 608,
+"mae_um": 5.8,
+"cols": 715
+},
+"meanUm": 36.76529152931346,
+"widthUmNull": false
+},
+"2 points, wrong side given": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 0,
+"mae_um": null,
+"cols": 717
+},
+"meanUm": 37.81366623321135,
+"widthUmNull": false
+},
+"2 points 5 px apart": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 3,
+"mae_um": 59.4,
+"cols": 3
+},
+"meanUm": 105.39336553750498,
+"widthUmNull": false
+},
+"same point twice": {
+"status": "refused",
+"reasons": [
+"edge_not_found"
+],
+"error": null,
+"autoEdge": false,
+"score": null,
+"meanUm": null,
+"widthUmNull": true
+},
+"1 point": {
+"status": "refused",
+"reasons": [
+"edge_not_found"
+],
+"error": null,
+"autoEdge": false,
+"score": null,
+"meanUm": null,
+"widthUmNull": true
+},
+"no points": {
+"status": "refused",
+"reasons": [
+"edge_not_found"
+],
+"error": null,
+"autoEdge": false,
+"score": null,
+"meanUm": null,
+"widthUmNull": true
+},
+"points outside the photograph": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 0,
+"mae_um": null,
+"cols": 452
+},
+"meanUm": null,
+"widthUmNull": false
+},
+"scale 0": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 608,
+"mae_um": 6.8,
+"cols": 907
+},
+"meanUm": null,
+"widthUmNull": true
+},
+"scale 2x too large": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 307,
+"mae_um": 12.1,
+"cols": 443
+},
+"meanUm": 39.32801832886974,
+"widthUmNull": false
+},
+"scale 2x too small": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 1218,
+"mae_um": 10.0,
+"cols": 1847
+},
+"meanUm": 86.81266902281035,
+"widthUmNull": false
+}
+},
+"CT002_2_150s_FFL": {
+"auto": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 798,
+"mae_um": 10.4,
+"cols": 1353
+},
+"meanUm": 112.45734826765822,
+"widthUmNull": false
+},
+"auto, scale unknown": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 534,
+"mae_um": 14.6,
+"cols": 903
+},
+"meanUm": null,
+"widthUmNull": true
+},
+"2 points": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 796,
+"mae_um": 9.4,
+"cols": 1078
+},
+"meanUm": 94.76276902963208,
+"widthUmNull": false
+},
+"2 points reversed": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 796,
+"mae_um": 9.4,
+"cols": 1078
+},
+"meanUm": 94.76276902963208,
+"widthUmNull": false
+},
+"2 points and tool side": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 796,
+"mae_um": 9.4,
+"cols": 1078
+},
+"meanUm": 94.76276902963208,
+"widthUmNull": false
+},
+"3 points": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 797,
+"mae_um": 9.8,
+"cols": 1078
+},
+"meanUm": 93.97196044665274,
+"widthUmNull": false
+},
+"3 points out of order": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 797,
+"mae_um": 9.8,
+"cols": 1078
+},
+"meanUm": 93.97196044665274,
+"widthUmNull": false
+},
+"2 points, 8 px hand error": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 796,
+"mae_um": 9.8,
+"cols": 1068
+},
+"meanUm": 98.65668716979535,
+"widthUmNull": false
+},
+"3 points, 8 px hand error": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 796,
+"mae_um": 9.1,
+"cols": 1076
+},
+"meanUm": 93.34880980888975,
+"widthUmNull": false
+},
+"2 points, wrong side given": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 4,
+"mae_um": 41.9,
+"cols": 1078
+},
+"meanUm": 13.319899537862119,
+"widthUmNull": false
+},
+"2 points 5 px apart": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 4,
+"mae_um": 4.7,
+"cols": 4
+},
+"meanUm": 101.22828968738123,
+"widthUmNull": false
+},
+"same point twice": {
+"status": "refused",
+"reasons": [
+"edge_not_found"
+],
+"error": null,
+"autoEdge": false,
+"score": null,
+"meanUm": null,
+"widthUmNull": true
+},
+"1 point": {
+"status": "refused",
+"reasons": [
+"edge_not_found"
+],
+"error": null,
+"autoEdge": false,
+"score": null,
+"meanUm": null,
+"widthUmNull": true
+},
+"no points": {
+"status": "refused",
+"reasons": [
+"edge_not_found"
+],
+"error": null,
+"autoEdge": false,
+"score": null,
+"meanUm": null,
+"widthUmNull": true
+},
+"points outside the photograph": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 0,
+"mae_um": null,
+"cols": 677
+},
+"meanUm": null,
+"widthUmNull": false
+},
+"scale 0": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 534,
+"mae_um": 14.6,
+"cols": 903
+},
+"meanUm": null,
+"widthUmNull": true
+},
+"scale 2x too large": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 399,
+"mae_um": 23.3,
+"cols": 681
+},
+"meanUm": 73.88596444641094,
+"widthUmNull": false
+},
+"scale 2x too small": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 1593,
+"mae_um": 11.3,
+"cols": 2690
+},
+"meanUm": 165.59251411452246,
+"widthUmNull": false
+}
+},
+"CT011_1_120s_FF": {
+"auto": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 994,
+"mae_um": 12.1,
+"cols": 1033
+},
+"meanUm": 53.434270039791755,
+"widthUmNull": false
+},
+"auto, scale unknown": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": true,
+"score": {
+"n": 895,
+"mae_um": 12.3,
+"cols": 929
+},
+"meanUm": null,
+"widthUmNull": true
+},
+"2 points": {
+"status": "good",
+"reasons": [],
+"error": null,
+"autoEdge": false,
+"score": {
+"n": 808,
+"mae_um": 7.2,
+"cols": 809
+},
+"meanUm": 43.38213276702292,
+"widthUmNull": false
+}
+}
+}
+}

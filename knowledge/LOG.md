@@ -297,3 +297,11 @@ Project scaffold created.
 - Results, all exploratory on public masks: effect of marked metal on a whole reading with null tests and second outlines (C271, C272), pairs where metal goes, stays or appears (C273), published wear values (C274) and what the pilot could detect (C275).
 - Pilot plan changed: every width from both edges, signed change, clear stretches of the same insert as control. Proposed, not approved. The brief, manuscript, private data and the frozen network code are unchanged.
 - A second AI reviewer without project notes scored Version 8 and found twelve points, among them a reading rule that would have rejected valid pairs. See the [review](reviews/proposal-v8.md). No new hypothesis or attempt registered. Not committed. Token usage UNKNOWN.
+
+## 2026-12-29 · Flank wear outline prototype
+
+- Built `wear_outline_app/` at the user's request: a static web page that runs the hidden-boundary network (`main-f1-s0`, exported to ONNX, 8- and 16-bit weights) with onnxruntime-web in the browser. The edge finding and straightening of `hidden_boundary/strip.py` were ported to JavaScript.
+- Three subagents built the engine, the page and the tests apart. JavaScript agrees with Python to a median of 0.73 µm on the mean width (128 photographs).
+- Independent test on 103 worn photographs of CT002, CT011 and CT012: border 12.4 µm, mean width 8.1 µm, largest width 19.6 µm, each insert weighted equally. 25 of 27 unrelated pictures refused, 2 doubtful. Limits: false 55 µm land on unworn edges, 3 of 22 other-tool pictures accepted.
+- Found that the 100 µm scale bar on all 32 CT011 photographs is 10 to 11% shorter than on the other inserts. The published wear values fit the old scale better. Not yet checked against the Version 8 results.
+- The user asked to make it live. Pages served from the `gh-pages` branch of the public repository. A private claude.ai copy also exists.

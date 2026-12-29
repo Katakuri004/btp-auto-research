@@ -1,0 +1,46 @@
+{
+ "photographs": 103,
+ "inserts": [
+  "CT002",
+  "CT011",
+  "CT012"
+ ],
+ "border_error_um": 12.4,
+ "border_error_median_um": 8.1,
+ "mean_width_error_um": 8.1,
+ "max_width_error_um": 19.6,
+ "edge_found_share": 1.0,
+ "refused_unrelated_share": 0.93,
+ "doubtful_unrelated_share": 0.07,
+ "wrongly_good_unrelated_share": 0.0,
+ "unrelated_pictures": 27,
+ "worn_status": {
+  "good": 101,
+  "doubtful": 2,
+  "refused": 0
+ },
+ "unworn_photographs": 9,
+ "unworn_band_um": 55.4,
+ "edge_outside_tool_um": 11.3,
+ "per_insert": {
+  "CT002": {
+   "photographs": 17,
+   "border_error_um": 13.8,
+   "mean_width_error_um": 8.6,
+   "max_width_error_um": 16.6
+  },
+  "CT011": {
+   "photographs": 30,
+   "border_error_um": 16.2,
+   "mean_width_error_um": 11.3,
+   "max_width_error_um": 32.3
+  },
+  "CT012": {
+   "photographs": 56,
+   "border_error_um": 7.3,
+   "mean_width_error_um": 4.5,
+   "max_width_error_um": 9.8
+  }
+ },
+ "note": "Compared with the wear border marked by the dataset authors, only where they marked wear. Each insert counts equally. The model cannot recognise a new edge: on 9 photographs of unworn edges it still drew a band of about 55 µm. The drawn cutting edge lies about 11 µm outside the edge in the authors' masks. The width errors here do not include this."
+}

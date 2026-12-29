@@ -6,6 +6,7 @@ The proposal asks how much metal at the cutting edge changes the mean and the la
 
 ## Completed
 
+- Built the [flank wear outline prototype](../wear_outline_app/README.md), a web page that runs the trained network in the browser on any uploaded photograph, live at https://katakuri004.github.io/btp-auto-research/. On 103 photographs of three unseen inserts its mean-width error was 8.1 µm. It refuses most unrelated pictures and draws a false 55 µm land on unworn edges. The 100 µm bar on the CT011 photographs is about 10% shorter than on the others. Check whether this changes the Version 8 photograph results.
 - Prepared Version 8 of the DTU proposal at the user's request (46 pages, title and paper-by-paper review format of Version 7 kept). It rewrites the literature review with a comparison table and search record, describes the photographs, gives the effect on a whole reading with controls (C271 to C274) and corrects the pilot design. See the [review of both versions](reviews/proposal-v8.md). Not committed. Version 7 is unchanged.
 - Corrected a novelty claim. Lazar et al. (2024) already measured the effect of adhered metal on maximum width in four turning images (C270). Version 7, now merged, still says no estimate was found.
 - Prepared Version 7 of the DTU proposal (71 pages) with the Version 6 structure. It adds the network test and a photograph study that needs no laboratory. The laboratory pilot is unchanged and waits for access. The draft is unsigned. The user authorised its push to the docs/proposal-v7 branch on 29 December 2026.

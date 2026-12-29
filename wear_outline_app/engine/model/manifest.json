@@ -1,0 +1,22 @@
+{
+ "checkpoint": "main-f1-s0.pt",
+ "sha256": "89635fef58760ca71bc5cd3c1ebe34070804564aaf26b6cbd658dc9dd08498d4",
+ "files": [
+  {
+   "path": "model/wear.onnx",
+   "bytes": 19092508
+  },
+  {
+   "path": "vendor/ort.wasm.min.js",
+   "bytes": 53796
+  },
+  {
+   "path": "vendor/ort-wasm-simd-threaded.mjs",
+   "bytes": 24738
+  },
+  {
+   "path": "vendor/ort-wasm-simd-threaded.wasm",
+   "bytes": 14848852
+  }
+ ]
+}

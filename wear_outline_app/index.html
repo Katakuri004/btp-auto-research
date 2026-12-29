@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flank wear outline</title>
+<meta name="claude:search" content="A tool that marks the flank wear land in a microscope photograph of a cutting insert. A person drops in a photograph, and a trained network draws the wear border on it. The page shows widths along the edge, lets the person mark the edge or the scale bar by hand, and saves the marked photograph. It looks like a microscope viewer: a large dark picture with a panel of figures. Also: tool wear measurement, VB measurement, wear land segmentation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Flank wear outline</h1>
+    <p>Open, drop or paste a photograph of a worn cutting insert to see its wear land. It stays in this browser.</p>
+  </div>
+  <button id="open" class="main" type="button">Open a photograph</button>
+  <input id="file" type="file" accept="image/*" hidden aria-label="Photograph file">
+</header>
+
+<p id="notice" role="alert" hidden><span id="noticeText"></span><button id="noticeClose" type="button">Close</button></p>
+
+<main>
+  <div class="left">
+    <section id="stage" aria-label="Photograph">
+      <div id="frame">
+        <canvas id="photo" tabindex="0" role="application" aria-label="Photograph" aria-describedby="keys"></canvas>
+        <div id="wait" hidden><span id="waitText">Loading</span><progress id="bar" max="1" aria-label="Loading"></progress></div>
+      </div>
+      <p id="keys" class="sr">Arrow keys move the picture. Plus and minus zoom. Zero shows the whole picture. Hold B to see the bare photograph. While you mark points, the arrow keys move a cross and Enter places a point.</p>
+
+      <div id="tools" class="row">
+        <button id="outline" type="button" aria-pressed="true" title="Click to switch. Hold this button, or the B key, to look under the outline.">Outline</button>
+        <button id="human" type="button" aria-pressed="false" hidden>Authors’ outline</button>
+        <button id="widest" type="button" hidden>Widest point</button>
+        <span class="zoom">
+          <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+          <button id="zoomFit" type="button" aria-label="Show the whole picture">Fit</button>
+          <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+        </span>
+      </div>
+
+      <div id="marking" class="row" hidden>
+        <p id="markText" role="status"></p>
+        <form id="barForm" hidden>
+          <label for="barLen" class="sr">Length of the bar</label>
+          <input id="barLen" type="number" inputmode="decimal" min="0" step="any" value="100">
+          <select id="barUnit" aria-label="Unit"><option value="1">µm</option><option value="1000">mm</option></select>
+        </form>
+        <span class="acts">
+          <button id="markUndo" type="button">Undo</button>
+          <button id="markCancel" type="button">Cancel</button>
+          <button id="markNext" type="button" class="go">Next</button>
+        </span>
+      </div>
+    </section>
+
+    <section id="profile" aria-labelledby="profileTitle">
+      <div class="head"><h2 id="profileTitle">Width along the edge</h2><p id="readout"></p></div>
+      <canvas id="chart" tabindex="0" role="slider" aria-label="Place along the edge" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"></canvas>
+    </section>
+  </div>
+
+  <div class="right">
+    <section id="read" aria-label="Result">
+      <div id="status" role="status" aria-live="polite" data-kind="busy"><h2 id="statusTitle">Starting</h2><p id="statusText"></p><p id="statusDo"></p></div>
+      <div class="acts">
+        <button id="mark" type="button" disabled>Mark the edge yourself</button>
+        <button id="auto" type="button" hidden>Find the edge for me</button>
+      </div>
+      <dl id="figures">
+        <div class="um"><dt>Mean width</dt><dd id="fMean"></dd></div>
+        <div class="um"><dt>Largest width</dt><dd id="fMax"></dd></div>
+        <div class="um"><dt>Edge read</dt><dd id="fLen"></dd></div>
+        <div><dt>Border seen along</dt><dd id="fSeen"></dd></div>
+      </dl>
+      <p id="needScale" hidden>Widths need a scale. Choose the magnification below, or mark the scale bar in the photograph.</p>
+    </section>
+
+    <section id="controls" aria-label="Scale and saving">
+      <label for="scale">Scale of the photograph</label>
+      <select id="scale">
+        <option value="unknown">Unknown</option>
+        <option value="150x">ExtraDrey view, 150x</option>
+        <option value="100x">ExtraDrey view, 100x</option>
+        <option value="bar">Mark the scale bar</option>
+      </select>
+      <p id="scaleText" class="small"></p>
+      <div class="acts"><button id="barAgain" type="button" hidden>Mark the bar again</button></div>
+      <h2>Save</h2>
+      <div class="acts">
+        <button id="savePng" type="button" disabled>Marked photograph, PNG</button>
+        <button id="saveCsv" type="button" disabled>Widths, CSV</button>
+      </div>
+      <p id="saveText" class="small" role="status"></p>
+    </section>
+
+    <section id="about" aria-labelledby="aboutTitle" hidden>
+      <h2 id="aboutTitle">This photograph</h2>
+      <p id="caption"></p>
+    </section>
+  </div>
+</main>
+
+<section id="tray" aria-labelledby="trayTitle" hidden>
+  <div class="head"><h2 id="trayTitle">Photographs to try</h2></div>
+  <ul id="samples"></ul>
+</section>
+
+<section id="how" aria-labelledby="howTitle">
+  <h2 id="howTitle">How to read this</h2>
+  <div class="cols">
+    <div>
+      <h3>Only one of the two lines comes from the network</h3>
+      <p><i class="key edge"></i>The thin white line is the cutting edge. Ordinary image processing finds it.</p>
+      <p><i class="key net"></i>The thick green line is the wear border. A trained neural network reads it. The outline is the band between the two lines.</p>
+      <p><i class="key net dash"></i>Where the green line is dashed, the network cannot see the border. It is then no better than a straight line, so the mean and the largest width leave those parts out.</p>
+    </div>
+    <div>
+      <h3>It learned from one kind of photograph</h3>
+      <p>The network was trained on public microscope photographs of coated carbide inserts used in CNC turning, taken at 150x and 100x.</p>
+      <p>The mean is taken over all of the edge in the picture where the border was seen. It is not a zone B value as in ISO 3685.</p>
+    </div>
+    <div>
+      <h3>It can be wrong</h3>
+      <p>It does not know other processes, such as milling. A very different camera or lighting can mislead it. Metal stuck at the edge can make the land look wider than it is. It never saw an unworn insert and still draws a land of about 55&nbsp;µm there. Most unworn edges are marked as doubtful, but not all. Photographs of whole inserts or other tools are usually refused, but not always.</p>
+      <p>“Outline found” does not mean the outline is right. On some photographs it was 35 to 45&nbsp;µm off with the border seen almost everywhere. The drawn cutting edge lies about 11&nbsp;µm outside the tool, and the band can run where the dataset’s authors marked no wear.</p>
+      <p>Always compare the outline with the bare photograph.</p>
+    </div>
+  </div>
+  <div id="accuracy" hidden>
+    <h3 id="accTitle"></h3>
+    <dl id="accList"></dl>
+    <p id="accNote" class="small"></p>
+  </div>
+  <p class="small">All the work is done by this browser. Your photograph is not sent anywhere. The sample photographs come from the ExtraDrey dataset by S. Schibsdat, TU Hamburg, 2026, public domain, <a href="https://doi.org/10.15480/882.17237">doi:10.15480/882.17237</a>.</p>
+</section>
+
+<div id="drop" hidden><p>Drop the photograph anywhere</p></div>
+
+<dialog id="hand" aria-labelledby="handTitle">
+  <h2 id="handTitle"></h2>
+  <p id="handText"></p>
+  <img id="handImg" alt="The photograph with the outline drawn on it" hidden>
+  <textarea id="handCsv" readonly aria-label="Widths as CSV" hidden></textarea>
+  <div class="acts"><button id="handCopy" type="button" class="main">Copy</button><button id="handClose" type="button">Close</button></div>
+  <p id="handSaid" class="small" role="status"></p>
+</dialog>
+
+<script src="engine/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
